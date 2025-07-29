@@ -51,6 +51,7 @@ export default function Header() {
   const isFAQPage = location === "/faqs";
   const isResourcesPage = location === "/resources";
   const isEventsPage = location === "/events";
+  const isCountriesPage = location === "/countries";
   // Determine header background
   const getHeaderBg = () => {
     if (isMigrationPage) return "bg-[#06b6d4]";
@@ -73,6 +74,7 @@ export default function Header() {
     if (isFAQPage) return "bg-[#0891b2]";
     if (isResourcesPage) return "bg-[#0891b2]";
     if (isEventsPage) return "bg-[#0891b2]";
+    if (isCountriesPage) return "bg-[#0891b2]";
     return "bg-transparent";
   };
 
@@ -98,6 +100,7 @@ export default function Header() {
     if (isFAQPage) return "text-white";
     if (isResourcesPage) return "text-white";
     if (isEventsPage) return "text-white";
+    if (isCountriesPage) return "text-white";
     return "text-white";
   };
 
@@ -121,6 +124,7 @@ export default function Header() {
     if (isOurOfficePage) return "hover:bg-black/10";
     if (isOurTeamPage) return "hover:bg-black/10";
     if (isFAQPage) return "hover:bg-black/10";
+    if (isCountriesPage) return "hover:bg-black/10";
     return "hover:bg-white/10";
   };
 
@@ -215,7 +219,7 @@ export default function Header() {
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem>
-                    <Link href="/universities" className="w-full">
+                    <Link href="/countries" className="w-full">
                       View All Countries
                     </Link>
                   </DropdownMenuItem>

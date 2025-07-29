@@ -36,6 +36,7 @@ import FindCourse from "@/pages/find-course";
 import SOPGenerator from "@/pages/sop-generator";
 import MigrationService from "@/pages/migration-service";
 import EnglishTestBook from "@/pages/english-test-book";
+import Countries from "@/pages/countries";
 
 function Router() {
   return (
@@ -76,6 +77,7 @@ function Router() {
       <Route path="/sop-generator" component={SOPGenerator} />
       <Route path="/migration-service" component={MigrationService} />
       <Route path="/english-test-book" component={EnglishTestBook} />
+      <Route path="/countries" component={Countries} />
       <Route component={NotFound} />
     </Switch>
   );
