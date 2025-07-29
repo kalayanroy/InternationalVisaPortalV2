@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Search, MapPin, Users, GraduationCap, Building2, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { Search, MapPin, Users, GraduationCap, Building2, ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -169,7 +169,9 @@ const expertTeam = [
     duration: "3:45 min",
     description: "With 15 years of experience in international education, I'll guide you through the university selection process and help you find the perfect match for your academic goals.",
     gradientFrom: "from-blue-600",
-    gradientTo: "to-purple-600"
+    gradientTo: "to-purple-600",
+    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    videoTitle: "University Selection Guide - Dr. Sarah Mitchell"
   },
   {
     id: 2,
@@ -181,7 +183,9 @@ const expertTeam = [
     duration: "4:12 min",
     description: "Visa applications can be complex, but with the right guidance, success is achievable. I've helped thousands of students navigate the visa process successfully.",
     gradientFrom: "from-green-600",
-    gradientTo: "to-teal-600"
+    gradientTo: "to-teal-600",
+    videoUrl: "https://www.youtube.com/embed/ScMzIvxBSi4",
+    videoTitle: "Visa Success Tips - Michael Johnson"
   }
 ];
 
@@ -196,7 +200,9 @@ const studentSuccessStories = [
     duration: "5:23 min",
     description: "From a small town in India to Harvard University - DTR Consultation made my impossible dream come true. Here's my complete journey and tips for future students.",
     gradientFrom: "from-purple-600",
-    gradientTo: "to-pink-600"
+    gradientTo: "to-pink-600",
+    videoUrl: "https://www.youtube.com/embed/9bZkp7q19f0",
+    videoTitle: "Harvard Success Story - Ananya Patel"
   },
   {
     id: 2,
@@ -208,7 +214,9 @@ const studentSuccessStories = [
     duration: "4:56 min",
     description: "The visa process seemed overwhelming, but DTR's step-by-step guidance made it smooth. Now I'm studying engineering in Toronto and loving every moment!",
     gradientFrom: "from-orange-600",
-    gradientTo: "to-red-600"
+    gradientTo: "to-red-600",
+    videoUrl: "https://www.youtube.com/embed/ZXsQAXx_ao0",
+    videoTitle: "Toronto Engineering Journey - James Liu"
   }
 ];
 
@@ -217,6 +225,8 @@ export default function Countries() {
   const [activeTab, setActiveTab] = useState("countries");
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const [currentVideo, setCurrentVideo] = useState<{title: string, url: string} | null>(null);
 
   const filters = ["Engineering", "Business", "Medicine", "Computer Science", "MBA"];
 
@@ -262,6 +272,17 @@ export default function Countries() {
       visible.push(testimonials[index]);
     }
     return visible;
+  };
+
+  // Video modal functions
+  const openVideo = (title: string, url: string) => {
+    setCurrentVideo({ title, url });
+    setIsVideoModalOpen(true);
+  };
+
+  const closeVideo = () => {
+    setIsVideoModalOpen(false);
+    setCurrentVideo(null);
   };
 
   return (
@@ -792,7 +813,10 @@ export default function Countries() {
                 {expertTeam.map((expert) => (
                   <div key={expert.id} className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
                     {/* Video Thumbnail */}
-                    <div className={`relative h-48 bg-gradient-to-br ${expert.gradientFrom} ${expert.gradientTo} flex items-center justify-center cursor-pointer group`}>
+                    <div 
+                      className={`relative h-48 bg-gradient-to-br ${expert.gradientFrom} ${expert.gradientTo} flex items-center justify-center cursor-pointer group`}
+                      onClick={() => openVideo(expert.videoTitle, expert.videoUrl)}
+                    >
                       <div className="text-center">
                         <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-3 mx-auto group-hover:bg-white/30 transition-colors">
                           <Play className="w-8 h-8 text-white ml-1" />
@@ -837,7 +861,10 @@ export default function Countries() {
                 {studentSuccessStories.map((story) => (
                   <div key={story.id} className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
                     {/* Video Thumbnail */}
-                    <div className={`relative h-48 bg-gradient-to-br ${story.gradientFrom} ${story.gradientTo} flex items-center justify-center cursor-pointer group`}>
+                    <div 
+                      className={`relative h-48 bg-gradient-to-br ${story.gradientFrom} ${story.gradientTo} flex items-center justify-center cursor-pointer group`}
+                      onClick={() => openVideo(story.videoTitle, story.videoUrl)}
+                    >
                       <div className="text-center">
                         <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-3 mx-auto group-hover:bg-white/30 transition-colors">
                           <Play className="w-8 h-8 text-white ml-1" />
@@ -980,6 +1007,33 @@ export default function Countries() {
           </div>
         </div>
       </section>
+
+      {/* Video Modal */}
+      {isVideoModalOpen && currentVideo && (
+        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-4 border-b">
+              <h3 className="text-lg font-semibold text-gray-900">{currentVideo.title}</h3>
+              <button
+                onClick={closeVideo}
+                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="aspect-video">
+              <iframe
+                src={currentVideo.url}
+                title={currentVideo.title}
+                className="w-full h-full"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
