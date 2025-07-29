@@ -445,6 +445,314 @@ export default function Countries() {
         </div>
       </section>
 
+      {/* Get Started Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Get Started Today</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Ready to begin your study abroad journey? Let's connect!
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Contact Form */}
+            <div className="bg-white rounded-xl shadow-lg p-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-6">General Inquiry Form</h3>
+              
+              <form className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Full Name <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Enter your full name"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Email Address <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="your.email@example.com"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Mobile Number <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    placeholder="+1 (555) 123-4567"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Country of Interest <span className="text-red-500">*</span>
+                  </label>
+                  <select className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                    <option value="">Select a country</option>
+                    <option value="australia">Australia</option>
+                    <option value="canada">Canada</option>
+                    <option value="uk">United Kingdom</option>
+                    <option value="usa">United States</option>
+                    <option value="germany">Germany</option>
+                    <option value="singapore">Singapore</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Message (Optional)
+                  </label>
+                  <textarea
+                    rows={4}
+                    placeholder="Tell us about your study goals, preferred programs, or any questions you have..."
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent resize-none"
+                  ></textarea>
+                </div>
+
+                <Button className="w-full bg-teal-500 hover:bg-teal-600 text-white py-3 text-lg font-semibold">
+                  Send Inquiry
+                </Button>
+
+                <div className="flex items-center text-sm text-gray-500 mt-4">
+                  <div className="w-4 h-4 bg-yellow-400 rounded-full flex items-center justify-center mr-2">
+                    <span className="text-xs">🔒</span>
+                  </div>
+                  Your information is secure and will only be used to contact you about study opportunities.
+                </div>
+              </form>
+            </div>
+
+            {/* Right Side Info */}
+            <div className="text-center">
+              <div className="relative mb-8">
+                <div className="w-48 h-48 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full mx-auto flex items-center justify-center">
+                  <div className="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center">
+                    <Users className="w-16 h-16 text-white" />
+                  </div>
+                </div>
+                
+                {/* Floating Icons */}
+                <div className="absolute top-8 left-1/4 w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center animate-bounce">
+                  <GraduationCap className="w-6 h-6 text-white" />
+                </div>
+                <div className="absolute top-12 right-1/4 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center animate-bounce delay-100">
+                  <MapPin className="w-5 h-5 text-white" />
+                </div>
+                <div className="absolute bottom-8 left-1/3 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center animate-bounce delay-200">
+                  <Search className="w-4 h-4 text-white" />
+                </div>
+              </div>
+
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                Join Thousands of Successful Students
+              </h3>
+              <p className="text-gray-600 mb-8 leading-relaxed">
+                Take the first step towards your international education journey. 
+                Our expert consultants are here to guide you every step of the way.
+              </p>
+
+              <div className="grid grid-cols-3 gap-4 text-center">
+                <div>
+                  <div className="text-2xl font-bold text-blue-600 mb-1">5000+</div>
+                  <div className="text-sm text-gray-500">Students Placed</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-green-600 mb-1">95%</div>
+                  <div className="text-sm text-gray-500">Visa Success</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-purple-600 mb-1">18</div>
+                  <div className="text-sm text-gray-500">Countries</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose Us?</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              We make studying abroad simple and accessible
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="text-center p-8 bg-gray-50 rounded-xl hover:shadow-lg transition-all">
+              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
+                  <div className="w-4 h-4 bg-white rounded-full"></div>
+                </div>
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Personalized Matching</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Find universities that match your academic profile, budget, and career goals perfectly.
+              </p>
+            </div>
+
+            <div className="text-center p-8 bg-gray-50 rounded-xl hover:shadow-lg transition-all">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <div className="w-8 h-8 bg-blue-500 rounded text-white flex items-center justify-center">
+                  <div className="w-4 h-6 bg-white/80"></div>
+                </div>
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Application Support</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Get expert guidance through every step of your application process.
+              </p>
+            </div>
+
+            <div className="text-center p-8 bg-gray-50 rounded-xl hover:shadow-lg transition-all">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <div className="w-8 h-8 bg-green-500 rounded flex items-center justify-center">
+                  <div className="w-4 h-4 text-white">✈</div>
+                </div>
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Visa Assistance</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Complete visa support to ensure a smooth transition to your new country.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Student Testimonials Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">What Our Students Say</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Real experiences from students who achieved their dreams
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Testimonial 1 */}
+            <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
+              <div className="flex items-center mb-4">
+                <div className="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                  A
+                </div>
+                <div>
+                  <div className="font-semibold text-gray-900">Aisha Patel</div>
+                  <div className="text-sm text-gray-500">Oxford University, UK</div>
+                </div>
+              </div>
+              <div className="flex mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <span key={i} className="text-yellow-400">⭐</span>
+                ))}
+              </div>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                "I never thought I could get into Oxford! DTR's personalized approach helped me craft the perfect application. Their support was invaluable throughout the entire journey."
+              </p>
+            </div>
+
+            {/* Testimonial 2 */}
+            <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
+              <div className="flex items-center mb-4">
+                <div className="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                  D
+                </div>
+                <div>
+                  <div className="font-semibold text-gray-900">David Kim</div>
+                  <div className="text-sm text-gray-500">MIT, United States</div>
+                </div>
+              </div>
+              <div className="flex mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <span key={i} className="text-yellow-400">⭐</span>
+                ))}
+              </div>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                "Getting into MIT seemed impossible, but DTR's expert guidance made it happen. They helped me showcase my strengths and navigate the competitive application process."
+              </p>
+            </div>
+
+            {/* Testimonial 3 */}
+            <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
+              <div className="flex items-center mb-4">
+                <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                  L
+                </div>
+                <div>
+                  <div className="font-semibold text-gray-900">Lisa Rodriguez</div>
+                  <div className="text-sm text-gray-500">TU Munich, Germany</div>
+                </div>
+              </div>
+              <div className="flex mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <span key={i} className="text-yellow-400">⭐</span>
+                ))}
+              </div>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                "Studying engineering in Germany was my dream. DTR not only helped with applications but also prepared me for the cultural transition. Excellent service!"
+              </p>
+            </div>
+
+            {/* Testimonial 4 */}
+            <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
+              <div className="flex items-center mb-4">
+                <div className="w-10 h-10 bg-teal-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                  R
+                </div>
+                <div>
+                  <div className="font-semibold text-gray-900">Raj Sharma</div>
+                  <div className="text-sm text-gray-500">University of Toronto, Canada</div>
+                </div>
+              </div>
+              <div className="flex mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <span key={i} className="text-yellow-400">⭐</span>
+                ))}
+              </div>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                "The team understood my goals and matched me with Tokyo university. Their expertise of international programs was exceptional!"
+              </p>
+            </div>
+
+            {/* Testimonial 5 */}
+            <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
+              <div className="flex items-center mb-4">
+                <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                  M
+                </div>
+                <div>
+                  <div className="font-semibold text-gray-900">Michael Chen</div>
+                  <div className="text-sm text-gray-500">University of Toronto, Canada</div>
+                </div>
+              </div>
+              <div className="flex mb-3">
+                {[...Array(3)].map((_, i) => (
+                  <span key={i} className="text-yellow-400">⭐</span>
+                ))}
+              </div>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                "Great assistance was outstanding! Worried about the complex application process, but their team handled everything professionally. Now I'm doing computer science in Canada."
+              </p>
+            </div>
+
+            {/* Empty card for balance */}
+            <div className="hidden lg:block"></div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-16 bg-gradient-to-r from-teal-500 to-blue-600 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
