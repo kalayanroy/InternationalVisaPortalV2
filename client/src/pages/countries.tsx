@@ -699,6 +699,141 @@ export default function Countries() {
               </button>
             ))}
           </div>
+
+          {/* Search Results */}
+          {searchTerm && (
+            <div className="max-w-4xl mx-auto">
+              <div className="mb-6">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                  Results for "{searchTerm}"
+                </h3>
+                <p className="text-gray-600">
+                  {filteredCountries.length} results found
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                {activeTab === "countries" && filteredCountries.map((country) => (
+                  <div key={country.id} className="bg-white rounded-lg shadow-md p-6 border-l-4 border-blue-500">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-center mb-4">
+                        <span className="text-4xl mr-4">{country.flag}</span>
+                        <div>
+                          <h4 className="text-xl font-bold text-gray-900 mb-1">
+                            {country.name}
+                          </h4>
+                          <p className="text-gray-600 mb-2">{country.description}</p>
+                          <div className="flex items-center text-sm text-gray-500">
+                            <MapPin className="w-4 h-4 mr-1" />
+                            <span>{country.universities}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Badge variant="secondary">University</Badge>
+                        <Button size="sm" className="bg-blue-500 hover:bg-blue-600">
+                          Learn More
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 pt-4 border-t border-gray-100">
+                      <div>
+                        <h5 className="font-semibold text-gray-900 mb-2">Top Universities:</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          {country.topUniversities.slice(0, 3).map((uni, index) => (
+                            <li key={index}>• {uni}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-gray-900 mb-2">Popular Programs:</h5>
+                        <div className="flex flex-wrap gap-1">
+                          {country.popularPrograms.slice(0, 4).map((program, index) => (
+                            <Badge key={index} variant="outline" className="text-xs">
+                              {program}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                {activeTab === "universities" && filteredCountries.map((country) => 
+                  country.topUniversities.filter(uni => 
+                    uni.toLowerCase().includes(searchTerm.toLowerCase())
+                  ).map((uni, index) => (
+                    <div key={`${country.id}-${index}`} className="bg-white rounded-lg shadow-md p-6 border-l-4 border-purple-500">
+                      <div className="flex items-start justify-between">
+                        <div className="flex items-center">
+                          <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                            <GraduationCap className="w-6 h-6 text-purple-600" />
+                          </div>
+                          <div>
+                            <h4 className="text-xl font-bold text-gray-900 mb-1">{uni}</h4>
+                            <p className="text-gray-600 mb-2">{country.name}, {country.code}</p>
+                            <p className="text-sm text-gray-500">
+                              Top-ranked {country.name.toLowerCase()} university with excellent programs in 
+                              engineering, business, and medicine.
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex gap-2">
+                          <Badge variant="secondary">University</Badge>
+                          <Button size="sm" className="bg-purple-500 hover:bg-purple-600">
+                            Learn More
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                )}
+
+                {activeTab === "courses" && filteredCountries.map((country) => 
+                  country.popularPrograms.filter(program => 
+                    selectedFilters.length === 0 || selectedFilters.some(filter => 
+                      program.toLowerCase().includes(filter.toLowerCase())
+                    )
+                  ).map((program, index) => (
+                    <div key={`${country.id}-course-${index}`} className="bg-white rounded-lg shadow-md p-6 border-l-4 border-green-500">
+                      <div className="flex items-start justify-between">
+                        <div className="flex items-center">
+                          <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                            <Building2 className="w-6 h-6 text-green-600" />
+                          </div>
+                          <div>
+                            <h4 className="text-xl font-bold text-gray-900 mb-1">{program}</h4>
+                            <p className="text-gray-600 mb-2">Available in {country.name}</p>
+                            <p className="text-sm text-gray-500">
+                              Comprehensive {program.toLowerCase()} programs with excellent career prospects 
+                              and industry connections.
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex gap-2">
+                          <Badge variant="secondary">Courses</Badge>
+                          <Button size="sm" className="bg-green-500 hover:bg-green-600">
+                            Learn More
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                )}
+
+                {filteredCountries.length === 0 && (
+                  <div className="text-center py-12">
+                    <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Search className="w-8 h-8 text-gray-400" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">No results found</h3>
+                    <p className="text-gray-600">Try adjusting your search terms or filters</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
