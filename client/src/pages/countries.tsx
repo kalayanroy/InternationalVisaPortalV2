@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Search, MapPin, Users, GraduationCap, Building2, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, MapPin, Users, GraduationCap, Building2, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -155,6 +155,60 @@ const testimonials = [
     color: "bg-green-500",
     rating: 5,
     comment: "The visa process seemed daunting, but DTR made it smooth and stress-free. Their guidance was invaluable in securing my student visa for Australia."
+  }
+];
+
+const expertTeam = [
+  {
+    id: 1,
+    name: "Dr. Sarah Mitchell",
+    position: "Senior Education Consultant",
+    avatar: "DR",
+    avatarColor: "bg-blue-600",
+    expertise: "University Selection Expert",
+    duration: "3:45 min",
+    description: "With 15 years of experience in international education, I'll guide you through the university selection process and help you find the perfect match for your academic goals.",
+    gradientFrom: "from-blue-600",
+    gradientTo: "to-purple-600"
+  },
+  {
+    id: 2,
+    name: "Michael Johnson",
+    position: "Visa & Immigration Specialist",
+    avatar: "MJ",
+    avatarColor: "bg-green-600",
+    expertise: "Visa Success Expert",
+    duration: "4:12 min",
+    description: "Visa applications can be complex, but with the right guidance, success is achievable. I've helped thousands of students navigate the visa process successfully.",
+    gradientFrom: "from-green-600",
+    gradientTo: "to-teal-600"
+  }
+];
+
+const studentSuccessStories = [
+  {
+    id: 1,
+    name: "Ananya Patel",
+    university: "Harvard University, USA",
+    avatar: "AP",
+    avatarColor: "bg-purple-600",
+    field: "Computer Science",
+    duration: "5:23 min",
+    description: "From a small town in India to Harvard University - DTR Consultation made my impossible dream come true. Here's my complete journey and tips for future students.",
+    gradientFrom: "from-purple-600",
+    gradientTo: "to-pink-600"
+  },
+  {
+    id: 2,
+    name: "James Liu",
+    university: "University of Toronto, Canada",
+    avatar: "JL",
+    avatarColor: "bg-orange-600",
+    field: "Mechanical Engineering",
+    duration: "4:56 min",
+    description: "The visa process seemed overwhelming, but DTR's step-by-step guidance made it smooth. Now I'm studying engineering in Toronto and loving every moment!",
+    gradientFrom: "from-orange-600",
+    gradientTo: "to-red-600"
   }
 ];
 
@@ -715,6 +769,110 @@ export default function Countries() {
               <p className="text-gray-600 leading-relaxed">
                 Complete visa support to ensure a smooth transition to your new country.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Students Say and Institutions Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Students Say and Institutions</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Hear directly from our expert team and successful students
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {/* Our Expert Team Column */}
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-8">Our Expert Team</h3>
+              <div className="space-y-6">
+                {expertTeam.map((expert) => (
+                  <div key={expert.id} className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                    {/* Video Thumbnail */}
+                    <div className={`relative h-48 bg-gradient-to-br ${expert.gradientFrom} ${expert.gradientTo} flex items-center justify-center cursor-pointer group`}>
+                      <div className="text-center">
+                        <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-3 mx-auto group-hover:bg-white/30 transition-colors">
+                          <Play className="w-8 h-8 text-white ml-1" />
+                        </div>
+                        <p className="text-white font-medium">Click to Play Video</p>
+                      </div>
+                    </div>
+                    
+                    {/* Expert Info */}
+                    <div className="p-6">
+                      <div className="flex items-center mb-4">
+                        <div className={`w-12 h-12 ${expert.avatarColor} rounded-full flex items-center justify-center text-white font-bold mr-4`}>
+                          {expert.avatar}
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-gray-900">{expert.name}</h4>
+                          <p className="text-sm text-gray-600">{expert.position}</p>
+                        </div>
+                      </div>
+                      
+                      <p className="text-gray-700 text-sm leading-relaxed mb-4">
+                        "{expert.description}"
+                      </p>
+                      
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="inline-flex items-center text-teal-600">
+                          <GraduationCap className="w-4 h-4 mr-1" />
+                          {expert.expertise}
+                        </span>
+                        <span className="text-gray-500">⏱ {expert.duration}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Student Success Stories Column */}
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-8">Student Success Stories</h3>
+              <div className="space-y-6">
+                {studentSuccessStories.map((story) => (
+                  <div key={story.id} className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                    {/* Video Thumbnail */}
+                    <div className={`relative h-48 bg-gradient-to-br ${story.gradientFrom} ${story.gradientTo} flex items-center justify-center cursor-pointer group`}>
+                      <div className="text-center">
+                        <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-3 mx-auto group-hover:bg-white/30 transition-colors">
+                          <Play className="w-8 h-8 text-white ml-1" />
+                        </div>
+                        <p className="text-white font-medium">Student Success Story</p>
+                      </div>
+                    </div>
+                    
+                    {/* Student Info */}
+                    <div className="p-6">
+                      <div className="flex items-center mb-4">
+                        <div className={`w-12 h-12 ${story.avatarColor} rounded-full flex items-center justify-center text-white font-bold mr-4`}>
+                          {story.avatar}
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-gray-900">{story.name}</h4>
+                          <p className="text-sm text-gray-600">{story.university}</p>
+                        </div>
+                      </div>
+                      
+                      <p className="text-gray-700 text-sm leading-relaxed mb-4">
+                        "{story.description}"
+                      </p>
+                      
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="inline-flex items-center text-purple-600">
+                          <Building2 className="w-4 h-4 mr-1" />
+                          {story.field}
+                        </span>
+                        <span className="text-gray-500">⏱ {story.duration}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
