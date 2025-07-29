@@ -127,6 +127,8 @@ Preferred communication style: Simple, everyday language.
 - **Get Started Today Section**: Interactive contact form with animated floating icons and success statistics (5000+ students, 95% visa success, 18 countries)
 - **General Inquiry Form**: Complete contact form with fields for full name, email, mobile number, country of interest, and optional message with teal submit button
 - **Why Choose Us Section**: Three-column feature highlights including Personalized Matching, Application Support, and Visa Assistance with colored icon circles
+- **Our Institutional Partners Section**: Circular university logos grid featuring Harvard, Stanford, UofT, Melbourne, Oxford, and MIT with hover animations and view all partners button
+- **Our Services Section**: Six comprehensive service cards including University Selection, Application Assistance, Visa Support, Scholarship Guidance, Test Preparation, and Pre-Departure Support with color-coded backgrounds and feature lists
 - **Students Say and Institutions Section**: Two-column layout featuring expert team videos and student success stories with video thumbnails, gradient backgrounds, and detailed descriptions
 - **Student Testimonials Carousel**: Auto-sliding testimonials carousel with 6 authentic student testimonials, navigation arrows, dot indicators, and 4-second auto-advance timer
 - **Interactive Features**: Hover effects, search functionality, filter buttons, animated floating icons, and seamless navigation to individual country pages

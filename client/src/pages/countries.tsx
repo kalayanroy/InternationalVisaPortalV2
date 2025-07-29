@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Search, MapPin, Users, GraduationCap, Building2, ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import { Search, MapPin, Users, GraduationCap, Building2, ChevronLeft, ChevronRight, Play, X, Award, FileText, CheckCircle, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -217,6 +217,108 @@ const studentSuccessStories = [
     gradientTo: "to-red-600",
     videoUrl: "https://www.youtube.com/embed/ZXsQAXx_ao0",
     videoTitle: "Toronto Engineering Journey - James Liu"
+  }
+];
+
+const institutionalPartners = [
+  {
+    id: 1,
+    name: "Harvard University",
+    abbreviation: "HARV",
+    country: "USA",
+    color: "bg-purple-600"
+  },
+  {
+    id: 2,
+    name: "Stanford University",
+    abbreviation: "STAN",
+    country: "USA",
+    color: "bg-red-600"
+  },
+  {
+    id: 3,
+    name: "University of Toronto",
+    abbreviation: "UofT",
+    country: "Canada",
+    color: "bg-blue-600"
+  },
+  {
+    id: 4,
+    name: "University of Melbourne",
+    abbreviation: "MELB",
+    country: "Australia",
+    color: "bg-teal-600"
+  },
+  {
+    id: 5,
+    name: "Oxford University",
+    abbreviation: "OXF",
+    country: "UK",
+    color: "bg-purple-700"
+  },
+  {
+    id: 6,
+    name: "MIT",
+    abbreviation: "MIT",
+    country: "USA",
+    color: "bg-slate-600"
+  }
+];
+
+const services = [
+  {
+    id: 1,
+    title: "University Selection",
+    description: "Expert guidance to choose the right university based on your profile, preferences, and career goals.",
+    icon: GraduationCap,
+    bgColor: "bg-blue-50",
+    iconColor: "text-blue-600",
+    features: ["Profile assessment", "University matching", "Program recommendations"]
+  },
+  {
+    id: 2,
+    title: "Application Assistance",
+    description: "Complete support for your university applications, from documents to submission.",
+    icon: FileText,
+    bgColor: "bg-green-50",
+    iconColor: "text-green-600",
+    features: ["Document preparation", "Essay writing support", "Application review"]
+  },
+  {
+    id: 3,
+    title: "Visa Support",
+    description: "End-to-end visa assistance to ensure smooth approval and travel preparation.",
+    icon: CheckCircle,
+    bgColor: "bg-purple-50",
+    iconColor: "text-purple-600",
+    features: ["Visa documentation", "Interview preparation", "Travel guidance"]
+  },
+  {
+    id: 4,
+    title: "Scholarship Guidance",
+    description: "Help you find and apply for scholarships to reduce your education costs.",
+    icon: Award,
+    bgColor: "bg-yellow-50",
+    iconColor: "text-yellow-600",
+    features: ["Scholarship search", "Application support", "Financial planning"]
+  },
+  {
+    id: 5,
+    title: "Test Preparation",
+    description: "Comprehensive preparation for IELTS, TOEFL, GRE, GMAT, and other required tests.",
+    icon: Building2,
+    bgColor: "bg-pink-50",
+    iconColor: "text-pink-600",
+    features: ["Practice tests", "Study materials", "Expert coaching"]
+  },
+  {
+    id: 6,
+    title: "Pre-Departure Support",
+    description: "Complete preparation for your journey including accommodation and cultural orientation.",
+    icon: Home,
+    bgColor: "bg-teal-50",
+    iconColor: "text-teal-600",
+    features: ["Accommodation assistance", "Cultural orientation", "Travel arrangements"]
   }
 ];
 
@@ -795,8 +897,79 @@ export default function Countries() {
         </div>
       </section>
 
-      {/* Students Say and Institutions Section */}
+      {/* Our Institutional Partners Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Institutional Partners</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Trusted partnerships with leading universities worldwide
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-12">
+            {institutionalPartners.map((partner) => (
+              <div key={partner.id} className="flex flex-col items-center group cursor-pointer">
+                <div className={`w-20 h-20 ${partner.color} rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                  <span className="text-white font-bold text-lg">{partner.abbreviation}</span>
+                </div>
+                <h3 className="font-semibold text-gray-900 text-center text-sm mb-1">{partner.name}</h3>
+                <p className="text-gray-500 text-xs">{partner.country}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold">
+              View All Partner Universities
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Services Section */}
       <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Comprehensive support for your study abroad journey
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {services.map((service) => {
+              const IconComponent = service.icon;
+              return (
+                <div key={service.id} className={`${service.bgColor} rounded-xl p-8 hover:shadow-lg transition-all duration-300 border border-gray-100`}>
+                  <div className="flex items-center mb-6">
+                    <div className={`w-12 h-12 ${service.iconColor} bg-white rounded-lg flex items-center justify-center mr-4 shadow-sm`}>
+                      <IconComponent className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-xl font-bold text-gray-900">{service.title}</h3>
+                  </div>
+                  
+                  <p className="text-gray-700 text-sm leading-relaxed mb-6">
+                    {service.description}
+                  </p>
+                  
+                  <div className="space-y-3">
+                    {service.features.map((feature, index) => (
+                      <div key={index} className="flex items-center">
+                        <CheckCircle className={`w-4 h-4 ${service.iconColor} mr-3 flex-shrink-0`} />
+                        <span className="text-gray-700 text-sm">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Students Say and Institutions Section */}
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Students Say and Institutions</h2>
