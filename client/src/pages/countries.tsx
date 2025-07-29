@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Search, MapPin, Users, GraduationCap, Building2, ChevronLeft, ChevronRight, Play, X, Award, FileText, CheckCircle, Home } from "lucide-react";
+import { Search, MapPin, Users, GraduationCap, Building2, ChevronLeft, ChevronRight, Play, X, Award, FileText, CheckCircle, Home, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -329,6 +329,7 @@ export default function Countries() {
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [currentVideo, setCurrentVideo] = useState<{title: string, url: string} | null>(null);
+  const [isChatbotOpen, setIsChatbotOpen] = useState(false);
 
   const filters = ["Engineering", "Business", "Medicine", "Computer Science", "MBA"];
 
@@ -385,6 +386,18 @@ export default function Countries() {
   const closeVideo = () => {
     setIsVideoModalOpen(false);
     setCurrentVideo(null);
+  };
+
+  // Chatbot functions
+  const toggleChatbot = () => {
+    setIsChatbotOpen(!isChatbotOpen);
+  };
+
+  const openWhatsApp = () => {
+    const phoneNumber = "+1234567890"; // Replace with actual WhatsApp number
+    const message = "Hi! I'm interested in studying abroad and would like to know more about your services.";
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
   };
 
   return (
@@ -1203,6 +1216,98 @@ export default function Countries() {
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Floating Action Buttons */}
+      <div className="fixed bottom-6 right-6 flex flex-col gap-4 z-40">
+        {/* WhatsApp Button */}
+        <button
+          onClick={openWhatsApp}
+          className="w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 group"
+          title="Chat on WhatsApp"
+        >
+          <Phone className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
+        </button>
+
+        {/* Chatbot Button */}
+        <button
+          onClick={toggleChatbot}
+          className="w-14 h-14 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 group"
+          title="Open Chatbot"
+        >
+          <MessageCircle className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
+        </button>
+      </div>
+
+      {/* Chatbot Modal */}
+      {isChatbotOpen && (
+        <div className="fixed bottom-24 right-6 w-80 h-96 bg-white rounded-lg shadow-2xl border border-gray-200 z-50 flex flex-col">
+          {/* Chatbot Header */}
+          <div className="bg-blue-600 text-white p-4 rounded-t-lg flex items-center justify-between">
+            <div className="flex items-center">
+              <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                <MessageCircle className="w-4 h-4" />
+              </div>
+              <div>
+                <h3 className="font-semibold">Study Abroad Assistant</h3>
+                <p className="text-xs text-blue-100">Online now</p>
+              </div>
+            </div>
+            <button
+              onClick={toggleChatbot}
+              className="text-blue-100 hover:text-white transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Chatbot Messages */}
+          <div className="flex-1 p-4 overflow-y-auto bg-gray-50">
+            <div className="space-y-4">
+              {/* Bot Welcome Message */}
+              <div className="flex items-start">
+                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                  <MessageCircle className="w-4 h-4 text-white" />
+                </div>
+                <div className="bg-white rounded-lg p-3 shadow-sm border max-w-xs">
+                  <p className="text-sm text-gray-800">
+                    Hello! I'm your Study Abroad Assistant. How can I help you today?
+                  </p>
+                </div>
+              </div>
+
+              {/* Quick Action Buttons */}
+              <div className="space-y-2">
+                <button className="w-full text-left bg-white border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors">
+                  <p className="text-sm font-medium text-gray-800">🎓 University Selection Help</p>
+                </button>
+                <button className="w-full text-left bg-white border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors">
+                  <p className="text-sm font-medium text-gray-800">📝 Application Process</p>
+                </button>
+                <button className="w-full text-left bg-white border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors">
+                  <p className="text-sm font-medium text-gray-800">🌍 Country Information</p>
+                </button>
+                <button className="w-full text-left bg-white border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors">
+                  <p className="text-sm font-medium text-gray-800">💰 Scholarship Opportunities</p>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Chatbot Input */}
+          <div className="p-4 border-t border-gray-200 bg-white rounded-b-lg">
+            <div className="flex items-center space-x-2">
+              <input
+                type="text"
+                placeholder="Type your message..."
+                className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+              <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                <span className="text-sm font-medium">Send</span>
+              </button>
             </div>
           </div>
         </div>

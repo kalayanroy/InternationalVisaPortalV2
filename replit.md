@@ -131,6 +131,8 @@ Preferred communication style: Simple, everyday language.
 - **Our Services Section**: Six comprehensive service cards including University Selection, Application Assistance, Visa Support, Scholarship Guidance, Test Preparation, and Pre-Departure Support with color-coded backgrounds and feature lists
 - **Students Say and Institutions Section**: Two-column layout featuring expert team videos and student success stories with video thumbnails, gradient backgrounds, and detailed descriptions
 - **Student Testimonials Carousel**: Auto-sliding testimonials carousel with 6 authentic student testimonials, navigation arrows, dot indicators, and 4-second auto-advance timer
+- **Floating Action Buttons**: Fixed position WhatsApp and chatbot buttons with hover animations and professional styling
+- **Interactive Chatbot**: Full-featured chatbot modal with welcome message, quick action buttons, and message input interface
 - **Interactive Features**: Hover effects, search functionality, filter buttons, animated floating icons, and seamless navigation to individual country pages
 - **Professional Design**: Modern card-based layout with gradient backgrounds, proper spacing, and responsive design for all devices
 - **Navigation Integration**: Added /countries route to header navigation under "Study Destination" → "View All Countries"
