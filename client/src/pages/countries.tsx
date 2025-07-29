@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import Header from "@/components/header";
 
 const countriesData = [
   {
@@ -536,6 +537,7 @@ export default function Countries() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-teal-50 to-white">
+      <Header />
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-teal-500 to-teal-600 text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
