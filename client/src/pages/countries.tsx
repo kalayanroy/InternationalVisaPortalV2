@@ -1,6 +1,22 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Search, MapPin, Users, GraduationCap, Building2, ChevronLeft, ChevronRight, Play, X, Award, FileText, CheckCircle, Home, MessageCircle, Phone } from "lucide-react";
+import {
+  Search,
+  MapPin,
+  Users,
+  GraduationCap,
+  Building2,
+  ChevronLeft,
+  ChevronRight,
+  Play,
+  X,
+  Award,
+  FileText,
+  CheckCircle,
+  Home,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,12 +29,22 @@ const countriesData = [
     code: "CA",
     flag: "🇨🇦",
     universities: "500+ Unis",
-    description: "World-class education with post-graduation work opportunities",
-    topUniversities: ["University of Toronto", "McGill University", "University of British Columbia"],
-    popularPrograms: ["Computer Science", "Business", "Engineering", "Medicine"],
+    description:
+      "World-class education with post-graduation work opportunities",
+    topUniversities: [
+      "University of Toronto",
+      "McGill University",
+      "University of British Columbia",
+    ],
+    popularPrograms: [
+      "Computer Science",
+      "Business",
+      "Engineering",
+      "Medicine",
+    ],
     averageTuition: "$30,000 - $60,000 CAD",
     livingCost: "$15,000 - $25,000 CAD",
-    workRights: "20 hours/week during studies, full-time during breaks"
+    workRights: "20 hours/week during studies, full-time during breaks",
   },
   {
     id: "australia",
@@ -26,12 +52,22 @@ const countriesData = [
     code: "AU",
     flag: "🇦🇺",
     universities: "300+ Unis",
-    description: "High-quality education in a vibrant multicultural environment",
-    topUniversities: ["University of Melbourne", "Australian National University", "University of Sydney"],
-    popularPrograms: ["Engineering", "Business Administration", "Medicine", "IT"],
+    description:
+      "High-quality education in a vibrant multicultural environment",
+    topUniversities: [
+      "University of Melbourne",
+      "Australian National University",
+      "University of Sydney",
+    ],
+    popularPrograms: [
+      "Engineering",
+      "Business Administration",
+      "Medicine",
+      "IT",
+    ],
     averageTuition: "$35,000 - $70,000 AUD",
     livingCost: "$20,000 - $30,000 AUD",
-    workRights: "20 hours/week during studies, unlimited during breaks"
+    workRights: "20 hours/week during studies, unlimited during breaks",
   },
   {
     id: "uk",
@@ -40,11 +76,15 @@ const countriesData = [
     flag: "🇬🇧",
     universities: "400+ Unis",
     description: "Historic institutions with globally recognized degrees",
-    topUniversities: ["Oxford University", "Cambridge University", "Imperial College London"],
+    topUniversities: [
+      "Oxford University",
+      "Cambridge University",
+      "Imperial College London",
+    ],
     popularPrograms: ["Business", "Law", "Medicine", "Engineering"],
     averageTuition: "£15,000 - £45,000 GBP",
     livingCost: "£12,000 - £20,000 GBP",
-    workRights: "20 hours/week during studies, full-time during holidays"
+    workRights: "20 hours/week during studies, full-time during holidays",
   },
   {
     id: "usa",
@@ -54,10 +94,15 @@ const countriesData = [
     universities: "1000+ Unis",
     description: "Leading research universities with extensive program options",
     topUniversities: ["Harvard University", "Stanford University", "MIT"],
-    popularPrograms: ["Computer Science", "Business", "Engineering", "Medicine"],
+    popularPrograms: [
+      "Computer Science",
+      "Business",
+      "Engineering",
+      "Medicine",
+    ],
     averageTuition: "$40,000 - $80,000 USD",
     livingCost: "$15,000 - $35,000 USD",
-    workRights: "On-campus work allowed, limited off-campus opportunities"
+    workRights: "On-campus work allowed, limited off-campus opportunities",
   },
   {
     id: "germany",
@@ -65,12 +110,22 @@ const countriesData = [
     code: "DE",
     flag: "🇩🇪",
     universities: "250+ Unis",
-    description: "Affordable quality education with strong industry connections",
-    topUniversities: ["Technical University of Munich", "University of Heidelberg", "Humboldt University"],
-    popularPrograms: ["Engineering", "Computer Science", "Business", "Medicine"],
+    description:
+      "Affordable quality education with strong industry connections",
+    topUniversities: [
+      "Technical University of Munich",
+      "University of Heidelberg",
+      "Humboldt University",
+    ],
+    popularPrograms: [
+      "Engineering",
+      "Computer Science",
+      "Business",
+      "Medicine",
+    ],
     averageTuition: "€500 - €25,000 EUR",
     livingCost: "€8,000 - €15,000 EUR",
-    workRights: "120 full days or 240 half days per year"
+    workRights: "120 full days or 240 half days per year",
   },
   {
     id: "singapore",
@@ -79,26 +134,54 @@ const countriesData = [
     flag: "🇸🇬",
     universities: "50+ Unis",
     description: "Asia's education hub with excellent career prospects",
-    topUniversities: ["National University of Singapore", "Nanyang Technological University"],
-    popularPrograms: ["Business", "Engineering", "Computer Science", "Medicine"],
+    topUniversities: [
+      "National University of Singapore",
+      "Nanyang Technological University",
+    ],
+    popularPrograms: [
+      "Business",
+      "Engineering",
+      "Computer Science",
+      "Medicine",
+    ],
     averageTuition: "$30,000 - $50,000 SGD",
     livingCost: "$15,000 - $25,000 SGD",
-    workRights: "16 hours/week during studies with permit"
-  }
+    workRights: "16 hours/week during studies with permit",
+  },
 ];
 
 const topUniversities = [
-  { name: "Harvard University", country: "United States", ranking: "#3 World", flag: "🇺🇸" },
-  { name: "University of Toronto", country: "Canada", ranking: "#21 World", flag: "🇨🇦" },
-  { name: "University of Melbourne", country: "Australia", ranking: "#33 World", flag: "🇦🇺" },
-  { name: "Oxford University", country: "United Kingdom", ranking: "#4 World", flag: "🇬🇧" }
+  {
+    name: "Harvard University",
+    country: "United States",
+    ranking: "#3 World",
+    flag: "🇺🇸",
+  },
+  {
+    name: "University of Toronto",
+    country: "Canada",
+    ranking: "#21 World",
+    flag: "🇨🇦",
+  },
+  {
+    name: "University of Melbourne",
+    country: "Australia",
+    ranking: "#33 World",
+    flag: "🇦🇺",
+  },
+  {
+    name: "Oxford University",
+    country: "United Kingdom",
+    ranking: "#4 World",
+    flag: "🇬🇧",
+  },
 ];
 
 const popularCourses = [
   { name: "Computer Science", demand: "High Demand", icon: "💻" },
   { name: "Business Administration", demand: "Popular", icon: "📊" },
   { name: "Engineering", demand: "High Salary", icon: "⚙️" },
-  { name: "Medicine", demand: "Prestigious", icon: "🏥" }
+  { name: "Medicine", demand: "Prestigious", icon: "🏥" },
 ];
 
 const testimonials = [
@@ -109,7 +192,8 @@ const testimonials = [
     avatar: "A",
     color: "bg-purple-500",
     rating: 5,
-    comment: "I never thought I could get into Oxford! DTR's personalized approach helped me craft the perfect application. Their support was invaluable throughout the entire journey."
+    comment:
+      "I never thought I could get into Oxford! DTR's personalized approach helped me craft the perfect application. Their support was invaluable throughout the entire journey.",
   },
   {
     id: 2,
@@ -118,7 +202,8 @@ const testimonials = [
     avatar: "D",
     color: "bg-red-500",
     rating: 5,
-    comment: "Getting into MIT seemed impossible, but DTR's expert guidance made it happen. They helped me showcase my strengths and navigate the competitive application process."
+    comment:
+      "Getting into MIT seemed impossible, but DTR's expert guidance made it happen. They helped me showcase my strengths and navigate the competitive application process.",
   },
   {
     id: 3,
@@ -127,7 +212,8 @@ const testimonials = [
     avatar: "L",
     color: "bg-orange-500",
     rating: 5,
-    comment: "Studying engineering in Germany was my dream. DTR not only helped with applications but also prepared me for the cultural transition. Excellent service!"
+    comment:
+      "Studying engineering in Germany was my dream. DTR not only helped with applications but also prepared me for the cultural transition. Excellent service!",
   },
   {
     id: 4,
@@ -136,7 +222,8 @@ const testimonials = [
     avatar: "R",
     color: "bg-teal-500",
     rating: 5,
-    comment: "The team understood my goals and matched me with Toronto university. Their expertise of international programs was exceptional!"
+    comment:
+      "The team understood my goals and matched me with Toronto university. Their expertise of international programs was exceptional!",
   },
   {
     id: 5,
@@ -145,7 +232,8 @@ const testimonials = [
     avatar: "M",
     color: "bg-blue-500",
     rating: 4,
-    comment: "Great assistance was outstanding! Worried about the complex application process, but their team handled everything professionally. Now I'm doing computer science in Canada."
+    comment:
+      "Great assistance was outstanding! Worried about the complex application process, but their team handled everything professionally. Now I'm doing computer science in Canada.",
   },
   {
     id: 6,
@@ -154,8 +242,9 @@ const testimonials = [
     avatar: "S",
     color: "bg-green-500",
     rating: 5,
-    comment: "The visa process seemed daunting, but DTR made it smooth and stress-free. Their guidance was invaluable in securing my student visa for Australia."
-  }
+    comment:
+      "The visa process seemed daunting, but DTR made it smooth and stress-free. Their guidance was invaluable in securing my student visa for Australia.",
+  },
 ];
 
 const expertTeam = [
@@ -167,11 +256,12 @@ const expertTeam = [
     avatarColor: "bg-blue-600",
     expertise: "University Selection Expert",
     duration: "3:45 min",
-    description: "With 15 years of experience in international education, I'll guide you through the university selection process and help you find the perfect match for your academic goals.",
+    description:
+      "With 15 years of experience in international education, I'll guide you through the university selection process and help you find the perfect match for your academic goals.",
     gradientFrom: "from-blue-600",
     gradientTo: "to-purple-600",
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    videoTitle: "University Selection Guide - Dr. Sarah Mitchell"
+    videoTitle: "University Selection Guide - Dr. Sarah Mitchell",
   },
   {
     id: 2,
@@ -181,12 +271,13 @@ const expertTeam = [
     avatarColor: "bg-green-600",
     expertise: "Visa Success Expert",
     duration: "4:12 min",
-    description: "Visa applications can be complex, but with the right guidance, success is achievable. I've helped thousands of students navigate the visa process successfully.",
+    description:
+      "Visa applications can be complex, but with the right guidance, success is achievable. I've helped thousands of students navigate the visa process successfully.",
     gradientFrom: "from-green-600",
     gradientTo: "to-teal-600",
     videoUrl: "https://www.youtube.com/embed/ScMzIvxBSi4",
-    videoTitle: "Visa Success Tips - Michael Johnson"
-  }
+    videoTitle: "Visa Success Tips - Michael Johnson",
+  },
 ];
 
 const studentSuccessStories = [
@@ -198,11 +289,12 @@ const studentSuccessStories = [
     avatarColor: "bg-purple-600",
     field: "Computer Science",
     duration: "5:23 min",
-    description: "From a small town in India to Harvard University - DTR Consultation made my impossible dream come true. Here's my complete journey and tips for future students.",
+    description:
+      "From a small town in India to Harvard University - DTR Consultation made my impossible dream come true. Here's my complete journey and tips for future students.",
     gradientFrom: "from-purple-600",
     gradientTo: "to-pink-600",
     videoUrl: "https://www.youtube.com/embed/9bZkp7q19f0",
-    videoTitle: "Harvard Success Story - Ananya Patel"
+    videoTitle: "Harvard Success Story - Ananya Patel",
   },
   {
     id: 2,
@@ -212,12 +304,13 @@ const studentSuccessStories = [
     avatarColor: "bg-orange-600",
     field: "Mechanical Engineering",
     duration: "4:56 min",
-    description: "The visa process seemed overwhelming, but DTR's step-by-step guidance made it smooth. Now I'm studying engineering in Toronto and loving every moment!",
+    description:
+      "The visa process seemed overwhelming, but DTR's step-by-step guidance made it smooth. Now I'm studying engineering in Toronto and loving every moment!",
     gradientFrom: "from-orange-600",
     gradientTo: "to-red-600",
     videoUrl: "https://www.youtube.com/embed/ZXsQAXx_ao0",
-    videoTitle: "Toronto Engineering Journey - James Liu"
-  }
+    videoTitle: "Toronto Engineering Journey - James Liu",
+  },
 ];
 
 const institutionalPartners = [
@@ -226,100 +319,126 @@ const institutionalPartners = [
     name: "Harvard University",
     abbreviation: "HARV",
     country: "USA",
-    color: "bg-purple-600"
+    color: "bg-purple-600",
   },
   {
     id: 2,
     name: "Stanford University",
     abbreviation: "STAN",
     country: "USA",
-    color: "bg-red-600"
+    color: "bg-red-600",
   },
   {
     id: 3,
     name: "University of Toronto",
     abbreviation: "UofT",
     country: "Canada",
-    color: "bg-blue-600"
+    color: "bg-blue-600",
   },
   {
     id: 4,
     name: "University of Melbourne",
     abbreviation: "MELB",
     country: "Australia",
-    color: "bg-teal-600"
+    color: "bg-teal-600",
   },
   {
     id: 5,
     name: "Oxford University",
     abbreviation: "OXF",
     country: "UK",
-    color: "bg-purple-700"
+    color: "bg-purple-700",
   },
   {
     id: 6,
     name: "MIT",
     abbreviation: "MIT",
     country: "USA",
-    color: "bg-slate-600"
-  }
+    color: "bg-slate-600",
+  },
 ];
 
 const services = [
   {
     id: 1,
     title: "University Selection",
-    description: "Expert guidance to choose the right university based on your profile, preferences, and career goals.",
+    description:
+      "Expert guidance to choose the right university based on your profile, preferences, and career goals.",
     icon: GraduationCap,
     bgColor: "bg-blue-50",
     iconColor: "text-blue-600",
-    features: ["Profile assessment", "University matching", "Program recommendations"]
+    features: [
+      "Profile assessment",
+      "University matching",
+      "Program recommendations",
+    ],
   },
   {
     id: 2,
     title: "Application Assistance",
-    description: "Complete support for your university applications, from documents to submission.",
+    description:
+      "Complete support for your university applications, from documents to submission.",
     icon: FileText,
     bgColor: "bg-green-50",
     iconColor: "text-green-600",
-    features: ["Document preparation", "Essay writing support", "Application review"]
+    features: [
+      "Document preparation",
+      "Essay writing support",
+      "Application review",
+    ],
   },
   {
     id: 3,
     title: "Visa Support",
-    description: "End-to-end visa assistance to ensure smooth approval and travel preparation.",
+    description:
+      "End-to-end visa assistance to ensure smooth approval and travel preparation.",
     icon: CheckCircle,
     bgColor: "bg-purple-50",
     iconColor: "text-purple-600",
-    features: ["Visa documentation", "Interview preparation", "Travel guidance"]
+    features: [
+      "Visa documentation",
+      "Interview preparation",
+      "Travel guidance",
+    ],
   },
   {
     id: 4,
     title: "Scholarship Guidance",
-    description: "Help you find and apply for scholarships to reduce your education costs.",
+    description:
+      "Help you find and apply for scholarships to reduce your education costs.",
     icon: Award,
     bgColor: "bg-yellow-50",
     iconColor: "text-yellow-600",
-    features: ["Scholarship search", "Application support", "Financial planning"]
+    features: [
+      "Scholarship search",
+      "Application support",
+      "Financial planning",
+    ],
   },
   {
     id: 5,
     title: "Test Preparation",
-    description: "Comprehensive preparation for IELTS, TOEFL, GRE, GMAT, and other required tests.",
+    description:
+      "Comprehensive preparation for IELTS, TOEFL, GRE, GMAT, and other required tests.",
     icon: Building2,
     bgColor: "bg-pink-50",
     iconColor: "text-pink-600",
-    features: ["Practice tests", "Study materials", "Expert coaching"]
+    features: ["Practice tests", "Study materials", "Expert coaching"],
   },
   {
     id: 6,
     title: "Pre-Departure Support",
-    description: "Complete preparation for your journey including accommodation and cultural orientation.",
+    description:
+      "Complete preparation for your journey including accommodation and cultural orientation.",
     icon: Home,
     bgColor: "bg-teal-50",
     iconColor: "text-teal-600",
-    features: ["Accommodation assistance", "Cultural orientation", "Travel arrangements"]
-  }
+    features: [
+      "Accommodation assistance",
+      "Cultural orientation",
+      "Travel arrangements",
+    ],
+  },
 ];
 
 export default function Countries() {
@@ -328,21 +447,33 @@ export default function Countries() {
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
-  const [currentVideo, setCurrentVideo] = useState<{title: string, url: string} | null>(null);
+  const [currentVideo, setCurrentVideo] = useState<{
+    title: string;
+    url: string;
+  } | null>(null);
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
 
-  const filters = ["Engineering", "Business", "Medicine", "Computer Science", "MBA"];
+  const filters = [
+    "Engineering",
+    "Business",
+    "Medicine",
+    "Computer Science",
+    "MBA",
+  ];
 
-  const filteredCountries = countriesData.filter(country =>
-    country.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    country.popularPrograms.some(program => program.toLowerCase().includes(searchTerm.toLowerCase()))
+  const filteredCountries = countriesData.filter(
+    (country) =>
+      country.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      country.popularPrograms.some((program) =>
+        program.toLowerCase().includes(searchTerm.toLowerCase()),
+      ),
   );
 
   const toggleFilter = (filter: string) => {
-    setSelectedFilters(prev =>
+    setSelectedFilters((prev) =>
       prev.includes(filter)
-        ? prev.filter(f => f !== filter)
-        : [...prev, filter]
+        ? prev.filter((f) => f !== filter)
+        : [...prev, filter],
     );
   };
 
@@ -360,7 +491,9 @@ export default function Countries() {
   };
 
   const prevTestimonial = () => {
-    setCurrentTestimonialIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    setCurrentTestimonialIndex(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length,
+    );
   };
 
   const goToTestimonial = (index: number) => {
@@ -394,10 +527,11 @@ export default function Countries() {
   };
 
   const openWhatsApp = () => {
-    const phoneNumber = "+1234567890"; // Replace with actual WhatsApp number
-    const message = "Hi! I'm interested in studying abroad and would like to know more about your services.";
+    const phoneNumber = "61420959371"; // Replace with actual WhatsApp number
+    const message =
+      "Hi! I'm interested in studying abroad and would like to know more about your services.";
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
+    window.open(whatsappUrl, "_blank");
   };
 
   return (
@@ -408,39 +542,54 @@ export default function Countries() {
           <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
             <MapPin className="w-8 h-8 text-white" />
           </div>
-          
+
           <h1 className="text-4xl md:text-5xl font-bold mb-6">
             Find Your Dream University
           </h1>
-          
+
           <p className="text-xl md:text-2xl mb-8 max-w-4xl mx-auto leading-relaxed">
-            Discover world-class education opportunities across the globe. From prestigious universities to affordable programs, we'll help you find the perfect match.
+            Discover world-class education opportunities across the globe. From
+            prestigious universities to affordable programs, we'll help you find
+            the perfect match.
           </p>
-          
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <div className="bg-yellow-400 text-black px-4 py-2 rounded-full text-lg font-semibold">
               Study at: 5+ Countries
             </div>
           </div>
-          
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <Button size="lg" className="bg-white text-teal-600 hover:bg-gray-100 font-semibold">
+            <Button
+              size="lg"
+              className="bg-white text-teal-600 hover:bg-gray-100 font-semibold"
+            >
               Explore Universities
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-teal-600">
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-white text-white hover:bg-white hover:text-teal-600"
+            >
               Book Consultation
             </Button>
           </div>
-          
+
           {/* Statistics */}
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold mb-4">Trusted by Students Worldwide</h3>
-            <p className="text-lg mb-8">Our proven track record speaks for itself</p>
+            <h3 className="text-2xl font-bold mb-4">
+              Trusted by Students Worldwide
+            </h3>
+            <p className="text-lg mb-8">
+              Our proven track record speaks for itself
+            </p>
           </div>
-          
+
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
             <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 text-center">
-              <div className="text-3xl font-bold text-yellow-300 mb-2">8,700</div>
+              <div className="text-3xl font-bold text-yellow-300 mb-2">
+                8,700
+              </div>
               <div className="text-sm">Students Placed</div>
               <div className="text-xs opacity-75">Since 2015</div>
             </div>
@@ -467,9 +616,12 @@ export default function Countries() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Find Your Perfect Match</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Find Your Perfect Match
+            </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Search universities, courses, and countries to discover your ideal study destination
+              Search universities, courses, and countries to discover your ideal
+              study destination
             </p>
           </div>
 
@@ -552,16 +704,17 @@ export default function Countries() {
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            
             {/* Popular Countries */}
             <div className="bg-blue-50 rounded-xl p-8">
               <div className="flex items-center mb-6">
                 <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3">
                   <MapPin className="w-4 h-4 text-white" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900">Popular Countries</h3>
+                <h3 className="text-xl font-bold text-gray-900">
+                  Popular Countries
+                </h3>
               </div>
-              
+
               <div className="space-y-4">
                 {filteredCountries.slice(0, 4).map((country) => (
                   <Link key={country.id} href={`/${country.id}`}>
@@ -572,7 +725,9 @@ export default function Countries() {
                           <div className="font-semibold text-gray-900 group-hover:text-blue-600">
                             {country.name}
                           </div>
-                          <div className="text-sm text-gray-500">{country.universities}</div>
+                          <div className="text-sm text-gray-500">
+                            {country.universities}
+                          </div>
                         </div>
                       </div>
                       <div className="text-sm text-gray-400 group-hover:text-blue-500">
@@ -590,17 +745,25 @@ export default function Countries() {
                 <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mr-3">
                   <GraduationCap className="w-4 h-4 text-white" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900">Top Universities</h3>
+                <h3 className="text-xl font-bold text-gray-900">
+                  Top Universities
+                </h3>
               </div>
-              
+
               <div className="space-y-4">
                 {topUniversities.map((university, index) => (
-                  <div key={index} className="p-4 bg-white rounded-lg hover:shadow-md transition-all">
+                  <div
+                    key={index}
+                    className="p-4 bg-white rounded-lg hover:shadow-md transition-all"
+                  >
                     <div className="flex items-start justify-between mb-2">
                       <div className="font-semibold text-gray-900 leading-tight">
                         {university.name}
                       </div>
-                      <Badge variant="secondary" className="bg-yellow-100 text-yellow-800 text-xs">
+                      <Badge
+                        variant="secondary"
+                        className="bg-yellow-100 text-yellow-800 text-xs"
+                      >
                         {university.ranking}
                       </Badge>
                     </div>
@@ -619,23 +782,33 @@ export default function Countries() {
                 <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-3">
                   <Building2 className="w-4 h-4 text-white" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900">Popular Courses</h3>
+                <h3 className="text-xl font-bold text-gray-900">
+                  Popular Courses
+                </h3>
               </div>
-              
+
               <div className="space-y-4">
                 {popularCourses.map((course, index) => (
-                  <div key={index} className="p-4 bg-white rounded-lg hover:shadow-md transition-all">
+                  <div
+                    key={index}
+                    className="p-4 bg-white rounded-lg hover:shadow-md transition-all"
+                  >
                     <div className="flex items-center mb-2">
                       <span className="text-xl mr-3">{course.icon}</span>
-                      <div className="font-semibold text-gray-900">{course.name}</div>
+                      <div className="font-semibold text-gray-900">
+                        {course.name}
+                      </div>
                     </div>
-                    <Badge 
-                      variant="outline" 
+                    <Badge
+                      variant="outline"
                       className={`text-xs ${
-                        course.demand === 'High Demand' ? 'border-red-200 text-red-700' :
-                        course.demand === 'Popular' ? 'border-blue-200 text-blue-700' :
-                        course.demand === 'High Salary' ? 'border-green-200 text-green-700' :
-                        'border-purple-200 text-purple-700'
+                        course.demand === "High Demand"
+                          ? "border-red-200 text-red-700"
+                          : course.demand === "Popular"
+                            ? "border-blue-200 text-blue-700"
+                            : course.demand === "High Salary"
+                              ? "border-green-200 text-green-700"
+                              : "border-purple-200 text-purple-700"
                       }`}
                     >
                       {course.demand}
@@ -654,10 +827,13 @@ export default function Countries() {
           <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
             Explore Study Destinations
           </h2>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredCountries.map((country) => (
-              <Card key={country.id} className="hover:shadow-xl transition-all duration-300 group">
+              <Card
+                key={country.id}
+                className="hover:shadow-xl transition-all duration-300 group"
+              >
                 <CardHeader className="pb-4">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center">
@@ -666,7 +842,9 @@ export default function Countries() {
                         <CardTitle className="text-xl group-hover:text-blue-600 transition-colors">
                           {country.name}
                         </CardTitle>
-                        <p className="text-sm text-gray-500">{country.universities}</p>
+                        <p className="text-sm text-gray-500">
+                          {country.universities}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -674,41 +852,56 @@ export default function Countries() {
                     {country.description}
                   </p>
                 </CardHeader>
-                
+
                 <CardContent className="space-y-4">
                   <div>
-                    <h4 className="font-semibold text-sm text-gray-900 mb-2">Top Universities</h4>
+                    <h4 className="font-semibold text-sm text-gray-900 mb-2">
+                      Top Universities
+                    </h4>
                     <div className="space-y-1">
                       {country.topUniversities.slice(0, 2).map((uni, index) => (
-                        <div key={index} className="text-xs text-gray-600 bg-gray-50 px-2 py-1 rounded">
+                        <div
+                          key={index}
+                          className="text-xs text-gray-600 bg-gray-50 px-2 py-1 rounded"
+                        >
                           {uni}
                         </div>
                       ))}
                     </div>
                   </div>
-                  
+
                   <div>
-                    <h4 className="font-semibold text-sm text-gray-900 mb-2">Popular Programs</h4>
+                    <h4 className="font-semibold text-sm text-gray-900 mb-2">
+                      Popular Programs
+                    </h4>
                     <div className="flex flex-wrap gap-1">
-                      {country.popularPrograms.slice(0, 3).map((program, index) => (
-                        <Badge key={index} variant="secondary" className="text-xs">
-                          {program}
-                        </Badge>
-                      ))}
+                      {country.popularPrograms
+                        .slice(0, 3)
+                        .map((program, index) => (
+                          <Badge
+                            key={index}
+                            variant="secondary"
+                            className="text-xs"
+                          >
+                            {program}
+                          </Badge>
+                        ))}
                     </div>
                   </div>
-                  
+
                   <div className="border-t pt-4 space-y-2">
                     <div className="flex justify-between text-xs">
                       <span className="text-gray-500">Avg. Tuition:</span>
-                      <span className="font-medium">{country.averageTuition}</span>
+                      <span className="font-medium">
+                        {country.averageTuition}
+                      </span>
                     </div>
                     <div className="flex justify-between text-xs">
                       <span className="text-gray-500">Living Cost:</span>
                       <span className="font-medium">{country.livingCost}</span>
                     </div>
                   </div>
-                  
+
                   <div className="pt-2">
                     <Link href={`/${country.id}`}>
                       <Button className="w-full bg-blue-500 hover:bg-blue-600 group-hover:shadow-md transition-all">
@@ -728,7 +921,9 @@ export default function Countries() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Get Started Today</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Get Started Today
+            </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Ready to begin your study abroad journey? Let's connect!
             </p>
@@ -737,8 +932,10 @@ export default function Countries() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Contact Form */}
             <div className="bg-white rounded-xl shadow-lg p-8">
-              <h3 className="text-xl font-bold text-gray-900 mb-6">General Inquiry Form</h3>
-              
+              <h3 className="text-xl font-bold text-gray-900 mb-6">
+                General Inquiry Form
+              </h3>
+
               <form className="space-y-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -807,7 +1004,8 @@ export default function Countries() {
                   <div className="w-4 h-4 bg-yellow-400 rounded-full flex items-center justify-center mr-2">
                     <span className="text-xs">🔒</span>
                   </div>
-                  Your information is secure and will only be used to contact you about study opportunities.
+                  Your information is secure and will only be used to contact
+                  you about study opportunities.
                 </div>
               </form>
             </div>
@@ -820,7 +1018,7 @@ export default function Countries() {
                     <Users className="w-16 h-16 text-white" />
                   </div>
                 </div>
-                
+
                 {/* Floating Icons */}
                 <div className="absolute top-8 left-1/4 w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center animate-bounce">
                   <GraduationCap className="w-6 h-6 text-white" />
@@ -837,21 +1035,28 @@ export default function Countries() {
                 Join Thousands of Successful Students
               </h3>
               <p className="text-gray-600 mb-8 leading-relaxed">
-                Take the first step towards your international education journey. 
-                Our expert consultants are here to guide you every step of the way.
+                Take the first step towards your international education
+                journey. Our expert consultants are here to guide you every step
+                of the way.
               </p>
 
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
-                  <div className="text-2xl font-bold text-blue-600 mb-1">5000+</div>
+                  <div className="text-2xl font-bold text-blue-600 mb-1">
+                    5000+
+                  </div>
                   <div className="text-sm text-gray-500">Students Placed</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-green-600 mb-1">95%</div>
+                  <div className="text-2xl font-bold text-green-600 mb-1">
+                    95%
+                  </div>
                   <div className="text-sm text-gray-500">Visa Success</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-purple-600 mb-1">18</div>
+                  <div className="text-2xl font-bold text-purple-600 mb-1">
+                    18
+                  </div>
                   <div className="text-sm text-gray-500">Countries</div>
                 </div>
               </div>
@@ -864,7 +1069,9 @@ export default function Countries() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose Us?</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Why Choose Us?
+            </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               We make studying abroad simple and accessible
             </p>
@@ -877,9 +1084,12 @@ export default function Countries() {
                   <div className="w-4 h-4 bg-white rounded-full"></div>
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Personalized Matching</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
+                Personalized Matching
+              </h3>
               <p className="text-gray-600 leading-relaxed">
-                Find universities that match your academic profile, budget, and career goals perfectly.
+                Find universities that match your academic profile, budget, and
+                career goals perfectly.
               </p>
             </div>
 
@@ -889,9 +1099,12 @@ export default function Countries() {
                   <div className="w-4 h-6 bg-white/80"></div>
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Application Support</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
+                Application Support
+              </h3>
               <p className="text-gray-600 leading-relaxed">
-                Get expert guidance through every step of your application process.
+                Get expert guidance through every step of your application
+                process.
               </p>
             </div>
 
@@ -901,9 +1114,12 @@ export default function Countries() {
                   <div className="w-4 h-4 text-white">✈</div>
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Visa Assistance</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
+                Visa Assistance
+              </h3>
               <p className="text-gray-600 leading-relaxed">
-                Complete visa support to ensure a smooth transition to your new country.
+                Complete visa support to ensure a smooth transition to your new
+                country.
               </p>
             </div>
           </div>
@@ -914,7 +1130,9 @@ export default function Countries() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Institutional Partners</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Our Institutional Partners
+            </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Trusted partnerships with leading universities worldwide
             </p>
@@ -922,11 +1140,20 @@ export default function Countries() {
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-12">
             {institutionalPartners.map((partner) => (
-              <div key={partner.id} className="flex flex-col items-center group cursor-pointer">
-                <div className={`w-20 h-20 ${partner.color} rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                  <span className="text-white font-bold text-lg">{partner.abbreviation}</span>
+              <div
+                key={partner.id}
+                className="flex flex-col items-center group cursor-pointer"
+              >
+                <div
+                  className={`w-20 h-20 ${partner.color} rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}
+                >
+                  <span className="text-white font-bold text-lg">
+                    {partner.abbreviation}
+                  </span>
                 </div>
-                <h3 className="font-semibold text-gray-900 text-center text-sm mb-1">{partner.name}</h3>
+                <h3 className="font-semibold text-gray-900 text-center text-sm mb-1">
+                  {partner.name}
+                </h3>
                 <p className="text-gray-500 text-xs">{partner.country}</p>
               </div>
             ))}
@@ -944,7 +1171,9 @@ export default function Countries() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Our Services
+            </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Comprehensive support for your study abroad journey
             </p>
@@ -954,22 +1183,31 @@ export default function Countries() {
             {services.map((service) => {
               const IconComponent = service.icon;
               return (
-                <div key={service.id} className={`${service.bgColor} rounded-xl p-8 hover:shadow-lg transition-all duration-300 border border-gray-100`}>
+                <div
+                  key={service.id}
+                  className={`${service.bgColor} rounded-xl p-8 hover:shadow-lg transition-all duration-300 border border-gray-100`}
+                >
                   <div className="flex items-center mb-6">
-                    <div className={`w-12 h-12 ${service.iconColor} bg-white rounded-lg flex items-center justify-center mr-4 shadow-sm`}>
+                    <div
+                      className={`w-12 h-12 ${service.iconColor} bg-white rounded-lg flex items-center justify-center mr-4 shadow-sm`}
+                    >
                       <IconComponent className="w-6 h-6" />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900">{service.title}</h3>
+                    <h3 className="text-xl font-bold text-gray-900">
+                      {service.title}
+                    </h3>
                   </div>
-                  
+
                   <p className="text-gray-700 text-sm leading-relaxed mb-6">
                     {service.description}
                   </p>
-                  
+
                   <div className="space-y-3">
                     {service.features.map((feature, index) => (
                       <div key={index} className="flex items-center">
-                        <CheckCircle className={`w-4 h-4 ${service.iconColor} mr-3 flex-shrink-0`} />
+                        <CheckCircle
+                          className={`w-4 h-4 ${service.iconColor} mr-3 flex-shrink-0`}
+                        />
                         <span className="text-gray-700 text-sm">{feature}</span>
                       </div>
                     ))}
@@ -985,7 +1223,9 @@ export default function Countries() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Students Say and Institutions</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Students Say and Institutions
+            </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Hear directly from our expert team and successful students
             </p>
@@ -994,45 +1234,62 @@ export default function Countries() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Our Expert Team Column */}
             <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-8">Our Expert Team</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-8">
+                Our Expert Team
+              </h3>
               <div className="space-y-6">
                 {expertTeam.map((expert) => (
-                  <div key={expert.id} className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                  <div
+                    key={expert.id}
+                    className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100"
+                  >
                     {/* Video Thumbnail */}
-                    <div 
+                    <div
                       className={`relative h-48 bg-gradient-to-br ${expert.gradientFrom} ${expert.gradientTo} flex items-center justify-center cursor-pointer group`}
-                      onClick={() => openVideo(expert.videoTitle, expert.videoUrl)}
+                      onClick={() =>
+                        openVideo(expert.videoTitle, expert.videoUrl)
+                      }
                     >
                       <div className="text-center">
                         <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-3 mx-auto group-hover:bg-white/30 transition-colors">
                           <Play className="w-8 h-8 text-white ml-1" />
                         </div>
-                        <p className="text-white font-medium">Click to Play Video</p>
+                        <p className="text-white font-medium">
+                          Click to Play Video
+                        </p>
                       </div>
                     </div>
-                    
+
                     {/* Expert Info */}
                     <div className="p-6">
                       <div className="flex items-center mb-4">
-                        <div className={`w-12 h-12 ${expert.avatarColor} rounded-full flex items-center justify-center text-white font-bold mr-4`}>
+                        <div
+                          className={`w-12 h-12 ${expert.avatarColor} rounded-full flex items-center justify-center text-white font-bold mr-4`}
+                        >
                           {expert.avatar}
                         </div>
                         <div>
-                          <h4 className="font-bold text-gray-900">{expert.name}</h4>
-                          <p className="text-sm text-gray-600">{expert.position}</p>
+                          <h4 className="font-bold text-gray-900">
+                            {expert.name}
+                          </h4>
+                          <p className="text-sm text-gray-600">
+                            {expert.position}
+                          </p>
                         </div>
                       </div>
-                      
+
                       <p className="text-gray-700 text-sm leading-relaxed mb-4">
                         "{expert.description}"
                       </p>
-                      
+
                       <div className="flex items-center justify-between text-sm">
                         <span className="inline-flex items-center text-teal-600">
                           <GraduationCap className="w-4 h-4 mr-1" />
                           {expert.expertise}
                         </span>
-                        <span className="text-gray-500">⏱ {expert.duration}</span>
+                        <span className="text-gray-500">
+                          ⏱ {expert.duration}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -1042,45 +1299,62 @@ export default function Countries() {
 
             {/* Student Success Stories Column */}
             <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-8">Student Success Stories</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-8">
+                Student Success Stories
+              </h3>
               <div className="space-y-6">
                 {studentSuccessStories.map((story) => (
-                  <div key={story.id} className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                  <div
+                    key={story.id}
+                    className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100"
+                  >
                     {/* Video Thumbnail */}
-                    <div 
+                    <div
                       className={`relative h-48 bg-gradient-to-br ${story.gradientFrom} ${story.gradientTo} flex items-center justify-center cursor-pointer group`}
-                      onClick={() => openVideo(story.videoTitle, story.videoUrl)}
+                      onClick={() =>
+                        openVideo(story.videoTitle, story.videoUrl)
+                      }
                     >
                       <div className="text-center">
                         <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-3 mx-auto group-hover:bg-white/30 transition-colors">
                           <Play className="w-8 h-8 text-white ml-1" />
                         </div>
-                        <p className="text-white font-medium">Student Success Story</p>
+                        <p className="text-white font-medium">
+                          Student Success Story
+                        </p>
                       </div>
                     </div>
-                    
+
                     {/* Student Info */}
                     <div className="p-6">
                       <div className="flex items-center mb-4">
-                        <div className={`w-12 h-12 ${story.avatarColor} rounded-full flex items-center justify-center text-white font-bold mr-4`}>
+                        <div
+                          className={`w-12 h-12 ${story.avatarColor} rounded-full flex items-center justify-center text-white font-bold mr-4`}
+                        >
                           {story.avatar}
                         </div>
                         <div>
-                          <h4 className="font-bold text-gray-900">{story.name}</h4>
-                          <p className="text-sm text-gray-600">{story.university}</p>
+                          <h4 className="font-bold text-gray-900">
+                            {story.name}
+                          </h4>
+                          <p className="text-sm text-gray-600">
+                            {story.university}
+                          </p>
                         </div>
                       </div>
-                      
+
                       <p className="text-gray-700 text-sm leading-relaxed mb-4">
                         "{story.description}"
                       </p>
-                      
+
                       <div className="flex items-center justify-between text-sm">
                         <span className="inline-flex items-center text-purple-600">
                           <Building2 className="w-4 h-4 mr-1" />
                           {story.field}
                         </span>
-                        <span className="text-gray-500">⏱ {story.duration}</span>
+                        <span className="text-gray-500">
+                          ⏱ {story.duration}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -1095,7 +1369,9 @@ export default function Countries() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">What Our Students Say</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              What Our Students Say
+            </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Real experiences from students who achieved their dreams
             </p>
@@ -1110,7 +1386,7 @@ export default function Countries() {
             >
               <ChevronLeft className="w-6 h-6 text-gray-600" />
             </button>
-            
+
             <button
               onClick={nextTestimonial}
               className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors"
@@ -1120,25 +1396,38 @@ export default function Countries() {
 
             {/* Testimonials Container */}
             <div className="overflow-hidden mx-12">
-              <div 
+              <div
                 className="flex transition-transform duration-500 ease-in-out"
-                style={{ transform: `translateX(-${currentTestimonialIndex * (100 / 3)}%)` }}
+                style={{
+                  transform: `translateX(-${currentTestimonialIndex * (100 / 3)}%)`,
+                }}
               >
                 {testimonials.map((testimonial, index) => (
-                  <div key={testimonial.id} className="w-1/3 flex-shrink-0 px-3">
+                  <div
+                    key={testimonial.id}
+                    className="w-1/3 flex-shrink-0 px-3"
+                  >
                     <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all h-full">
                       <div className="flex items-center mb-4">
-                        <div className={`w-10 h-10 ${testimonial.color} rounded-full flex items-center justify-center text-white font-bold mr-3`}>
+                        <div
+                          className={`w-10 h-10 ${testimonial.color} rounded-full flex items-center justify-center text-white font-bold mr-3`}
+                        >
                           {testimonial.avatar}
                         </div>
                         <div>
-                          <div className="font-semibold text-gray-900">{testimonial.name}</div>
-                          <div className="text-sm text-gray-500">{testimonial.university}</div>
+                          <div className="font-semibold text-gray-900">
+                            {testimonial.name}
+                          </div>
+                          <div className="text-sm text-gray-500">
+                            {testimonial.university}
+                          </div>
                         </div>
                       </div>
                       <div className="flex mb-3">
                         {[...Array(testimonial.rating)].map((_, i) => (
-                          <span key={i} className="text-yellow-400">⭐</span>
+                          <span key={i} className="text-yellow-400">
+                            ⭐
+                          </span>
                         ))}
                       </div>
                       <p className="text-gray-600 text-sm leading-relaxed">
@@ -1158,8 +1447,8 @@ export default function Countries() {
                   onClick={() => goToTestimonial(index)}
                   className={`w-3 h-3 rounded-full transition-colors ${
                     index === currentTestimonialIndex
-                      ? 'bg-teal-500'
-                      : 'bg-gray-300 hover:bg-gray-400'
+                      ? "bg-teal-500"
+                      : "bg-gray-300 hover:bg-gray-400"
                   }`}
                 />
               ))}
@@ -1175,17 +1464,25 @@ export default function Countries() {
             Ready to Start Your Journey?
           </h2>
           <p className="text-xl mb-8 leading-relaxed">
-            Get personalized guidance from our expert counselors and take the first step towards your dream education.
+            Get personalized guidance from our expert counselors and take the
+            first step towards your dream education.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/contact">
-              <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 font-semibold">
+              <Button
+                size="lg"
+                className="bg-white text-blue-600 hover:bg-gray-100 font-semibold"
+              >
                 <Users className="w-5 h-5 mr-2" />
                 Book Free Consultation
               </Button>
             </Link>
             <Link href="/universities">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-white text-white hover:bg-white hover:text-blue-600"
+              >
                 <GraduationCap className="w-5 h-5 mr-2" />
                 Browse All Universities
               </Button>
@@ -1199,7 +1496,9 @@ export default function Countries() {
         <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-hidden">
             <div className="flex items-center justify-between p-4 border-b">
-              <h3 className="text-lg font-semibold text-gray-900">{currentVideo.title}</h3>
+              <h3 className="text-lg font-semibold text-gray-900">
+                {currentVideo.title}
+              </h3>
               <button
                 onClick={closeVideo}
                 className="p-2 hover:bg-gray-100 rounded-full transition-colors"
@@ -1274,7 +1573,8 @@ export default function Countries() {
                 </div>
                 <div className="bg-white rounded-lg p-3 shadow-sm border max-w-xs">
                   <p className="text-sm text-gray-800">
-                    Hello! I'm your Study Abroad Assistant. How can I help you today?
+                    Hello! I'm your Study Abroad Assistant. How can I help you
+                    today?
                   </p>
                 </div>
               </div>
@@ -1282,16 +1582,24 @@ export default function Countries() {
               {/* Quick Action Buttons */}
               <div className="space-y-2">
                 <button className="w-full text-left bg-white border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors">
-                  <p className="text-sm font-medium text-gray-800">🎓 University Selection Help</p>
+                  <p className="text-sm font-medium text-gray-800">
+                    🎓 University Selection Help
+                  </p>
                 </button>
                 <button className="w-full text-left bg-white border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors">
-                  <p className="text-sm font-medium text-gray-800">📝 Application Process</p>
+                  <p className="text-sm font-medium text-gray-800">
+                    📝 Application Process
+                  </p>
                 </button>
                 <button className="w-full text-left bg-white border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors">
-                  <p className="text-sm font-medium text-gray-800">🌍 Country Information</p>
+                  <p className="text-sm font-medium text-gray-800">
+                    🌍 Country Information
+                  </p>
                 </button>
                 <button className="w-full text-left bg-white border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors">
-                  <p className="text-sm font-medium text-gray-800">💰 Scholarship Opportunities</p>
+                  <p className="text-sm font-medium text-gray-800">
+                    💰 Scholarship Opportunities
+                  </p>
                 </button>
               </div>
             </div>
