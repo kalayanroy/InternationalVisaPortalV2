@@ -11,7 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import websiteLogo from "@assets/logoForWebsite.png";
-
+//
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -279,7 +279,7 @@ export default function Header() {
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <Link href="/english-test" className="w-full">
+                    <Link href="/english-test-book" className="w-full">
                       English Test
                     </Link>
                   </DropdownMenuItem>
@@ -297,25 +297,22 @@ export default function Header() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent className="w-48" side="right">
                         <DropdownMenuItem>
-                          <Link href="/visa/student" className="w-full">
+                          <Link href="/migration-service" className="w-full">
                             Student Visa
                           </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem>
-                          <Link href="/visa/182" className="w-full">
+                          <Link href="/migration-service" className="w-full">
                             182 Visa
                           </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem>
-                          <Link href="/visa/186" className="w-full">
+                          <Link href="/migration-service" className="w-full">
                             186 Visa
                           </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem>
-                          <Link
-                            href="/visa/student-extension"
-                            className="w-full"
-                          >
+                          <Link href="/migration-service" className="w-full">
                             Student Visa Extension
                           </Link>
                         </DropdownMenuItem>
@@ -335,12 +332,12 @@ export default function Header() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent className="w-48" side="right">
                         <DropdownMenuItem>
-                          <Link href="/migration/skilled" className="w-full">
+                          <Link href="/migration-service" className="w-full">
                             Skilled Migration
                           </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem>
-                          <Link href="/migration/family" className="w-full">
+                          <Link href="/migration-service" className="w-full">
                             Family Migration
                           </Link>
                         </DropdownMenuItem>
@@ -572,7 +569,7 @@ export default function Header() {
                     Germany
                   </Link>
                   <Link
-                    href="/universities"
+                    href="/countries"
                     className="block px-3 py-2 text-main font-medium text-sm"
                     onClick={() => setIsMenuOpen(false)}
                   >
@@ -632,7 +629,7 @@ export default function Header() {
                     Book Counselling Session
                   </Link>
                   <Link
-                    href="/english-test"
+                    href="/english-test-book"
                     className="block px-3 py-2 text-navy hover:text-main text-sm"
                     onClick={() => setIsMenuOpen(false)}
                   >
@@ -651,28 +648,28 @@ export default function Header() {
                     </span>
                     <div className="ml-2 space-y-1">
                       <Link
-                        href="/visa/student"
+                        href="/migration-service"
                         className="block px-2 py-1 text-navy hover:text-main text-xs"
                         onClick={() => setIsMenuOpen(false)}
                       >
                         Student Visa
                       </Link>
                       <Link
-                        href="/visa/182"
+                        href="/migration-service"
                         className="block px-2 py-1 text-navy hover:text-main text-xs"
                         onClick={() => setIsMenuOpen(false)}
                       >
                         182 Visa
                       </Link>
                       <Link
-                        href="/visa/186"
+                        href="/migration-service"
                         className="block px-2 py-1 text-navy hover:text-main text-xs"
                         onClick={() => setIsMenuOpen(false)}
                       >
                         186 Visa
                       </Link>
                       <Link
-                        href="/visa/student-extension"
+                        href="/migration-service"
                         className="block px-2 py-1 text-navy hover:text-main text-xs"
                         onClick={() => setIsMenuOpen(false)}
                       >
@@ -693,14 +690,14 @@ export default function Header() {
                     </span>
                     <div className="ml-2 space-y-1">
                       <Link
-                        href="/migration/skilled"
+                        href="/migration-service"
                         className="block px-2 py-1 text-navy hover:text-main text-xs"
                         onClick={() => setIsMenuOpen(false)}
                       >
                         Skilled Migration
                       </Link>
                       <Link
-                        href="/migration/family"
+                        href="/migration-service"
                         className="block px-2 py-1 text-navy hover:text-main text-xs"
                         onClick={() => setIsMenuOpen(false)}
                       >
