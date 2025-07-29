@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Search, MapPin, Users, GraduationCap, Building2 } from "lucide-react";
+import { Search, MapPin, Users, GraduationCap, Building2, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -101,10 +101,68 @@ const popularCourses = [
   { name: "Medicine", demand: "Prestigious", icon: "🏥" }
 ];
 
+const testimonials = [
+  {
+    id: 1,
+    name: "Aisha Patel",
+    university: "Oxford University, UK",
+    avatar: "A",
+    color: "bg-purple-500",
+    rating: 5,
+    comment: "I never thought I could get into Oxford! DTR's personalized approach helped me craft the perfect application. Their support was invaluable throughout the entire journey."
+  },
+  {
+    id: 2,
+    name: "David Kim",
+    university: "MIT, United States",
+    avatar: "D",
+    color: "bg-red-500",
+    rating: 5,
+    comment: "Getting into MIT seemed impossible, but DTR's expert guidance made it happen. They helped me showcase my strengths and navigate the competitive application process."
+  },
+  {
+    id: 3,
+    name: "Lisa Rodriguez",
+    university: "TU Munich, Germany",
+    avatar: "L",
+    color: "bg-orange-500",
+    rating: 5,
+    comment: "Studying engineering in Germany was my dream. DTR not only helped with applications but also prepared me for the cultural transition. Excellent service!"
+  },
+  {
+    id: 4,
+    name: "Raj Sharma",
+    university: "University of Toronto, Canada",
+    avatar: "R",
+    color: "bg-teal-500",
+    rating: 5,
+    comment: "The team understood my goals and matched me with Toronto university. Their expertise of international programs was exceptional!"
+  },
+  {
+    id: 5,
+    name: "Michael Chen",
+    university: "University of Toronto, Canada",
+    avatar: "M",
+    color: "bg-blue-500",
+    rating: 4,
+    comment: "Great assistance was outstanding! Worried about the complex application process, but their team handled everything professionally. Now I'm doing computer science in Canada."
+  },
+  {
+    id: 6,
+    name: "Sarah Johnson",
+    university: "University of Sydney, Australia",
+    avatar: "S",
+    color: "bg-green-500",
+    rating: 5,
+    comment: "The visa process seemed daunting, but DTR made it smooth and stress-free. Their guidance was invaluable in securing my student visa for Australia."
+  }
+];
+
 export default function Countries() {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeTab, setActiveTab] = useState("countries");
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
+  const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
 
   const filters = ["Engineering", "Business", "Medicine", "Computer Science", "MBA"];
 
@@ -119,6 +177,37 @@ export default function Countries() {
         ? prev.filter(f => f !== filter)
         : [...prev, filter]
     );
+  };
+
+  // Auto-slide testimonials
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTestimonialIndex((prev) => (prev + 1) % testimonials.length);
+    }, 4000); // Change testimonial every 4 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const nextTestimonial = () => {
+    setCurrentTestimonialIndex((prev) => (prev + 1) % testimonials.length);
+  };
+
+  const prevTestimonial = () => {
+    setCurrentTestimonialIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+  };
+
+  const goToTestimonial = (index: number) => {
+    setCurrentTestimonialIndex(index);
+  };
+
+  // Get visible testimonials (3 at a time)
+  const getVisibleTestimonials = () => {
+    const visible = [];
+    for (let i = 0; i < 3; i++) {
+      const index = (currentTestimonialIndex + i) % testimonials.length;
+      visible.push(testimonials[index]);
+    }
+    return visible;
   };
 
   return (
@@ -641,114 +730,69 @@ export default function Countries() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Testimonial 1 */}
-            <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-              <div className="flex items-center mb-4">
-                <div className="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
-                  A
-                </div>
-                <div>
-                  <div className="font-semibold text-gray-900">Aisha Patel</div>
-                  <div className="text-sm text-gray-500">Oxford University, UK</div>
-                </div>
-              </div>
-              <div className="flex mb-3">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-yellow-400">⭐</span>
+          {/* Testimonials Carousel */}
+          <div className="relative">
+            {/* Navigation Buttons */}
+            <button
+              onClick={prevTestimonial}
+              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors"
+            >
+              <ChevronLeft className="w-6 h-6 text-gray-600" />
+            </button>
+            
+            <button
+              onClick={nextTestimonial}
+              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors"
+            >
+              <ChevronRight className="w-6 h-6 text-gray-600" />
+            </button>
+
+            {/* Testimonials Container */}
+            <div className="overflow-hidden mx-12">
+              <div 
+                className="flex transition-transform duration-500 ease-in-out"
+                style={{ transform: `translateX(-${currentTestimonialIndex * (100 / 3)}%)` }}
+              >
+                {testimonials.map((testimonial, index) => (
+                  <div key={testimonial.id} className="w-1/3 flex-shrink-0 px-3">
+                    <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all h-full">
+                      <div className="flex items-center mb-4">
+                        <div className={`w-10 h-10 ${testimonial.color} rounded-full flex items-center justify-center text-white font-bold mr-3`}>
+                          {testimonial.avatar}
+                        </div>
+                        <div>
+                          <div className="font-semibold text-gray-900">{testimonial.name}</div>
+                          <div className="text-sm text-gray-500">{testimonial.university}</div>
+                        </div>
+                      </div>
+                      <div className="flex mb-3">
+                        {[...Array(testimonial.rating)].map((_, i) => (
+                          <span key={i} className="text-yellow-400">⭐</span>
+                        ))}
+                      </div>
+                      <p className="text-gray-600 text-sm leading-relaxed">
+                        "{testimonial.comment}"
+                      </p>
+                    </div>
+                  </div>
                 ))}
               </div>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                "I never thought I could get into Oxford! DTR's personalized approach helped me craft the perfect application. Their support was invaluable throughout the entire journey."
-              </p>
             </div>
 
-            {/* Testimonial 2 */}
-            <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-              <div className="flex items-center mb-4">
-                <div className="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
-                  D
-                </div>
-                <div>
-                  <div className="font-semibold text-gray-900">David Kim</div>
-                  <div className="text-sm text-gray-500">MIT, United States</div>
-                </div>
-              </div>
-              <div className="flex mb-3">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-yellow-400">⭐</span>
-                ))}
-              </div>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                "Getting into MIT seemed impossible, but DTR's expert guidance made it happen. They helped me showcase my strengths and navigate the competitive application process."
-              </p>
+            {/* Dots Indicator */}
+            <div className="flex justify-center mt-8 space-x-2">
+              {testimonials.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => goToTestimonial(index)}
+                  className={`w-3 h-3 rounded-full transition-colors ${
+                    index === currentTestimonialIndex
+                      ? 'bg-teal-500'
+                      : 'bg-gray-300 hover:bg-gray-400'
+                  }`}
+                />
+              ))}
             </div>
-
-            {/* Testimonial 3 */}
-            <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-              <div className="flex items-center mb-4">
-                <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
-                  L
-                </div>
-                <div>
-                  <div className="font-semibold text-gray-900">Lisa Rodriguez</div>
-                  <div className="text-sm text-gray-500">TU Munich, Germany</div>
-                </div>
-              </div>
-              <div className="flex mb-3">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-yellow-400">⭐</span>
-                ))}
-              </div>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                "Studying engineering in Germany was my dream. DTR not only helped with applications but also prepared me for the cultural transition. Excellent service!"
-              </p>
-            </div>
-
-            {/* Testimonial 4 */}
-            <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-              <div className="flex items-center mb-4">
-                <div className="w-10 h-10 bg-teal-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
-                  R
-                </div>
-                <div>
-                  <div className="font-semibold text-gray-900">Raj Sharma</div>
-                  <div className="text-sm text-gray-500">University of Toronto, Canada</div>
-                </div>
-              </div>
-              <div className="flex mb-3">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-yellow-400">⭐</span>
-                ))}
-              </div>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                "The team understood my goals and matched me with Tokyo university. Their expertise of international programs was exceptional!"
-              </p>
-            </div>
-
-            {/* Testimonial 5 */}
-            <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-              <div className="flex items-center mb-4">
-                <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
-                  M
-                </div>
-                <div>
-                  <div className="font-semibold text-gray-900">Michael Chen</div>
-                  <div className="text-sm text-gray-500">University of Toronto, Canada</div>
-                </div>
-              </div>
-              <div className="flex mb-3">
-                {[...Array(3)].map((_, i) => (
-                  <span key={i} className="text-yellow-400">⭐</span>
-                ))}
-              </div>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                "Great assistance was outstanding! Worried about the complex application process, but their team handled everything professionally. Now I'm doing computer science in Canada."
-              </p>
-            </div>
-
-            {/* Empty card for balance */}
-            <div className="hidden lg:block"></div>
           </div>
         </div>
       </section>
