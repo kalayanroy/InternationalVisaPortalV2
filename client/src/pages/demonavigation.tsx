@@ -28,7 +28,12 @@ import {
   Users,
   Award,
   Building,
-  FileText
+  FileText,
+  Briefcase,
+  TrendingUp,
+  Star,
+  Trophy,
+  Clock
 } from "lucide-react";
 
 export default function DemoNavigation() {
@@ -57,10 +62,10 @@ export default function DemoNavigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-wrap justify-center gap-4 mb-12">
           {[
-            { id: 1, name: "Classic Horizontal", color: "bg-blue-500" },
-            { id: 2, name: "Modern Sidebar", color: "bg-purple-500" },
-            { id: 3, name: "Mobile-First", color: "bg-green-500" },
-            { id: 4, name: "Mega Menu", color: "bg-orange-500" },
+            { id: 1, name: "Glassmorphism Floating", color: "bg-blue-500" },
+            { id: 2, name: "Minimalist Card-Based", color: "bg-purple-500" },
+            { id: 3, name: "Split-Screen Command", color: "bg-green-500" },
+            { id: 4, name: "Luxury Boutique", color: "bg-orange-500" },
             { id: 5, name: "Floating Action", color: "bg-teal-500" }
           ].map((nav) => (
             <Button
@@ -74,60 +79,77 @@ export default function DemoNavigation() {
           ))}
         </div>
 
-        {/* Demo 1: Classic Horizontal Navigation */}
+        {/* Demo 1: Glassmorphism Floating Navigation */}
         {activeNav === 1 && (
           <Card className="mb-8">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
-                Classic Horizontal Navigation
+                Glassmorphism Floating Navigation
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="border rounded-lg overflow-hidden">
-                {/* Demo Navigation */}
-                <nav className="bg-white border-b">
-                  <div className="max-w-7xl mx-auto px-4">
-                    <div className="flex justify-between items-center h-16">
-                      {/* Logo */}
-                      <div className="flex items-center">
-                        <div className="flex-shrink-0">
-                          <span className="text-2xl font-bold text-blue-600">EduVisa</span>
+                {/* Background with gradient */}
+                <div className="bg-gradient-to-r from-cyan-500 via-teal-500 to-blue-500 px-4 py-8">
+                  {/* Demo Navigation */}
+                  <nav className="backdrop-blur-md bg-white/20 border border-white/30 rounded-2xl shadow-xl mx-auto max-w-6xl">
+                    <div className="px-6 py-4">
+                      <div className="flex justify-between items-center">
+                        {/* Logo */}
+                        <div className="flex items-center">
+                          <div className="flex items-center space-x-2">
+                            <div className="w-10 h-10 bg-white/30 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                              <GraduationCap className="w-6 h-6 text-white" />
+                            </div>
+                            <span className="text-xl font-bold text-white">DTR Consultation</span>
+                          </div>
                         </div>
-                      </div>
 
-                      {/* Navigation Links */}
-                      <div className="hidden md:block">
-                        <div className="ml-10 flex items-baseline space-x-8">
-                          <a href="#" className="text-blue-600 px-3 py-2 text-sm font-medium border-b-2 border-blue-600">Home</a>
-                          <a href="#" className="text-gray-500 hover:text-gray-900 px-3 py-2 text-sm font-medium">About</a>
-                          <a href="#" className="text-gray-500 hover:text-gray-900 px-3 py-2 text-sm font-medium">Services</a>
-                          <a href="#" className="text-gray-500 hover:text-gray-900 px-3 py-2 text-sm font-medium">Universities</a>
-                          <a href="#" className="text-gray-500 hover:text-gray-900 px-3 py-2 text-sm font-medium">Contact</a>
+                        {/* Navigation Links */}
+                        <div className="hidden lg:flex items-center space-x-1">
+                          <div className="flex items-center bg-white/10 backdrop-blur-sm rounded-full p-1 space-x-1">
+                            <a href="#" className="bg-white/20 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/30 transition-all">
+                              Offers in Australia <ChevronDown className="w-3 h-3 inline ml-1" />
+                            </a>
+                            <a href="#" className="text-white/80 hover:text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/10 transition-all">
+                              Study Destination <ChevronDown className="w-3 h-3 inline ml-1" />
+                            </a>
+                            <a href="#" className="text-white/80 hover:text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/10 transition-all">
+                              Find Course <ChevronDown className="w-3 h-3 inline ml-1" />
+                            </a>
+                            <a href="#" className="text-white/80 hover:text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/10 transition-all">
+                              Our Services <ChevronDown className="w-3 h-3 inline ml-1" />
+                            </a>
+                            <a href="#" className="text-white/80 hover:text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/10 transition-all">
+                              About Us <ChevronDown className="w-3 h-3 inline ml-1" />
+                            </a>
+                          </div>
                         </div>
-                      </div>
 
-                      {/* Right side */}
-                      <div className="flex items-center space-x-4">
-                        <Search className="w-5 h-5 text-gray-400 cursor-pointer hover:text-gray-600" />
-                        <Bell className="w-5 h-5 text-gray-400 cursor-pointer hover:text-gray-600" />
-                        <Button size="sm" className="bg-blue-600 hover:bg-blue-700">
-                          Login
-                        </Button>
+                        {/* Right side */}
+                        <div className="flex items-center space-x-3">
+                          <Button className="bg-gradient-to-r from-orange-400 to-pink-500 hover:from-orange-500 hover:to-pink-600 text-white px-6 py-2 rounded-full font-medium shadow-lg">
+                            Apply Now
+                          </Button>
+                          <Button variant="outline" className="border-white/30 text-white hover:bg-white/10 px-4 py-2 rounded-full">
+                            Login
+                          </Button>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </nav>
+                  </nav>
+                </div>
 
                 {/* Demo Content */}
                 <div className="p-8 bg-gray-50">
-                  <h3 className="text-lg font-semibold mb-4">Classic Horizontal Navigation Features:</h3>
+                  <h3 className="text-lg font-semibold mb-4">Glassmorphism Floating Navigation Features:</h3>
                   <ul className="space-y-2 text-gray-600">
-                    <li>• Clean horizontal layout with logo, menu items, and action buttons</li>
-                    <li>• Active state indication with border highlighting</li>
-                    <li>• Responsive design with mobile hamburger menu</li>
-                    <li>• Search and notification icons for enhanced functionality</li>
-                    <li>• Perfect for traditional business websites and corporate portals</li>
+                    <li>• Modern glassmorphism effect with backdrop blur and transparency</li>
+                    <li>• Floating rounded design that stands out from background</li>
+                    <li>• Gradient backgrounds and hover animations</li>
+                    <li>• Pills-style navigation grouping for better visual hierarchy</li>
+                    <li>• Perfect for modern, premium educational services</li>
                   </ul>
                 </div>
               </div>
@@ -135,310 +157,422 @@ export default function DemoNavigation() {
           </Card>
         )}
 
-        {/* Demo 2: Modern Sidebar Navigation */}
+        {/* Demo 2: Minimalist Card-Based Navigation */}
         {activeNav === 2 && (
           <Card className="mb-8">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <div className="w-4 h-4 bg-purple-500 rounded-full"></div>
-                Modern Sidebar Navigation
+                Minimalist Card-Based Navigation
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="border rounded-lg overflow-hidden">
-                <div className="flex h-96">
-                  {/* Sidebar */}
-                  <div className="w-64 bg-gray-900 text-white">
-                    {/* Logo */}
-                    <div className="p-6">
-                      <div className="flex items-center">
-                        <GraduationCap className="w-8 h-8 text-purple-400" />
-                        <span className="ml-2 text-xl font-bold">EduVisa</span>
-                      </div>
-                    </div>
-
-                    {/* Navigation */}
-                    <nav className="mt-8">
-                      <div className="px-4 space-y-2">
-                        <a href="#" className="bg-purple-600 text-white group flex items-center px-4 py-3 text-sm font-medium rounded-lg">
-                          <Home className="w-5 h-5 mr-3" />
-                          Dashboard
-                        </a>
-                        <a href="#" className="text-gray-300 hover:bg-gray-700 hover:text-white group flex items-center px-4 py-3 text-sm font-medium rounded-lg">
-                          <BookOpen className="w-5 h-5 mr-3" />
-                          Universities
-                        </a>
-                        <a href="#" className="text-gray-300 hover:bg-gray-700 hover:text-white group flex items-center px-4 py-3 text-sm font-medium rounded-lg">
-                          <FileText className="w-5 h-5 mr-3" />
-                          Applications
-                        </a>
-                        <a href="#" className="text-gray-300 hover:bg-gray-700 hover:text-white group flex items-center px-4 py-3 text-sm font-medium rounded-lg">
-                          <Users className="w-5 h-5 mr-3" />
-                          Students
-                        </a>
-                        <a href="#" className="text-gray-300 hover:bg-gray-700 hover:text-white group flex items-center px-4 py-3 text-sm font-medium rounded-lg">
-                          <Award className="w-5 h-5 mr-3" />
-                          Achievements
-                        </a>
-                        <a href="#" className="text-gray-300 hover:bg-gray-700 hover:text-white group flex items-center px-4 py-3 text-sm font-medium rounded-lg">
-                          <Settings className="w-5 h-5 mr-3" />
-                          Settings
-                        </a>
-                      </div>
-                    </nav>
-
-                    {/* User Profile */}
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <div className="flex items-center px-4 py-3 bg-gray-800 rounded-lg">
-                        <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
-                          <span className="text-sm font-bold">JD</span>
+                {/* Demo Navigation */}
+                <div className="bg-gray-50 p-8">
+                  <div className="max-w-7xl mx-auto">
+                    <div className="bg-white rounded-3xl shadow-2xl p-6">
+                      <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
+                        {/* Logo */}
+                        <div className="flex items-center">
+                          <div className="w-12 h-12 bg-gradient-to-br from-teal-400 to-cyan-600 rounded-2xl flex items-center justify-center mr-4">
+                            <GraduationCap className="w-7 h-7 text-white" />
+                          </div>
+                          <div>
+                            <h1 className="text-2xl font-bold text-gray-900">DTR Consultation</h1>
+                            <p className="text-sm text-gray-500">Education & Migration Services</p>
+                          </div>
                         </div>
-                        <div className="ml-3">
-                          <p className="text-sm font-medium">John Doe</p>
-                          <p className="text-xs text-gray-400">Administrator</p>
+
+                        {/* Navigation Cards */}
+                        <div className="flex flex-wrap justify-center gap-3">
+                          <div className="bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-2xl px-4 py-3 cursor-pointer transition-all group">
+                            <div className="flex items-center space-x-2">
+                              <div className="w-8 h-8 bg-teal-500 rounded-lg flex items-center justify-center">
+                                <MapPin className="w-4 h-4 text-white" />
+                              </div>
+                              <div>
+                                <p className="text-sm font-semibold text-teal-900">Offers in Australia</p>
+                                <p className="text-xs text-teal-600">Special Programs</p>
+                              </div>
+                              <ChevronDown className="w-4 h-4 text-teal-600 group-hover:rotate-180 transition-transform" />
+                            </div>
+                          </div>
+
+                          <div className="bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-2xl px-4 py-3 cursor-pointer transition-all group">
+                            <div className="flex items-center space-x-2">
+                              <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                                <Globe className="w-4 h-4 text-white" />
+                              </div>
+                              <div>
+                                <p className="text-sm font-semibold text-blue-900">Study Destination</p>
+                                <p className="text-xs text-blue-600">Countries</p>
+                              </div>
+                              <ChevronDown className="w-4 h-4 text-blue-600 group-hover:rotate-180 transition-transform" />
+                            </div>
+                          </div>
+
+                          <div className="bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-2xl px-4 py-3 cursor-pointer transition-all group">
+                            <div className="flex items-center space-x-2">
+                              <div className="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center">
+                                <BookOpen className="w-4 h-4 text-white" />
+                              </div>
+                              <div>
+                                <p className="text-sm font-semibold text-purple-900">Find Course</p>
+                                <p className="text-xs text-purple-600">Programs</p>
+                              </div>
+                              <ChevronDown className="w-4 h-4 text-purple-600 group-hover:rotate-180 transition-transform" />
+                            </div>
+                          </div>
+
+                          <div className="bg-green-50 hover:bg-green-100 border border-green-200 rounded-2xl px-4 py-3 cursor-pointer transition-all group">
+                            <div className="flex items-center space-x-2">
+                              <div className="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center">
+                                <Briefcase className="w-4 h-4 text-white" />
+                              </div>
+                              <div>
+                                <p className="text-sm font-semibold text-green-900">Our Services</p>
+                                <p className="text-xs text-green-600">Solutions</p>
+                              </div>
+                              <ChevronDown className="w-4 h-4 text-green-600 group-hover:rotate-180 transition-transform" />
+                            </div>
+                          </div>
+
+                          <div className="bg-orange-50 hover:bg-orange-100 border border-orange-200 rounded-2xl px-4 py-3 cursor-pointer transition-all group">
+                            <div className="flex items-center space-x-2">
+                              <div className="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center">
+                                <Users className="w-4 h-4 text-white" />
+                              </div>
+                              <div>
+                                <p className="text-sm font-semibold text-orange-900">About Us</p>
+                                <p className="text-xs text-orange-600">Company</p>
+                              </div>
+                              <ChevronDown className="w-4 h-4 text-orange-600 group-hover:rotate-180 transition-transform" />
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Action Buttons */}
+                        <div className="flex items-center space-x-3">
+                          <Button className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white px-6 py-3 rounded-2xl font-semibold shadow-lg">
+                            Apply Now
+                          </Button>
+                          <Button variant="outline" className="border-2 border-gray-200 hover:border-teal-300 text-gray-700 hover:text-teal-700 px-6 py-3 rounded-2xl font-semibold">
+                            Login
+                          </Button>
                         </div>
                       </div>
                     </div>
                   </div>
+                </div>
 
-                  {/* Main Content */}
-                  <div className="flex-1 bg-gray-50 p-8">
-                    <h3 className="text-lg font-semibold mb-4">Modern Sidebar Navigation Features:</h3>
-                    <ul className="space-y-2 text-gray-600">
-                      <li>• Dark theme sidebar with icons and labels</li>
-                      <li>• Clear visual hierarchy with active states</li>
-                      <li>• User profile section at the bottom</li>
-                      <li>• Perfect for admin dashboards and web applications</li>
-                      <li>• Collapsible design for space optimization</li>
-                    </ul>
-                  </div>
+                {/* Demo Content */}
+                <div className="p-8 bg-gray-50">
+                  <h3 className="text-lg font-semibold mb-4">Minimalist Card-Based Navigation Features:</h3>
+                  <ul className="space-y-2 text-gray-600">
+                    <li>• Card-based navigation items with individual color themes</li>
+                    <li>• Clean rounded design with subtle shadows and hover effects</li>
+                    <li>• Descriptive icons and sub-labels for better clarity</li>
+                    <li>• Flexible responsive layout that adapts to content</li>
+                    <li>• Perfect for service-based businesses and educational platforms</li>
+                  </ul>
                 </div>
               </div>
             </CardContent>
           </Card>
         )}
 
-        {/* Demo 3: Mobile-First Navigation */}
+        {/* Demo 3: Split-Screen Command Navigation */}
         {activeNav === 3 && (
           <Card className="mb-8">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <div className="w-4 h-4 bg-green-500 rounded-full"></div>
-                Mobile-First Navigation
+                Split-Screen Command Navigation
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="border rounded-lg overflow-hidden">
-                {/* Mobile Navigation */}
-                <div className="bg-white">
-                  {/* Top Bar */}
-                  <div className="flex justify-between items-center p-4 border-b">
-                    <button 
-                      onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                      className="p-2 rounded-lg bg-gray-100"
-                    >
-                      {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                    </button>
-                    <span className="text-xl font-bold text-green-600">EduVisa</span>
-                    <div className="flex items-center space-x-2">
-                      <Search className="w-6 h-6 text-gray-400" />
-                      <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                        <User className="w-4 h-4 text-white" />
+                {/* Demo Navigation */}
+                <div className="bg-slate-900 text-white">
+                  <div className="flex">
+                    {/* Left Side - Logo & Brand */}
+                    <div className="w-80 bg-gradient-to-br from-slate-800 to-slate-900 p-8 flex flex-col justify-center border-r border-slate-700">
+                      <div className="text-center">
+                        <div className="w-16 h-16 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-3xl flex items-center justify-center mx-auto mb-4">
+                          <GraduationCap className="w-9 h-9 text-white" />
+                        </div>
+                        <h2 className="text-2xl font-bold mb-2">DTR Consultation</h2>
+                        <p className="text-slate-400 text-sm">Your Gateway to Global Education</p>
+                        <div className="mt-6 flex justify-center space-x-2">
+                          <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse"></div>
+                          <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse delay-100"></div>
+                          <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse delay-200"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right Side - Navigation Menu */}
+                    <div className="flex-1 p-8">
+                      <div className="max-w-4xl">
+                        {/* Search Command Bar */}
+                        <div className="mb-8">
+                          <div className="bg-slate-800 border border-slate-600 rounded-2xl p-4 flex items-center space-x-3">
+                            <Search className="w-5 h-5 text-slate-400" />
+                            <input 
+                              type="text" 
+                              placeholder="Type a command or search..." 
+                              className="bg-transparent text-white placeholder-slate-400 flex-1 outline-none"
+                            />
+                            <kbd className="px-2 py-1 bg-slate-700 text-slate-300 text-xs rounded">⌘K</kbd>
+                          </div>
+                        </div>
+
+                        {/* Navigation Grid */}
+                        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+                          <div className="bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-teal-500 rounded-2xl p-6 cursor-pointer transition-all group">
+                            <div className="flex items-center justify-between mb-4">
+                              <div className="w-12 h-12 bg-teal-500/20 rounded-xl flex items-center justify-center group-hover:bg-teal-500/30">
+                                <MapPin className="w-6 h-6 text-teal-400" />
+                              </div>
+                              <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-teal-400" />
+                            </div>
+                            <h3 className="text-white font-semibold mb-1">Offers in Australia</h3>
+                            <p className="text-slate-400 text-sm">Special programs and scholarships</p>
+                          </div>
+
+                          <div className="bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-blue-500 rounded-2xl p-6 cursor-pointer transition-all group">
+                            <div className="flex items-center justify-between mb-4">
+                              <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center group-hover:bg-blue-500/30">
+                                <Globe className="w-6 h-6 text-blue-400" />
+                              </div>
+                              <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-blue-400" />
+                            </div>
+                            <h3 className="text-white font-semibold mb-1">Study Destination</h3>
+                            <p className="text-slate-400 text-sm">Global university options</p>
+                          </div>
+
+                          <div className="bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-purple-500 rounded-2xl p-6 cursor-pointer transition-all group">
+                            <div className="flex items-center justify-between mb-4">
+                              <div className="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center group-hover:bg-purple-500/30">
+                                <BookOpen className="w-6 h-6 text-purple-400" />
+                              </div>
+                              <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-purple-400" />
+                            </div>
+                            <h3 className="text-white font-semibold mb-1">Find Course</h3>
+                            <p className="text-slate-400 text-sm">Browse academic programs</p>
+                          </div>
+
+                          <div className="bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-green-500 rounded-2xl p-6 cursor-pointer transition-all group">
+                            <div className="flex items-center justify-between mb-4">
+                              <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center group-hover:bg-green-500/30">
+                                <Briefcase className="w-6 h-6 text-green-400" />
+                              </div>
+                              <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-green-400" />
+                            </div>
+                            <h3 className="text-white font-semibold mb-1">Our Services</h3>
+                            <p className="text-slate-400 text-sm">Complete education solutions</p>
+                          </div>
+
+                          <div className="bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-orange-500 rounded-2xl p-6 cursor-pointer transition-all group">
+                            <div className="flex items-center justify-between mb-4">
+                              <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30">
+                                <Users className="w-6 h-6 text-orange-400" />
+                              </div>
+                              <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-orange-400" />
+                            </div>
+                            <h3 className="text-white font-semibold mb-1">About Us</h3>
+                            <p className="text-slate-400 text-sm">Our story and expertise</p>
+                          </div>
+
+                          {/* Action Cards */}
+                          <div className="bg-gradient-to-br from-teal-500 to-cyan-600 rounded-2xl p-6 cursor-pointer transition-all hover:shadow-2xl hover:shadow-teal-500/20">
+                            <div className="flex items-center justify-between mb-4">
+                              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                                <TrendingUp className="w-6 h-6 text-white" />
+                              </div>
+                              <div className="text-white">
+                                <span className="text-xs bg-white/20 px-2 py-1 rounded-full">HOT</span>
+                              </div>
+                            </div>
+                            <h3 className="text-white font-semibold mb-1">Apply Now</h3>
+                            <p className="text-white/80 text-sm">Start your journey today</p>
+                          </div>
+                        </div>
+
+                        {/* Bottom Actions */}
+                        <div className="mt-8 flex justify-between items-center">
+                          <div className="flex items-center space-x-2 text-slate-400 text-sm">
+                            <span>Need help?</span>
+                            <kbd className="px-2 py-1 bg-slate-800 text-slate-300 text-xs rounded">?</kbd>
+                          </div>
+                          <Button variant="outline" className="border-slate-600 text-slate-300 hover:text-white hover:border-slate-500">
+                            Login
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   </div>
+                </div>
 
-                  {/* Mobile Menu */}
-                  {mobileMenuOpen && (
-                    <div className="bg-white border-b">
-                      <div className="p-4 space-y-3">
-                        <a href="#" className="flex items-center space-x-3 p-3 rounded-lg bg-green-50 text-green-700">
-                          <Home className="w-5 h-5" />
-                          <span className="font-medium">Home</span>
-                        </a>
-                        <a href="#" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50">
-                          <BookOpen className="w-5 h-5 text-gray-400" />
-                          <span>Universities</span>
-                        </a>
-                        <a href="#" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50">
-                          <FileText className="w-5 h-5 text-gray-400" />
-                          <span>Applications</span>
-                        </a>
-                        <a href="#" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50">
-                          <Building className="w-5 h-5 text-gray-400" />
-                          <span>Services</span>
-                        </a>
-                        <a href="#" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50">
-                          <MessageCircle className="w-5 h-5 text-gray-400" />
-                          <span>Contact</span>
-                        </a>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Bottom Navigation */}
-                  <div className="bg-white border-t mt-8">
-                    <div className="flex">
-                      <a href="#" className="flex-1 flex flex-col items-center py-3 text-green-600">
-                        <Home className="w-6 h-6 mb-1" />
-                        <span className="text-xs font-medium">Home</span>
-                      </a>
-                      <a href="#" className="flex-1 flex flex-col items-center py-3 text-gray-400">
-                        <Search className="w-6 h-6 mb-1" />
-                        <span className="text-xs">Search</span>
-                      </a>
-                      <a href="#" className="flex-1 flex flex-col items-center py-3 text-gray-400">
-                        <Heart className="w-6 h-6 mb-1" />
-                        <span className="text-xs">Favorites</span>
-                      </a>
-                      <a href="#" className="flex-1 flex flex-col items-center py-3 text-gray-400">
-                        <Bell className="w-6 h-6 mb-1" />
-                        <span className="text-xs">Alerts</span>
-                      </a>
-                      <a href="#" className="flex-1 flex flex-col items-center py-3 text-gray-400">
-                        <User className="w-6 h-6 mb-1" />
-                        <span className="text-xs">Profile</span>
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* Demo Content */}
-                  <div className="p-6 bg-gray-50">
-                    <h3 className="text-lg font-semibold mb-4">Mobile-First Navigation Features:</h3>
-                    <ul className="space-y-2 text-gray-600">
-                      <li>• Hamburger menu with slide-out navigation</li>
-                      <li>• Bottom tab navigation for quick access</li>
-                      <li>• Touch-friendly large tap targets</li>
-                      <li>• Optimized for mobile devices and tablets</li>
-                      <li>• Progressive web app (PWA) ready design</li>
-                    </ul>
-                  </div>
+                {/* Demo Content */}
+                <div className="p-8 bg-gray-50">
+                  <h3 className="text-lg font-semibold mb-4">Split-Screen Command Navigation Features:</h3>
+                  <ul className="space-y-2 text-gray-600">
+                    <li>• Dark theme with split-screen brand presentation</li>
+                    <li>• Command palette-style search with keyboard shortcuts</li>
+                    <li>• Card-based navigation grid with hover animations</li>
+                    <li>• Color-coded sections for different service categories</li>
+                    <li>• Perfect for tech-savvy users and modern applications</li>
+                  </ul>
                 </div>
               </div>
             </CardContent>
           </Card>
         )}
 
-        {/* Demo 4: Mega Menu Navigation */}
+        {/* Demo 4: Luxury Boutique Navigation */}
         {activeNav === 4 && (
           <Card className="mb-8">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <div className="w-4 h-4 bg-orange-500 rounded-full"></div>
-                Mega Menu Navigation
+                Luxury Boutique Navigation
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="border rounded-lg overflow-hidden">
-                {/* Mega Menu Navigation */}
-                <nav className="bg-white border-b">
-                  <div className="max-w-7xl mx-auto">
-                    <div className="flex justify-between items-center h-16 px-4">
-                      {/* Logo */}
-                      <div className="flex items-center">
-                        <span className="text-2xl font-bold text-orange-600">EduVisa</span>
+                {/* Demo Navigation */}
+                <div className="bg-gradient-to-r from-amber-50 to-yellow-50 border-b-4 border-gold-300">
+                  <div className="max-w-7xl mx-auto px-8 py-6">
+                    <div className="flex flex-col space-y-6">
+                      {/* Top Bar */}
+                      <div className="flex justify-between items-center text-sm">
+                        <div className="flex items-center space-x-6 text-gray-600">
+                          <div className="flex items-center space-x-2">
+                            <Phone className="w-4 h-4" />
+                            <span>+61 2 1234 5678</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <Mail className="w-4 h-4" />
+                            <span>hello@dtrconsultation.com</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-4">
+                          <div className="flex space-x-2">
+                            <Facebook className="w-4 h-4 text-gray-400 hover:text-blue-600 cursor-pointer" />
+                            <Instagram className="w-4 h-4 text-gray-400 hover:text-pink-600 cursor-pointer" />
+                            <Linkedin className="w-4 h-4 text-gray-400 hover:text-blue-700 cursor-pointer" />
+                          </div>
+                          <div className="h-4 w-px bg-gray-300"></div>
+                          <Button variant="ghost" size="sm" className="text-gray-600 hover:text-gray-900">
+                            Login
+                          </Button>
+                        </div>
                       </div>
 
-                      {/* Navigation Links */}
-                      <div className="hidden lg:flex items-center space-x-8">
-                        <a href="#" className="text-orange-600 font-medium">Home</a>
-                        <div className="relative group">
-                          <button 
-                            className="flex items-center text-gray-700 hover:text-orange-600 font-medium"
-                            onClick={() => setDropdownOpen(!dropdownOpen)}
-                          >
-                            Universities
-                            <ChevronDown className="ml-1 w-4 h-4" />
-                          </button>
-                          
-                          {/* Mega Menu Dropdown */}
-                          {dropdownOpen && (
-                            <div className="absolute top-full left-0 w-screen max-w-4xl bg-white shadow-lg border-t-2 border-orange-500 z-50">
-                              <div className="p-8">
-                                <div className="grid grid-cols-4 gap-8">
-                                  <div>
-                                    <h3 className="font-bold text-gray-900 mb-4">By Country</h3>
-                                    <ul className="space-y-2">
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">🇺🇸 United States</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">🇬🇧 United Kingdom</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">🇨🇦 Canada</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">🇦🇺 Australia</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">🇩🇪 Germany</a></li>
-                                    </ul>
-                                  </div>
-                                  <div>
-                                    <h3 className="font-bold text-gray-900 mb-4">By Program</h3>
-                                    <ul className="space-y-2">
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">Business & MBA</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">Engineering</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">Computer Science</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">Medicine</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">Arts & Humanities</a></li>
-                                    </ul>
-                                  </div>
-                                  <div>
-                                    <h3 className="font-bold text-gray-900 mb-4">Top Universities</h3>
-                                    <ul className="space-y-2">
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">Harvard University</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">Stanford University</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">MIT</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">Oxford University</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">University of Toronto</a></li>
-                                    </ul>
-                                  </div>
-                                  <div>
-                                    <h3 className="font-bold text-gray-900 mb-4">Resources</h3>
-                                    <ul className="space-y-2">
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">University Rankings</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">Scholarship Guide</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">Application Tips</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">Visa Information</a></li>
-                                      <li><a href="#" className="text-gray-600 hover:text-orange-600">Student Stories</a></li>
-                                    </ul>
-                                  </div>
-                                </div>
-                                
-                                {/* Featured Section */}
-                                <div className="mt-8 p-6 bg-orange-50 rounded-lg">
-                                  <div className="flex items-center justify-between">
-                                    <div>
-                                      <h4 className="font-bold text-gray-900">Free Consultation</h4>
-                                      <p className="text-gray-600">Get personalized advice from our education experts</p>
-                                    </div>
-                                    <Button className="bg-orange-600 hover:bg-orange-700">
-                                      Book Now
-                                    </Button>
-                                  </div>
-                                </div>
+                      {/* Main Navigation */}
+                      <div className="flex justify-between items-center">
+                        {/* Logo */}
+                        <div className="flex items-center">
+                          <div className="relative">
+                            <div className="w-14 h-14 bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-600 rounded-full flex items-center justify-center shadow-lg">
+                              <GraduationCap className="w-8 h-8 text-white" />
+                            </div>
+                            <div className="absolute -top-1 -right-1 w-4 h-4 bg-teal-500 rounded-full flex items-center justify-center">
+                              <Star className="w-2 h-2 text-white" />
+                            </div>
+                          </div>
+                          <div className="ml-4">
+                            <h1 className="text-3xl font-serif font-bold text-gray-900">DTR Consultation</h1>
+                            <p className="text-sm text-amber-600 font-medium italic">Premium Education Services</p>
+                          </div>
+                        </div>
+
+                        {/* Navigation Menu */}
+                        <div className="hidden lg:flex items-center space-x-2">
+                          <div className="bg-white/60 backdrop-blur-sm rounded-full px-2 py-2 shadow-sm">
+                            <div className="flex items-center space-x-1">
+                              <div className="relative group">
+                                <Button variant="ghost" className="text-gray-700 hover:text-amber-700 font-medium px-4 py-2 rounded-full hover:bg-amber-100/80">
+                                  <MapPin className="w-4 h-4 mr-2" />
+                                  Offers in Australia
+                                  <ChevronDown className="w-3 h-3 ml-2 group-hover:rotate-180 transition-transform" />
+                                </Button>
+                              </div>
+                              
+                              <div className="relative group">
+                                <Button variant="ghost" className="text-gray-700 hover:text-amber-700 font-medium px-4 py-2 rounded-full hover:bg-amber-100/80">
+                                  <Globe className="w-4 h-4 mr-2" />
+                                  Study Destination
+                                  <ChevronDown className="w-3 h-3 ml-2 group-hover:rotate-180 transition-transform" />
+                                </Button>
+                              </div>
+                              
+                              <div className="relative group">
+                                <Button variant="ghost" className="text-gray-700 hover:text-amber-700 font-medium px-4 py-2 rounded-full hover:bg-amber-100/80">
+                                  <BookOpen className="w-4 h-4 mr-2" />
+                                  Find Course
+                                  <ChevronDown className="w-3 h-3 ml-2 group-hover:rotate-180 transition-transform" />
+                                </Button>
+                              </div>
+                              
+                              <div className="relative group">
+                                <Button variant="ghost" className="text-gray-700 hover:text-amber-700 font-medium px-4 py-2 rounded-full hover:bg-amber-100/80">
+                                  <Award className="w-4 h-4 mr-2" />
+                                  Our Services
+                                  <ChevronDown className="w-3 h-3 ml-2 group-hover:rotate-180 transition-transform" />
+                                </Button>
+                              </div>
+                              
+                              <div className="relative group">
+                                <Button variant="ghost" className="text-gray-700 hover:text-amber-700 font-medium px-4 py-2 rounded-full hover:bg-amber-100/80">
+                                  <Users className="w-4 h-4 mr-2" />
+                                  About Us
+                                  <ChevronDown className="w-3 h-3 ml-2 group-hover:rotate-180 transition-transform" />
+                                </Button>
                               </div>
                             </div>
-                          )}
+                          </div>
                         </div>
-                        <a href="#" className="text-gray-700 hover:text-orange-600 font-medium">Services</a>
-                        <a href="#" className="text-gray-700 hover:text-orange-600 font-medium">About</a>
-                        <a href="#" className="text-gray-700 hover:text-orange-600 font-medium">Contact</a>
+
+                        {/* Action Button */}
+                        <div className="flex items-center space-x-4">
+                          <Button className="bg-gradient-to-r from-amber-500 via-yellow-500 to-orange-500 hover:from-amber-600 hover:via-yellow-600 hover:to-orange-600 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all">
+                            <Trophy className="w-4 h-4 mr-2" />
+                            Apply Now
+                          </Button>
+                        </div>
                       </div>
 
-                      {/* Right side */}
-                      <div className="flex items-center space-x-4">
-                        <Search className="w-5 h-5 text-gray-400 cursor-pointer hover:text-gray-600" />
-                        <Button className="bg-orange-600 hover:bg-orange-700">
-                          Get Started
-                        </Button>
+                      {/* Breadcrumb/Status Bar */}
+                      <div className="flex justify-between items-center text-xs">
+                        <div className="flex items-center space-x-2 text-gray-500">
+                          <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                          <span>Expert consultants available</span>
+                          <div className="w-px h-3 bg-gray-300"></div>
+                          <span>🏆 5-star rated service</span>
+                          <div className="w-px h-3 bg-gray-300"></div>
+                          <span>📞 Free consultation</span>
+                        </div>
+                        <div className="flex items-center space-x-2 text-gray-500">
+                          <Clock className="w-3 h-3" />
+                          <span>Open: Mon-Fri 9AM-6PM AEST</span>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </nav>
+                </div>
 
                 {/* Demo Content */}
                 <div className="p-8 bg-gray-50">
-                  <h3 className="text-lg font-semibold mb-4">Mega Menu Navigation Features:</h3>
+                  <h3 className="text-lg font-semibold mb-4">Luxury Boutique Navigation Features:</h3>
                   <ul className="space-y-2 text-gray-600">
-                    <li>• Large dropdown menus with organized content sections</li>
-                    <li>• Multi-column layout for extensive navigation options</li>
-                    <li>• Featured content areas for promotions and highlights</li>
-                    <li>• Perfect for e-commerce and content-rich websites</li>
-                    <li>• Comprehensive overview of all available sections</li>
+                    <li>• Premium design with golden gradients and elegant typography</li>
+                    <li>• Multi-layered header with contact info, social links, and status indicators</li>
+                    <li>• Frosted glass navigation pills with smooth hover animations</li>
+                    <li>• Professional badges and trust signals throughout</li>
+                    <li>• Perfect for high-end service providers and luxury brands</li>
                   </ul>
                 </div>
               </div>
@@ -537,38 +671,38 @@ export default function DemoNavigation() {
             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
               <div className="text-center">
                 <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <Home className="w-6 h-6 text-blue-600" />
+                  <Star className="w-6 h-6 text-blue-600" />
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Classic</h4>
-                <p className="text-sm text-gray-600">Traditional horizontal layout, perfect for business websites</p>
+                <h4 className="font-semibold text-gray-900 mb-2">Glassmorphism</h4>
+                <p className="text-sm text-gray-600">Modern transparent design with floating elements</p>
               </div>
               <div className="text-center">
                 <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <Menu className="w-6 h-6 text-purple-600" />
+                  <Award className="w-6 h-6 text-purple-600" />
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Sidebar</h4>
-                <p className="text-sm text-gray-600">Modern vertical navigation, ideal for admin dashboards</p>
+                <h4 className="font-semibold text-gray-900 mb-2">Card-Based</h4>
+                <p className="text-sm text-gray-600">Clean card layout with color-coded navigation</p>
               </div>
               <div className="text-center">
                 <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <Grid3X3 className="w-6 h-6 text-green-600" />
+                  <Search className="w-6 h-6 text-green-600" />
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Mobile-First</h4>
-                <p className="text-sm text-gray-600">Touch-optimized design for mobile applications</p>
+                <h4 className="font-semibold text-gray-900 mb-2">Command</h4>
+                <p className="text-sm text-gray-600">Dark theme with command palette navigation</p>
               </div>
               <div className="text-center">
                 <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <ChevronDown className="w-6 h-6 text-orange-600" />
+                  <Trophy className="w-6 h-6 text-orange-600" />
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Mega Menu</h4>
-                <p className="text-sm text-gray-600">Comprehensive navigation for content-rich sites</p>
+                <h4 className="font-semibold text-gray-900 mb-2">Luxury</h4>
+                <p className="text-sm text-gray-600">Premium boutique design with golden accents</p>
               </div>
               <div className="text-center">
                 <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mx-auto mb-3">
                   <Globe className="w-6 h-6 text-teal-600" />
                 </div>
                 <h4 className="font-semibold text-gray-900 mb-2">Floating</h4>
-                <p className="text-sm text-gray-600">Modern floating elements for clean interfaces</p>
+                <p className="text-sm text-gray-600">Modern floating buttons and minimal interface</p>
               </div>
             </div>
           </CardContent>
