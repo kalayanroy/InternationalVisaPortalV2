@@ -33,7 +33,17 @@ import {
   TrendingUp,
   Star,
   Trophy,
-  Clock
+  Clock,
+  Zap,
+  Layers,
+  ArrowRight,
+  Play,
+  Pause,
+  SkipForward,
+  Volume2,
+  Wifi,
+  Battery,
+  Signal
 } from "lucide-react";
 
 export default function DemoNavigation() {
@@ -48,11 +58,11 @@ export default function DemoNavigation() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl font-bold text-gray-900 mb-4">
-              Navigation Demo Showcase
+              10 Revolutionary Navigation Designs
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Explore 5 different navigation styles and designs for modern web applications.
-              Each demo showcases unique layouts, interactions, and visual approaches.
+              Explore 10 completely different navigation approaches for DTR Consultation.
+              Each design offers unique user experiences, layouts, and interaction patterns.
             </p>
           </div>
         </div>
@@ -60,96 +70,109 @@ export default function DemoNavigation() {
 
       {/* Navigation Demo Selector */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
+        <div className="flex flex-wrap justify-center gap-3 mb-12">
           {[
-            { id: 1, name: "Glassmorphism Floating", color: "bg-blue-500" },
-            { id: 2, name: "Minimalist Card-Based", color: "bg-purple-500" },
-            { id: 3, name: "Split-Screen Command", color: "bg-green-500" },
-            { id: 4, name: "Luxury Boutique", color: "bg-orange-500" },
-            { id: 5, name: "Floating Action", color: "bg-teal-500" }
+            { id: 1, name: "Circular Arc", color: "bg-blue-500" },
+            { id: 2, name: "Accordion Fold", color: "bg-purple-500" },
+            { id: 3, name: "3D Isometric", color: "bg-green-500" },
+            { id: 4, name: "Timeline Scroll", color: "bg-orange-500" },
+            { id: 5, name: "Hexagon Grid", color: "bg-teal-500" },
+            { id: 6, name: "Magnetic Dock", color: "bg-pink-500" },
+            { id: 7, name: "Origami Fold", color: "bg-indigo-500" },
+            { id: 8, name: "Spiral Dashboard", color: "bg-red-500" },
+            { id: 9, name: "Neon Cyberpunk", color: "bg-cyan-500" },
+            { id: 10, name: "Holographic", color: "bg-yellow-500" }
           ].map((nav) => (
             <Button
               key={nav.id}
               onClick={() => setActiveNav(nav.id)}
               variant={activeNav === nav.id ? "default" : "outline"}
-              className={`${activeNav === nav.id ? nav.color + " text-white hover:" + nav.color.replace("bg-", "hover:bg-") : ""} px-6 py-2`}
+              className={`${activeNav === nav.id ? nav.color + " text-white hover:" + nav.color.replace("bg-", "hover:bg-") : ""} px-4 py-2 text-sm`}
             >
               {nav.name}
             </Button>
           ))}
         </div>
 
-        {/* Demo 1: Glassmorphism Floating Navigation */}
+        {/* Demo 1: Circular Arc Navigation */}
         {activeNav === 1 && (
           <Card className="mb-8">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
-                Glassmorphism Floating Navigation
+                Circular Arc Navigation
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="border rounded-lg overflow-hidden">
-                {/* Background with gradient */}
-                <div className="bg-gradient-to-r from-cyan-500 via-teal-500 to-blue-500 px-4 py-8">
-                  {/* Demo Navigation */}
-                  <nav className="backdrop-blur-md bg-white/20 border border-white/30 rounded-2xl shadow-xl mx-auto max-w-6xl">
-                    <div className="px-6 py-4">
-                      <div className="flex justify-between items-center">
-                        {/* Logo */}
-                        <div className="flex items-center">
-                          <div className="flex items-center space-x-2">
-                            <div className="w-10 h-10 bg-white/30 backdrop-blur-sm rounded-xl flex items-center justify-center">
-                              <GraduationCap className="w-6 h-6 text-white" />
-                            </div>
-                            <span className="text-xl font-bold text-white">DTR Consultation</span>
-                          </div>
-                        </div>
+                <div className="bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 p-8 relative overflow-hidden min-h-96">
+                  {/* Animated Circles */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-96 h-96 border-4 border-blue-500/30 rounded-full animate-pulse"></div>
+                    <div className="absolute w-80 h-80 border-2 border-teal-400/20 rounded-full animate-spin" style={{animationDuration: '20s'}}></div>
+                  </div>
+                  
+                  {/* Center Logo */}
+                  <div className="relative z-10 text-center mb-8">
+                    <div className="w-20 h-20 bg-gradient-to-br from-teal-400 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-2xl">
+                      <GraduationCap className="w-10 h-10 text-white" />
+                    </div>
+                    <h1 className="text-2xl font-bold text-white mb-2">DTR Consultation</h1>
+                    <p className="text-blue-200 text-sm">Your Global Education Partner</p>
+                  </div>
 
-                        {/* Navigation Links */}
-                        <div className="hidden lg:flex items-center space-x-1">
-                          <div className="flex items-center bg-white/10 backdrop-blur-sm rounded-full p-1 space-x-1">
-                            <a href="#" className="bg-white/20 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/30 transition-all">
-                              Offers in Australia <ChevronDown className="w-3 h-3 inline ml-1" />
-                            </a>
-                            <a href="#" className="text-white/80 hover:text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/10 transition-all">
-                              Study Destination <ChevronDown className="w-3 h-3 inline ml-1" />
-                            </a>
-                            <a href="#" className="text-white/80 hover:text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/10 transition-all">
-                              Find Course <ChevronDown className="w-3 h-3 inline ml-1" />
-                            </a>
-                            <a href="#" className="text-white/80 hover:text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/10 transition-all">
-                              Our Services <ChevronDown className="w-3 h-3 inline ml-1" />
-                            </a>
-                            <a href="#" className="text-white/80 hover:text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/10 transition-all">
-                              About Us <ChevronDown className="w-3 h-3 inline ml-1" />
-                            </a>
-                          </div>
+                  {/* Circular Menu Items */}
+                  <div className="relative z-10 flex justify-center">
+                    <div className="relative w-72 h-72">
+                      <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-4">
+                        <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-3 text-center hover:bg-white/20 transition-all cursor-pointer group">
+                          <MapPin className="w-5 h-5 text-teal-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+                          <span className="text-white text-xs font-medium block">Offers in Australia</span>
                         </div>
-
-                        {/* Right side */}
-                        <div className="flex items-center space-x-3">
-                          <Button className="bg-gradient-to-r from-orange-400 to-pink-500 hover:from-orange-500 hover:to-pink-600 text-white px-6 py-2 rounded-full font-medium shadow-lg">
-                            Apply Now
-                          </Button>
-                          <Button variant="outline" className="border-white/30 text-white hover:bg-white/10 px-4 py-2 rounded-full">
-                            Login
-                          </Button>
+                      </div>
+                      <div className="absolute top-6 right-0 transform translate-x-3">
+                        <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-3 text-center hover:bg-white/20 transition-all cursor-pointer group">
+                          <Globe className="w-5 h-5 text-blue-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+                          <span className="text-white text-xs font-medium block">Study Destination</span>
+                        </div>
+                      </div>
+                      <div className="absolute bottom-6 right-0 transform translate-x-3">
+                        <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-3 text-center hover:bg-white/20 transition-all cursor-pointer group">
+                          <BookOpen className="w-5 h-5 text-purple-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+                          <span className="text-white text-xs font-medium block">Find Course</span>
+                        </div>
+                      </div>
+                      <div className="absolute bottom-6 left-0 transform -translate-x-3">
+                        <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-3 text-center hover:bg-white/20 transition-all cursor-pointer group">
+                          <Briefcase className="w-5 h-5 text-green-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+                          <span className="text-white text-xs font-medium block">Our Services</span>
+                        </div>
+                      </div>
+                      <div className="absolute top-6 left-0 transform -translate-x-3">
+                        <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-3 text-center hover:bg-white/20 transition-all cursor-pointer group">
+                          <Users className="w-5 h-5 text-orange-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+                          <span className="text-white text-xs font-medium block">About Us</span>
                         </div>
                       </div>
                     </div>
-                  </nav>
-                </div>
+                  </div>
 
-                {/* Demo Content */}
-                <div className="p-8 bg-gray-50">
-                  <h3 className="text-lg font-semibold mb-4">Glassmorphism Floating Navigation Features:</h3>
-                  <ul className="space-y-2 text-gray-600">
-                    <li>• Modern glassmorphism effect with backdrop blur and transparency</li>
-                    <li>• Floating rounded design that stands out from background</li>
-                    <li>• Gradient backgrounds and hover animations</li>
-                    <li>• Pills-style navigation grouping for better visual hierarchy</li>
-                    <li>• Perfect for modern, premium educational services</li>
+                  <div className="relative z-10 flex justify-center space-x-4 mt-8">
+                    <Button className="bg-gradient-to-r from-teal-500 to-blue-600 text-white px-6 py-2 rounded-full font-semibold">
+                      Apply Now
+                    </Button>
+                    <Button variant="outline" className="border-white/30 text-white hover:bg-white/10 px-4 py-2 rounded-full">
+                      Login
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-6 bg-gray-50">
+                  <h3 className="text-lg font-semibold mb-3">Features:</h3>
+                  <ul className="space-y-1 text-gray-600 text-sm">
+                    <li>• Orbital navigation with central logo placement</li>
+                    <li>• Animated background circles and hover effects</li>
+                    <li>• Dark theme with glassmorphism elements</li>
+                    <li>• Perfect for creative and innovative brands</li>
                   </ul>
                 </div>
               </div>
@@ -157,124 +180,114 @@ export default function DemoNavigation() {
           </Card>
         )}
 
-        {/* Demo 2: Minimalist Card-Based Navigation */}
+        {/* Demo 2: Accordion Fold Navigation */}
         {activeNav === 2 && (
           <Card className="mb-8">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <div className="w-4 h-4 bg-purple-500 rounded-full"></div>
-                Minimalist Card-Based Navigation
+                Accordion Fold Navigation
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="border rounded-lg overflow-hidden">
-                {/* Demo Navigation */}
-                <div className="bg-gray-50 p-8">
-                  <div className="max-w-7xl mx-auto">
-                    <div className="bg-white rounded-3xl shadow-2xl p-6">
-                      <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
-                        {/* Logo */}
-                        <div className="flex items-center">
-                          <div className="w-12 h-12 bg-gradient-to-br from-teal-400 to-cyan-600 rounded-2xl flex items-center justify-center mr-4">
-                            <GraduationCap className="w-7 h-7 text-white" />
-                          </div>
-                          <div>
-                            <h1 className="text-2xl font-bold text-gray-900">DTR Consultation</h1>
-                            <p className="text-sm text-gray-500">Education & Migration Services</p>
+                <div className="bg-gradient-to-r from-purple-100 to-pink-100 p-6">
+                  <div className="max-w-4xl mx-auto">
+                    {/* Logo Header */}
+                    <div className="text-center mb-6">
+                      <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                        <GraduationCap className="w-8 h-8 text-white" />
+                      </div>
+                      <h1 className="text-2xl font-bold text-gray-900">DTR Consultation</h1>
+                    </div>
+
+                    {/* Accordion Navigation */}
+                    <div className="space-y-3">
+                      <div className="bg-white rounded-xl shadow-sm border border-purple-200 overflow-hidden">
+                        <div className="p-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white cursor-pointer hover:from-purple-600 hover:to-pink-600 transition-all">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-3">
+                              <MapPin className="w-5 h-5" />
+                              <span className="font-semibold">Offers in Australia</span>
+                            </div>
+                            <ChevronDown className="w-5 h-5" />
                           </div>
                         </div>
-
-                        {/* Navigation Cards */}
-                        <div className="flex flex-wrap justify-center gap-3">
-                          <div className="bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-2xl px-4 py-3 cursor-pointer transition-all group">
-                            <div className="flex items-center space-x-2">
-                              <div className="w-8 h-8 bg-teal-500 rounded-lg flex items-center justify-center">
-                                <MapPin className="w-4 h-4 text-white" />
-                              </div>
-                              <div>
-                                <p className="text-sm font-semibold text-teal-900">Offers in Australia</p>
-                                <p className="text-xs text-teal-600">Special Programs</p>
-                              </div>
-                              <ChevronDown className="w-4 h-4 text-teal-600 group-hover:rotate-180 transition-transform" />
-                            </div>
-                          </div>
-
-                          <div className="bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-2xl px-4 py-3 cursor-pointer transition-all group">
-                            <div className="flex items-center space-x-2">
-                              <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
-                                <Globe className="w-4 h-4 text-white" />
-                              </div>
-                              <div>
-                                <p className="text-sm font-semibold text-blue-900">Study Destination</p>
-                                <p className="text-xs text-blue-600">Countries</p>
-                              </div>
-                              <ChevronDown className="w-4 h-4 text-blue-600 group-hover:rotate-180 transition-transform" />
-                            </div>
-                          </div>
-
-                          <div className="bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-2xl px-4 py-3 cursor-pointer transition-all group">
-                            <div className="flex items-center space-x-2">
-                              <div className="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center">
-                                <BookOpen className="w-4 h-4 text-white" />
-                              </div>
-                              <div>
-                                <p className="text-sm font-semibold text-purple-900">Find Course</p>
-                                <p className="text-xs text-purple-600">Programs</p>
-                              </div>
-                              <ChevronDown className="w-4 h-4 text-purple-600 group-hover:rotate-180 transition-transform" />
-                            </div>
-                          </div>
-
-                          <div className="bg-green-50 hover:bg-green-100 border border-green-200 rounded-2xl px-4 py-3 cursor-pointer transition-all group">
-                            <div className="flex items-center space-x-2">
-                              <div className="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center">
-                                <Briefcase className="w-4 h-4 text-white" />
-                              </div>
-                              <div>
-                                <p className="text-sm font-semibold text-green-900">Our Services</p>
-                                <p className="text-xs text-green-600">Solutions</p>
-                              </div>
-                              <ChevronDown className="w-4 h-4 text-green-600 group-hover:rotate-180 transition-transform" />
-                            </div>
-                          </div>
-
-                          <div className="bg-orange-50 hover:bg-orange-100 border border-orange-200 rounded-2xl px-4 py-3 cursor-pointer transition-all group">
-                            <div className="flex items-center space-x-2">
-                              <div className="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center">
-                                <Users className="w-4 h-4 text-white" />
-                              </div>
-                              <div>
-                                <p className="text-sm font-semibold text-orange-900">About Us</p>
-                                <p className="text-xs text-orange-600">Company</p>
-                              </div>
-                              <ChevronDown className="w-4 h-4 text-orange-600 group-hover:rotate-180 transition-transform" />
-                            </div>
+                        <div className="p-4 bg-purple-50 border-t border-purple-100">
+                          <p className="text-sm text-purple-700 mb-2">Special scholarships and programs available</p>
+                          <div className="flex space-x-2">
+                            <Badge variant="secondary" className="bg-purple-100 text-purple-700">Scholarships</Badge>
+                            <Badge variant="secondary" className="bg-purple-100 text-purple-700">Universities</Badge>
                           </div>
                         </div>
+                      </div>
 
-                        {/* Action Buttons */}
-                        <div className="flex items-center space-x-3">
-                          <Button className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white px-6 py-3 rounded-2xl font-semibold shadow-lg">
-                            Apply Now
-                          </Button>
-                          <Button variant="outline" className="border-2 border-gray-200 hover:border-teal-300 text-gray-700 hover:text-teal-700 px-6 py-3 rounded-2xl font-semibold">
-                            Login
-                          </Button>
+                      <div className="bg-white rounded-xl shadow-sm border border-blue-200 overflow-hidden">
+                        <div className="p-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white cursor-pointer hover:from-blue-600 hover:to-cyan-600 transition-all">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-3">
+                              <Globe className="w-5 h-5" />
+                              <span className="font-semibold">Study Destination</span>
+                            </div>
+                            <ChevronDown className="w-5 h-5" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-white rounded-xl shadow-sm border border-green-200 overflow-hidden">
+                        <div className="p-4 bg-gradient-to-r from-green-500 to-teal-500 text-white cursor-pointer hover:from-green-600 hover:to-teal-600 transition-all">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-3">
+                              <BookOpen className="w-5 h-5" />
+                              <span className="font-semibold">Find Course</span>
+                            </div>
+                            <ChevronDown className="w-5 h-5" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-white rounded-xl shadow-sm border border-orange-200 overflow-hidden">
+                        <div className="p-4 bg-gradient-to-r from-orange-500 to-red-500 text-white cursor-pointer hover:from-orange-600 hover:to-red-600 transition-all">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-3">
+                              <Briefcase className="w-5 h-5" />
+                              <span className="font-semibold">Our Services</span>
+                            </div>
+                            <ChevronDown className="w-5 h-5" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-white rounded-xl shadow-sm border border-indigo-200 overflow-hidden">
+                        <div className="p-4 bg-gradient-to-r from-indigo-500 to-purple-500 text-white cursor-pointer hover:from-indigo-600 hover:to-purple-600 transition-all">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-3">
+                              <Users className="w-5 h-5" />
+                              <span className="font-semibold">About Us</span>
+                            </div>
+                            <ChevronDown className="w-5 h-5" />
+                          </div>
                         </div>
                       </div>
                     </div>
+
+                    <div className="flex justify-center space-x-4 mt-6">
+                      <Button className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-full">
+                        Apply Now
+                      </Button>
+                      <Button variant="outline" className="border-purple-300 text-purple-700 px-6 py-3 rounded-full">
+                        Login
+                      </Button>
+                    </div>
                   </div>
                 </div>
-
-                {/* Demo Content */}
-                <div className="p-8 bg-gray-50">
-                  <h3 className="text-lg font-semibold mb-4">Minimalist Card-Based Navigation Features:</h3>
-                  <ul className="space-y-2 text-gray-600">
-                    <li>• Card-based navigation items with individual color themes</li>
-                    <li>• Clean rounded design with subtle shadows and hover effects</li>
-                    <li>• Descriptive icons and sub-labels for better clarity</li>
-                    <li>• Flexible responsive layout that adapts to content</li>
-                    <li>• Perfect for service-based businesses and educational platforms</li>
+                <div className="p-6 bg-gray-50">
+                  <h3 className="text-lg font-semibold mb-3">Features:</h3>
+                  <ul className="space-y-1 text-gray-600 text-sm">
+                    <li>• Expandable accordion-style navigation sections</li>
+                    <li>• Each section has its own gradient color scheme</li>
+                    <li>• Collapsible content areas with additional information</li>
+                    <li>• Great for organizing complex navigation hierarchies</li>
                   </ul>
                 </div>
               </div>
@@ -282,148 +295,142 @@ export default function DemoNavigation() {
           </Card>
         )}
 
-        {/* Demo 3: Split-Screen Command Navigation */}
+        {/* Demo 3: 3D Isometric Navigation */}
         {activeNav === 3 && (
           <Card className="mb-8">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <div className="w-4 h-4 bg-green-500 rounded-full"></div>
-                Split-Screen Command Navigation
+                3D Isometric Navigation
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="border rounded-lg overflow-hidden">
-                {/* Demo Navigation */}
-                <div className="bg-slate-900 text-white">
-                  <div className="flex">
-                    {/* Left Side - Logo & Brand */}
-                    <div className="w-80 bg-gradient-to-br from-slate-800 to-slate-900 p-8 flex flex-col justify-center border-r border-slate-700">
-                      <div className="text-center">
-                        <div className="w-16 h-16 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-3xl flex items-center justify-center mx-auto mb-4">
-                          <GraduationCap className="w-9 h-9 text-white" />
-                        </div>
-                        <h2 className="text-2xl font-bold mb-2">DTR Consultation</h2>
-                        <p className="text-slate-400 text-sm">Your Gateway to Global Education</p>
-                        <div className="mt-6 flex justify-center space-x-2">
-                          <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse"></div>
-                          <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse delay-100"></div>
-                          <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse delay-200"></div>
+                <div className="bg-gradient-to-br from-gray-800 to-gray-900 p-8 relative min-h-96">
+                  {/* 3D Grid Background */}
+                  <div className="absolute inset-0 opacity-20">
+                    <svg className="w-full h-full" viewBox="0 0 400 400">
+                      <defs>
+                        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#10b981" strokeWidth="1"/>
+                        </pattern>
+                      </defs>
+                      <rect width="100%" height="100%" fill="url(#grid)" />
+                    </svg>
+                  </div>
+
+                  {/* 3D Navigation Blocks */}
+                  <div className="relative z-10 flex justify-center items-center min-h-80">
+                    <div className="grid grid-cols-3 gap-6">
+                      {/* Logo Block - Center */}
+                      <div className="col-span-3 flex justify-center mb-6">
+                        <div 
+                          className="bg-gradient-to-br from-green-400 to-teal-500 rounded-lg p-6 shadow-2xl transform hover:scale-105 transition-all cursor-pointer"
+                          style={{
+                            transform: 'perspective(600px) rotateX(15deg) rotateY(-15deg)',
+                            boxShadow: '10px 10px 30px rgba(0,0,0,0.3)'
+                          }}
+                        >
+                          <div className="flex flex-col items-center">
+                            <GraduationCap className="w-12 h-12 text-white mb-2" />
+                            <h2 className="text-xl font-bold text-white">DTR Consultation</h2>
+                            <p className="text-green-100 text-sm">3D Navigation Hub</p>
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    {/* Right Side - Navigation Menu */}
-                    <div className="flex-1 p-8">
-                      <div className="max-w-4xl">
-                        {/* Search Command Bar */}
-                        <div className="mb-8">
-                          <div className="bg-slate-800 border border-slate-600 rounded-2xl p-4 flex items-center space-x-3">
-                            <Search className="w-5 h-5 text-slate-400" />
-                            <input 
-                              type="text" 
-                              placeholder="Type a command or search..." 
-                              className="bg-transparent text-white placeholder-slate-400 flex-1 outline-none"
-                            />
-                            <kbd className="px-2 py-1 bg-slate-700 text-slate-300 text-xs rounded">⌘K</kbd>
-                          </div>
-                        </div>
+                      {/* Navigation Blocks */}
+                      <div 
+                        className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-4 shadow-xl transform hover:scale-105 hover:-translate-y-2 transition-all cursor-pointer"
+                        style={{
+                          transform: 'perspective(600px) rotateX(15deg) rotateY(-15deg)',
+                          boxShadow: '8px 8px 20px rgba(0,0,0,0.3)'
+                        }}
+                      >
+                        <MapPin className="w-8 h-8 text-white mb-2" />
+                        <h3 className="text-white font-semibold text-sm">Offers in</h3>
+                        <p className="text-blue-100 text-xs">Australia</p>
+                      </div>
 
-                        {/* Navigation Grid */}
-                        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-                          <div className="bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-teal-500 rounded-2xl p-6 cursor-pointer transition-all group">
-                            <div className="flex items-center justify-between mb-4">
-                              <div className="w-12 h-12 bg-teal-500/20 rounded-xl flex items-center justify-center group-hover:bg-teal-500/30">
-                                <MapPin className="w-6 h-6 text-teal-400" />
-                              </div>
-                              <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-teal-400" />
-                            </div>
-                            <h3 className="text-white font-semibold mb-1">Offers in Australia</h3>
-                            <p className="text-slate-400 text-sm">Special programs and scholarships</p>
-                          </div>
+                      <div 
+                        className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg p-4 shadow-xl transform hover:scale-105 hover:-translate-y-2 transition-all cursor-pointer"
+                        style={{
+                          transform: 'perspective(600px) rotateX(15deg) rotateY(-15deg)',
+                          boxShadow: '8px 8px 20px rgba(0,0,0,0.3)'
+                        }}
+                      >
+                        <Globe className="w-8 h-8 text-white mb-2" />
+                        <h3 className="text-white font-semibold text-sm">Study</h3>
+                        <p className="text-purple-100 text-xs">Destination</p>
+                      </div>
 
-                          <div className="bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-blue-500 rounded-2xl p-6 cursor-pointer transition-all group">
-                            <div className="flex items-center justify-between mb-4">
-                              <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center group-hover:bg-blue-500/30">
-                                <Globe className="w-6 h-6 text-blue-400" />
-                              </div>
-                              <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-blue-400" />
-                            </div>
-                            <h3 className="text-white font-semibold mb-1">Study Destination</h3>
-                            <p className="text-slate-400 text-sm">Global university options</p>
-                          </div>
+                      <div 
+                        className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg p-4 shadow-xl transform hover:scale-105 hover:-translate-y-2 transition-all cursor-pointer"
+                        style={{
+                          transform: 'perspective(600px) rotateX(15deg) rotateY(-15deg)',
+                          boxShadow: '8px 8px 20px rgba(0,0,0,0.3)'
+                        }}
+                      >
+                        <BookOpen className="w-8 h-8 text-white mb-2" />
+                        <h3 className="text-white font-semibold text-sm">Find</h3>
+                        <p className="text-orange-100 text-xs">Course</p>
+                      </div>
 
-                          <div className="bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-purple-500 rounded-2xl p-6 cursor-pointer transition-all group">
-                            <div className="flex items-center justify-between mb-4">
-                              <div className="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center group-hover:bg-purple-500/30">
-                                <BookOpen className="w-6 h-6 text-purple-400" />
-                              </div>
-                              <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-purple-400" />
-                            </div>
-                            <h3 className="text-white font-semibold mb-1">Find Course</h3>
-                            <p className="text-slate-400 text-sm">Browse academic programs</p>
-                          </div>
+                      <div 
+                        className="bg-gradient-to-br from-red-500 to-red-600 rounded-lg p-4 shadow-xl transform hover:scale-105 hover:-translate-y-2 transition-all cursor-pointer"
+                        style={{
+                          transform: 'perspective(600px) rotateX(15deg) rotateY(-15deg)',
+                          boxShadow: '8px 8px 20px rgba(0,0,0,0.3)'
+                        }}
+                      >
+                        <Briefcase className="w-8 h-8 text-white mb-2" />
+                        <h3 className="text-white font-semibold text-sm">Our</h3>
+                        <p className="text-red-100 text-xs">Services</p>
+                      </div>
 
-                          <div className="bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-green-500 rounded-2xl p-6 cursor-pointer transition-all group">
-                            <div className="flex items-center justify-between mb-4">
-                              <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center group-hover:bg-green-500/30">
-                                <Briefcase className="w-6 h-6 text-green-400" />
-                              </div>
-                              <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-green-400" />
-                            </div>
-                            <h3 className="text-white font-semibold mb-1">Our Services</h3>
-                            <p className="text-slate-400 text-sm">Complete education solutions</p>
-                          </div>
-
-                          <div className="bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-orange-500 rounded-2xl p-6 cursor-pointer transition-all group">
-                            <div className="flex items-center justify-between mb-4">
-                              <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30">
-                                <Users className="w-6 h-6 text-orange-400" />
-                              </div>
-                              <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-orange-400" />
-                            </div>
-                            <h3 className="text-white font-semibold mb-1">About Us</h3>
-                            <p className="text-slate-400 text-sm">Our story and expertise</p>
-                          </div>
-
-                          {/* Action Cards */}
-                          <div className="bg-gradient-to-br from-teal-500 to-cyan-600 rounded-2xl p-6 cursor-pointer transition-all hover:shadow-2xl hover:shadow-teal-500/20">
-                            <div className="flex items-center justify-between mb-4">
-                              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                                <TrendingUp className="w-6 h-6 text-white" />
-                              </div>
-                              <div className="text-white">
-                                <span className="text-xs bg-white/20 px-2 py-1 rounded-full">HOT</span>
-                              </div>
-                            </div>
-                            <h3 className="text-white font-semibold mb-1">Apply Now</h3>
-                            <p className="text-white/80 text-sm">Start your journey today</p>
-                          </div>
-                        </div>
-
-                        {/* Bottom Actions */}
-                        <div className="mt-8 flex justify-between items-center">
-                          <div className="flex items-center space-x-2 text-slate-400 text-sm">
-                            <span>Need help?</span>
-                            <kbd className="px-2 py-1 bg-slate-800 text-slate-300 text-xs rounded">?</kbd>
-                          </div>
-                          <Button variant="outline" className="border-slate-600 text-slate-300 hover:text-white hover:border-slate-500">
-                            Login
-                          </Button>
-                        </div>
+                      <div 
+                        className="bg-gradient-to-br from-teal-500 to-teal-600 rounded-lg p-4 shadow-xl transform hover:scale-105 hover:-translate-y-2 transition-all cursor-pointer"
+                        style={{
+                          transform: 'perspective(600px) rotateX(15deg) rotateY(-15deg)',
+                          boxShadow: '8px 8px 20px rgba(0,0,0,0.3)'
+                        }}
+                      >
+                        <Users className="w-8 h-8 text-white mb-2" />
+                        <h3 className="text-white font-semibold text-sm">About</h3>
+                        <p className="text-teal-100 text-xs">Us</p>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Demo Content */}
-                <div className="p-8 bg-gray-50">
-                  <h3 className="text-lg font-semibold mb-4">Split-Screen Command Navigation Features:</h3>
-                  <ul className="space-y-2 text-gray-600">
-                    <li>• Dark theme with split-screen brand presentation</li>
-                    <li>• Command palette-style search with keyboard shortcuts</li>
-                    <li>• Card-based navigation grid with hover animations</li>
-                    <li>• Color-coded sections for different service categories</li>
-                    <li>• Perfect for tech-savvy users and modern applications</li>
+                  <div className="relative z-10 flex justify-center space-x-4 mt-8">
+                    <Button 
+                      className="bg-gradient-to-r from-green-500 to-teal-500 text-white px-6 py-3 rounded-lg shadow-xl transform hover:scale-105 transition-all"
+                      style={{
+                        transform: 'perspective(600px) rotateX(10deg)',
+                        boxShadow: '5px 5px 15px rgba(0,0,0,0.3)'
+                      }}
+                    >
+                      Apply Now
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      className="border-green-400 text-green-400 hover:bg-green-400 hover:text-white px-6 py-3 rounded-lg shadow-xl transform hover:scale-105 transition-all"
+                      style={{
+                        transform: 'perspective(600px) rotateX(10deg)',
+                        boxShadow: '5px 5px 15px rgba(0,0,0,0.3)'
+                      }}
+                    >
+                      Login
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-6 bg-gray-50">
+                  <h3 className="text-lg font-semibold mb-3">Features:</h3>
+                  <ul className="space-y-1 text-gray-600 text-sm">
+                    <li>• 3D isometric perspective with depth shadows</li>
+                    <li>• Interactive hover animations with scale and translate effects</li>
+                    <li>• Grid background pattern for technical aesthetic</li>
+                    <li>• Perfect for tech companies and innovative platforms</li>
                   </ul>
                 </div>
               </div>
@@ -431,148 +438,132 @@ export default function DemoNavigation() {
           </Card>
         )}
 
-        {/* Demo 4: Luxury Boutique Navigation */}
+        {/* Demo 4: Timeline Scroll Navigation */}
         {activeNav === 4 && (
           <Card className="mb-8">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <div className="w-4 h-4 bg-orange-500 rounded-full"></div>
-                Luxury Boutique Navigation
+                Timeline Scroll Navigation
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="border rounded-lg overflow-hidden">
-                {/* Demo Navigation */}
-                <div className="bg-gradient-to-r from-amber-50 to-yellow-50 border-b-4 border-gold-300">
-                  <div className="max-w-7xl mx-auto px-8 py-6">
-                    <div className="flex flex-col space-y-6">
-                      {/* Top Bar */}
-                      <div className="flex justify-between items-center text-sm">
-                        <div className="flex items-center space-x-6 text-gray-600">
-                          <div className="flex items-center space-x-2">
-                            <Phone className="w-4 h-4" />
-                            <span>+61 2 1234 5678</span>
-                          </div>
-                          <div className="flex items-center space-x-2">
-                            <Mail className="w-4 h-4" />
-                            <span>hello@dtrconsultation.com</span>
-                          </div>
+                <div className="bg-gradient-to-r from-orange-50 to-red-50 p-6">
+                  {/* Header */}
+                  <div className="text-center mb-8">
+                    <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <GraduationCap className="w-8 h-8 text-white" />
+                    </div>
+                    <h1 className="text-2xl font-bold text-gray-900 mb-2">DTR Consultation</h1>
+                    <p className="text-orange-700">Your Educational Journey Timeline</p>
+                  </div>
+
+                  {/* Timeline Navigation */}
+                  <div className="relative max-w-4xl mx-auto">
+                    {/* Timeline Line */}
+                    <div className="absolute left-8 top-0 bottom-0 w-1 bg-gradient-to-b from-orange-400 to-red-500"></div>
+
+                    {/* Timeline Items */}
+                    <div className="space-y-8">
+                      <div className="relative flex items-center">
+                        <div className="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center shadow-lg z-10 ring-4 ring-orange-100">
+                          <MapPin className="w-8 h-8 text-white" />
                         </div>
-                        <div className="flex items-center space-x-4">
-                          <div className="flex space-x-2">
-                            <Facebook className="w-4 h-4 text-gray-400 hover:text-blue-600 cursor-pointer" />
-                            <Instagram className="w-4 h-4 text-gray-400 hover:text-pink-600 cursor-pointer" />
-                            <Linkedin className="w-4 h-4 text-gray-400 hover:text-blue-700 cursor-pointer" />
+                        <div className="ml-6 flex-1">
+                          <div className="bg-white rounded-2xl p-6 shadow-lg border border-orange-200 hover:shadow-xl transition-shadow cursor-pointer">
+                            <h3 className="text-xl font-bold text-gray-900 mb-2">Step 1: Offers in Australia</h3>
+                            <p className="text-gray-600 mb-3">Discover exclusive scholarship opportunities and special programs</p>
+                            <div className="flex items-center text-orange-600">
+                              <Clock className="w-4 h-4 mr-2" />
+                              <span className="text-sm">Duration: 1-2 weeks</span>
+                            </div>
                           </div>
-                          <div className="h-4 w-px bg-gray-300"></div>
-                          <Button variant="ghost" size="sm" className="text-gray-600 hover:text-gray-900">
-                            Login
-                          </Button>
                         </div>
                       </div>
 
-                      {/* Main Navigation */}
-                      <div className="flex justify-between items-center">
-                        {/* Logo */}
-                        <div className="flex items-center">
-                          <div className="relative">
-                            <div className="w-14 h-14 bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-600 rounded-full flex items-center justify-center shadow-lg">
-                              <GraduationCap className="w-8 h-8 text-white" />
-                            </div>
-                            <div className="absolute -top-1 -right-1 w-4 h-4 bg-teal-500 rounded-full flex items-center justify-center">
-                              <Star className="w-2 h-2 text-white" />
-                            </div>
-                          </div>
-                          <div className="ml-4">
-                            <h1 className="text-3xl font-serif font-bold text-gray-900">DTR Consultation</h1>
-                            <p className="text-sm text-amber-600 font-medium italic">Premium Education Services</p>
-                          </div>
+                      <div className="relative flex items-center">
+                        <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center shadow-lg z-10 ring-4 ring-blue-100">
+                          <Globe className="w-8 h-8 text-white" />
                         </div>
-
-                        {/* Navigation Menu */}
-                        <div className="hidden lg:flex items-center space-x-2">
-                          <div className="bg-white/60 backdrop-blur-sm rounded-full px-2 py-2 shadow-sm">
-                            <div className="flex items-center space-x-1">
-                              <div className="relative group">
-                                <Button variant="ghost" className="text-gray-700 hover:text-amber-700 font-medium px-4 py-2 rounded-full hover:bg-amber-100/80">
-                                  <MapPin className="w-4 h-4 mr-2" />
-                                  Offers in Australia
-                                  <ChevronDown className="w-3 h-3 ml-2 group-hover:rotate-180 transition-transform" />
-                                </Button>
-                              </div>
-                              
-                              <div className="relative group">
-                                <Button variant="ghost" className="text-gray-700 hover:text-amber-700 font-medium px-4 py-2 rounded-full hover:bg-amber-100/80">
-                                  <Globe className="w-4 h-4 mr-2" />
-                                  Study Destination
-                                  <ChevronDown className="w-3 h-3 ml-2 group-hover:rotate-180 transition-transform" />
-                                </Button>
-                              </div>
-                              
-                              <div className="relative group">
-                                <Button variant="ghost" className="text-gray-700 hover:text-amber-700 font-medium px-4 py-2 rounded-full hover:bg-amber-100/80">
-                                  <BookOpen className="w-4 h-4 mr-2" />
-                                  Find Course
-                                  <ChevronDown className="w-3 h-3 ml-2 group-hover:rotate-180 transition-transform" />
-                                </Button>
-                              </div>
-                              
-                              <div className="relative group">
-                                <Button variant="ghost" className="text-gray-700 hover:text-amber-700 font-medium px-4 py-2 rounded-full hover:bg-amber-100/80">
-                                  <Award className="w-4 h-4 mr-2" />
-                                  Our Services
-                                  <ChevronDown className="w-3 h-3 ml-2 group-hover:rotate-180 transition-transform" />
-                                </Button>
-                              </div>
-                              
-                              <div className="relative group">
-                                <Button variant="ghost" className="text-gray-700 hover:text-amber-700 font-medium px-4 py-2 rounded-full hover:bg-amber-100/80">
-                                  <Users className="w-4 h-4 mr-2" />
-                                  About Us
-                                  <ChevronDown className="w-3 h-3 ml-2 group-hover:rotate-180 transition-transform" />
-                                </Button>
-                              </div>
+                        <div className="ml-6 flex-1">
+                          <div className="bg-white rounded-2xl p-6 shadow-lg border border-blue-200 hover:shadow-xl transition-shadow cursor-pointer">
+                            <h3 className="text-xl font-bold text-gray-900 mb-2">Step 2: Study Destination</h3>
+                            <p className="text-gray-600 mb-3">Choose from global university options and countries</p>
+                            <div className="flex items-center text-blue-600">
+                              <Clock className="w-4 h-4 mr-2" />
+                              <span className="text-sm">Duration: 2-3 weeks</span>
                             </div>
                           </div>
-                        </div>
-
-                        {/* Action Button */}
-                        <div className="flex items-center space-x-4">
-                          <Button className="bg-gradient-to-r from-amber-500 via-yellow-500 to-orange-500 hover:from-amber-600 hover:via-yellow-600 hover:to-orange-600 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all">
-                            <Trophy className="w-4 h-4 mr-2" />
-                            Apply Now
-                          </Button>
                         </div>
                       </div>
 
-                      {/* Breadcrumb/Status Bar */}
-                      <div className="flex justify-between items-center text-xs">
-                        <div className="flex items-center space-x-2 text-gray-500">
-                          <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                          <span>Expert consultants available</span>
-                          <div className="w-px h-3 bg-gray-300"></div>
-                          <span>🏆 5-star rated service</span>
-                          <div className="w-px h-3 bg-gray-300"></div>
-                          <span>📞 Free consultation</span>
+                      <div className="relative flex items-center">
+                        <div className="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center shadow-lg z-10 ring-4 ring-purple-100">
+                          <BookOpen className="w-8 h-8 text-white" />
                         </div>
-                        <div className="flex items-center space-x-2 text-gray-500">
-                          <Clock className="w-3 h-3" />
-                          <span>Open: Mon-Fri 9AM-6PM AEST</span>
+                        <div className="ml-6 flex-1">
+                          <div className="bg-white rounded-2xl p-6 shadow-lg border border-purple-200 hover:shadow-xl transition-shadow cursor-pointer">
+                            <h3 className="text-xl font-bold text-gray-900 mb-2">Step 3: Find Course</h3>
+                            <p className="text-gray-600 mb-3">Browse and select from thousands of academic programs</p>
+                            <div className="flex items-center text-purple-600">
+                              <Clock className="w-4 h-4 mr-2" />
+                              <span className="text-sm">Duration: 1-2 weeks</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="relative flex items-center">
+                        <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-lg z-10 ring-4 ring-green-100">
+                          <Briefcase className="w-8 h-8 text-white" />
+                        </div>
+                        <div className="ml-6 flex-1">
+                          <div className="bg-white rounded-2xl p-6 shadow-lg border border-green-200 hover:shadow-xl transition-shadow cursor-pointer">
+                            <h3 className="text-xl font-bold text-gray-900 mb-2">Step 4: Our Services</h3>
+                            <p className="text-gray-600 mb-3">Complete education solutions and support services</p>
+                            <div className="flex items-center text-green-600">
+                              <Clock className="w-4 h-4 mr-2" />
+                              <span className="text-sm">Duration: 3-4 weeks</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="relative flex items-center">
+                        <div className="w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center shadow-lg z-10 ring-4 ring-teal-100">
+                          <Users className="w-8 h-8 text-white" />
+                        </div>
+                        <div className="ml-6 flex-1">
+                          <div className="bg-white rounded-2xl p-6 shadow-lg border border-teal-200 hover:shadow-xl transition-shadow cursor-pointer">
+                            <h3 className="text-xl font-bold text-gray-900 mb-2">Step 5: About Us</h3>
+                            <p className="text-gray-600 mb-3">Learn about our expertise and success stories</p>
+                            <div className="flex items-center text-teal-600">
+                              <Trophy className="w-4 h-4 mr-2" />
+                              <span className="text-sm">Final step</span>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Demo Content */}
-                <div className="p-8 bg-gray-50">
-                  <h3 className="text-lg font-semibold mb-4">Luxury Boutique Navigation Features:</h3>
-                  <ul className="space-y-2 text-gray-600">
-                    <li>• Premium design with golden gradients and elegant typography</li>
-                    <li>• Multi-layered header with contact info, social links, and status indicators</li>
-                    <li>• Frosted glass navigation pills with smooth hover animations</li>
-                    <li>• Professional badges and trust signals throughout</li>
-                    <li>• Perfect for high-end service providers and luxury brands</li>
+                  <div className="flex justify-center space-x-4 mt-8">
+                    <Button className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-8 py-3 rounded-full">
+                      Start Journey
+                    </Button>
+                    <Button variant="outline" className="border-orange-300 text-orange-700 px-6 py-3 rounded-full">
+                      Login
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-6 bg-gray-50">
+                  <h3 className="text-lg font-semibold mb-3">Features:</h3>
+                  <ul className="space-y-1 text-gray-600 text-sm">
+                    <li>• Vertical timeline showing step-by-step process</li>
+                    <li>• Each step has time duration and detailed information</li>
+                    <li>• Progressive disclosure with expandable content</li>
+                    <li>• Perfect for process-oriented services</li>
                   </ul>
                 </div>
               </div>
@@ -580,82 +571,667 @@ export default function DemoNavigation() {
           </Card>
         )}
 
-        {/* Demo 5: Floating Action Navigation */}
+        {/* Demo 5: Hexagon Grid Navigation */}
         {activeNav === 5 && (
           <Card className="mb-8">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <div className="w-4 h-4 bg-teal-500 rounded-full"></div>
-                Floating Action Navigation
+                Hexagon Grid Navigation
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="border rounded-lg overflow-hidden relative">
-                {/* Minimal Top Bar */}
-                <div className="bg-white border-b p-4">
-                  <div className="flex justify-between items-center">
-                    <span className="text-2xl font-bold text-teal-600">EduVisa</span>
-                    <div className="flex items-center space-x-4">
-                      <Bell className="w-5 h-5 text-gray-400" />
-                      <div className="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center">
-                        <User className="w-4 h-4 text-white" />
+              <div className="border rounded-lg overflow-hidden">
+                <div className="bg-gradient-to-br from-teal-900 to-blue-900 p-8 relative min-h-96">
+                  {/* Header */}
+                  <div className="text-center mb-8">
+                    <div className="w-20 h-20 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-2xl">
+                      <GraduationCap className="w-10 h-10 text-white" />
+                    </div>
+                    <h1 className="text-2xl font-bold text-white mb-2">DTR Consultation</h1>
+                    <p className="text-cyan-200">Hexagonal Navigation System</p>
+                  </div>
+
+                  {/* Hexagon Grid */}
+                  <div className="flex justify-center">
+                    <div className="relative">
+                      {/* Center Hexagon */}
+                      <div className="flex justify-center mb-4">
+                        <div 
+                          className="w-24 h-24 bg-gradient-to-br from-cyan-400 to-teal-500 flex items-center justify-center shadow-2xl cursor-pointer hover:scale-110 transition-transform"
+                          style={{
+                            clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)'
+                          }}
+                        >
+                          <Home className="w-8 h-8 text-white" />
+                        </div>
+                      </div>
+
+                      {/* Top Row */}
+                      <div className="flex justify-center space-x-2 mb-2">
+                        <div 
+                          className="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center shadow-xl cursor-pointer hover:scale-110 transition-transform"
+                          style={{
+                            clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)'
+                          }}
+                        >
+                          <MapPin className="w-6 h-6 text-white" />
+                        </div>
+                        <div 
+                          className="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-xl cursor-pointer hover:scale-110 transition-transform"
+                          style={{
+                            clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)'
+                          }}
+                        >
+                          <Globe className="w-6 h-6 text-white" />
+                        </div>
+                      </div>
+
+                      {/* Middle Row */}
+                      <div className="flex justify-center space-x-2 mb-2">
+                        <div 
+                          className="w-20 h-20 bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center shadow-xl cursor-pointer hover:scale-110 transition-transform"
+                          style={{
+                            clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)'
+                          }}
+                        >
+                          <BookOpen className="w-6 h-6 text-white" />
+                        </div>
+                        <div className="w-20 h-20"></div>
+                        <div 
+                          className="w-20 h-20 bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-xl cursor-pointer hover:scale-110 transition-transform"
+                          style={{
+                            clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)'
+                          }}
+                        >
+                          <Briefcase className="w-6 h-6 text-white" />
+                        </div>
+                      </div>
+
+                      {/* Bottom Row */}
+                      <div className="flex justify-center">
+                        <div 
+                          className="w-20 h-20 bg-gradient-to-br from-indigo-500 to-blue-500 flex items-center justify-center shadow-xl cursor-pointer hover:scale-110 transition-transform"
+                          style={{
+                            clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)'
+                          }}
+                        >
+                          <Users className="w-6 h-6 text-white" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Labels */}
+                  <div className="mt-8 grid grid-cols-5 gap-4 text-center text-white text-sm">
+                    <div>
+                      <div className="w-3 h-3 bg-blue-500 rounded-full mx-auto mb-1"></div>
+                      <span>Offers in Australia</span>
+                    </div>
+                    <div>
+                      <div className="w-3 h-3 bg-purple-500 rounded-full mx-auto mb-1"></div>
+                      <span>Study Destination</span>
+                    </div>
+                    <div>
+                      <div className="w-3 h-3 bg-green-500 rounded-full mx-auto mb-1"></div>
+                      <span>Find Course</span>
+                    </div>
+                    <div>
+                      <div className="w-3 h-3 bg-orange-500 rounded-full mx-auto mb-1"></div>
+                      <span>Our Services</span>
+                    </div>
+                    <div>
+                      <div className="w-3 h-3 bg-indigo-500 rounded-full mx-auto mb-1"></div>
+                      <span>About Us</span>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-center space-x-4 mt-8">
+                    <Button className="bg-gradient-to-r from-teal-500 to-cyan-500 text-white px-6 py-3 rounded-full">
+                      Apply Now
+                    </Button>
+                    <Button variant="outline" className="border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-white px-6 py-3 rounded-full">
+                      Login
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-6 bg-gray-50">
+                  <h3 className="text-lg font-semibold mb-3">Features:</h3>
+                  <ul className="space-y-1 text-gray-600 text-sm">
+                    <li>• Unique hexagonal grid layout with geometric shapes</li>
+                    <li>• CSS clip-path for custom hexagon shapes</li>
+                    <li>• Color-coded navigation with hover scale effects</li>
+                    <li>• Perfect for tech and gaming industries</li>
+                  </ul>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Demo 6: Magnetic Dock Navigation */}
+        {activeNav === 6 && (
+          <Card className="mb-8">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <div className="w-4 h-4 bg-pink-500 rounded-full"></div>
+                Magnetic Dock Navigation
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="border rounded-lg overflow-hidden">
+                <div className="bg-gradient-to-br from-gray-900 to-black p-8 relative min-h-96">
+                  {/* Header */}
+                  <div className="text-center mb-12">
+                    <div className="w-20 h-20 bg-gradient-to-br from-pink-500 to-rose-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-2xl">
+                      <GraduationCap className="w-10 h-10 text-white" />
+                    </div>
+                    <h1 className="text-3xl font-bold text-white mb-2">DTR Consultation</h1>
+                    <p className="text-gray-400">Magnetic Dock Interface</p>
+                  </div>
+
+                  {/* Dock */}
+                  <div className="flex justify-center">
+                    <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-4 border border-white/20 shadow-2xl">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center cursor-pointer transform hover:scale-125 hover:-translate-y-2 transition-all duration-300 shadow-lg hover:shadow-blue-500/50">
+                          <MapPin className="w-8 h-8 text-white" />
+                        </div>
+                        <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center cursor-pointer transform hover:scale-125 hover:-translate-y-2 transition-all duration-300 shadow-lg hover:shadow-purple-500/50">
+                          <Globe className="w-8 h-8 text-white" />
+                        </div>
+                        <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center cursor-pointer transform hover:scale-125 hover:-translate-y-2 transition-all duration-300 shadow-lg hover:shadow-green-500/50">
+                          <BookOpen className="w-8 h-8 text-white" />
+                        </div>
+                        <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center cursor-pointer transform hover:scale-125 hover:-translate-y-2 transition-all duration-300 shadow-lg hover:shadow-orange-500/50">
+                          <Briefcase className="w-8 h-8 text-white" />
+                        </div>
+                        <div className="w-16 h-16 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center cursor-pointer transform hover:scale-125 hover:-translate-y-2 transition-all duration-300 shadow-lg hover:shadow-teal-500/50">
+                          <Users className="w-8 h-8 text-white" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Labels */}
+                  <div className="mt-8 flex justify-center">
+                    <div className="grid grid-cols-5 gap-8 text-center text-white text-sm">
+                      <span>Offers in Australia</span>
+                      <span>Study Destination</span>
+                      <span>Find Course</span>
+                      <span>Our Services</span>
+                      <span>About Us</span>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-center space-x-4 mt-12">
+                    <Button className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-8 py-3 rounded-2xl font-semibold shadow-lg transform hover:scale-105 transition-all">
+                      Apply Now
+                    </Button>
+                    <Button variant="outline" className="border-pink-400 text-pink-400 hover:bg-pink-400 hover:text-white px-6 py-3 rounded-2xl backdrop-blur-sm">
+                      Login
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-6 bg-gray-50">
+                  <h3 className="text-lg font-semibold mb-3">Features:</h3>
+                  <ul className="space-y-1 text-gray-600 text-sm">
+                    <li>• MacOS-inspired dock with magnetic hover effects</li>
+                    <li>• Items scale and lift on hover with smooth animations</li>
+                    <li>• Glassmorphism design with backdrop blur effects</li>
+                    <li>• Perfect for modern desktop-style applications</li>
+                  </ul>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Demo 7: Origami Fold Navigation */}
+        {activeNav === 7 && (
+          <Card className="mb-8">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <div className="w-4 h-4 bg-indigo-500 rounded-full"></div>
+                Origami Fold Navigation
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="border rounded-lg overflow-hidden">
+                <div className="bg-gradient-to-br from-indigo-100 to-purple-100 p-8">
+                  {/* Header */}
+                  <div className="text-center mb-8">
+                    <div className="w-20 h-20 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-none transform rotate-45 flex items-center justify-center mx-auto mb-4 shadow-xl">
+                      <GraduationCap className="w-10 h-10 text-white transform -rotate-45" />
+                    </div>
+                    <h1 className="text-2xl font-bold text-gray-900 mb-2">DTR Consultation</h1>
+                    <p className="text-indigo-700">Paper Fold Navigation</p>
+                  </div>
+
+                  {/* Origami Navigation */}
+                  <div className="flex justify-center">
+                    <div className="relative">
+                      {/* Folded Paper Effect */}
+                      <div className="grid grid-cols-3 gap-2">
+                        <div 
+                          className="w-24 h-24 bg-gradient-to-br from-blue-400 to-blue-500 transform hover:rotate-12 hover:scale-110 transition-all duration-300 cursor-pointer shadow-lg flex items-center justify-center"
+                          style={{
+                            clipPath: 'polygon(0 0, 100% 0, 85% 100%, 0 85%)'
+                          }}
+                        >
+                          <MapPin className="w-6 h-6 text-white" />
+                        </div>
+                        <div 
+                          className="w-24 h-24 bg-gradient-to-br from-purple-400 to-purple-500 transform hover:rotate-12 hover:scale-110 transition-all duration-300 cursor-pointer shadow-lg flex items-center justify-center"
+                          style={{
+                            clipPath: 'polygon(15% 0, 100% 0, 100% 85%, 0 100%)'
+                          }}
+                        >
+                          <Globe className="w-6 h-6 text-white" />
+                        </div>
+                        <div 
+                          className="w-24 h-24 bg-gradient-to-br from-green-400 to-green-500 transform hover:rotate-12 hover:scale-110 transition-all duration-300 cursor-pointer shadow-lg flex items-center justify-center"
+                          style={{
+                            clipPath: 'polygon(0 0, 85% 0, 100% 15%, 15% 100%, 0 85%)'
+                          }}
+                        >
+                          <BookOpen className="w-6 h-6 text-white" />
+                        </div>
+                        <div 
+                          className="w-24 h-24 bg-gradient-to-br from-orange-400 to-orange-500 transform hover:rotate-12 hover:scale-110 transition-all duration-300 cursor-pointer shadow-lg flex items-center justify-center"
+                          style={{
+                            clipPath: 'polygon(0 15%, 85% 0, 100% 100%, 15% 100%)'
+                          }}
+                        >
+                          <Briefcase className="w-6 h-6 text-white" />
+                        </div>
+                        <div 
+                          className="w-24 h-24 bg-gradient-to-br from-teal-400 to-teal-500 transform hover:rotate-12 hover:scale-110 transition-all duration-300 cursor-pointer shadow-lg flex items-center justify-center"
+                          style={{
+                            clipPath: 'polygon(15% 0, 100% 15%, 85% 100%, 0 85%)'
+                          }}
+                        >
+                          <Users className="w-6 h-6 text-white" />
+                        </div>
+                        <div className="w-24 h-24"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Labels */}
+                  <div className="mt-8 grid grid-cols-5 gap-4 text-center text-sm text-gray-700">
+                    <span>Offers in Australia</span>
+                    <span>Study Destination</span>
+                    <span>Find Course</span>
+                    <span>Our Services</span>
+                    <span>About Us</span>
+                  </div>
+
+                  <div className="flex justify-center space-x-4 mt-8">
+                    <Button className="bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-8 py-3 rounded-none transform hover:rotate-3 transition-all shadow-lg">
+                      Apply Now
+                    </Button>
+                    <Button variant="outline" className="border-indigo-400 text-indigo-700 px-6 py-3 rounded-none transform hover:-rotate-3 transition-all">
+                      Login
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-6 bg-gray-50">
+                  <h3 className="text-lg font-semibold mb-3">Features:</h3>
+                  <ul className="space-y-1 text-gray-600 text-sm">
+                    <li>• Paper-fold inspired geometric shapes with clip-path</li>
+                    <li>• Rotation and scale animations on hover</li>
+                    <li>• Angular design with creative layouts</li>
+                    <li>• Perfect for creative agencies and design studios</li>
+                  </ul>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Demo 8: Spiral Dashboard Navigation */}
+        {activeNav === 8 && (
+          <Card className="mb-8">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <div className="w-4 h-4 bg-red-500 rounded-full"></div>
+                Spiral Dashboard Navigation
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="border rounded-lg overflow-hidden">
+                <div className="bg-gradient-to-br from-red-900 to-orange-900 p-8 relative min-h-96 overflow-hidden">
+                  {/* Spiral Background */}
+                  <div className="absolute inset-0">
+                    <svg className="w-full h-full" viewBox="0 0 400 400">
+                      <defs>
+                        <radialGradient id="spiral" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" stopColor="rgba(239, 68, 68, 0.3)" />
+                          <stop offset="100%" stopColor="rgba(239, 68, 68, 0.1)" />
+                        </radialGradient>
+                      </defs>
+                      <path 
+                        d="M200,200 m-50,0 a50,50 0 1,1 100,0 a60,60 0 1,1 -120,0 a70,70 0 1,1 140,0 a80,80 0 1,1 -160,0 a90,90 0 1,1 180,0"
+                        fill="none" 
+                        stroke="url(#spiral)" 
+                        strokeWidth="2"
+                        className="animate-spin" 
+                        style={{animationDuration: '30s'}}
+                      />
+                    </svg>
+                  </div>
+
+                  {/* Center Hub */}
+                  <div className="relative z-10 flex items-center justify-center min-h-80">
+                    <div className="relative">
+                      {/* Central Logo */}
+                      <div className="w-24 h-24 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center shadow-2xl z-20 relative">
+                        <GraduationCap className="w-12 h-12 text-white" />
+                      </div>
+
+                      {/* Spiral Navigation Items */}
+                      <div 
+                        className="absolute top-0 left-0 w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-xl cursor-pointer hover:scale-110 transition-all"
+                        style={{
+                          transform: 'translate(-40px, -40px)'
+                        }}
+                      >
+                        <MapPin className="w-6 h-6 text-white" />
+                      </div>
+
+                      <div 
+                        className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center shadow-xl cursor-pointer hover:scale-110 transition-all"
+                        style={{
+                          transform: 'translate(40px, -60px)'
+                        }}
+                      >
+                        <Globe className="w-6 h-6 text-white" />
+                      </div>
+
+                      <div 
+                        className="absolute bottom-0 right-0 w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center shadow-xl cursor-pointer hover:scale-110 transition-all"
+                        style={{
+                          transform: 'translate(60px, 40px)'
+                        }}
+                      >
+                        <BookOpen className="w-6 h-6 text-white" />
+                      </div>
+
+                      <div 
+                        className="absolute bottom-0 left-0 w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center shadow-xl cursor-pointer hover:scale-110 transition-all"
+                        style={{
+                          transform: 'translate(-60px, 60px)'
+                        }}
+                      >
+                        <Briefcase className="w-6 h-6 text-white" />
+                      </div>
+
+                      <div 
+                        className="absolute left-0 top-1/2 w-16 h-16 bg-gradient-to-br from-teal-500 to-teal-600 rounded-full flex items-center justify-center shadow-xl cursor-pointer hover:scale-110 transition-all"
+                        style={{
+                          transform: 'translate(-80px, -8px)'
+                        }}
+                      >
+                        <Users className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Center Text */}
+                  <div className="relative z-10 text-center">
+                    <h1 className="text-2xl font-bold text-white mb-2">DTR Consultation</h1>
+                    <p className="text-red-200 mb-6">Spiral Navigation Dashboard</p>
+                    
+                    <div className="flex justify-center space-x-4">
+                      <Button className="bg-gradient-to-r from-red-500 to-orange-500 text-white px-8 py-3 rounded-full font-semibold shadow-lg transform hover:rotate-3 transition-all">
+                        Apply Now
+                      </Button>
+                      <Button variant="outline" className="border-red-400 text-red-200 hover:bg-red-400 hover:text-white px-6 py-3 rounded-full backdrop-blur-sm">
+                        Login
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6 bg-gray-50">
+                  <h3 className="text-lg font-semibold mb-3">Features:</h3>
+                  <ul className="space-y-1 text-gray-600 text-sm">
+                    <li>• Spiral layout with rotating SVG background animation</li>
+                    <li>• Central hub with orbiting navigation elements</li>
+                    <li>• Dynamic positioning with custom transforms</li>
+                    <li>• Perfect for dashboards and control interfaces</li>
+                  </ul>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Demo 9: Neon Cyberpunk Navigation */}
+        {activeNav === 9 && (
+          <Card className="mb-8">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <div className="w-4 h-4 bg-cyan-500 rounded-full animate-pulse"></div>
+                Neon Cyberpunk Navigation
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="border rounded-lg overflow-hidden">
+                <div className="bg-black p-8 relative min-h-96">
+                  {/* Cyberpunk Grid */}
+                  <div className="absolute inset-0 opacity-30">
+                    <div className="grid grid-cols-20 grid-rows-20 h-full w-full">
+                      {Array.from({length: 400}).map((_, i) => (
+                        <div key={i} className="border border-cyan-500/20"></div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Neon Header */}
+                  <div className="relative z-10 text-center mb-12">
+                    <div className="w-20 h-20 bg-cyan-500 rounded-none flex items-center justify-center mx-auto mb-4 shadow-2xl shadow-cyan-500/50 border-2 border-cyan-400 animate-pulse">
+                      <GraduationCap className="w-10 h-10 text-black" />
+                    </div>
+                    <h1 className="text-3xl font-bold text-cyan-400 mb-2 font-mono tracking-wider" style={{textShadow: '0 0 10px #00ffff'}}>
+                      DTR CONSULTATION
+                    </h1>
+                    <p className="text-green-400 font-mono text-sm" style={{textShadow: '0 0 5px #00ff00'}}>
+                      &gt; CYBERPUNK_INTERFACE.EXE
+                    </p>
+                  </div>
+
+                  {/* Neon Navigation */}
+                  <div className="relative z-10 flex flex-wrap justify-center gap-4">
+                    <div className="bg-black border-2 border-cyan-400 p-4 relative cursor-pointer hover:shadow-lg hover:shadow-cyan-400/50 transition-all group">
+                      <div className="absolute inset-0 bg-cyan-400/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                      <div className="relative z-10 flex items-center space-x-3">
+                        <MapPin className="w-6 h-6 text-cyan-400" />
+                        <div>
+                          <span className="text-cyan-400 font-mono text-sm block" style={{textShadow: '0 0 5px #00ffff'}}>
+                            OFFERS_IN
+                          </span>
+                          <span className="text-white font-mono text-xs">AUSTRALIA</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-black border-2 border-green-400 p-4 relative cursor-pointer hover:shadow-lg hover:shadow-green-400/50 transition-all group">
+                      <div className="absolute inset-0 bg-green-400/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                      <div className="relative z-10 flex items-center space-x-3">
+                        <Globe className="w-6 h-6 text-green-400" />
+                        <div>
+                          <span className="text-green-400 font-mono text-sm block" style={{textShadow: '0 0 5px #00ff00'}}>
+                            STUDY_DEST
+                          </span>
+                          <span className="text-white font-mono text-xs">GLOBAL</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-black border-2 border-purple-400 p-4 relative cursor-pointer hover:shadow-lg hover:shadow-purple-400/50 transition-all group">
+                      <div className="absolute inset-0 bg-purple-400/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                      <div className="relative z-10 flex items-center space-x-3">
+                        <BookOpen className="w-6 h-6 text-purple-400" />
+                        <div>
+                          <span className="text-purple-400 font-mono text-sm block" style={{textShadow: '0 0 5px #a855f7'}}>
+                            FIND_COURSE
+                          </span>
+                          <span className="text-white font-mono text-xs">SEARCH</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-black border-2 border-yellow-400 p-4 relative cursor-pointer hover:shadow-lg hover:shadow-yellow-400/50 transition-all group">
+                      <div className="absolute inset-0 bg-yellow-400/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                      <div className="relative z-10 flex items-center space-x-3">
+                        <Briefcase className="w-6 h-6 text-yellow-400" />
+                        <div>
+                          <span className="text-yellow-400 font-mono text-sm block" style={{textShadow: '0 0 5px #eab308'}}>
+                            SERVICES
+                          </span>
+                          <span className="text-white font-mono text-xs">SOLUTIONS</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-black border-2 border-red-400 p-4 relative cursor-pointer hover:shadow-lg hover:shadow-red-400/50 transition-all group">
+                      <div className="absolute inset-0 bg-red-400/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                      <div className="relative z-10 flex items-center space-x-3">
+                        <Users className="w-6 h-6 text-red-400" />
+                        <div>
+                          <span className="text-red-400 font-mono text-sm block" style={{textShadow: '0 0 5px #ef4444'}}>
+                            ABOUT_US
+                          </span>
+                          <span className="text-white font-mono text-xs">INFO</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Command Line */}
+                  <div className="relative z-10 mt-12">
+                    <div className="bg-black border border-green-400 p-4 font-mono text-sm">
+                      <div className="text-green-400 mb-2">
+                        <span className="animate-pulse">█</span> SYSTEM_STATUS: ONLINE
+                      </div>
+                      <div className="text-cyan-400 mb-4">
+                        &gt; READY_FOR_INPUT_
+                      </div>
+                      <div className="flex justify-center space-x-4">
+                        <Button className="bg-cyan-500 hover:bg-cyan-400 text-black px-6 py-2 font-mono font-bold shadow-lg shadow-cyan-500/50 border border-cyan-400">
+                          &gt; APPLY_NOW
+                        </Button>
+                        <Button variant="outline" className="border-green-400 text-green-400 hover:bg-green-400 hover:text-black px-6 py-2 font-mono font-bold shadow-lg shadow-green-400/30">
+                          &gt; LOGIN
+                        </Button>
                       </div>
                     </div>
                   </div>
                 </div>
-
-                {/* Content Area */}
-                <div className="p-8 bg-gray-50 h-80 relative">
-                  <h3 className="text-lg font-semibold mb-4">Floating Action Navigation Features:</h3>
-                  <ul className="space-y-2 text-gray-600 mb-8">
-                    <li>• Minimal top navigation with clean design</li>
-                    <li>• Floating action buttons for primary actions</li>
-                    <li>• Speed dial menu for quick access to tools</li>
-                    <li>• Modern and intuitive user experience</li>
-                    <li>• Perfect for mobile apps and progressive web apps</li>
+                <div className="p-6 bg-gray-50">
+                  <h3 className="text-lg font-semibold mb-3">Features:</h3>
+                  <ul className="space-y-1 text-gray-600 text-sm">
+                    <li>• Cyberpunk theme with neon colors and glowing effects</li>
+                    <li>• Monospace typography and terminal-style interface</li>
+                    <li>• Grid background and animated elements</li>
+                    <li>• Perfect for tech startups and gaming platforms</li>
                   </ul>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
-                  {/* Floating Action Buttons */}
-                  <div className="absolute bottom-6 right-6 flex flex-col space-y-3">
-                    {/* Speed Dial Menu */}
-                    <div className="flex flex-col items-end space-y-2">
-                      <div className="bg-white rounded-full shadow-lg p-3 hover:shadow-xl transition-shadow cursor-pointer">
-                        <MessageCircle className="w-5 h-5 text-teal-600" />
-                      </div>
-                      <div className="bg-white rounded-full shadow-lg p-3 hover:shadow-xl transition-shadow cursor-pointer">
-                        <Phone className="w-5 h-5 text-teal-600" />
-                      </div>
-                      <div className="bg-white rounded-full shadow-lg p-3 hover:shadow-xl transition-shadow cursor-pointer">
-                        <Mail className="w-5 h-5 text-teal-600" />
-                      </div>
+        {/* Demo 10: Holographic Navigation */}
+        {activeNav === 10 && (
+          <Card className="mb-8">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <div className="w-4 h-4 bg-yellow-500 rounded-full animate-pulse"></div>
+                Holographic Navigation
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="border rounded-lg overflow-hidden">
+                <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 relative min-h-96 overflow-hidden">
+                  {/* Holographic Background Effects */}
+                  <div className="absolute inset-0">
+                    <div className="absolute top-0 left-1/4 w-1 h-full bg-gradient-to-b from-transparent via-cyan-400/30 to-transparent animate-pulse"></div>
+                    <div className="absolute top-1/4 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-400/30 to-transparent animate-pulse" style={{animationDelay: '1s'}}></div>
+                    <div className="absolute top-3/4 left-0 w-full h-1 bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent animate-pulse" style={{animationDelay: '2s'}}></div>
+                  </div>
+
+                  {/* Header */}
+                  <div className="relative z-10 text-center mb-12">
+                    <div className="w-24 h-24 bg-gradient-to-br from-yellow-400 via-purple-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-2xl animate-pulse relative">
+                      <div className="absolute inset-0 rounded-full bg-gradient-to-br from-yellow-400 via-purple-500 to-cyan-500 blur-md opacity-50"></div>
+                      <GraduationCap className="w-12 h-12 text-white relative z-10" />
                     </div>
-                    
-                    {/* Main FAB */}
-                    <div className="bg-teal-600 rounded-full shadow-lg p-4 hover:shadow-xl hover:bg-teal-700 transition-all cursor-pointer">
-                      <Grid3X3 className="w-6 h-6 text-white" />
+                    <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-purple-400 to-cyan-400 mb-2">
+                      DTR Consultation
+                    </h1>
+                    <p className="text-purple-300">Holographic Interface</p>
+                  </div>
+
+                  {/* Holographic Navigation Grid */}
+                  <div className="relative z-10 flex justify-center">
+                    <div className="grid grid-cols-3 gap-6">
+                      <div className="col-span-3 flex justify-center">
+                        <div className="w-32 h-20 bg-gradient-to-r from-cyan-400/20 to-purple-400/20 backdrop-blur-sm border border-cyan-400/30 flex items-center justify-center cursor-pointer hover:border-cyan-400/60 hover:bg-cyan-400/30 transition-all relative">
+                          <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/10 to-purple-400/10 animate-pulse"></div>
+                          <MapPin className="w-8 h-8 text-cyan-400 relative z-10" />
+                          <span className="ml-3 text-cyan-300 font-semibold relative z-10">Offers in Australia</span>
+                        </div>
+                      </div>
+
+                      <div className="w-32 h-20 bg-gradient-to-r from-purple-400/20 to-pink-400/20 backdrop-blur-sm border border-purple-400/30 flex items-center justify-center cursor-pointer hover:border-purple-400/60 hover:bg-purple-400/30 transition-all relative">
+                        <div className="absolute inset-0 bg-gradient-to-r from-purple-400/10 to-pink-400/10 animate-pulse" style={{animationDelay: '0.5s'}}></div>
+                        <Globe className="w-8 h-8 text-purple-400 relative z-10" />
+                        <span className="ml-3 text-purple-300 font-semibold relative z-10 text-sm">Study Destination</span>
+                      </div>
+
+                      <div className="w-32 h-20 bg-gradient-to-r from-yellow-400/20 to-orange-400/20 backdrop-blur-sm border border-yellow-400/30 flex items-center justify-center cursor-pointer hover:border-yellow-400/60 hover:bg-yellow-400/30 transition-all relative">
+                        <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/10 to-orange-400/10 animate-pulse" style={{animationDelay: '1s'}}></div>
+                        <BookOpen className="w-8 h-8 text-yellow-400 relative z-10" />
+                        <span className="ml-3 text-yellow-300 font-semibold relative z-10 text-sm">Find Course</span>
+                      </div>
+
+                      <div className="w-32 h-20 bg-gradient-to-r from-green-400/20 to-teal-400/20 backdrop-blur-sm border border-green-400/30 flex items-center justify-center cursor-pointer hover:border-green-400/60 hover:bg-green-400/30 transition-all relative">
+                        <div className="absolute inset-0 bg-gradient-to-r from-green-400/10 to-teal-400/10 animate-pulse" style={{animationDelay: '1.5s'}}></div>
+                        <Briefcase className="w-8 h-8 text-green-400 relative z-10" />
+                        <span className="ml-3 text-green-300 font-semibold relative z-10 text-sm">Our Services</span>
+                      </div>
+
+                      <div className="col-span-2 flex justify-center">
+                        <div className="w-32 h-20 bg-gradient-to-r from-blue-400/20 to-indigo-400/20 backdrop-blur-sm border border-blue-400/30 flex items-center justify-center cursor-pointer hover:border-blue-400/60 hover:bg-blue-400/30 transition-all relative">
+                          <div className="absolute inset-0 bg-gradient-to-r from-blue-400/10 to-indigo-400/10 animate-pulse" style={{animationDelay: '2s'}}></div>
+                          <Users className="w-8 h-8 text-blue-400 relative z-10" />
+                          <span className="ml-3 text-blue-300 font-semibold relative z-10">About Us</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  {/* Bottom Navigation Pills */}
-                  <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2">
-                    <div className="bg-white rounded-full shadow-lg p-2 flex space-x-1">
-                      <div className="bg-teal-600 text-white rounded-full p-3">
-                        <Home className="w-4 h-4" />
-                      </div>
-                      <div className="text-gray-400 hover:bg-gray-100 rounded-full p-3 cursor-pointer">
-                        <Search className="w-4 h-4" />
-                      </div>
-                      <div className="text-gray-400 hover:bg-gray-100 rounded-full p-3 cursor-pointer">
-                        <BookOpen className="w-4 h-4" />
-                      </div>
-                      <div className="text-gray-400 hover:bg-gray-100 rounded-full p-3 cursor-pointer">
-                        <Heart className="w-4 h-4" />
-                      </div>
-                      <div className="text-gray-400 hover:bg-gray-100 rounded-full p-3 cursor-pointer">
-                        <Settings className="w-4 h-4" />
-                      </div>
-                    </div>
+                  <div className="relative z-10 flex justify-center space-x-4 mt-12">
+                    <Button className="bg-gradient-to-r from-yellow-500 via-purple-500 to-cyan-500 text-white px-8 py-3 rounded-lg font-semibold shadow-2xl relative overflow-hidden">
+                      <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
+                      <span className="relative z-10">Apply Now</span>
+                    </Button>
+                    <Button variant="outline" className="border-purple-400 text-purple-300 hover:bg-purple-400/20 px-6 py-3 rounded-lg backdrop-blur-sm relative">
+                      <div className="absolute inset-0 bg-purple-400/10 animate-pulse" style={{animationDelay: '1s'}}></div>
+                      <span className="relative z-10">Login</span>
+                    </Button>
                   </div>
+                </div>
+                <div className="p-6 bg-gray-50">
+                  <h3 className="text-lg font-semibold mb-3">Features:</h3>
+                  <ul className="space-y-1 text-gray-600 text-sm">
+                    <li>• Holographic effects with transparent overlays and glowing borders</li>
+                    <li>• Animated gradient backgrounds and pulsing elements</li>
+                    <li>• Futuristic sci-fi interface with depth effects</li>
+                    <li>• Perfect for technology and innovation companies</li>
+                  </ul>
                 </div>
               </div>
             </CardContent>
@@ -668,42 +1244,27 @@ export default function DemoNavigation() {
             <CardTitle>Navigation Style Comparison</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-              <div className="text-center">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <Star className="w-6 h-6 text-blue-600" />
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+              {[
+                { name: "Circular Arc", icon: Star, color: "bg-blue-100 text-blue-600" },
+                { name: "Accordion", icon: Layers, color: "bg-purple-100 text-purple-600" },
+                { name: "3D Isometric", icon: Grid3X3, color: "bg-green-100 text-green-600" },
+                { name: "Timeline", icon: Clock, color: "bg-orange-100 text-orange-600" },
+                { name: "Hexagon Grid", icon: Zap, color: "bg-teal-100 text-teal-600" },
+                { name: "Magnetic Dock", icon: Heart, color: "bg-pink-100 text-pink-600" },
+                { name: "Origami Fold", icon: FileText, color: "bg-indigo-100 text-indigo-600" },
+                { name: "Spiral", icon: TrendingUp, color: "bg-red-100 text-red-600" },
+                { name: "Cyberpunk", icon: Wifi, color: "bg-cyan-100 text-cyan-600" },
+                { name: "Holographic", icon: Trophy, color: "bg-yellow-100 text-yellow-600" }
+              ].map((item, index) => (
+                <div key={index} className="text-center">
+                  <div className={`w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-3 ${item.color}`}>
+                    <item.icon className="w-6 h-6" />
+                  </div>
+                  <h4 className="font-semibold text-gray-900 mb-2 text-sm">{item.name}</h4>
+                  <p className="text-xs text-gray-600">Unique design approach</p>
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Glassmorphism</h4>
-                <p className="text-sm text-gray-600">Modern transparent design with floating elements</p>
-              </div>
-              <div className="text-center">
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <Award className="w-6 h-6 text-purple-600" />
-                </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Card-Based</h4>
-                <p className="text-sm text-gray-600">Clean card layout with color-coded navigation</p>
-              </div>
-              <div className="text-center">
-                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <Search className="w-6 h-6 text-green-600" />
-                </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Command</h4>
-                <p className="text-sm text-gray-600">Dark theme with command palette navigation</p>
-              </div>
-              <div className="text-center">
-                <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <Trophy className="w-6 h-6 text-orange-600" />
-                </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Luxury</h4>
-                <p className="text-sm text-gray-600">Premium boutique design with golden accents</p>
-              </div>
-              <div className="text-center">
-                <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <Globe className="w-6 h-6 text-teal-600" />
-                </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Floating</h4>
-                <p className="text-sm text-gray-600">Modern floating buttons and minimal interface</p>
-              </div>
+              ))}
             </div>
           </CardContent>
         </Card>
