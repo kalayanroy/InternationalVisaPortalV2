@@ -16,7 +16,7 @@ import Events from "@/pages/events";
 import SuccessStories from "@/pages/success-stories";
 import Consultation from "@/pages/consultation";
 import USAUniversities from "@/pages/usa-university";
-import UKUniversities from "@/pages/uk-universities";
+import UKUniversities from "@/pages/uk-university";
 import CanadaUniversities from "@/pages/canada-universities";
 import AustraliaUniversities from "@/pages/australia-universities";
 import GermanyUniversities from "@/pages/germany-universities";
