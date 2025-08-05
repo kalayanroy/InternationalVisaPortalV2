@@ -11,6 +11,7 @@ import {
   consultations,
   notices,
   userNoticeReads,
+  generalInquiries,
   type User,
   type InsertUser,
   type ContactInquiry,
@@ -52,6 +53,8 @@ import {
   type InsertNotice,
   type UserNoticeRead,
   type InsertUserNoticeRead,
+  type GeneralInquiry,
+  type InsertGeneralInquiry,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, not, sql, and, isNull, ne } from "drizzle-orm";
@@ -215,6 +218,13 @@ export interface IStorage {
   createNotice(notice: InsertNotice): Promise<Notice>;
   updateNotice(id: number, updates: Partial<InsertNotice>): Promise<Notice | undefined>;
   deleteNotice(id: number): Promise<Notice | undefined>;
+
+  // General inquiry methods
+  createGeneralInquiry(inquiry: InsertGeneralInquiry): Promise<{ inquiry: GeneralInquiry; credentials: { username: string; password: string } }>;
+  getAllGeneralInquiries(): Promise<GeneralInquiry[]>;
+  getGeneralInquiry(id: number): Promise<GeneralInquiry | undefined>;
+  updateGeneralInquiryStatus(id: number, status: string, notes?: string, assignedTo?: number): Promise<GeneralInquiry | undefined>;
+  deleteGeneralInquiry(id: number): Promise<GeneralInquiry | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1304,6 +1314,84 @@ export class DatabaseStorage implements IStorage {
 
       await db.insert(userNoticeReads).values(readEntries).onConflictDoNothing();
     }
+  }
+
+  // General inquiry methods implementation
+  async createGeneralInquiry(insertInquiry: InsertGeneralInquiry): Promise<{ inquiry: GeneralInquiry; credentials: { username: string; password: string } }> {
+    // Generate unique credentials
+    const timestamp = Date.now().toString().slice(-6);
+    const randomSuffix = Math.random().toString(36).substring(2, 6);
+    const generatedUsername = `edu_${timestamp}_${randomSuffix}`;
+    const generatedPassword = Math.random().toString(36).substring(2, 12) + Math.random().toString(36).substring(2, 8);
+
+    const [inquiry] = await db
+      .insert(generalInquiries)
+      .values({
+        ...insertInquiry,
+        generatedUsername,
+        generatedPassword,
+        status: "new",
+        credentialsSent: false,
+      })
+      .returning();
+
+    return {
+      inquiry,
+      credentials: {
+        username: generatedUsername,
+        password: generatedPassword,
+      }
+    };
+  }
+
+  async getAllGeneralInquiries(): Promise<GeneralInquiry[]> {
+    return await db
+      .select()
+      .from(generalInquiries)
+      .orderBy(desc(generalInquiries.createdAt));
+  }
+
+  async getGeneralInquiry(id: number): Promise<GeneralInquiry | undefined> {
+    const [inquiry] = await db
+      .select()
+      .from(generalInquiries)
+      .where(eq(generalInquiries.id, id));
+    return inquiry;
+  }
+
+  async updateGeneralInquiryStatus(
+    id: number,
+    status: string,
+    notes?: string,
+    assignedTo?: number
+  ): Promise<GeneralInquiry | undefined> {
+    const updateData: any = {
+      status,
+      updatedAt: new Date(),
+    };
+
+    if (notes !== undefined) {
+      updateData.notes = notes;
+    }
+
+    if (assignedTo !== undefined) {
+      updateData.assignedTo = assignedTo;
+    }
+
+    const [inquiry] = await db
+      .update(generalInquiries)
+      .set(updateData)
+      .where(eq(generalInquiries.id, id))
+      .returning();
+    return inquiry;
+  }
+
+  async deleteGeneralInquiry(id: number): Promise<GeneralInquiry | undefined> {
+    const [inquiry] = await db
+      .delete(generalInquiries)
+      .where(eq(generalInquiries.id, id))
+      .returning();
+    return inquiry;
   }
 }
 

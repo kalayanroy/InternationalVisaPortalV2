@@ -14,6 +14,7 @@ import {
   insertAppointmentSchema,
   insertApplicationSchema,
   insertConsultationSchema,
+  insertGeneralInquirySchema,
 } from "@shared/schema";
 import { z } from "zod";
 import { upload, uploadApplicationDocuments, handleUploadError, getFileUrl } from "./uploads";
@@ -235,6 +236,108 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({
         success: false,
         message: "Failed to fetch inquiries",
+      });
+    }
+  });
+
+  // General inquiry form submission (Send Inquiry button)
+  app.post("/api/general-inquiries", async (req, res) => {
+    try {
+      const validatedData = insertGeneralInquirySchema.parse(req.body);
+      const result = await storage.createGeneralInquiry(validatedData);
+      
+      res.json({
+        success: true,
+        message: "Your inquiry has been submitted successfully!",
+        inquiry: result.inquiry,
+        credentials: result.credentials
+      });
+    } catch (error) {
+      console.error("General inquiry submission error:", error);
+      if (error instanceof z.ZodError) {
+        res.status(400).json({
+          success: false,
+          message: "Invalid form data",
+          errors: error.errors,
+        });
+      } else {
+        res.status(500).json({
+          success: false,
+          message: "Internal server error",
+        });
+      }
+    }
+  });
+
+  // Get all general inquiries (for admin dashboard)
+  app.get("/api/general-inquiries", authenticateToken, requireAdmin, async (req, res) => {
+    try {
+      const inquiries = await storage.getAllGeneralInquiries();
+      res.json(inquiries);
+    } catch (error) {
+      console.error("Failed to fetch general inquiries:", error);
+      res.status(500).json({
+        success: false,
+        message: "Failed to fetch inquiries",
+      });
+    }
+  });
+
+  // Update general inquiry status (for admin)
+  app.put("/api/general-inquiries/:id/status", authenticateToken, requireAdmin, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { status, notes, assignedTo } = req.body;
+      
+      const updatedInquiry = await storage.updateGeneralInquiryStatus(
+        parseInt(id),
+        status,
+        notes,
+        assignedTo
+      );
+      
+      if (!updatedInquiry) {
+        return res.status(404).json({
+          success: false,
+          message: "Inquiry not found",
+        });
+      }
+      
+      res.json({
+        success: true,
+        inquiry: updatedInquiry,
+      });
+    } catch (error) {
+      console.error("Failed to update inquiry status:", error);
+      res.status(500).json({
+        success: false,
+        message: "Failed to update inquiry",
+      });
+    }
+  });
+
+  // Delete general inquiry (for admin)
+  app.delete("/api/general-inquiries/:id", authenticateToken, requireAdmin, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deletedInquiry = await storage.deleteGeneralInquiry(parseInt(id));
+      
+      if (!deletedInquiry) {
+        return res.status(404).json({
+          success: false,
+          message: "Inquiry not found",
+        });
+      }
+      
+      res.json({
+        success: true,
+        message: "Inquiry deleted successfully",
+      });
+    } catch (error) {
+      console.error("Failed to delete inquiry:", error);
+      res.status(500).json({
+        success: false,
+        message: "Failed to delete inquiry",
       });
     }
   });

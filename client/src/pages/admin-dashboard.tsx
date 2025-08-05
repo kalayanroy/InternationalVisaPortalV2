@@ -15,7 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { Users, FileText, Calendar, GraduationCap, Eye, Download, MessageSquare, CheckCircle, XCircle, Clock, AlertCircle, Send, FolderOpen, User } from "lucide-react";
+import { Users, FileText, Calendar, GraduationCap, Eye, Download, MessageSquare, CheckCircle, XCircle, Clock, AlertCircle, Send, FolderOpen, User, Mail } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import type { StudentApplication, User as UserType, Notification, DocumentMessage } from "@shared/schema";
@@ -103,6 +103,12 @@ export default function AdminDashboard() {
   // Fetch all consultations for admin management
   const { data: consultations = [] } = useQuery<any[]>({
     queryKey: ["/api/admin/consultations"],
+    enabled: isAuthenticated && isAdmin,
+  });
+
+  // Fetch all general inquiries for admin management
+  const { data: generalInquiries = [], isLoading: inquiriesLoading } = useQuery<any[]>({
+    queryKey: ["/api/general-inquiries"],
     enabled: isAuthenticated && isAdmin,
   });
 
@@ -901,6 +907,7 @@ export default function AdminDashboard() {
             <Tabs defaultValue="applications" className="space-y-6">
               <TabsList>
                 <TabsTrigger value="applications">Student Applications</TabsTrigger>
+                <TabsTrigger value="inquiries">General Inquiries</TabsTrigger>
                 <TabsTrigger value="consultations">Consultations</TabsTrigger>
                 <TabsTrigger value="documents">Document Management</TabsTrigger>
                 <TabsTrigger value="users">User Management</TabsTrigger>
@@ -1053,6 +1060,186 @@ export default function AdminDashboard() {
                                             >
                                               {updateStatusMutation.isPending ? "Updating..." : "Update & Notify"}
                                             </Button>
+                                          </div>
+                                        </div>
+                                      </DialogContent>
+                                    </Dialog>
+                                  </div>
+                                </TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="inquiries" className="space-y-4">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>General Inquiries</CardTitle>
+                    <CardDescription>
+                      Manage incoming inquiries from the "Send Inquiry" form with auto-generated credentials
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    {inquiriesLoading ? (
+                      <div className="text-center py-8">
+                        <div className="text-lg">Loading inquiries...</div>
+                      </div>
+                    ) : generalInquiries.length === 0 ? (
+                      <div className="text-center py-8">
+                        <MessageSquare className="mx-auto h-12 w-12 text-gray-400" />
+                        <h3 className="mt-2 text-sm font-medium text-gray-900">No inquiries</h3>
+                        <p className="mt-1 text-sm text-gray-500">
+                          No general inquiries have been submitted yet.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="overflow-x-auto">
+                        <Table>
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead>Name</TableHead>
+                              <TableHead>Email</TableHead>
+                              <TableHead>Mobile</TableHead>
+                              <TableHead>Country Interest</TableHead>
+                              <TableHead>Credentials</TableHead>
+                              <TableHead>Status</TableHead>
+                              <TableHead>Submitted</TableHead>
+                              <TableHead>Actions</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {generalInquiries.map((inquiry: any) => (
+                              <TableRow key={inquiry.id}>
+                                <TableCell>
+                                  <div className="font-medium">{inquiry.fullName}</div>
+                                </TableCell>
+                                <TableCell>
+                                  <div className="text-sm">{inquiry.email}</div>
+                                </TableCell>
+                                <TableCell>
+                                  <div className="text-sm">{inquiry.mobile}</div>
+                                </TableCell>
+                                <TableCell>
+                                  <div className="text-sm">{inquiry.countryOfInterest}</div>
+                                </TableCell>
+                                <TableCell>
+                                  <div className="text-xs">
+                                    <div className="font-mono text-blue-600">{inquiry.generatedUsername}</div>
+                                    <div className="font-mono text-gray-500">••••••••</div>
+                                  </div>
+                                </TableCell>
+                                <TableCell>
+                                  <Badge variant={
+                                    inquiry.status === "new" ? "default" :
+                                    inquiry.status === "contacted" ? "secondary" :
+                                    inquiry.status === "in_progress" ? "outline" : "destructive"
+                                  }>
+                                    {inquiry.status}
+                                  </Badge>
+                                </TableCell>
+                                <TableCell>
+                                  <div className="text-sm">
+                                    {format(new Date(inquiry.createdAt), "MMM dd, yyyy")}
+                                  </div>
+                                </TableCell>
+                                <TableCell>
+                                  <div className="flex gap-2">
+                                    <Dialog>
+                                      <DialogTrigger asChild>
+                                        <Button variant="outline" size="sm">
+                                          <Eye className="h-4 w-4 mr-1" />
+                                          View
+                                        </Button>
+                                      </DialogTrigger>
+                                      <DialogContent className="max-w-2xl">
+                                        <DialogHeader>
+                                          <DialogTitle>Inquiry Details</DialogTitle>
+                                          <DialogDescription>
+                                            View and manage this general inquiry
+                                          </DialogDescription>
+                                        </DialogHeader>
+                                        <div className="space-y-4">
+                                          <div className="grid grid-cols-2 gap-4">
+                                            <div>
+                                              <Label className="text-sm font-medium text-gray-700">Full Name</Label>
+                                              <p className="text-sm text-gray-900">{inquiry.fullName}</p>
+                                            </div>
+                                            <div>
+                                              <Label className="text-sm font-medium text-gray-700">Email</Label>
+                                              <p className="text-sm text-gray-900">{inquiry.email}</p>
+                                            </div>
+                                            <div>
+                                              <Label className="text-sm font-medium text-gray-700">Mobile</Label>
+                                              <p className="text-sm text-gray-900">{inquiry.mobile}</p>
+                                            </div>
+                                            <div>
+                                              <Label className="text-sm font-medium text-gray-700">Country of Interest</Label>
+                                              <p className="text-sm text-gray-900">{inquiry.countryOfInterest}</p>
+                                            </div>
+                                          </div>
+                                          
+                                          {inquiry.message && (
+                                            <div>
+                                              <Label className="text-sm font-medium text-gray-700">Message</Label>
+                                              <p className="text-sm text-gray-900 bg-gray-50 p-3 rounded-lg">{inquiry.message}</p>
+                                            </div>
+                                          )}
+
+                                          <div className="bg-blue-50 p-4 rounded-lg">
+                                            <Label className="text-sm font-medium text-blue-800">Auto-generated Credentials</Label>
+                                            <div className="mt-2 space-y-2">
+                                              <div>
+                                                <span className="text-xs text-blue-600">Username:</span>
+                                                <p className="font-mono text-sm text-blue-800">{inquiry.generatedUsername}</p>
+                                              </div>
+                                              <div>
+                                                <span className="text-xs text-blue-600">Password:</span>
+                                                <p className="font-mono text-sm text-blue-800">{inquiry.generatedPassword}</p>
+                                              </div>
+                                            </div>
+                                          </div>
+
+                                          <div className="grid grid-cols-2 gap-4">
+                                            <div>
+                                              <Label className="text-sm font-medium text-gray-700">Current Status</Label>
+                                              <p className="text-sm text-gray-900 capitalize">{inquiry.status}</p>
+                                            </div>
+                                            <div>
+                                              <Label className="text-sm font-medium text-gray-700">Submitted</Label>
+                                              <p className="text-sm text-gray-900">
+                                                {format(new Date(inquiry.createdAt), "MMMM dd, yyyy 'at' h:mm a")}
+                                              </p>
+                                            </div>
+                                          </div>
+
+                                          {inquiry.notes && (
+                                            <div>
+                                              <Label className="text-sm font-medium text-gray-700">Internal Notes</Label>
+                                              <p className="text-sm text-gray-900 bg-yellow-50 p-3 rounded-lg">{inquiry.notes}</p>
+                                            </div>
+                                          )}
+                                          
+                                          <div className="flex justify-end gap-2 pt-4 border-t">
+                                            <Button variant="outline" className="text-blue-600 border-blue-600 hover:bg-blue-50">
+                                              <Mail className="h-4 w-4 mr-1" />
+                                              Contact Student
+                                            </Button>
+                                            <Select defaultValue={inquiry.status}>
+                                              <SelectTrigger className="w-40">
+                                                <SelectValue />
+                                              </SelectTrigger>
+                                              <SelectContent>
+                                                <SelectItem value="new">New</SelectItem>
+                                                <SelectItem value="contacted">Contacted</SelectItem>
+                                                <SelectItem value="in_progress">In Progress</SelectItem>
+                                                <SelectItem value="completed">Completed</SelectItem>
+                                              </SelectContent>
+                                            </Select>
                                           </div>
                                         </div>
                                       </DialogContent>

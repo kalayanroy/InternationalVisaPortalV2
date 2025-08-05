@@ -9,6 +9,7 @@ import FAQ from "@/components/faq-fixed";
 import Contact from "@/components/contact-fixed";
 import Footer from "@/components/footer";
 import Universities from "@/components/universities";
+import InquiryForm from "@/components/inquiry-form";
 
 export default function Home() {
   return (
@@ -29,6 +30,9 @@ export default function Home() {
         <Testimonials />
       </div>*/}
       <FAQ />
+      <div id="inquiry">
+        <InquiryForm />
+      </div>
       <div id="consultation">
         <Contact />
       </div>

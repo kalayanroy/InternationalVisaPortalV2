@@ -489,3 +489,41 @@ export const insertUserNoticeReadSchema = createInsertSchema(userNoticeReads).om
 
 export type InsertUserNoticeRead = z.infer<typeof insertUserNoticeReadSchema>;
 export type UserNoticeRead = typeof userNoticeReads.$inferSelect;
+
+// General Inquiries table for "Send Inquiry" form with auto-generated credentials
+export const generalInquiries = pgTable("general_inquiries", {
+  id: serial("id").primaryKey(),
+  fullName: varchar("full_name", { length: 100 }).notNull(),
+  email: varchar("email", { length: 100 }).notNull(),
+  mobile: varchar("mobile", { length: 20 }).notNull(),
+  countryOfInterest: varchar("country_of_interest", { length: 100 }).notNull(),
+  message: text("message"),
+  
+  // Auto-generated credentials
+  generatedUsername: varchar("generated_username", { length: 50 }).notNull().unique(),
+  generatedPassword: varchar("generated_password", { length: 100 }).notNull(),
+  credentialsSent: boolean("credentials_sent").default(false),
+  
+  // Status tracking
+  status: varchar("status", { length: 30 }).default("new").notNull(), // new, contacted, in_progress, completed
+  assignedTo: integer("assigned_to").references(() => users.id), // Admin user assigned to handle this inquiry
+  notes: text("notes"), // Internal notes for admin
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertGeneralInquirySchema = createInsertSchema(generalInquiries).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  generatedUsername: true,
+  generatedPassword: true,
+  credentialsSent: true,
+  status: true,
+  assignedTo: true,
+  notes: true,
+});
+
+export type InsertGeneralInquiry = z.infer<typeof insertGeneralInquirySchema>;
+export type GeneralInquiry = typeof generalInquiries.$inferSelect;
