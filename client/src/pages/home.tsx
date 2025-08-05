@@ -16,12 +16,18 @@ import StudentTestimonials from "@/components/student-testimonials";
 import StudentsInstitutions from "@/components/students-institutions";
 import InstitutionalPartners from "@/components/institutional-partners";
 import OurServices from "@/components/our-services";
+import FindPerfectMatch from "@/components/find-perfect-match";
 
 export default function Home() {
   return (
     <div className="min-h-screen">
       <Header />
       <Hero />
+      
+      {/* Find Perfect Match Section */}
+      <div id="find-match">
+        <FindPerfectMatch />
+      </div>
       
       {/* Main Content Sections - Compact Professional Design */}
       <div id="inquiry">
