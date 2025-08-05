@@ -22,26 +22,36 @@ export default function Home() {
     <div className="min-h-screen">
       <Header />
       <Hero />
-      <div id="inquiry">
-        <InquiryForm />
-      </div>
-      <div id="study-destinations">
-        <StudyDestinations />
-      </div>
-      <div id="why-choose-us">
-        <WhyChooseUs />
-      </div>
-      <div id="student-testimonials">
-        <StudentTestimonials />
-      </div>
-      <div id="students-institutions">
-        <StudentsInstitutions />
-      </div>
-      <div id="institutional-partners">
-        <InstitutionalPartners />
-      </div>
-      <div id="our-services">
-        <OurServices />
+      
+      {/* Main Content Sections with Professional Spacing */}
+      <div className="space-y-24 md:space-y-32 lg:space-y-40">
+        <div id="inquiry" className="pt-16 md:pt-20">
+          <InquiryForm />
+        </div>
+        
+        <div id="study-destinations">
+          <StudyDestinations />
+        </div>
+        
+        <div id="why-choose-us">
+          <WhyChooseUs />
+        </div>
+        
+        <div id="student-testimonials">
+          <StudentTestimonials />
+        </div>
+        
+        <div id="students-institutions">
+          <StudentsInstitutions />
+        </div>
+        
+        <div id="institutional-partners">
+          <InstitutionalPartners />
+        </div>
+        
+        <div id="our-services" className="pb-16 md:pb-20">
+          <OurServices />
+        </div>
       </div>
       {/*<div id="universities">
         <Universities />
@@ -59,9 +69,9 @@ export default function Home() {
       </div>
       <FAQ />*/}
 
-      <div id="consultation">
+      {/*<div id="consultation">
         <Contact />
-      </div>
+      </div>*/}
       <Footer />
     </div>
   );
