@@ -139,8 +139,8 @@ export default function Header() {
             <div className="flex items-center">
               <img
                 src={websiteLogo}
-                alt="EduVisa Global Logo"
-                className="h-20 w-auto transition-all duration-300"
+                alt="DTR Consultation Logo"
+                className={`h-20 w-auto transition-all duration-300`}
               />
               <span
                 className={`text-lg font-bold transition-colors ${getTextColor()}`}

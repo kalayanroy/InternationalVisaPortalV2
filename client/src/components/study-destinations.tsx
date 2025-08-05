@@ -121,6 +121,15 @@ export default function StudyDestinations() {
           </p>
         </div>
 
+        {/* View All Countries Button */}
+        <div className="text-center mb-8">
+          <Link href="/all-countries">
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg">
+              View All Countries
+            </Button>
+          </Link>
+        </div>
+
         {/* Country Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {studyDestinations.map((country) => (

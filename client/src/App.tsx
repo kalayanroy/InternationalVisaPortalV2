@@ -38,6 +38,8 @@ import MigrationService from "@/pages/migration-service";
 import EnglishTestBook from "@/pages/english-test-book";
 import Countries from "@/pages/countries";
 import DemoNavigation from "@/pages/demonavigation";
+import AllCountries from "@/pages/all-countries";
+import StudentInformation from "@/pages/student-information";
 
 function Router() {
   return (
@@ -79,6 +81,8 @@ function Router() {
       <Route path="/migration-service" component={MigrationService} />
       <Route path="/english-test-book" component={EnglishTestBook} />
       <Route path="/countries" component={Countries} />
+      <Route path="/all-countries" component={AllCountries} />
+      <Route path="/student-information" component={StudentInformation} />
       <Route path="/demonavigation" component={DemoNavigation} />
       <Route component={NotFound} />
     </Switch>
