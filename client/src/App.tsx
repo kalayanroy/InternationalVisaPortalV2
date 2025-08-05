@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
+import HomeTest from "@/pages/home-test";
 import Universities from "@/pages/universities";
 import Services from "@/pages/services";
 import About from "@/pages/about";
@@ -42,7 +43,8 @@ import DemoNavigation from "@/pages/demonavigation";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={HomeTest} />
+      <Route path="/home" component={Home} />
       <Route path="/universities" component={Universities} />
       <Route path="/services" component={Services} />
       <Route path="/about" component={About} />
