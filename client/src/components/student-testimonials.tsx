@@ -54,16 +54,38 @@ const testimonials = [
 export default function StudentTestimonials() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [visibleCards, setVisibleCards] = useState(3);
+
+  // Update visible cards based on screen size
+  useEffect(() => {
+    const updateVisibleCards = () => {
+      if (window.innerWidth < 768) {
+        setVisibleCards(1);
+      } else if (window.innerWidth < 1024) {
+        setVisibleCards(2);
+      } else {
+        setVisibleCards(3);
+      }
+    };
+
+    updateVisibleCards();
+    window.addEventListener('resize', updateVisibleCards);
+    return () => window.removeEventListener('resize', updateVisibleCards);
+  }, []);
 
   // Auto-slide functionality
   useEffect(() => {
     if (!isAutoPlaying) return;
     
     const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => 
-        prevIndex === testimonials.length - 1 ? 0 : prevIndex + 1
-      );
-    }, 4000); // Change slide every 4 seconds
+      setCurrentIndex((prevIndex) => {
+        // Reset to beginning when reaching the end of first set
+        if (prevIndex >= testimonials.length) {
+          return 1;
+        }
+        return prevIndex + 1;
+      });
+    }, 3000); // Change slide every 3 seconds
 
     return () => clearInterval(interval);
   }, [isAutoPlaying]);
@@ -71,19 +93,29 @@ export default function StudentTestimonials() {
   const goToSlide = (index: number) => {
     setCurrentIndex(index);
     setIsAutoPlaying(false);
-    setTimeout(() => setIsAutoPlaying(true), 10000); // Resume auto-play after 10 seconds
+    setTimeout(() => setIsAutoPlaying(true), 8000); // Resume auto-play after 8 seconds
   };
 
   const goToPrevious = () => {
-    setCurrentIndex(currentIndex === 0 ? testimonials.length - 1 : currentIndex - 1);
+    setCurrentIndex((prevIndex) => {
+      if (prevIndex <= 0) {
+        return testimonials.length - 1;
+      }
+      return prevIndex - 1;
+    });
     setIsAutoPlaying(false);
-    setTimeout(() => setIsAutoPlaying(true), 10000);
+    setTimeout(() => setIsAutoPlaying(true), 8000);
   };
 
   const goToNext = () => {
-    setCurrentIndex(currentIndex === testimonials.length - 1 ? 0 : currentIndex + 1);
+    setCurrentIndex((prevIndex) => {
+      if (prevIndex >= testimonials.length) {
+        return 1;
+      }
+      return prevIndex + 1;
+    });
     setIsAutoPlaying(false);
-    setTimeout(() => setIsAutoPlaying(true), 10000);
+    setTimeout(() => setIsAutoPlaying(true), 8000);
   };
 
   const renderStars = (rating: number) => {
@@ -111,42 +143,41 @@ export default function StudentTestimonials() {
         {/* Testimonials Carousel */}
         <div className="relative">
           {/* Main Carousel Container */}
-          <div className="relative overflow-hidden rounded-2xl">
+          <div className="relative overflow-hidden">
             <div 
-              className="flex transition-transform duration-500 ease-in-out"
-              style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+              className="flex transition-transform duration-700 ease-in-out gap-4"
+              style={{ 
+                transform: `translateX(-${(currentIndex * 320)}px)`
+              }}
             >
-              {testimonials.map((testimonial) => (
-                <div key={testimonial.id} className="w-full flex-shrink-0 px-4">
-                  <Card className="max-w-4xl mx-auto bg-white shadow-xl border-0">
-                    <CardContent className="p-8 md:p-12">
-                      <div className="flex flex-col md:flex-row items-center gap-8">
-                        {/* Avatar and Info */}
-                        <div className="flex-shrink-0 text-center">
-                          <div className={`w-20 h-20 ${testimonial.avatarColor} rounded-full flex items-center justify-center text-white text-2xl font-bold mb-4 mx-auto`}>
-                            {testimonial.avatar}
-                          </div>
-                          <h3 className="font-bold text-lg text-gray-900 mb-1">
-                            {testimonial.name}
-                          </h3>
-                          <p className="text-sm text-gray-600 mb-3">
-                            {testimonial.university}
-                          </p>
-                          <div className="flex justify-center gap-1">
-                            {renderStars(testimonial.rating)}
-                          </div>
+              {/* Create extended array for continuous scrolling */}
+              {[...testimonials, ...testimonials, ...testimonials].map((testimonial, index) => (
+                <div key={`${testimonial.id}-${index}`} className="w-80 flex-shrink-0">
+                  <Card className="bg-white shadow-lg hover:shadow-xl transition-shadow duration-300 border-0 h-full">
+                    <CardContent className="p-6">
+                      {/* Avatar and Info */}
+                      <div className="text-center mb-4">
+                        <div className={`w-16 h-16 ${testimonial.avatarColor} rounded-full flex items-center justify-center text-white text-xl font-bold mb-3 mx-auto`}>
+                          {testimonial.avatar}
                         </div>
+                        <h3 className="font-bold text-lg text-gray-900 mb-1">
+                          {testimonial.name}
+                        </h3>
+                        <p className="text-sm text-gray-600 mb-2">
+                          {testimonial.university}
+                        </p>
+                        <div className="flex justify-center gap-1 mb-4">
+                          {renderStars(testimonial.rating)}
+                        </div>
+                      </div>
 
-                        {/* Testimonial Text */}
-                        <div className="flex-1">
-                          <div className="relative">
-                            <div className="text-6xl text-blue-100 absolute -top-4 -left-2 font-serif">"</div>
-                            <p className="text-lg text-gray-700 leading-relaxed italic relative z-10 pl-8">
-                              {testimonial.text}
-                            </p>
-                            <div className="text-6xl text-blue-100 absolute -bottom-8 right-4 font-serif rotate-180">"</div>
-                          </div>
-                        </div>
+                      {/* Testimonial Text */}
+                      <div className="relative">
+                        <div className="text-4xl text-blue-100 absolute -top-2 -left-1 font-serif">"</div>
+                        <p className="text-sm text-gray-700 leading-relaxed italic pl-6 pr-4">
+                          {testimonial.text}
+                        </p>
+                        <div className="text-4xl text-blue-100 absolute -bottom-2 right-0 font-serif rotate-180">"</div>
                       </div>
                     </CardContent>
                   </Card>
