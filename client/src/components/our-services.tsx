@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { GraduationCap, FileText, Plane, Trophy, BookOpen, Home, Check } from "lucide-react";
 
@@ -88,10 +88,24 @@ const services: Service[] = [
 
 export default function OurServices() {
   const [hoveredService, setHoveredService] = useState<number | null>(null);
+  const [visibleCards, setVisibleCards] = useState<number[]>([]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      services.forEach((_, index) => {
+        setTimeout(() => {
+          setVisibleCards(prev => [...prev, index]);
+        }, index * 150);
+      });
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   const ServiceCard = ({ service, index }: { service: Service; index: number }) => {
     const IconComponent = service.icon;
     const isHovered = hoveredService === service.id;
+    const isVisible = visibleCards.includes(index);
 
     return (
       <div
@@ -101,15 +115,11 @@ export default function OurServices() {
       >
         <Card 
           className={`
-            ${service.bgColor} border-0 h-full cursor-pointer
-            transition-all duration-500 ease-out
+            ${service.bgColor} border-0 h-full cursor-pointer relative overflow-hidden
+            transition-all duration-700 ease-out transform
             hover:shadow-2xl hover:-translate-y-3 hover:scale-105
-            animate-slide-up
+            ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-95'}
           `}
-          style={{
-            animationDelay: `${index * 0.1}s`,
-            animationFillMode: 'both'
-          }}
         >
           <CardContent className="p-8">
             {/* Icon */}
