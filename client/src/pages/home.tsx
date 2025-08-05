@@ -2,21 +2,13 @@ import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import {
   Search,
-  MapPin,
-  Users,
   GraduationCap,
-  Building2,
   ChevronLeft,
   ChevronRight,
-  Play,
-  X,
   Award,
   FileText,
   CheckCircle,
-  MessageCircle,
-  Phone,
   Star,
-  DollarSign,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
