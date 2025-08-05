@@ -51,15 +51,37 @@ export default function SearchInterface() {
   ];
 
   const allCourses = [
-    { name: "Engineering", demand: "High Demand", icon: Calculator, color: "bg-blue-500 text-white", category: "STEM", duration: "3-4 years", level: "Bachelor/Master" },
-    { name: "Business Administration", demand: "Very High", icon: Briefcase, color: "bg-green-500 text-white", category: "Business", duration: "2-4 years", level: "Bachelor/Master/MBA" },
-    { name: "Computer Science", demand: "Extremely High", icon: Code, color: "bg-purple-500 text-white", category: "STEM", duration: "3-4 years", level: "Bachelor/Master" },
-    { name: "Medicine", demand: "High Demand", icon: Stethoscope, color: "bg-red-500 text-white", category: "Healthcare", duration: "5-6 years", level: "Bachelor/Doctor" },
-    { name: "Data Science", demand: "Extremely High", icon: TrendingUp, color: "bg-indigo-500 text-white", category: "STEM", duration: "2-4 years", level: "Bachelor/Master" },
-    { name: "International Business", demand: "High", icon: Globe, color: "bg-teal-500 text-white", category: "Business", duration: "3-4 years", level: "Bachelor/Master" },
-    { name: "Artificial Intelligence", demand: "Very High", icon: Code, color: "bg-orange-500 text-white", category: "STEM", duration: "2-4 years", level: "Master/PhD" },
-    { name: "Psychology", demand: "Moderate", icon: Users, color: "bg-pink-500 text-white", category: "Social Sciences", duration: "3-4 years", level: "Bachelor/Master" },
+    { name: "Engineering", demand: "High Demand", iconName: "Calculator", color: "bg-blue-500 text-white", category: "STEM", duration: "3-4 years", level: "Bachelor/Master" },
+    { name: "Business Administration", demand: "Very High", iconName: "Briefcase", color: "bg-green-500 text-white", category: "Business", duration: "2-4 years", level: "Bachelor/Master/MBA" },
+    { name: "Computer Science", demand: "Extremely High", iconName: "Code", color: "bg-purple-500 text-white", category: "STEM", duration: "3-4 years", level: "Bachelor/Master" },
+    { name: "Medicine", demand: "High Demand", iconName: "Stethoscope", color: "bg-red-500 text-white", category: "Healthcare", duration: "5-6 years", level: "Bachelor/Doctor" },
+    { name: "Data Science", demand: "Extremely High", iconName: "TrendingUp", color: "bg-indigo-500 text-white", category: "STEM", duration: "2-4 years", level: "Bachelor/Master" },
+    { name: "International Business", demand: "High", iconName: "Globe", color: "bg-teal-500 text-white", category: "Business", duration: "3-4 years", level: "Bachelor/Master" },
+    { name: "Artificial Intelligence", demand: "Very High", iconName: "Code", color: "bg-orange-500 text-white", category: "STEM", duration: "2-4 years", level: "Master/PhD" },
+    { name: "Psychology", demand: "Moderate", iconName: "Users", color: "bg-pink-500 text-white", category: "Social Sciences", duration: "3-4 years", level: "Bachelor/Master" },
   ];
+
+  // Icon renderer function
+  const renderIcon = (iconName: string, className: string) => {
+    switch (iconName) {
+      case "Calculator":
+        return <Calculator className={className} />;
+      case "Briefcase":
+        return <Briefcase className={className} />;
+      case "Code":
+        return <Code className={className} />;
+      case "Stethoscope":
+        return <Stethoscope className={className} />;
+      case "TrendingUp":
+        return <TrendingUp className={className} />;
+      case "Globe":
+        return <Globe className={className} />;
+      case "Users":
+        return <Users className={className} />;
+      default:
+        return <BookOpen className={className} />;
+    }
+  };
 
   const popularCountries = allCountries.slice(0, 4);
   const topUniversities = allUniversities.slice(0, 5);
@@ -161,6 +183,31 @@ export default function SearchInterface() {
 
         {/* Content */}
         <div className="relative p-12">
+          {/* Enhanced Search Title Section */}
+          <div className="text-center mb-12">
+            <div className="relative inline-block">
+              {/* Animated Background Glow */}
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-purple-400/20 rounded-full blur-2xl transform scale-150 animate-pulse"></div>
+              
+              {/* Main Title */}
+              <h1 className="relative text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4 animate-fade-in">
+                Find Your Perfect Match
+              </h1>
+            </div>
+            
+            {/* Subtitle with Typewriter Effect */}
+            <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed animate-slide-up">
+              Search universities, courses, and countries to discover your ideal study destination
+            </p>
+            
+            {/* Decorative Elements */}
+            <div className="flex items-center justify-center gap-4 mt-8">
+              <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full animate-expand"></div>
+              <div className="w-3 h-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full animate-bounce"></div>
+              <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full animate-expand"></div>
+            </div>
+          </div>
+
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             {/* Tab Navigation */}
             <TabsList className="grid w-full grid-cols-3 mb-10 bg-gray-100/80 backdrop-blur-sm p-2 rounded-2xl border-2 border-gray-200/50 shadow-lg">
@@ -187,10 +234,17 @@ export default function SearchInterface() {
               </TabsTrigger>
             </TabsList>
 
-            {/* Search Bar */}
+            {/* Enhanced Search Bar */}
             <div className="relative mb-10">
               <div className="relative group">
-                <Search className="absolute left-6 top-1/2 transform -translate-y-1/2 text-gray-400 h-6 w-6 transition-colors group-focus-within:text-blue-500" />
+                {/* Animated Search Glow Effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-2xl blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-500 animate-pulse"></div>
+                
+                {/* Search Icon with Animation */}
+                <div className="absolute left-6 top-1/2 transform -translate-y-1/2 z-10">
+                  <Search className="text-gray-400 h-6 w-6 transition-all duration-300 group-focus-within:text-blue-500 group-focus-within:scale-110" />
+                </div>
+                
                 <Input
                   placeholder={`Search ${activeTab}...`}
                   value={searchQuery}
@@ -237,27 +291,33 @@ export default function SearchInterface() {
                       handleSearch();
                     }
                   }}
-                  className="pl-16 pr-20 py-6 text-lg border-2 border-gray-200 rounded-2xl focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-300 bg-white/80 backdrop-blur-sm shadow-lg"
+                  className="relative pl-16 pr-20 py-6 text-lg border-2 border-gray-200 rounded-2xl focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-500 bg-white/90 backdrop-blur-sm shadow-lg hover:shadow-xl focus:shadow-2xl transform hover:scale-[1.02] focus:scale-[1.02]"
                 />
                 <Button 
                   onClick={handleSearch}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-8 py-3 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-8 py-3 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 group/btn overflow-hidden"
                 >
-                  <Search className="h-5 w-5 mr-2" />
-                  Search
+                  {/* Button Shine Effect */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover/btn:translate-x-[100%] transition-transform duration-700"></div>
+                  
+                  <Search className="h-5 w-5 mr-2 relative z-10 group-hover/btn:rotate-12 transition-transform duration-300" />
+                  <span className="relative z-10">Search</span>
                 </Button>
               </div>
             </div>
 
-            {/* Popular Categories */}
+            {/* Enhanced Popular Categories */}
             <div className="flex flex-wrap gap-3 mb-10 justify-center">
-              {categories.map((category) => (
+              {categories.map((category, index) => (
                 <Badge 
                   key={category} 
                   variant="secondary" 
-                  className="px-6 py-3 text-sm font-medium bg-gradient-to-r from-gray-100 to-gray-200 hover:from-blue-100 hover:to-purple-100 text-gray-700 hover:text-blue-700 border border-gray-300 hover:border-blue-300 rounded-full transition-all duration-300 cursor-pointer hover:scale-105 shadow-sm hover:shadow-md"
+                  className="group/badge relative overflow-hidden px-6 py-3 text-sm font-medium bg-gradient-to-r from-gray-100 to-gray-200 hover:from-blue-100 hover:to-purple-100 text-gray-700 hover:text-blue-700 border border-gray-300 hover:border-blue-300 rounded-full transition-all duration-300 cursor-pointer hover:scale-105 shadow-sm hover:shadow-md animate-fade-in"
+                  style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  {category}
+                  {/* Badge Shimmer Effect */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-100%] group-hover/badge:translate-x-[100%] transition-transform duration-500"></div>
+                  <span className="relative z-10">{category}</span>
                 </Badge>
               ))}
             </div>
@@ -383,7 +443,7 @@ export default function SearchInterface() {
                       <div className="absolute inset-0 bg-gradient-to-r from-green-600/0 to-teal-600/0 group-hover/item:from-green-600/5 group-hover/item:to-teal-600/5 transition-all duration-500"></div>
                       <div className="relative flex items-center gap-4">
                         <div className={`p-3 rounded-2xl shadow-lg group-hover/item:scale-110 transition-transform duration-300 ${course.color}`}>
-                          <course.icon className="h-6 w-6" />
+                          {renderIcon(course.iconName, "h-6 w-6")}
                         </div>
                         <div className="flex-1">
                           <div className="font-bold text-gray-900 text-xl group-hover/item:text-green-700 transition-colors mb-2">
