@@ -190,7 +190,7 @@ export default function SearchInterface() {
                           <span className="font-medium text-gray-700">{country.workRights}</span>
                         </div>
                       </div>
-                      <Button className="w-full mt-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                      <Button className="w-full mt-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white">
                         More Details
                         <ArrowRight className="h-4 w-4 ml-2" />
                       </Button>
@@ -246,7 +246,7 @@ export default function SearchInterface() {
                         ))}
                       </div>
                     </div>
-                    <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                    <Button className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white">
                       More Details
                       <ArrowRight className="h-4 w-4 ml-2" />
                     </Button>
@@ -308,7 +308,7 @@ export default function SearchInterface() {
                         ))}
                       </div>
                     </div>
-                    <Button className="w-full bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700">
+                    <Button className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white">
                       More Details
                       <ArrowRight className="h-4 w-4 ml-2" />
                     </Button>
