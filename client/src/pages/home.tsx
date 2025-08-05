@@ -13,6 +13,7 @@ import InquiryForm from "@/components/inquiry-form";
 import StudyDestinations from "@/components/study-destinations";
 import WhyChooseUs from "@/components/why-choose-us";
 import StudentTestimonials from "@/components/student-testimonials";
+import StudentsInstitutions from "@/components/students-institutions";
 
 export default function Home() {
   return (
@@ -28,15 +29,19 @@ export default function Home() {
       <div id="why-choose-us">
         <WhyChooseUs />
       </div>
+      <div id="student-testimonials">
+        <StudentTestimonials />
+      </div>
+      <div id="students-institutions">
+        <StudentsInstitutions />
+      </div>
       <div id="universities">
         <Universities />
       </div>
       <div id="services">
         <Services />
       </div>
-      <div id="student-testimonials">
-        <StudentTestimonials />
-      </div>
+      
       <div id="about">
         <About />
       </div>
