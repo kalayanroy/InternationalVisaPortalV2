@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import HomeTest from "@/pages/home-test";
+import SimpleTest from "@/pages/simple-test";
 import Universities from "@/pages/universities";
 import Services from "@/pages/services";
 import About from "@/pages/about";
@@ -43,7 +44,8 @@ import DemoNavigation from "@/pages/demonavigation";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={HomeTest} />
+      <Route path="/" component={SimpleTest} />
+      <Route path="/test" component={HomeTest} />
       <Route path="/home" component={Home} />
       <Route path="/universities" component={Universities} />
       <Route path="/services" component={Services} />

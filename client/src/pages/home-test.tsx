@@ -1,8 +1,12 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 
 export default function HomeTest() {
   const [count, setCount] = useState(0);
+
+  const handleClick = () => {
+    console.log("Button clicked!");
+    setCount(count + 1);
+  };
 
   return (
     <div className="min-h-screen bg-white p-8">
@@ -12,9 +16,18 @@ export default function HomeTest() {
       </p>
       <div className="space-y-4">
         <p className="text-lg">Counter: {count}</p>
-        <Button onClick={() => setCount(count + 1)}>
+        <button 
+          onClick={handleClick}
+          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded"
+        >
           Click me ({count})
-        </Button>
+        </button>
+        <button 
+          onClick={() => alert("Alert test!")}
+          className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded ml-4"
+        >
+          Alert Test
+        </button>
       </div>
     </div>
   );
