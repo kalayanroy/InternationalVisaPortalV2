@@ -1,118 +1,211 @@
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Award, Users, Globe, University } from "lucide-react";
-import SearchInterface from "@/components/search-interface";
+import { ArrowRight, ChevronLeft, ChevronRight, Trophy, FileText, GraduationCap, Plane, Target } from "lucide-react";
 
-import websiteCover from "@assets/WebsiteCover.jpg";
+// Import your background images
+import successStoriesImage from "@assets/image_1754423666427.png";
+import visaServicesImage from "@assets/image_1754423732466.png";
+import studyAbroadImage from "@assets/image_1754423753499.png";
+import migrationServicesImage from "@assets/image_1754423775003.png";
+import careerCounselingImage from "@assets/image_1754423824155.png";
+
+const slides = [
+  {
+    id: 1,
+    title: "Success Stories",
+    description: "Join thousands of successful students who achieved their dreams with our guidance. From top universities to permanent residency - your success is our mission.",
+    backgroundImage: successStoriesImage,
+    icon: Trophy,
+    primaryButton: "Read Stories",
+    secondaryButton: "Share Your Story",
+    badge: "Success Stories"
+  },
+  {
+    id: 2,
+    title: "Visa Services", 
+    description: "Navigate complex visa processes with confidence. Our expert team ensures your student visa application is complete, accurate, and submitted on time.",
+    backgroundImage: visaServicesImage,
+    icon: FileText,
+    primaryButton: "Apply for Visa",
+    secondaryButton: "Check Requirements",
+    badge: "Visa Services"
+  },
+  {
+    id: 3,
+    title: "Study Abroad",
+    description: "Transform your future with world-class education. We guide you through university selection, applications, and visa processes for top destinations worldwide.",
+    backgroundImage: studyAbroadImage,
+    icon: GraduationCap,
+    primaryButton: "Start Your Journey",
+    secondaryButton: "View Universities",
+    badge: "Study Abroad"
+  },
+  {
+    id: 4,
+    title: "Migration Services",
+    description: "Make your dream of permanent residency a reality. We provide comprehensive migration services including skilled worker visas and family reunification programs.",
+    backgroundImage: migrationServicesImage,
+    icon: Plane,
+    primaryButton: "Start Migration",
+    secondaryButton: "Eligibility Check",
+    badge: "Migration Services"
+  },
+  {
+    id: 5,
+    title: "Career Counseling",
+    description: "Discover your perfect career path with personalized guidance. Our expert counselors help you choose the right course and university for your professional goals.",
+    backgroundImage: careerCounselingImage,
+    icon: Target,
+    primaryButton: "Book Consultation",
+    secondaryButton: "Career Assessment",
+    badge: "Career Counseling"
+  }
+];
 
 export default function Hero() {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+
+  // Auto-slide functionality
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+    
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 5000); // Change slide every 5 seconds
+
+    return () => clearInterval(interval);
+  }, [isAutoPlaying]);
+
+  const goToSlide = (index: number) => {
+    setCurrentSlide(index);
+    setIsAutoPlaying(false);
+    // Resume auto-play after 10 seconds
+    setTimeout(() => setIsAutoPlaying(true), 10000);
   };
 
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+    setIsAutoPlaying(false);
+    setTimeout(() => setIsAutoPlaying(true), 10000);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+    setIsAutoPlaying(false);
+    setTimeout(() => setIsAutoPlaying(true), 10000);
+  };
+
+  const currentSlideData = slides[currentSlide];
+  const IconComponent = currentSlideData.icon;
+
   return (
-    <>
-      <section
-        id="home"
-        className="relative min-h-screen flex items-center overflow-hidden"
+    <section className="relative h-screen overflow-hidden">
+      {/* Background Image with Overlay */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out"
+        style={{
+          backgroundImage: `linear-gradient(135deg, rgba(52, 152, 219, 0.85) 0%, rgba(46, 204, 113, 0.85) 100%), url(${currentSlideData.backgroundImage})`
+        }}
+      />
+
+      {/* Navigation Arrows */}
+      <button
+        onClick={prevSlide}
+        className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-300 group"
       >
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(30, 41, 59, 0.7) 50%, rgba(255, 215, 0, 0.1) 100%), url(${websiteCover})`,
-          }}
-        />
+        <ChevronLeft className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
+      </button>
 
-        {/* Floating Elements */}
-        <div className="absolute top-20 left-10 w-20 h-20 bg-gold/10 rounded-full blur-xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-32 h-32 bg-gold/5 rounded-full blur-2xl animate-pulse delay-1000"></div>
+      <button
+        onClick={nextSlide}
+        className="absolute right-6 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-300 group"
+      >
+        <ChevronRight className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
+      </button>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-32">
-          <div className="text-center">
-            <div className="inline-flex items-center px-4 py-2 bg-gold/10 border border-gold/20 rounded-full text-gold text-sm text-white font-medium mb-8">
-              <Award className="h-4 w-4 mr-2" />
-              Premium Education Consultancy Since 2015
+      {/* Content */}
+      <div className="relative z-10 h-full flex items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div className="text-left">
+              {/* Badge */}
+              <div className="inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-full text-white text-sm font-medium mb-6">
+                <IconComponent className="h-4 w-4 mr-2" />
+                {currentSlideData.badge}
+              </div>
+
+              {/* Title */}
+              <h1 className="text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                {currentSlideData.title}
+              </h1>
+
+              {/* Description */}
+              <p className="text-xl text-white/90 mb-8 leading-relaxed max-w-xl">
+                {currentSlideData.description}
+              </p>
+
+              {/* Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                <Button
+                  className="bg-white text-teal-600 px-8 py-4 text-lg font-semibold hover:bg-white/90 transition-all transform hover:scale-105 shadow-lg group"
+                >
+                  {currentSlideData.primaryButton}
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+                <Button
+                  variant="outline"
+                  className="bg-transparent border-2 border-white text-white px-8 py-4 text-lg font-semibold hover:bg-white hover:text-teal-600 transition-all duration-300"
+                >
+                  {currentSlideData.secondaryButton}
+                </Button>
+              </div>
             </div>
 
-            <h1 className="text-4xl lg:text-6xl font-playfair font-bold text-white mb-6 leading-tight">
-              Find Your Dream
-              <span className="block text-gold">University</span>
-            </h1>
-
-            <p className="text-xl text-white/90 mb-8 leading-relaxed max-w-3xl mx-auto">
-              Discover world-class education opportunities across the globe.
-              From prestigious universities to affordable programs, we'll help
-              you find the perfect match.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 mb-16 justify-center">
-              <Button
-                onClick={() => scrollToSection("consultation")}
-                className="bg-gradient-gold text-white px-8 py-4 text-lg font-semibold hover:opacity-90 transition-all transform hover:scale-105 luxury-shadow group"
-              >
-                Book Consultation
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-              <Button
-                onClick={() => scrollToSection("universities")}
-                variant="outline"
-                className="bg-transparent border-2 border-[#ffc105] text-[#ffc105] px-8 py-4 text-lg font-semibold hover:bg-[#ffc105] hover:text-white transition-all duration-300"
-              >
-                Explore Universities
-              </Button>
-            </div>
-
-            {/* Statistics */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-4xl mx-auto">
-              <div className="text-center">
-                <div className="flex items-center justify-center mb-2">
-                  <Users className="h-6 w-6 text-gold mr-2" />
-                  <div className="text-3xl font-playfair font-bold text-white">
-                    8700+
-                  </div>
+            {/* Right side - Character illustration area */}
+            <div className="hidden lg:block">
+              <div className="relative">
+                {/* Animated floating elements */}
+                <div className="absolute top-10 right-10 w-20 h-20 bg-white/10 rounded-full blur-xl animate-pulse"></div>
+                <div className="absolute bottom-10 left-10 w-32 h-32 bg-white/5 rounded-full blur-2xl animate-pulse delay-1000"></div>
+                
+                {/* Character placeholder - matches your design */}
+                <div className="relative w-96 h-96 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/20">
+                  <IconComponent className="w-24 h-24 text-white/80" />
                 </div>
-                <div className="text-white/70 text-sm">Success Stories</div>
-              </div>
-              <div className="text-center">
-                <div className="flex items-center justify-center mb-2">
-                  <Award className="h-6 w-6 text-gold mr-2" />
-                  <div className="text-3xl font-playfair font-bold text-white">
-                    95%
-                  </div>
-                </div>
-                <div className="text-white/70 text-sm">Success Rate</div>
-              </div>
-              <div className="text-center">
-                <div className="flex items-center justify-center mb-2">
-                  <University className="h-6 w-6 text-gold mr-2" />
-                  <div className="text-3xl font-playfair font-bold text-white">
-                    500+
-                  </div>
-                </div>
-                <div className="text-white/70 text-sm">Universities</div>
-              </div>
-              <div className="text-center">
-                <div className="flex items-center justify-center mb-2">
-                  <Globe className="h-6 w-6 text-gold mr-2" />
-                  <div className="text-3xl font-playfair font-bold text-white">
-                    18+
-                  </div>
-                </div>
-                <div className="text-white/70 text-sm">Countries</div>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* Search Interface Section */}
-      <section className="relative bg-gray-50 pt-16 pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SearchInterface />
+      {/* Dot Navigation */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+        <div className="flex space-x-3">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => goToSlide(index)}
+              className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                index === currentSlide 
+                  ? 'bg-white scale-125' 
+                  : 'bg-white/50 hover:bg-white/80'
+              }`}
+            />
+          ))}
         </div>
-      </section>
-    </>
+      </div>
+
+      {/* Slide Progress Bar */}
+      <div className="absolute bottom-0 left-0 w-full h-1 bg-white/20">
+        <div 
+          className="h-full bg-white transition-all duration-300 ease-linear"
+          style={{ 
+            width: `${((currentSlide + 1) / slides.length) * 100}%` 
+          }}
+        />
+      </div>
+    </section>
   );
 }

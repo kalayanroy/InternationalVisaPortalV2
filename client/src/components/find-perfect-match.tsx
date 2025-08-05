@@ -50,7 +50,7 @@ export default function FindPerfectMatch() {
     <section className="py-8 bg-gradient-to-br from-purple-50 via-blue-50 to-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
             Find Your Perfect Match
           </h2>
@@ -60,7 +60,7 @@ export default function FindPerfectMatch() {
         </div>
 
         {/* Search Tabs */}
-        <div className="flex justify-center mb-8">
+        <div className="flex justify-center mb-6">
           <div className="bg-white rounded-full p-1 shadow-lg border">
             {categories.map((category) => {
               const IconComponent = category.icon;
@@ -86,7 +86,7 @@ export default function FindPerfectMatch() {
         </div>
 
         {/* Search Bar */}
-        <div className="max-w-2xl mx-auto mb-8">
+        <div className="max-w-2xl mx-auto mb-6">
           <div className="relative">
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
             <Input
@@ -104,7 +104,7 @@ export default function FindPerfectMatch() {
         </div>
 
         {/* Popular Fields */}
-        <div className="text-center mb-10">
+        <div className="text-center mb-6">
           <div className="flex flex-wrap justify-center gap-3">
             {popularFields.map((field) => (
               <Badge
@@ -119,8 +119,8 @@ export default function FindPerfectMatch() {
         </div>
 
         {/* Popular Countries */}
-        <div className="mb-8">
-          <div className="flex items-center gap-2 mb-6">
+        <div className="mb-4">
+          <div className="flex items-center gap-2 mb-4">
             <Globe className="w-5 h-5 text-blue-600" />
             <h3 className="text-xl font-semibold text-gray-900">Popular Countries</h3>
           </div>
