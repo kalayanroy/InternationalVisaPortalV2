@@ -8,17 +8,8 @@ import {
   Globe, 
   GraduationCap, 
   BookOpen,
-  MapPin,
-  Users,
-  TrendingUp,
-  Award,
-  Briefcase,
-  Stethoscope,
-  Code,
-  Calculator,
   Star,
-  ArrowRight,
-  ChevronRight
+  ArrowRight
 } from "lucide-react";
 import { Link } from "wouter";
 
@@ -26,31 +17,60 @@ export default function SearchInterface() {
   const [activeTab, setActiveTab] = useState("countries");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const popularCountries = [
-    { name: "Australia", flag: "🇦🇺", unis: "26 Universities", code: "au", route: "/australia-universities" },
-    { name: "United Kingdom", flag: "🇬🇧", unis: "22 Universities", code: "uk", route: "/uk-universities" },
-    { name: "Canada", flag: "🇨🇦", unis: "15+ Universities", code: "ca", route: "/canada-universities" },
-    { name: "United States", flag: "🇺🇸", unis: "100+ Universities", code: "us", route: "/usa-universities" },
+  // Comprehensive Countries Data
+  const countries = [
+    { name: "Australia", flag: "🇦🇺", unis: "26 Universities", students: "700K+", workRights: "2-4 Years", code: "au", route: "/australia-universities", description: "World-class education with post-study work opportunities" },
+    { name: "United Kingdom", flag: "🇬🇧", unis: "22 Universities", students: "500K+", workRights: "2 Years", code: "uk", route: "/uk-universities", description: "Historic institutions with global recognition" },
+    { name: "Canada", flag: "🇨🇦", unis: "15+ Universities", students: "400K+", workRights: "3 Years", code: "ca", route: "/canada-universities", description: "Affordable education with pathway to PR" },
+    { name: "United States", flag: "🇺🇸", unis: "100+ Universities", students: "1M+", workRights: "1 Year", code: "us", route: "/usa-universities", description: "Leading research universities and innovation hubs" },
+    { name: "New Zealand", flag: "🇳🇿", unis: "8 Universities", students: "50K+", workRights: "3 Years", code: "nz", route: "/newzealand-universities", description: "High quality education in stunning natural environment" },
+    { name: "Germany", flag: "🇩🇪", unis: "400+ Universities", students: "350K+", workRights: "18 Months", code: "de", route: "/germany-universities", description: "Tuition-free education at world-renowned institutions" },
+    { name: "France", flag: "🇫🇷", unis: "80+ Universities", students: "300K+", workRights: "2 Years", code: "fr", route: "/france-universities", description: "Rich cultural heritage with excellent academic programs" },
+    { name: "Singapore", flag: "🇸🇬", unis: "6 Universities", students: "80K+", workRights: "1 Year", code: "sg", route: "/singapore-universities", description: "Gateway to Asia with top-ranked universities" },
   ];
 
-  const topUniversities = [
-    { name: "University of Melbourne", country: "Australia", ranking: "#1", badge: "gold" },
-    { name: "University of Cambridge", country: "United Kingdom", ranking: "#2", badge: "gold" },
-    { name: "University of Oxford", country: "United Kingdom", ranking: "#3", badge: "silver" },
-    { name: "University of Toronto", country: "Canada", ranking: "#4", badge: "silver" },
-    { name: "Harvard University", country: "United States", ranking: "#5", badge: "bronze" },
+  // Comprehensive Universities Data
+  const universities = [
+    { name: "University of Melbourne", country: "Australia", flag: "🇦🇺", ranking: "#33", tuition: "$45,824/year", acceptance: "70%", ielts: "6.5", gpa: "3.0", specialties: ["Engineering", "Medicine", "Business"] },
+    { name: "University of Cambridge", country: "United Kingdom", flag: "🇬🇧", ranking: "#2", tuition: "$58,038/year", acceptance: "21%", ielts: "7.5", gpa: "3.7", specialties: ["Law", "Medicine", "Engineering"] },
+    { name: "University of Oxford", country: "United Kingdom", flag: "🇬🇧", ranking: "#3", tuition: "$56,067/year", acceptance: "17%", ielts: "7.0", gpa: "3.7", specialties: ["Philosophy", "Medicine", "Law"] },
+    { name: "University of Toronto", country: "Canada", flag: "🇨🇦", ranking: "#34", tuition: "$58,160/year", acceptance: "43%", ielts: "6.5", gpa: "3.4", specialties: ["Computer Science", "Engineering", "Medicine"] },
+    { name: "Harvard University", country: "United States", flag: "🇺🇸", ranking: "#4", tuition: "$79,450/year", acceptance: "3%", ielts: "7.0", gpa: "3.9", specialties: ["Business", "Law", "Medicine"] },
+    { name: "University of Sydney", country: "Australia", flag: "🇦🇺", ranking: "#41", tuition: "$48,000/year", acceptance: "30%", ielts: "7.0", gpa: "3.2", specialties: ["Architecture", "Engineering", "Medicine"] },
+    { name: "Imperial College London", country: "United Kingdom", flag: "🇬🇧", ranking: "#6", tuition: "$50,400/year", acceptance: "14%", ielts: "7.0", gpa: "3.5", specialties: ["Engineering", "Science", "Medicine"] },
+    { name: "McGill University", country: "Canada", flag: "🇨🇦", ranking: "#54", tuition: "$42,655/year", acceptance: "46%", ielts: "6.5", gpa: "3.3", specialties: ["Medicine", "Engineering", "Business"] },
+    { name: "Stanford University", country: "United States", flag: "🇺🇸", ranking: "#5", tuition: "$77,034/year", acceptance: "4%", ielts: "7.0", gpa: "3.9", specialties: ["Computer Science", "Engineering", "Business"] },
+    { name: "University of Auckland", country: "New Zealand", flag: "🇳🇿", ranking: "#68", tuition: "$37,838/year", acceptance: "55%", ielts: "6.0", gpa: "3.0", specialties: ["Engineering", "Medicine", "Business"] },
   ];
 
-  const popularCourses = [
-    { name: "Engineering", demand: "High Demand", icon: Calculator, color: "bg-blue-500 text-white" },
-    { name: "Business Administration", demand: "Very High", icon: Briefcase, color: "bg-green-500 text-white" },
-    { name: "Computer Science", demand: "Extremely High", icon: Code, color: "bg-purple-500 text-white" },
-    { name: "Medicine", demand: "High Demand", icon: Stethoscope, color: "bg-red-500 text-white" },
+  // Comprehensive Courses Data
+  const courses = [
+    { name: "Computer Science", category: "Technology", duration: "3-4 Years", demand: "Extremely High", salary: "$95K - $180K", universities: "500+", description: "Software development, AI, cybersecurity, data science", requirements: ["Mathematics", "Programming"], career: ["Software Developer", "Data Scientist", "AI Engineer"] },
+    { name: "Business Administration (MBA)", category: "Business", duration: "1-2 Years", demand: "Very High", salary: "$120K - $200K", universities: "300+", description: "Leadership, strategy, finance, marketing management", requirements: ["Bachelor's Degree", "Work Experience"], career: ["CEO", "Consultant", "Manager"] },
+    { name: "Engineering", category: "Engineering", duration: "4 Years", demand: "High", salary: "$75K - $150K", universities: "400+", description: "Civil, mechanical, electrical, chemical engineering", requirements: ["Mathematics", "Physics"], career: ["Civil Engineer", "Mechanical Engineer", "Project Manager"] },
+    { name: "Medicine", category: "Healthcare", duration: "5-6 Years", demand: "Very High", salary: "$200K - $400K", universities: "200+", description: "General medicine, surgery, specialization paths", requirements: ["Biology", "Chemistry", "MCAT"], career: ["Doctor", "Surgeon", "Specialist"] },
+    { name: "Data Science", category: "Technology", duration: "2-3 Years", demand: "Extremely High", salary: "$90K - $170K", universities: "250+", description: "Machine learning, statistics, big data analytics", requirements: ["Mathematics", "Programming"], career: ["Data Analyst", "ML Engineer", "Research Scientist"] },
+    { name: "Nursing", category: "Healthcare", duration: "3-4 Years", demand: "Very High", salary: "$65K - $90K", universities: "350+", description: "Patient care, healthcare administration, specializations", requirements: ["Biology", "Chemistry"], career: ["Registered Nurse", "Nurse Practitioner", "Healthcare Administrator"] },
+    { name: "Finance", category: "Business", duration: "3-4 Years", demand: "High", salary: "$70K - $150K", universities: "300+", description: "Investment banking, corporate finance, financial planning", requirements: ["Mathematics", "Economics"], career: ["Financial Analyst", "Investment Banker", "Financial Planner"] },
+    { name: "Psychology", category: "Social Sciences", duration: "4 Years", demand: "Moderate", salary: "$50K - $90K", universities: "400+", description: "Clinical psychology, research, counseling therapy", requirements: ["Biology", "Statistics"], career: ["Psychologist", "Therapist", "Researcher"] },
   ];
 
-  const categories = [
-    "Engineering", "Business", "Medicine", "Computer Science", "MBA"
-  ];
+  // Filter functions
+  const filteredCountries = countries.filter(country =>
+    country.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const filteredUniversities = universities.filter(university =>
+    university.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    university.country.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    university.specialties.some(specialty => specialty.toLowerCase().includes(searchQuery.toLowerCase()))
+  );
+
+  const filteredCourses = courses.filter(course =>
+    course.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    course.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    course.description.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <div className="w-full max-w-6xl mx-auto">
@@ -137,190 +157,163 @@ export default function SearchInterface() {
               </div>
             </div>
 
-            {/* Category Tags */}
-            <div className="flex flex-wrap gap-3 mb-12 justify-center">
-              {categories.map((category, index) => (
-                <Badge
-                  key={category}
-                  variant="outline"
-                  className="px-6 py-3 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:border-blue-300 cursor-pointer transition-all duration-300 rounded-full font-medium text-gray-700 hover:text-blue-700 hover:scale-105 hover:shadow-md"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  {category}
-                </Badge>
-              ))}
-            </div>
-
             {/* Countries Tab Content */}
             <TabsContent value="countries" className="space-y-8">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                {/* Popular Countries Section */}
-                <div className="group">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="p-2 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl shadow-lg">
-                      <Globe className="h-6 w-6 text-white" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-gray-900">Popular Countries</h3>
-                  </div>
-                  <div className="space-y-4">
-                    {popularCountries.map((country, index) => (
-                      <Link key={country.code} href={country.route} className="block">
-                        <div 
-                          className="group/item relative overflow-hidden bg-gradient-to-r from-white to-gray-50 hover:from-blue-50 hover:to-purple-50 p-5 rounded-2xl border border-gray-200 hover:border-blue-300 cursor-pointer transition-all duration-500 hover:shadow-xl hover:scale-105 transform"
-                          style={{ animationDelay: `${index * 100}ms` }}
-                        >
-                          <div className="absolute inset-0 bg-gradient-to-r from-blue-600/0 to-purple-600/0 group-hover/item:from-blue-600/5 group-hover/item:to-purple-600/5 transition-all duration-500"></div>
-                          <div className="relative flex items-center justify-between">
-                            <div className="flex items-center gap-4">
-                              <div className="text-3xl transform group-hover/item:scale-110 transition-transform duration-300">
-                                {country.flag}
-                              </div>
-                              <div>
-                                <div className="font-bold text-gray-900 text-lg group-hover/item:text-blue-700 transition-colors">
-                                  {country.name}
-                                </div>
-                                <div className="text-gray-500 font-medium">{country.unis}</div>
-                              </div>
-                            </div>
-                            <ChevronRight className="h-5 w-5 text-gray-400 group-hover/item:text-blue-600 group-hover/item:translate-x-1 transition-all duration-300" />
-                          </div>
+              <div className="text-center mb-8">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Study Destinations</h3>
+                <p className="text-gray-600">Choose from our top international education destinations</p>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredCountries.map((country, index) => (
+                  <Link key={country.code} href={country.route} className="block">
+                    <div className="group relative overflow-hidden bg-white hover:bg-gradient-to-br hover:from-blue-50 hover:to-purple-50 p-6 rounded-2xl border border-gray-200 hover:border-blue-300 cursor-pointer transition-all duration-500 hover:shadow-xl hover:scale-105 transform">
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="text-4xl">{country.flag}</div>
+                        <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-200">
+                          {country.unis}
+                        </Badge>
+                      </div>
+                      <h4 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-700">
+                        {country.name}
+                      </h4>
+                      <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                        {country.description}
+                      </p>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="text-gray-500">Students:</span>
+                          <span className="font-medium text-gray-700">{country.students}</span>
                         </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Top Universities Section */}
-                <div className="group">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="p-2 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl shadow-lg">
-                      <GraduationCap className="h-6 w-6 text-white" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-gray-900">Top Universities</h3>
-                  </div>
-                  <div className="space-y-4">
-                    {topUniversities.map((uni, index) => (
-                      <div 
-                        key={index} 
-                        className="group/item relative overflow-hidden bg-gradient-to-r from-white to-gray-50 hover:from-purple-50 hover:to-pink-50 p-5 rounded-2xl border border-gray-200 hover:border-purple-300 transition-all duration-500 hover:shadow-xl hover:scale-105 transform cursor-pointer"
-                        style={{ animationDelay: `${index * 150}ms` }}
-                      >
-                        <div className="absolute inset-0 bg-gradient-to-r from-purple-600/0 to-pink-600/0 group-hover/item:from-purple-600/5 group-hover/item:to-pink-600/5 transition-all duration-500"></div>
-                        <div className="relative">
-                          <div className="flex items-start justify-between mb-2">
-                            <div className="flex-1">
-                              <div className="font-bold text-gray-900 text-lg leading-tight mb-2 group-hover/item:text-purple-700 transition-colors">
-                                {uni.name}
-                              </div>
-                              <div className="flex items-center gap-2 text-gray-500">
-                                <MapPin className="h-4 w-4" />
-                                <span className="font-medium">{uni.country}</span>
-                              </div>
-                            </div>
-                            <Badge 
-                              className={`text-sm px-3 py-1 font-semibold shadow-md ${
-                                uni.badge === 'gold' ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-yellow-900' :
-                                uni.badge === 'silver' ? 'bg-gradient-to-r from-gray-400 to-gray-500 text-gray-900' :
-                                'bg-gradient-to-r from-amber-400 to-amber-500 text-amber-900'
-                              }`}
-                            >
-                              {uni.ranking}
-                            </Badge>
-                          </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="text-gray-500">Work Rights:</span>
+                          <span className="font-medium text-gray-700">{country.workRights}</span>
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Popular Courses Section */}
-                <div className="group">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="p-2 bg-gradient-to-r from-green-500 to-green-600 rounded-xl shadow-lg">
-                      <BookOpen className="h-6 w-6 text-white" />
+                      <Button className="w-full mt-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                        More Details
+                        <ArrowRight className="h-4 w-4 ml-2" />
+                      </Button>
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900">Popular Courses</h3>
-                  </div>
-                  <div className="space-y-4">
-                    {popularCourses.map((course, index) => (
-                      <div 
-                        key={index} 
-                        className="group/item relative overflow-hidden bg-gradient-to-r from-white to-gray-50 hover:from-green-50 hover:to-teal-50 p-5 rounded-2xl border border-gray-200 hover:border-green-300 transition-all duration-500 hover:shadow-xl hover:scale-105 transform cursor-pointer"
-                        style={{ animationDelay: `${index * 200}ms` }}
-                      >
-                        <div className="absolute inset-0 bg-gradient-to-r from-green-600/0 to-teal-600/0 group-hover/item:from-green-600/5 group-hover/item:to-teal-600/5 transition-all duration-500"></div>
-                        <div className="relative flex items-center gap-4">
-                          <div className={`p-3 rounded-2xl shadow-lg group-hover/item:scale-110 transition-transform duration-300 ${course.color}`}>
-                            <course.icon className="h-6 w-6" />
-                          </div>
-                          <div className="flex-1">
-                            <div className="font-bold text-gray-900 text-lg group-hover/item:text-green-700 transition-colors">
-                              {course.name}
-                            </div>
-                            <div className="text-gray-500 font-medium">
-                              {course.demand}
-                            </div>
-                          </div>
-                          <ArrowRight className="h-5 w-5 text-gray-400 group-hover/item:text-green-600 group-hover/item:translate-x-1 transition-all duration-300" />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                  </Link>
+                ))}
               </div>
             </TabsContent>
 
-            {/* Universities Tab */}
+            {/* Universities Tab Content */}
             <TabsContent value="universities" className="space-y-8">
-              <div className="text-center py-16">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-purple-400/20 rounded-full blur-3xl transform scale-150"></div>
-                  <div className="relative bg-gradient-to-r from-blue-500 to-purple-600 p-6 rounded-3xl shadow-2xl inline-block transform hover:scale-110 transition-all duration-500">
-                    <GraduationCap className="h-16 w-16 text-white" />
+              <div className="text-center mb-8">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Top Universities</h3>
+                <p className="text-gray-600">Discover world-class educational institutions</p>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredUniversities.map((university, index) => (
+                  <div key={index} className="group relative overflow-hidden bg-white hover:bg-gradient-to-br hover:from-purple-50 hover:to-pink-50 p-6 rounded-2xl border border-gray-200 hover:border-purple-300 cursor-pointer transition-all duration-500 hover:shadow-xl hover:scale-105 transform">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="text-2xl">{university.flag}</div>
+                      <Badge className="bg-purple-100 text-purple-700 hover:bg-purple-200">
+                        {university.ranking}
+                      </Badge>
+                    </div>
+                    <h4 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-purple-700 line-clamp-2">
+                      {university.name}
+                    </h4>
+                    <p className="text-gray-600 text-sm mb-4">
+                      {university.country}
+                    </p>
+                    <div className="space-y-2 mb-4">
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-gray-500">Tuition:</span>
+                        <span className="font-medium text-gray-700">{university.tuition}</span>
+                      </div>
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-gray-500">Acceptance:</span>
+                        <span className="font-medium text-gray-700">{university.acceptance}</span>
+                      </div>
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-gray-500">IELTS:</span>
+                        <span className="font-medium text-gray-700">{university.ielts}</span>
+                      </div>
+                    </div>
+                    <div className="mb-4">
+                      <p className="text-xs text-gray-500 mb-2">Specialties:</p>
+                      <div className="flex flex-wrap gap-1">
+                        {university.specialties.map((specialty, idx) => (
+                          <Badge key={idx} variant="outline" className="text-xs">
+                            {specialty}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                    <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                      More Details
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </Button>
                   </div>
-                </div>
-                <h3 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mt-8 mb-4">
-                  University Search
-                </h3>
-                <p className="text-gray-600 text-xl mb-8 max-w-2xl mx-auto">
-                  Search from over 500 universities worldwide with advanced filtering and ranking systems
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-8 py-4 text-lg font-semibold rounded-2xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
-                    <GraduationCap className="h-5 w-5 mr-2" />
-                    Browse All Universities
-                  </Button>
-                  <Button variant="outline" className="border-2 border-blue-300 text-blue-600 hover:bg-blue-50 px-8 py-4 text-lg font-semibold rounded-2xl transition-all duration-300">
-                    Advanced Search
-                  </Button>
-                </div>
+                ))}
               </div>
             </TabsContent>
 
-            {/* Courses Tab */}
+            {/* Courses Tab Content */}
             <TabsContent value="courses" className="space-y-8">
-              <div className="text-center py-16">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-gradient-to-r from-green-400/20 to-teal-400/20 rounded-full blur-3xl transform scale-150"></div>
-                  <div className="relative bg-gradient-to-r from-green-500 to-teal-600 p-6 rounded-3xl shadow-2xl inline-block transform hover:scale-110 transition-all duration-500">
-                    <BookOpen className="h-16 w-16 text-white" />
+              <div className="text-center mb-8">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Popular Courses</h3>
+                <p className="text-gray-600">Explore high-demand academic programs</p>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredCourses.map((course, index) => (
+                  <div key={index} className="group relative overflow-hidden bg-white hover:bg-gradient-to-br hover:from-green-50 hover:to-teal-50 p-6 rounded-2xl border border-gray-200 hover:border-green-300 cursor-pointer transition-all duration-500 hover:shadow-xl hover:scale-105 transform">
+                    <div className="flex items-start justify-between mb-4">
+                      <Badge className="bg-green-100 text-green-700 hover:bg-green-200">
+                        {course.category}
+                      </Badge>
+                      <div className={`text-xs px-2 py-1 rounded-full font-medium ${
+                        course.demand === 'Extremely High' ? 'bg-red-100 text-red-700' :
+                        course.demand === 'Very High' ? 'bg-orange-100 text-orange-700' :
+                        course.demand === 'High' ? 'bg-yellow-100 text-yellow-700' :
+                        'bg-blue-100 text-blue-700'
+                      }`}>
+                        {course.demand}
+                      </div>
+                    </div>
+                    <h4 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-green-700">
+                      {course.name}
+                    </h4>
+                    <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                      {course.description}
+                    </p>
+                    <div className="space-y-2 mb-4">
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-gray-500">Duration:</span>
+                        <span className="font-medium text-gray-700">{course.duration}</span>
+                      </div>
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-gray-500">Salary Range:</span>
+                        <span className="font-medium text-gray-700">{course.salary}</span>
+                      </div>
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-gray-500">Universities:</span>
+                        <span className="font-medium text-gray-700">{course.universities}</span>
+                      </div>
+                    </div>
+                    <div className="mb-4">
+                      <p className="text-xs text-gray-500 mb-2">Career Paths:</p>
+                      <div className="flex flex-wrap gap-1">
+                        {course.career.slice(0, 2).map((career, idx) => (
+                          <Badge key={idx} variant="outline" className="text-xs">
+                            {career}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                    <Button className="w-full bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700">
+                      More Details
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </Button>
                   </div>
-                </div>
-                <h3 className="text-3xl font-bold bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent mt-8 mb-4">
-                  Course Search
-                </h3>
-                <p className="text-gray-600 text-xl mb-8 max-w-2xl mx-auto">
-                  Explore courses across various disciplines with detailed curriculum and career guidance
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button className="bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700 px-8 py-4 text-lg font-semibold rounded-2xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
-                    <BookOpen className="h-5 w-5 mr-2" />
-                    Browse All Courses
-                  </Button>
-                  <Button variant="outline" className="border-2 border-green-300 text-green-600 hover:bg-green-50 px-8 py-4 text-lg font-semibold rounded-2xl transition-all duration-300">
-                    Course Finder Tool
-                  </Button>
-                </div>
+                ))}
               </div>
             </TabsContent>
           </Tabs>
