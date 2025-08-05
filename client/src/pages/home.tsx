@@ -10,12 +10,19 @@ import Contact from "@/components/contact-fixed";
 import Footer from "@/components/footer";
 import Universities from "@/components/universities";
 import InquiryForm from "@/components/inquiry-form";
+import StudyDestinations from "@/components/study-destinations";
 
 export default function Home() {
   return (
     <div className="min-h-screen">
       <Header />
       <Hero />
+      <div id="inquiry">
+        <InquiryForm />
+      </div>
+      <div id="study-destinations">
+        <StudyDestinations />
+      </div>
       <div id="universities">
         <Universities />
       </div>
@@ -30,9 +37,7 @@ export default function Home() {
         <Testimonials />
       </div>*/}
       <FAQ />
-      <div id="inquiry">
-        <InquiryForm />
-      </div>
+
       <div id="consultation">
         <Contact />
       </div>

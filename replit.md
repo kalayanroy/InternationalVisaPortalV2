@@ -70,6 +70,13 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+✓ **February 5, 2025**: Added Study Destinations Section and General Inquiries Management
+- **Study Destinations Component**: Created comprehensive study destinations section on home page featuring 9 countries (Australia, Canada, UK, US, Germany, France, New Zealand, Japan, South Korea) with interactive cards, university information, tuition ranges, and working "Learn More" buttons that redirect to respective university pages
+- **Country Routing**: Implemented proper routing for Learn More buttons directing to existing university pages (/australia-universities, /canada-universities, /uk-universities, /usa-universities, /germany-universities, etc.)
+- **Professional Design**: Cards feature gradient backgrounds, country codes, English requirements (IELTS/TOEFL), top universities, tuition information, and hover animations
+- **General Inquiries Management**: Added comprehensive admin dashboard tab for managing incoming general inquiries with auto-generated credentials, status management, detailed view dialogs, and contact functionality
+- **Database Integration**: Full integration with existing backend API endpoints for inquiry management and status tracking
+
 ✓ **January 31, 2025**: Updated UK Universities Page with Complete Top Universities List
 - **Comprehensive UK University Database**: Updated with all 22 top UK universities from user-provided attachment including Cambridge University, Coventry University, Durham University, Imperial College London, King's College London (KCL), London School of Economics (LSE), Oxford University, Royal Holloway University of London, University College London (UCL), University of Aberdeen, University of Bath, University of Bristol, University of Edinburgh, University of Glasgow, University of Leeds, University of Liverpool, University of Manchester, University of Sheffield, University of Southampton, University of St Andrews, University of Sussex, and University of Warwick
 - **Detailed University Information**: Each university includes accurate location (England/Scotland), world ranking, UK ranking, acceptance rates, tuition fees, IELTS requirements, GPA requirements, specialties, founding year, student population, and international student percentage
