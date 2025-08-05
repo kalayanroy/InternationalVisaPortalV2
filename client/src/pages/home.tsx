@@ -11,6 +11,7 @@ import Footer from "@/components/footer";
 import Universities from "@/components/universities";
 import InquiryForm from "@/components/inquiry-form";
 import StudyDestinations from "@/components/study-destinations";
+import WhyChooseUs from "@/components/why-choose-us";
 
 export default function Home() {
   return (
@@ -22,6 +23,9 @@ export default function Home() {
       </div>
       <div id="study-destinations">
         <StudyDestinations />
+      </div>
+      <div id="why-choose-us">
+        <WhyChooseUs />
       </div>
       <div id="universities">
         <Universities />
