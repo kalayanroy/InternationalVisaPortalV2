@@ -15,6 +15,7 @@ import WhyChooseUs from "@/components/why-choose-us";
 import StudentTestimonials from "@/components/student-testimonials";
 import StudentsInstitutions from "@/components/students-institutions";
 import InstitutionalPartners from "@/components/institutional-partners";
+import OurServices from "@/components/our-services";
 
 export default function Home() {
   return (
@@ -39,21 +40,24 @@ export default function Home() {
       <div id="institutional-partners">
         <InstitutionalPartners />
       </div>
+      <div id="our-services">
+        <OurServices />
+      </div>
       {/*<div id="universities">
         <Universities />
       </div>
       <div id="services">
         <Services />
       </div>
-      */}
+      
       <div id="about">
         <About />
       </div>
-      <Process />
+      <Process />*/}
       {/*<div id="success-stories">
         <Testimonials />
-      </div>*/}
-      <FAQ />
+      </div>
+      <FAQ />*/}
 
       <div id="consultation">
         <Contact />
