@@ -56,12 +56,28 @@ export default function SearchInterface() {
     <div className="w-full max-w-6xl mx-auto">
       {/* Floating Search Card */}
       <div className="bg-white rounded-3xl shadow-2xl transform -translate-y-16 relative overflow-hidden">
-        {/* Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 opacity-60"></div>
+        {/* Dynamic Gradient Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 opacity-60 animate-pulse"></div>
         
-        {/* Animated Background Elements */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-blue-400/10 to-purple-400/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-teal-400/10 to-blue-400/10 rounded-full blur-2xl animate-pulse delay-1000"></div>
+        {/* Multiple Animated Background Elements */}
+        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-blue-400/10 to-purple-400/10 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-teal-400/10 to-blue-400/10 rounded-full blur-2xl animate-drift"></div>
+        <div className="absolute top-1/2 left-1/2 w-32 h-32 bg-gradient-to-r from-pink-400/5 to-yellow-400/5 rounded-full blur-xl animate-wave"></div>
+        <div className="absolute top-16 left-1/3 w-20 h-20 bg-gradient-to-r from-green-400/8 to-teal-400/8 rounded-full blur-2xl animate-shimmer"></div>
+        
+        {/* Floating Particles */}
+        <div className="absolute top-20 left-20 w-4 h-4 bg-blue-300/40 rounded-full animate-float"></div>
+        <div className="absolute top-40 right-32 w-3 h-3 bg-purple-300/50 rounded-full animate-drift delay-500"></div>
+        <div className="absolute bottom-32 left-40 w-2 h-2 bg-teal-300/60 rounded-full animate-shimmer delay-1000"></div>
+        <div className="absolute bottom-40 right-20 w-5 h-5 bg-pink-300/40 rounded-full animate-float delay-1500"></div>
+        <div className="absolute top-24 right-16 w-3 h-3 bg-yellow-300/50 rounded-full animate-drift delay-2000"></div>
+        <div className="absolute bottom-24 left-16 w-4 h-4 bg-indigo-300/40 rounded-full animate-shimmer delay-2500"></div>
+        
+        {/* Geometric Shapes */}
+        <div className="absolute top-32 right-40 w-8 h-8 border-2 border-blue-200/30 rotate-45 animate-spin animate-glow" style={{ animationDuration: '12s' }}></div>
+        <div className="absolute bottom-48 left-32 w-6 h-6 border-2 border-purple-200/40 rotate-12 animate-spin animate-shimmer" style={{ animationDuration: '18s' }}></div>
+        <div className="absolute top-48 left-20 w-10 h-10 border border-green-200/30 rounded-full animate-pulse animate-float" style={{ animationDuration: '8s' }}></div>
+        <div className="absolute bottom-32 right-32 w-7 h-7 border border-pink-200/35 rounded-full animate-ping animate-drift" style={{ animationDuration: '10s' }}></div>
         
         <div className="relative p-12">
           {/* Header */}
