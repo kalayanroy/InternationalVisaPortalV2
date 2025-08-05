@@ -39,13 +39,13 @@ export default function Home() {
       <div id="institutional-partners">
         <InstitutionalPartners />
       </div>
-      <div id="universities">
+      {/*<div id="universities">
         <Universities />
       </div>
       <div id="services">
         <Services />
       </div>
-      
+      */}
       <div id="about">
         <About />
       </div>

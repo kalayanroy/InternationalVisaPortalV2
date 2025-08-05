@@ -103,25 +103,30 @@ export default function InstitutionalPartners() {
     );
   };
 
-  const SlidingRow = ({ partners, direction = "left" }: { partners: Partner[]; direction?: "left" | "right" }) => (
-    <div className="relative overflow-hidden py-4">
-      <div 
-        className={`flex gap-8 ${direction === "left" ? "animate-slide-left" : "animate-slide-right"}`}
-        style={{
-          width: `${partners.length * 120}px`
-        }}
-      >
-        {/* Duplicate partners for continuous scroll */}
-        {[...partners, ...partners].map((partner, index) => (
-          <PartnerIcon 
-            key={`${partner.id}-${index}`} 
-            partner={partner} 
-            index={index % partners.length}
-          />
-        ))}
+  const SlidingRow = ({ partners, direction = "left" }: { partners: Partner[]; direction?: "left" | "right" }) => {
+    if (!partners || partners.length === 0) return null;
+    
+    return (
+      <div className="relative overflow-hidden py-6">
+        <div 
+          className={`flex gap-8 ${direction === "left" ? "animate-slide-left" : "animate-slide-right"}`}
+          style={{
+            width: 'max-content'
+          }}
+        >
+          {/* Create enough duplicates for seamless infinite scroll */}
+          {Array(4).fill(partners).flat().map((partner, index) => (
+            <div key={`${partner.id}-${index}-${direction}`} className="flex-shrink-0">
+              <PartnerIcon 
+                partner={partner} 
+                index={index % partners.length}
+              />
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <section className="py-20 bg-gradient-to-br from-gray-50 to-teal-50">
@@ -158,27 +163,12 @@ export default function InstitutionalPartners() {
         </div>
 
         {/* Partner Icons - Sliding Animation */}
-        <div className="space-y-8">
-          {activeCategory === "education" && (
-            <>
-              <SlidingRow partners={getPartnersForCategory("education").slice(0, 3)} direction="left" />
-              <SlidingRow partners={getPartnersForCategory("education").slice(3, 6)} direction="right" />
-            </>
-          )}
+        <div className="space-y-12">
+          {/* Row 1 - Sliding Left */}
+          <SlidingRow partners={getPartnersForCategory(activeCategory).slice(0, 6)} direction="left" />
           
-          {activeCategory === "insurance" && (
-            <>
-              <SlidingRow partners={getPartnersForCategory("insurance").slice(0, 3)} direction="left" />
-              <SlidingRow partners={getPartnersForCategory("insurance").slice(3, 6)} direction="right" />
-            </>
-          )}
-          
-          {activeCategory === "legal" && (
-            <>
-              <SlidingRow partners={getPartnersForCategory("legal").slice(0, 3)} direction="left" />
-              <SlidingRow partners={getPartnersForCategory("legal").slice(3, 6)} direction="right" />
-            </>
-          )}
+          {/* Row 2 - Sliding Right */}
+          <SlidingRow partners={getPartnersForCategory(activeCategory).slice(6, 12)} direction="right" />
         </div>
 
         {/* Stats */}
