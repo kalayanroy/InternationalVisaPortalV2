@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { 
   Plane, 
   Shield, 
@@ -23,7 +24,16 @@ import {
   ArrowRight,
   ArrowLeft,
   ChevronUp,
-  ChevronDown
+  ChevronDown,
+  Sun,
+  CloudRain,
+  Cloud,
+  RefreshCw,
+  Star,
+  Zap,
+  RotateCcw,
+  Gift,
+  X
 } from "lucide-react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -844,12 +854,680 @@ const BookingForm = () => {
   );
 };
 
+// Live Travel Information Section
+const LiveTravelInfo = () => {
+  return (
+    <section className="py-16 bg-white">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center mb-4">
+            <Plane className="w-8 h-8 text-teal-600 mr-3" />
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+              Live Travel Information
+            </h2>
+          </div>
+          <p className="text-lg text-gray-600">
+            Stay updated with real-time travel data and essential information
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Essential Travel Documents */}
+          <Card className="bg-blue-50 border-blue-100">
+            <CardContent className="p-8">
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                  <FileText className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Essential Travel Documents</h3>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-blue-600 rounded flex items-center justify-center flex-shrink-0 mt-1">
+                    <FileText className="w-3 h-3 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-blue-700">Valid Passport</h4>
+                    <p className="text-sm text-blue-600">Must be valid for at least 6 months from travel date</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-green-600 rounded flex items-center justify-center flex-shrink-0 mt-1">
+                    <CheckCircle className="w-3 h-3 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-green-700">Australian Visa</h4>
+                    <p className="text-sm text-green-600">Required for all Bangladeshi passport holders</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-purple-600 rounded flex items-center justify-center flex-shrink-0 mt-1">
+                    <Shield className="w-3 h-3 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-purple-700">Health Certificate</h4>
+                    <p className="text-sm text-purple-600">COVID-19 vaccination proof may be required</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-orange-600 rounded flex items-center justify-center flex-shrink-0 mt-1">
+                    <Shield className="w-3 h-3 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-orange-700">Travel Insurance</h4>
+                    <p className="text-sm text-orange-600">Highly recommended for international travel</p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Smart Packing Tips */}
+          <Card className="bg-green-50 border-green-100">
+            <CardContent className="p-8">
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                  <Upload className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Smart Packing Tips</h3>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-gray-600 rounded flex items-center justify-center flex-shrink-0 mt-1">
+                    <Upload className="w-3 h-3 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-700">Baggage Allowance</h4>
+                    <p className="text-sm text-gray-600">Economy: 23kg, Business: 32kg, First: 40kg</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-red-600 rounded flex items-center justify-center flex-shrink-0 mt-1">
+                    <X className="w-3 h-3 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-red-700">Prohibited Items</h4>
+                    <p className="text-sm text-red-600">Liquids over 100ml, sharp objects, batteries in checked bags</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-blue-600 rounded flex items-center justify-center flex-shrink-0 mt-1">
+                    <Cloud className="w-3 h-3 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-blue-700">Climate Preparation</h4>
+                    <p className="text-sm text-blue-600">Australia has opposite seasons - pack accordingly</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-yellow-600 rounded flex items-center justify-center flex-shrink-0 mt-1">
+                    <Zap className="w-3 h-3 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-yellow-700">Power Adapters</h4>
+                    <p className="text-sm text-yellow-600">Australia uses Type I plugs (3-pin flat)</p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Live Data Section (Weather, Currency, News)
+const LiveDataSection = () => {
+  return (
+    <section className="py-16 bg-gray-50">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="grid md:grid-cols-3 gap-6">
+          {/* Live Weather */}
+          <Card className="bg-white shadow-sm hover:shadow-md transition-shadow">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center">
+                  <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center mr-3">
+                    <Sun className="w-4 h-4 text-white" />
+                  </div>
+                  <h3 className="font-bold text-gray-900">Live Weather</h3>
+                  <span className="ml-2 text-xs bg-green-500 text-white px-2 py-1 rounded-full">LIVE</span>
+                </div>
+                <RefreshCw className="w-4 h-4 text-gray-400" />
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="flex items-center">
+                      <span className="text-xs text-gray-500 mr-2">AU</span>
+                      <span className="font-medium">Sydney</span>
+                    </div>
+                    <div className="text-xs text-gray-500">03:37 AM</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="flex items-center">
+                      <Sun className="w-5 h-5 text-yellow-500 mr-2" />
+                      <span className="text-2xl font-bold">8°C</span>
+                    </div>
+                    <div className="text-xs text-gray-600">Mainly Clear</div>
+                    <div className="text-xs text-gray-500">Feels 6°C • 71% humidity</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="flex items-center">
+                      <span className="text-xs text-gray-500 mr-2">AE</span>
+                      <span className="font-medium">Dubai</span>
+                    </div>
+                    <div className="text-xs text-gray-500">06:17 PM</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="flex items-center">
+                      <Sun className="w-5 h-5 text-yellow-500 mr-2" />
+                      <span className="text-2xl font-bold">35°C</span>
+                    </div>
+                    <div className="text-xs text-gray-600">Clear Sky</div>
+                    <div className="text-xs text-gray-500">Feels 43°C • 56% humidity</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="flex items-center">
+                      <span className="text-xs text-gray-500 mr-2">BD</span>
+                      <span className="font-medium">Dhaka</span>
+                    </div>
+                    <div className="text-xs text-gray-500">11:17 PM</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="flex items-center">
+                      <CloudRain className="w-5 h-5 text-gray-500 mr-2" />
+                      <span className="text-2xl font-bold">27°C</span>
+                    </div>
+                    <div className="text-xs text-gray-600">Overcast</div>
+                    <div className="text-xs text-gray-500">Feels 33°C • 92% humidity</div>
+                    <div className="text-xs text-blue-600">💧 Rain: 0.1mm</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="flex items-center">
+                      <span className="text-xs text-gray-500 mr-2">SG</span>
+                      <span className="font-medium">Singapore</span>
+                    </div>
+                    <div className="text-xs text-gray-500">01:17 AM</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="flex items-center">
+                      <Cloud className="w-5 h-5 text-gray-500 mr-2" />
+                      <span className="text-2xl font-bold">27°C</span>
+                    </div>
+                    <div className="text-xs text-gray-600">Partly Cloudy</div>
+                    <div className="text-xs text-gray-500">Feels 33°C • 90% humidity</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-xs text-gray-500 text-center mt-4">Updated 11:17:46 PM</div>
+            </CardContent>
+          </Card>
+
+          {/* Live Currency Rates */}
+          <Card className="bg-white shadow-sm hover:shadow-md transition-shadow">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center">
+                  <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                    <DollarSign className="w-4 h-4 text-white" />
+                  </div>
+                  <h3 className="font-bold text-gray-900">Live Currency Rates</h3>
+                  <span className="ml-2 text-xs bg-green-500 text-white px-2 py-1 rounded-full">LIVE</span>
+                </div>
+                <RefreshCw className="w-4 h-4 text-gray-400" />
+              </div>
+
+              <div className="bg-green-50 rounded-lg p-3 mb-4 text-center">
+                <div className="text-sm text-green-700 font-medium">Base Currency</div>
+                <div className="text-2xl font-bold text-green-800">1 AUD =</div>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center">
+                    <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded mr-2">AU</span>
+                    <div>
+                      <div className="font-medium text-sm">AUD</div>
+                      <div className="text-xs text-gray-500">Australian Dollar</div>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold">1.00</div>
+                    <div className="text-xs text-gray-500">Base</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center">
+                    <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded mr-2">BD</span>
+                    <div>
+                      <div className="font-medium text-sm">BDT</div>
+                      <div className="text-xs text-gray-500">Bangladeshi Taka</div>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold">78.74</div>
+                    <div className="text-xs text-gray-500">—</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center">
+                    <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded mr-2">US</span>
+                    <div>
+                      <div className="font-medium text-sm">USD</div>
+                      <div className="text-xs text-gray-500">US Dollar</div>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold">0.6470</div>
+                    <div className="text-xs text-gray-500">—</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center">
+                    <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded mr-2">AE</span>
+                    <div>
+                      <div className="font-medium text-sm">AED</div>
+                      <div className="text-xs text-gray-500">UAE Dirham</div>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold">2.380</div>
+                    <div className="text-xs text-gray-500">—</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center">
+                    <span className="text-xs bg-red-100 text-red-700 px-2 py-1 rounded mr-2">SG</span>
+                    <div>
+                      <div className="font-medium text-sm">SGD</div>
+                      <div className="text-xs text-gray-500">Singapore Dollar</div>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold">0.8330</div>
+                    <div className="text-xs text-gray-500">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-xs text-gray-500 text-center mt-4">Updated 11:17:45 PM</div>
+            </CardContent>
+          </Card>
+
+          {/* Live Travel News */}
+          <Card className="bg-white shadow-sm hover:shadow-md transition-shadow">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center">
+                  <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mr-3">
+                    <FileText className="w-4 h-4 text-white" />
+                  </div>
+                  <h3 className="font-bold text-gray-900">Live Travel News</h3>
+                  <span className="ml-2 text-xs bg-green-500 text-white px-2 py-1 rounded-full">LIVE</span>
+                </div>
+                <RefreshCw className="w-4 h-4 text-gray-400" />
+              </div>
+
+              <div className="space-y-4">
+                <div className="border-l-4 border-blue-500 pl-3">
+                  <div className="flex items-center mb-1">
+                    <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded mr-2">GB</span>
+                    <span className="text-sm font-medium">UK Travel</span>
+                    <span className="text-xs text-gray-500 ml-auto">GB</span>
+                  </div>
+                  <h4 className="text-sm font-semibold text-gray-900 mb-1">
+                    Texas redistricting battle live updates: Beto O'Rourke'...
+                  </h4>
+                  <p className="text-xs text-gray-600 mb-2">
+                    Texas Tribune reports that the former Texas congressman has been a top funder coverin...
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-blue-600">Just now</span>
+                    <span className="text-xs text-gray-500">The Guardian</span>
+                  </div>
+                </div>
+
+                <div className="border-l-4 border-green-500 pl-3">
+                  <div className="flex items-center mb-1">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                    <span className="text-sm font-medium">Global News</span>
+                    <span className="text-xs text-gray-500 ml-auto">GB</span>
+                  </div>
+                  <h4 className="text-sm font-semibold text-gray-900 mb-1">
+                    Was everything brighter 40 years ago? How color change...
+                  </h4>
+                  <p className="text-xs text-gray-600 mb-2">
+                    Do things look duller? As we age, the way we see the world can change - literally
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-green-600">1h ago</span>
+                    <span className="text-xs text-gray-500">The Guardian</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-xs text-gray-500 text-center mt-4">Updated 11:12:51 PM</div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Popular Destinations Section
+const PopularDestinations = () => {
+  const [showAllDestinations, setShowAllDestinations] = useState(false);
+
+  const destinations = [
+    {
+      city: "Sydney",
+      country: "Australia",
+      description: "Iconic Opera House, Harbour Bridge, and stunning beaches await in this vibrant city.",
+      price: "$1,299",
+      rating: 4.9,
+      duration: "14h 30m",
+      stops: "Direct",
+      gradient: "from-blue-400 to-blue-600",
+      icon: "🏙️"
+    },
+    {
+      city: "Melbourne",
+      country: "Australia", 
+      description: "Cultural capital with amazing coffee culture, street art, and world-class dining scene.",
+      price: "$1,399",
+      rating: 4.8,
+      duration: "15h 45m",
+      stops: "1 Stop",
+      gradient: "from-purple-400 to-purple-600",
+      icon: "☕"
+    },
+    {
+      city: "Brisbane",
+      country: "Australia",
+      description: "Gateway to Gold Coast and Great Barrier Reef with perfect subtropical climate.",
+      price: "$1,199",
+      rating: 4.7,
+      duration: "16h 20m", 
+      stops: "1 Stop",
+      gradient: "from-green-400 to-green-600",
+      icon: "🌴"
+    },
+    {
+      city: "Perth",
+      country: "Australia",
+      description: "Beautiful beaches, wine regions, and one of the world's most isolated major cities.",
+      price: "$1,599",
+      rating: 4.6,
+      duration: "18h 15m",
+      stops: "2 Stops", 
+      gradient: "from-orange-400 to-red-500",
+      icon: "🏖️"
+    }
+  ];
+
+  const allDestinations = [
+    ...destinations,
+    { city: "Adelaide", country: "Australia", price: "$1,449", icon: "🍷" },
+    { city: "Gold Coast", country: "Australia", price: "$1,249", icon: "🏄" },
+    { city: "Dubai", country: "UAE", price: "$899", icon: "🏗️" },
+    { city: "Singapore", country: "Singapore", price: "$699", icon: "🏙️" },
+    { city: "Kuala Lumpur", country: "Malaysia", price: "$599", icon: "🏢" }
+  ];
+
+  return (
+    <section className="py-16 bg-gray-50">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center mb-4">
+            <div className="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center mr-4">
+              <MapPin className="w-6 h-6 text-white" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+              Popular Destinations
+            </h2>
+          </div>
+          <p className="text-lg text-gray-600">
+            Discover amazing places around the world
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          {destinations.map((destination, index) => (
+            <Card key={index} className="overflow-hidden hover:shadow-lg transition-all duration-300 group cursor-pointer">
+              <div className={`h-32 bg-gradient-to-br ${destination.gradient} relative overflow-hidden`}>
+                <div className="absolute top-2 left-2">
+                  <span className="text-xs bg-white bg-opacity-90 text-gray-800 px-2 py-1 rounded-full font-medium">
+                    AU {destination.country}
+                  </span>
+                </div>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-4xl opacity-80">{destination.icon}</div>
+                </div>
+                <div className="absolute bottom-2 right-2">
+                  <div className="text-white font-bold text-lg">{destination.city}</div>
+                </div>
+                {destination.city === "Brisbane" && (
+                  <div className="absolute top-2 right-2">
+                    <Sun className="w-6 h-6 text-yellow-300" />
+                  </div>
+                )}
+              </div>
+              
+              <CardContent className="p-4">
+                <h3 className="font-bold text-lg text-gray-900 mb-2">{destination.city}, {destination.country}</h3>
+                <p className="text-sm text-gray-600 mb-4 line-clamp-2">{destination.description}</p>
+                
+                <div className="flex items-center mb-3">
+                  <div className="flex items-center">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className={`w-4 h-4 ${i < Math.floor(destination.rating) ? 'text-yellow-400 fill-current' : 'text-gray-300'}`} />
+                    ))}
+                  </div>
+                  <span className="text-sm text-gray-600 ml-2">({destination.rating})</span>
+                </div>
+
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <div className="text-2xl font-bold text-teal-600">From</div>
+                    <div className="text-2xl font-bold text-teal-600">{destination.price}</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between text-sm text-gray-600 mb-4">
+                  <div className="flex items-center">
+                    <Clock className="w-4 h-4 mr-1" />
+                    {destination.duration}
+                  </div>
+                  <div className="flex items-center">
+                    <Plane className="w-4 h-4 mr-1" />
+                    {destination.stops}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <div className="text-center">
+          <Dialog open={showAllDestinations} onOpenChange={setShowAllDestinations}>
+            <DialogTrigger asChild>
+              <Button className="bg-teal-600 hover:bg-teal-700 px-8 py-3 text-lg">
+                🌍 View All Destinations (50+ Cities)
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold mb-4">All Destinations</DialogTitle>
+                <p className="text-gray-600">Choose from 50+ amazing destinations worldwide</p>
+              </DialogHeader>
+              
+              <div className="grid md:grid-cols-3 gap-4 mt-6">
+                {allDestinations.map((dest, index) => (
+                  <Card key={index} className="p-4 hover:shadow-md transition-shadow">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center">
+                        <span className="text-2xl mr-3">{dest.icon}</span>
+                        <div>
+                          <h4 className="font-bold">{dest.city}</h4>
+                          <p className="text-sm text-gray-500">{dest.country}</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-lg font-bold text-teal-600">{dest.price}</div>
+                        <div className="text-xs text-gray-500">from</div>
+                      </div>
+                    </div>
+                    <Button className="w-full bg-teal-600 hover:bg-teal-700">
+                      Book Now
+                    </Button>
+                  </Card>
+                ))}
+              </div>
+              
+              <div className="text-center mt-6">
+                <Button variant="outline" onClick={() => setShowAllDestinations(false)}>
+                  Close
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Why Choose DTR E-Ticketing Section
+const WhyChooseDTR = () => {
+  const features = [
+    {
+      title: "Best Price Guarantee",
+      description: "We guarantee the lowest prices on flights. Find a better deal elsewhere? We'll match it plus give you an extra 5% off!",
+      icon: DollarSign,
+      color: "bg-green-500",
+      highlight: "Save up to 30%",
+      subtext: "compared to other booking sites"
+    },
+    {
+      title: "24/7 Expert Support", 
+      description: "Our travel experts are available round the clock to assist you with bookings, changes, and any travel-related queries.",
+      icon: Clock,
+      color: "bg-blue-500", 
+      highlight: "Average Response",
+      subtext: "under 2 minutes"
+    },
+    {
+      title: "100% Secure Booking",
+      description: "Your personal and payment information is protected with bank-level SSL encryption and secure payment gateways.",
+      icon: Shield,
+      color: "bg-purple-500",
+      highlight: "SSL Encrypted", 
+      subtext: "Bank-level security"
+    },
+    {
+      title: "Instant Confirmation",
+      description: "Get your e-tickets instantly via email and SMS. No waiting, no delays - your booking is confirmed immediately.",
+      icon: Zap,
+      color: "bg-orange-500",
+      highlight: "Instant Delivery",
+      subtext: "E-tickets in seconds"
+    },
+    {
+      title: "Flexible Changes",
+      description: "Plans changed? No problem! Modify your bookings easily with our flexible change and cancellation policies.",
+      icon: RotateCcw,
+      color: "bg-teal-500",
+      highlight: "Free Changes",
+      subtext: "within 24 hours"
+    },
+    {
+      title: "Loyalty Rewards",
+      description: "Earn points with every booking and unlock exclusive discounts, upgrades, and special offers for future travels.",
+      icon: Gift,
+      color: "bg-yellow-500",
+      highlight: "Earn Points",
+      subtext: "on every booking"
+    }
+  ];
+
+  return (
+    <section className="py-16 bg-white">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center mb-4">
+            <Plane className="w-8 h-8 text-teal-600 mr-3" />
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+              Why Choose DTR E-Ticketing?
+            </h2>
+          </div>
+          <p className="text-lg text-gray-600">
+            Experience the difference with our premium service
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {features.map((feature, index) => {
+            const IconComponent = feature.icon;
+            return (
+              <Card key={index} className="bg-gray-50 border-gray-100 hover:shadow-lg transition-all duration-300 group">
+                <CardContent className="p-8 text-center">
+                  <div className={`w-16 h-16 ${feature.color} rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                    <IconComponent className="w-8 h-8 text-white" />
+                  </div>
+                  
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
+                  <p className="text-gray-600 mb-4 leading-relaxed">{feature.description}</p>
+                  
+                  <div className="bg-white rounded-lg p-3 border">
+                    <div className="font-semibold text-gray-900">{feature.highlight}</div>
+                    <div className="text-sm text-gray-600">{feature.subtext}</div>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 // Main E-Ticketing Page Component
 export default function ETicketing() {
   return (
     <div className="min-h-screen">
       <Header />
       <ETicketingHero />
+      <LiveTravelInfo />
+      <LiveDataSection />
+      <PopularDestinations />
+      <WhyChooseDTR />
       <BookingForm />
       <Footer />
     </div>
