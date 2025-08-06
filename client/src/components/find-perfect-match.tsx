@@ -3,17 +3,32 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Search, Globe, GraduationCap, BookOpen, ChevronRight } from "lucide-react";
+import {
+  Search,
+  Globe,
+  GraduationCap,
+  BookOpen,
+  ChevronRight,
+} from "lucide-react";
 import { useLocation } from "wouter";
 
 const categories = [
   { id: "countries", name: "Countries", icon: Globe, active: true },
-  { id: "universities", name: "Universities", icon: GraduationCap, active: false },
-  { id: "courses", name: "Courses", icon: BookOpen, active: false }
+  {
+    id: "universities",
+    name: "Universities",
+    icon: GraduationCap,
+    active: false,
+  },
+  { id: "courses", name: "Courses", icon: BookOpen, active: false },
 ];
 
 const popularFields = [
-  "Engineering", "Business", "Medicine", "Computer Science", "MBA"
+  "Engineering",
+  "Business",
+  "Medicine",
+  "Computer Science",
+  "MBA",
 ];
 
 const allCountries = [
@@ -21,82 +36,271 @@ const allCountries = [
     code: "AU",
     name: "Australia",
     universities: "26 Universities",
-    description: "Top education destination with excellent work opportunities"
-  },
-  {
-    code: "GB", 
-    name: "United Kingdom",
-    universities: "22 Universities",
-    description: "Historic universities with world-class research"
+    description: "Top education destination with excellent work opportunities",
   },
   {
     code: "CA",
-    name: "Canada", 
+    name: "Canada",
     universities: "15+ Universities",
-    description: "Affordable education with immigration pathways"
+    description: "Affordable education with immigration pathways",
+  },
+  {
+    code: "CN",
+    name: "China",
+    universities: "15+ Universities",
+    description: "China offers affordable education with rapid economic growth",
+  },
+  {
+    code: "DK",
+    name: "Denmark",
+    universities: "15+ Universities",
+    description:
+      "Denmark offers high-quality education with focus on innovation",
+  },
+  {
+    code: "AE",
+    name: "Dubai",
+    universities: "15+ Universities",
+    description:
+      "Dubai offers modern education in a tax-free environment with excellent business opportunities",
+  },
+  {
+    code: "HU",
+    name: "Hungary",
+    universities: "15+ Universities",
+    description:
+      "Hungary offers affordable European education with strong programs in medicine and engineering",
+  },
+  {
+    code: "IN",
+    name: "India",
+    universities: "15+ Universities",
+    description:
+      "India offers affordable education with strong technical programs and rich cultural experiences",
+  },
+  {
+    code: "UK",
+    name: "United Kingdom",
+    universities: "22 Universities",
+    description: "Historic universities with world-class research",
   },
   {
     code: "US",
     name: "United States",
-    universities: "100+ Universities", 
-    description: "Leading innovation and research opportunities"
+    universities: "100+ Universities",
+    description: "Leading innovation and research opportunities",
   },
   {
     code: "DE",
     name: "Germany",
     universities: "18+ Universities",
-    description: "World-class engineering and research programs"
+    description: "World-class engineering and research programs",
   },
   {
     code: "FR",
     name: "France",
     universities: "12+ Universities",
-    description: "Excellence in business and luxury management"
+    description: "Excellence in business and luxury management",
   },
   {
     code: "NZ",
     name: "New Zealand",
     universities: "8+ Universities",
-    description: "Beautiful landscapes with quality education"
+    description: "Beautiful landscapes with quality education",
   },
   {
     code: "JP",
     name: "Japan",
     universities: "10+ Universities",
-    description: "Technology innovation and cultural diversity"
+    description: "Technology innovation and cultural diversity",
   },
   {
     code: "KR",
     name: "South Korea",
     universities: "8+ Universities",
-    description: "Advanced technology and competitive programs"
-  }
+    description: "Advanced technology and competitive programs",
+  },
+  {
+    code: "MY",
+    name: "Malaysia",
+    universities: "8+ Universities",
+    description:
+      "Malaysia offers affordable, quality education in English with a multicultural environment and tropical lifestyle",
+  },
+  {
+    code: "NO",
+    name: "Norway",
+    universities: "8+ Universities",
+    description:
+      "Norway offers free, high-quality education with excellent living standards and natural beauty",
+  },
+  {
+    code: "PO",
+    name: "Poland",
+    universities: "8+ Universities",
+    description:
+      "Poland offers affordable European education with rich history and growing economic opportunities.",
+  },
+  {
+    code: "QA",
+    name: "Qatar",
+    universities: "8+ Universities",
+    description:
+      "Qatar offers modern education with world-class facilities in a tax-free environment with excellent infrastructure",
+  },
+  {
+    code: "SE",
+    name: "Sweden",
+    universities: "8+ Universities",
+    description:
+      "Sweden offers high-quality education with focus on innovation, sustainability, and excellent quality of life.",
+  },
 ];
 
 const allUniversities = [
-  { name: "University of Melbourne", country: "Australia", ranking: "#33 Globally", type: "Public", tuition: "$45,000/year" },
-  { name: "University of Sydney", country: "Australia", ranking: "#41 Globally", type: "Public", tuition: "$47,000/year" },
-  { name: "Harvard University", country: "United States", ranking: "#3 Globally", type: "Private", tuition: "$54,000/year" },
-  { name: "MIT", country: "United States", ranking: "#1 Globally", type: "Private", tuition: "$56,000/year" },
-  { name: "Oxford University", country: "United Kingdom", ranking: "#2 Globally", type: "Public", tuition: "$40,000/year" },
-  { name: "Cambridge University", country: "United Kingdom", ranking: "#5 Globally", type: "Public", tuition: "$42,000/year" },
-  { name: "University of Toronto", country: "Canada", ranking: "#21 Globally", type: "Public", tuition: "$35,000/year" },
-  { name: "McGill University", country: "Canada", ranking: "#31 Globally", type: "Public", tuition: "$32,000/year" },
-  { name: "Technical University Munich", country: "Germany", ranking: "#50 Globally", type: "Public", tuition: "$15,000/year" },
-  { name: "Sorbonne University", country: "France", ranking: "#72 Globally", type: "Public", tuition: "$12,000/year" }
+  {
+    name: "University of Melbourne",
+    country: "Australia",
+    ranking: "#33 Globally",
+    type: "Public",
+    tuition: "$45,000/year",
+  },
+  {
+    name: "University of Sydney",
+    country: "Australia",
+    ranking: "#41 Globally",
+    type: "Public",
+    tuition: "$47,000/year",
+  },
+  {
+    name: "Harvard University",
+    country: "United States",
+    ranking: "#3 Globally",
+    type: "Private",
+    tuition: "$54,000/year",
+  },
+  {
+    name: "MIT",
+    country: "United States",
+    ranking: "#1 Globally",
+    type: "Private",
+    tuition: "$56,000/year",
+  },
+  {
+    name: "Oxford University",
+    country: "United Kingdom",
+    ranking: "#2 Globally",
+    type: "Public",
+    tuition: "$40,000/year",
+  },
+  {
+    name: "Cambridge University",
+    country: "United Kingdom",
+    ranking: "#5 Globally",
+    type: "Public",
+    tuition: "$42,000/year",
+  },
+  {
+    name: "University of Toronto",
+    country: "Canada",
+    ranking: "#21 Globally",
+    type: "Public",
+    tuition: "$35,000/year",
+  },
+  {
+    name: "McGill University",
+    country: "Canada",
+    ranking: "#31 Globally",
+    type: "Public",
+    tuition: "$32,000/year",
+  },
+  {
+    name: "Technical University Munich",
+    country: "Germany",
+    ranking: "#50 Globally",
+    type: "Public",
+    tuition: "$15,000/year",
+  },
+  {
+    name: "Sorbonne University",
+    country: "France",
+    ranking: "#72 Globally",
+    type: "Public",
+    tuition: "$12,000/year",
+  },
 ];
 
 const allCourses = [
-  { name: "Computer Science", field: "Technology", duration: "4 years", level: "Bachelor", popularity: "High" },
-  { name: "Business Administration", field: "Business", duration: "4 years", level: "Bachelor", popularity: "High" },
-  { name: "Mechanical Engineering", field: "Engineering", duration: "4 years", level: "Bachelor", popularity: "High" },
-  { name: "Medicine", field: "Healthcare", duration: "6 years", level: "Bachelor", popularity: "Very High" },
-  { name: "International MBA", field: "Business", duration: "2 years", level: "Master", popularity: "High" },
-  { name: "Data Science", field: "Technology", duration: "2 years", level: "Master", popularity: "Very High" },
-  { name: "Artificial Intelligence", field: "Technology", duration: "2 years", level: "Master", popularity: "Very High" },
-  { name: "Finance", field: "Business", duration: "4 years", level: "Bachelor", popularity: "High" },
-  { name: "Civil Engineering", field: "Engineering", duration: "4 years", level: "Bachelor", popularity: "Medium" },
-  { name: "Psychology", field: "Social Sciences", duration: "4 years", level: "Bachelor", popularity: "Medium" }
+  {
+    name: "Computer Science",
+    field: "Technology",
+    duration: "4 years",
+    level: "Bachelor",
+    popularity: "High",
+  },
+  {
+    name: "Business Administration",
+    field: "Business",
+    duration: "4 years",
+    level: "Bachelor",
+    popularity: "High",
+  },
+  {
+    name: "Mechanical Engineering",
+    field: "Engineering",
+    duration: "4 years",
+    level: "Bachelor",
+    popularity: "High",
+  },
+  {
+    name: "Medicine",
+    field: "Healthcare",
+    duration: "6 years",
+    level: "Bachelor",
+    popularity: "Very High",
+  },
+  {
+    name: "International MBA",
+    field: "Business",
+    duration: "2 years",
+    level: "Master",
+    popularity: "High",
+  },
+  {
+    name: "Data Science",
+    field: "Technology",
+    duration: "2 years",
+    level: "Master",
+    popularity: "Very High",
+  },
+  {
+    name: "Artificial Intelligence",
+    field: "Technology",
+    duration: "2 years",
+    level: "Master",
+    popularity: "Very High",
+  },
+  {
+    name: "Finance",
+    field: "Business",
+    duration: "4 years",
+    level: "Bachelor",
+    popularity: "High",
+  },
+  {
+    name: "Civil Engineering",
+    field: "Engineering",
+    duration: "4 years",
+    level: "Bachelor",
+    popularity: "Medium",
+  },
+  {
+    name: "Psychology",
+    field: "Social Sciences",
+    duration: "4 years",
+    level: "Bachelor",
+    popularity: "Medium",
+  },
 ];
 
 export default function FindPerfectMatch() {
@@ -108,29 +312,32 @@ export default function FindPerfectMatch() {
   // Filter data based on search query and category
   const getFilteredData = () => {
     const query = searchQuery.toLowerCase().trim();
-    
+
     switch (activeCategory) {
       case "countries":
         if (!query) return allCountries;
-        return allCountries.filter(country => 
-          country.name.toLowerCase().includes(query) ||
-          country.description.toLowerCase().includes(query)
+        return allCountries.filter(
+          (country) =>
+            country.name.toLowerCase().includes(query) ||
+            country.description.toLowerCase().includes(query),
         );
-      
+
       case "universities":
         if (!query) return allUniversities;
-        return allUniversities.filter(university => 
-          university.name.toLowerCase().includes(query) ||
-          university.country.toLowerCase().includes(query)
+        return allUniversities.filter(
+          (university) =>
+            university.name.toLowerCase().includes(query) ||
+            university.country.toLowerCase().includes(query),
         );
-      
+
       case "courses":
         if (!query) return allCourses;
-        return allCourses.filter(course => 
-          course.name.toLowerCase().includes(query) ||
-          course.field.toLowerCase().includes(query)
+        return allCourses.filter(
+          (course) =>
+            course.name.toLowerCase().includes(query) ||
+            course.field.toLowerCase().includes(query),
         );
-      
+
       default:
         return [];
     }
@@ -173,7 +380,8 @@ export default function FindPerfectMatch() {
             Find Your Perfect Match
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Search universities, courses, and countries to discover your ideal study destination
+            Search universities, courses, and countries to discover your ideal
+            study destination
           </p>
         </div>
 
@@ -188,9 +396,10 @@ export default function FindPerfectMatch() {
                   variant={activeCategory === category.id ? "default" : "ghost"}
                   className={`
                     rounded-full px-6 py-3 transition-all duration-300
-                    ${activeCategory === category.id 
-                      ? "bg-blue-600 text-white shadow-md" 
-                      : "text-gray-600 hover:text-blue-600 hover:bg-blue-50"
+                    ${
+                      activeCategory === category.id
+                        ? "bg-blue-600 text-white shadow-md"
+                        : "text-gray-600 hover:text-blue-600 hover:bg-blue-50"
                     }
                   `}
                   onClick={() => setActiveCategory(category.id)}
@@ -214,7 +423,7 @@ export default function FindPerfectMatch() {
               onKeyPress={handleKeyPress}
               className="pl-12 pr-20 py-4 text-lg rounded-full border-gray-200 focus:border-blue-500 focus:ring-blue-500 shadow-lg"
             />
-            <Button 
+            <Button
               onClick={handleSearch}
               className="absolute right-2 top-1/2 transform -translate-y-1/2 rounded-full px-6 bg-blue-600 hover:bg-blue-700"
             >
@@ -244,11 +453,18 @@ export default function FindPerfectMatch() {
           <div className="mb-4">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                {activeCategory === "countries" && <Globe className="w-5 h-5 text-blue-600" />}
-                {activeCategory === "universities" && <GraduationCap className="w-5 h-5 text-blue-600" />}
-                {activeCategory === "courses" && <BookOpen className="w-5 h-5 text-blue-600" />}
+                {activeCategory === "countries" && (
+                  <Globe className="w-5 h-5 text-blue-600" />
+                )}
+                {activeCategory === "universities" && (
+                  <GraduationCap className="w-5 h-5 text-blue-600" />
+                )}
+                {activeCategory === "courses" && (
+                  <BookOpen className="w-5 h-5 text-blue-600" />
+                )}
                 <h3 className="text-xl font-semibold text-gray-900">
-                  Search Results for "{searchQuery}" ({filteredData.length} results)
+                  Search Results for "{searchQuery}" ({filteredData.length}{" "}
+                  results)
                 </h3>
               </div>
               <Button
@@ -259,12 +475,14 @@ export default function FindPerfectMatch() {
                 Clear Search
               </Button>
             </div>
-            
+
             {filteredData.length === 0 ? (
               <div className="text-center py-8 text-gray-500">
-                <p>No {activeCategory} found matching "{searchQuery}"</p>
-                <Button 
-                  variant="outline" 
+                <p>
+                  No {activeCategory} found matching "{searchQuery}"
+                </p>
+                <Button
+                  variant="outline"
                   onClick={resetSearch}
                   className="mt-4"
                 >
@@ -274,7 +492,7 @@ export default function FindPerfectMatch() {
             ) : (
               <div className="grid md:grid-cols-2 gap-4">
                 {filteredData.map((item, index) => (
-                  <Card 
+                  <Card
                     key={index}
                     className="hover:shadow-lg transition-all duration-300 cursor-pointer group border-gray-200 hover:border-blue-300"
                   >
@@ -289,14 +507,18 @@ export default function FindPerfectMatch() {
                               <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
                                 {item.name}
                               </h4>
-                              <p className="text-sm text-blue-600 font-medium">{item.universities}</p>
-                              <p className="text-sm text-gray-600 mt-1">{item.description}</p>
+                              <p className="text-sm text-blue-600 font-medium">
+                                {item.universities}
+                              </p>
+                              <p className="text-sm text-gray-600 mt-1">
+                                {item.description}
+                              </p>
                             </div>
                           </div>
                           <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
                         </div>
                       )}
-                      
+
                       {activeCategory === "universities" && (
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-4">
@@ -307,14 +529,18 @@ export default function FindPerfectMatch() {
                               <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
                                 {item.name}
                               </h4>
-                              <p className="text-sm text-blue-600 font-medium">{item.ranking} • {item.country}</p>
-                              <p className="text-sm text-gray-600 mt-1">{item.type} • {item.tuition}</p>
+                              <p className="text-sm text-blue-600 font-medium">
+                                {item.ranking} • {item.country}
+                              </p>
+                              <p className="text-sm text-gray-600 mt-1">
+                                {item.type} • {item.tuition}
+                              </p>
                             </div>
                           </div>
                           <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
                         </div>
                       )}
-                      
+
                       {activeCategory === "courses" && (
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-4">
@@ -325,8 +551,12 @@ export default function FindPerfectMatch() {
                               <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
                                 {item.name}
                               </h4>
-                              <p className="text-sm text-blue-600 font-medium">{item.level} • {item.duration}</p>
-                              <p className="text-sm text-gray-600 mt-1">{item.field} • Popularity: {item.popularity}</p>
+                              <p className="text-sm text-blue-600 font-medium">
+                                {item.level} • {item.duration}
+                              </p>
+                              <p className="text-sm text-gray-600 mt-1">
+                                {item.field} • Popularity: {item.popularity}
+                              </p>
                             </div>
                           </div>
                           <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
@@ -342,12 +572,14 @@ export default function FindPerfectMatch() {
           <div className="mb-4">
             <div className="flex items-center gap-2 mb-4">
               <Globe className="w-5 h-5 text-blue-600" />
-              <h3 className="text-xl font-semibold text-gray-900">Popular Countries</h3>
+              <h3 className="text-xl font-semibold text-gray-900">
+                Popular Countries
+              </h3>
             </div>
-            
+
             <div className="grid md:grid-cols-2 gap-4">
               {allCountries.slice(0, 4).map((country) => (
-                <Card 
+                <Card
                   key={country.code}
                   className="hover:shadow-lg transition-all duration-300 cursor-pointer group border-gray-200 hover:border-blue-300"
                   onClick={() => handleCountryClick(country.name)}
@@ -362,8 +594,12 @@ export default function FindPerfectMatch() {
                           <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
                             {country.name}
                           </h4>
-                          <p className="text-sm text-blue-600 font-medium">{country.universities}</p>
-                          <p className="text-sm text-gray-600 mt-1">{country.description}</p>
+                          <p className="text-sm text-blue-600 font-medium">
+                            {country.universities}
+                          </p>
+                          <p className="text-sm text-gray-600 mt-1">
+                            {country.description}
+                          </p>
                         </div>
                       </div>
                       <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />

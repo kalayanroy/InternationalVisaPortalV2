@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import Footer from "@/components/footer";
 import {
   BookOpen,
   Laptop,
@@ -866,6 +867,7 @@ export default function AustraliaUniversities() {
           </div>
         </div>
       </div>
+      <Footer />
     </>
   );
 }
