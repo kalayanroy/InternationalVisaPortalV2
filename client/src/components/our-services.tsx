@@ -188,10 +188,10 @@ export default function OurServices() {
               </div>
             </div>
 
-            {/* Hover Effect Overlay */}
+            {/* Hover Effect Overlay - Removed blur */}
             <div className={`
               absolute inset-0 rounded-lg transition-all duration-300
-              ${isHovered ? 'bg-white/10 backdrop-blur-sm' : 'bg-transparent'}
+              ${isHovered ? 'bg-transparent' : 'bg-transparent'}
             `} />
           </CardContent>
         </Card>

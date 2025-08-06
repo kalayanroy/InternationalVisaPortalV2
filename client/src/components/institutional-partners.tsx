@@ -58,14 +58,12 @@ export default function InstitutionalPartners() {
     return (
       <div
         className="relative group"
-        onMouseEnter={() => setHoveredPartner(partner.id)}
-        onMouseLeave={() => setHoveredPartner(null)}
       >
         <div 
           className={`
             w-20 h-20 rounded-full border-4 border-teal-600 bg-white
             flex items-center justify-center cursor-pointer
-            transition-all duration-300 hover:scale-110 hover:shadow-lg
+            transition-all duration-300
             animate-slide-in
           `}
           style={{
@@ -75,30 +73,7 @@ export default function InstitutionalPartners() {
         >
           <IconComponent className="w-8 h-8 text-teal-600" />
         </div>
-        
-        {/* Info Button - appears on hover */}
-        {hoveredPartner === partner.id && (
-          <div className="absolute -bottom-2 -right-2 animate-fade-in">
-            <Button
-              size="sm"
-              onClick={() => window.location.href = partner.url}
-              className="w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-700 p-0 shadow-lg"
-            >
-              <Info className="w-4 h-4" />
-            </Button>
-          </div>
-        )}
-        
-        {/* Tooltip */}
-        {hoveredPartner === partner.id && (
-          <div className="absolute -top-16 left-1/2 transform -translate-x-1/2 z-10 animate-fade-in">
-            <div className="bg-gray-900 text-white text-xs rounded-lg px-3 py-2 whitespace-nowrap">
-              <div className="font-semibold">{partner.name}</div>
-              <div className="text-gray-300">{partner.description}</div>
-              <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-900"></div>
-            </div>
-          </div>
-        )}
+
       </div>
     );
   };
