@@ -40,6 +40,7 @@ import Countries from "@/pages/countries";
 import DemoNavigation from "@/pages/demonavigation";
 import AllCountries from "@/pages/all-countries";
 import StudentInformation from "@/pages/student-information";
+import Insurance from "@/pages/insurance";
 
 function Router() {
   return (
@@ -83,6 +84,7 @@ function Router() {
       <Route path="/countries" component={Countries} />
       <Route path="/all-countries" component={AllCountries} />
       <Route path="/student-information" component={StudentInformation} />
+      <Route path="/insurance" component={Insurance} />
       <Route path="/demonavigation" component={DemoNavigation} />
       <Route component={NotFound} />
     </Switch>
