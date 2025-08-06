@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { User, Users, Heart, Shield, Star, Zap, Lock, Phone, CheckCircle, Check, X, FileText, Calendar, CreditCard, AlertTriangle, ChevronDown, ChevronUp } from "lucide-react";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
 
 // Hero Section Component
 const InsuranceHero = () => {
@@ -300,7 +302,7 @@ const CalculateInsuranceCost = () => {
         family: { 12: 9937, 24: 22667, 36: 35672, 48: 54022 }
       }
     };
-    return prices[provider as keyof typeof prices]?.[type as keyof typeof prices.bupa]?.[months as keyof typeof prices.bupa.singles] || 0;
+    return prices[provider as keyof typeof prices]?.[type as keyof typeof prices.bupa]?.[parseInt(months) as keyof typeof prices.bupa.singles] || 0;
   };
 
   const bupaPrice = getPricing("bupa", coverageType, duration);
@@ -1072,6 +1074,7 @@ const ReadyToGetCovered = () => {
 export default function Insurance() {
   return (
     <div className="min-h-screen">
+      <Header />
       <InsuranceHero />
       <TrustedUniversities />
       <CoverageOptions />
@@ -1086,6 +1089,7 @@ export default function Insurance() {
       <FAQSection />
       <StudentTestimonials />
       <ReadyToGetCovered />
+      <Footer />
     </div>
   );
 }
