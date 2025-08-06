@@ -16,7 +16,7 @@ const popularFields = [
   "Engineering", "Business", "Medicine", "Computer Science", "MBA"
 ];
 
-const popularCountries = [
+const allCountries = [
   {
     code: "AU",
     name: "Australia",
@@ -40,54 +40,104 @@ const popularCountries = [
     name: "United States",
     universities: "100+ Universities", 
     description: "Leading innovation and research opportunities"
+  },
+  {
+    code: "DE",
+    name: "Germany",
+    universities: "18+ Universities",
+    description: "World-class engineering and research programs"
+  },
+  {
+    code: "FR",
+    name: "France",
+    universities: "12+ Universities",
+    description: "Excellence in business and luxury management"
+  },
+  {
+    code: "NZ",
+    name: "New Zealand",
+    universities: "8+ Universities",
+    description: "Beautiful landscapes with quality education"
+  },
+  {
+    code: "JP",
+    name: "Japan",
+    universities: "10+ Universities",
+    description: "Technology innovation and cultural diversity"
+  },
+  {
+    code: "KR",
+    name: "South Korea",
+    universities: "8+ Universities",
+    description: "Advanced technology and competitive programs"
   }
+];
+
+const allUniversities = [
+  { name: "University of Melbourne", country: "Australia", ranking: "#33 Globally", type: "Public", tuition: "$45,000/year" },
+  { name: "University of Sydney", country: "Australia", ranking: "#41 Globally", type: "Public", tuition: "$47,000/year" },
+  { name: "Harvard University", country: "United States", ranking: "#3 Globally", type: "Private", tuition: "$54,000/year" },
+  { name: "MIT", country: "United States", ranking: "#1 Globally", type: "Private", tuition: "$56,000/year" },
+  { name: "Oxford University", country: "United Kingdom", ranking: "#2 Globally", type: "Public", tuition: "$40,000/year" },
+  { name: "Cambridge University", country: "United Kingdom", ranking: "#5 Globally", type: "Public", tuition: "$42,000/year" },
+  { name: "University of Toronto", country: "Canada", ranking: "#21 Globally", type: "Public", tuition: "$35,000/year" },
+  { name: "McGill University", country: "Canada", ranking: "#31 Globally", type: "Public", tuition: "$32,000/year" },
+  { name: "Technical University Munich", country: "Germany", ranking: "#50 Globally", type: "Public", tuition: "$15,000/year" },
+  { name: "Sorbonne University", country: "France", ranking: "#72 Globally", type: "Public", tuition: "$12,000/year" }
+];
+
+const allCourses = [
+  { name: "Computer Science", field: "Technology", duration: "4 years", level: "Bachelor", popularity: "High" },
+  { name: "Business Administration", field: "Business", duration: "4 years", level: "Bachelor", popularity: "High" },
+  { name: "Mechanical Engineering", field: "Engineering", duration: "4 years", level: "Bachelor", popularity: "High" },
+  { name: "Medicine", field: "Healthcare", duration: "6 years", level: "Bachelor", popularity: "Very High" },
+  { name: "International MBA", field: "Business", duration: "2 years", level: "Master", popularity: "High" },
+  { name: "Data Science", field: "Technology", duration: "2 years", level: "Master", popularity: "Very High" },
+  { name: "Artificial Intelligence", field: "Technology", duration: "2 years", level: "Master", popularity: "Very High" },
+  { name: "Finance", field: "Business", duration: "4 years", level: "Bachelor", popularity: "High" },
+  { name: "Civil Engineering", field: "Engineering", duration: "4 years", level: "Bachelor", popularity: "Medium" },
+  { name: "Psychology", field: "Social Sciences", duration: "4 years", level: "Bachelor", popularity: "Medium" }
 ];
 
 export default function FindPerfectMatch() {
   const [activeCategory, setActiveCategory] = useState("countries");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showResults, setShowResults] = useState(false);
   const [, setLocation] = useLocation();
 
-  const handleSearch = () => {
-    if (!searchQuery.trim()) return;
-
-    // Route to appropriate page based on active category and search query
+  // Filter data based on search query and category
+  const getFilteredData = () => {
+    const query = searchQuery.toLowerCase().trim();
+    
     switch (activeCategory) {
       case "countries":
-        if (searchQuery.toLowerCase().includes("australia")) {
-          setLocation("/australia-universities");
-        } else if (searchQuery.toLowerCase().includes("canada")) {
-          setLocation("/canada-universities");
-        } else if (searchQuery.toLowerCase().includes("uk") || searchQuery.toLowerCase().includes("united kingdom")) {
-          setLocation("/uk-universities");
-        } else if (searchQuery.toLowerCase().includes("usa") || searchQuery.toLowerCase().includes("united states")) {
-          setLocation("/usa-universities");
-        } else if (searchQuery.toLowerCase().includes("germany")) {
-          setLocation("/germany-universities");
-        } else if (searchQuery.toLowerCase().includes("france")) {
-          setLocation("/france-universities");
-        } else if (searchQuery.toLowerCase().includes("new zealand")) {
-          setLocation("/newzealand-universities");
-        } else if (searchQuery.toLowerCase().includes("japan")) {
-          setLocation("/japan-universities");
-        } else if (searchQuery.toLowerCase().includes("south korea")) {
-          setLocation("/southkorea-universities");
-        } else {
-          // Default to all countries page
-          setLocation("/all-countries");
-        }
-        break;
+        if (!query) return allCountries;
+        return allCountries.filter(country => 
+          country.name.toLowerCase().includes(query) ||
+          country.description.toLowerCase().includes(query)
+        );
+      
       case "universities":
-        // Route to universities pages based on search
-        setLocation("/all-countries");
-        break;
+        if (!query) return allUniversities;
+        return allUniversities.filter(university => 
+          university.name.toLowerCase().includes(query) ||
+          university.country.toLowerCase().includes(query)
+        );
+      
       case "courses":
-        // Route to courses/programs page
-        setLocation("/all-countries");
-        break;
+        if (!query) return allCourses;
+        return allCourses.filter(course => 
+          course.name.toLowerCase().includes(query) ||
+          course.field.toLowerCase().includes(query)
+        );
+      
       default:
-        setLocation("/all-countries");
+        return [];
     }
+  };
+
+  const handleSearch = () => {
+    setShowResults(true);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -99,26 +149,20 @@ export default function FindPerfectMatch() {
   const handleFieldClick = (field: string) => {
     setSearchQuery(field);
     setActiveCategory("courses");
+    setShowResults(true);
   };
 
   const handleCountryClick = (countryName: string) => {
-    switch (countryName.toLowerCase()) {
-      case "australia":
-        setLocation("/australia-universities");
-        break;
-      case "united kingdom":
-        setLocation("/uk-universities");
-        break;
-      case "canada":
-        setLocation("/canada-universities");
-        break;
-      case "united states":
-        setLocation("/usa-universities");
-        break;
-      default:
-        setLocation("/all-countries");
-    }
+    setSearchQuery(countryName);
+    setShowResults(true);
   };
+
+  const resetSearch = () => {
+    setSearchQuery("");
+    setShowResults(false);
+  };
+
+  const filteredData = getFilteredData();
 
   return (
     <section className="py-8 bg-gradient-to-br from-purple-50 via-blue-50 to-white">
@@ -195,41 +239,141 @@ export default function FindPerfectMatch() {
           </div>
         </div>
 
-        {/* Popular Countries */}
-        <div className="mb-4">
-          <div className="flex items-center gap-2 mb-4">
-            <Globe className="w-5 h-5 text-blue-600" />
-            <h3 className="text-xl font-semibold text-gray-900">Popular Countries</h3>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-4">
-            {popularCountries.map((country) => (
-              <Card 
-                key={country.code}
-                className="hover:shadow-lg transition-all duration-300 cursor-pointer group border-gray-200 hover:border-blue-300"
-                onClick={() => handleCountryClick(country.name)}
+        {/* Search Results or Popular Content */}
+        {showResults && searchQuery ? (
+          <div className="mb-4">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                {activeCategory === "countries" && <Globe className="w-5 h-5 text-blue-600" />}
+                {activeCategory === "universities" && <GraduationCap className="w-5 h-5 text-blue-600" />}
+                {activeCategory === "courses" && <BookOpen className="w-5 h-5 text-blue-600" />}
+                <h3 className="text-xl font-semibold text-gray-900">
+                  Search Results for "{searchQuery}" ({filteredData.length} results)
+                </h3>
+              </div>
+              <Button
+                variant="outline"
+                onClick={resetSearch}
+                className="text-gray-600 hover:text-blue-600"
               >
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
-                        {country.code}
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
-                          {country.name}
-                        </h4>
-                        <p className="text-sm text-blue-600 font-medium">{country.universities}</p>
-                        <p className="text-sm text-gray-600 mt-1">{country.description}</p>
-                      </div>
-                    </div>
-                    <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                Clear Search
+              </Button>
+            </div>
+            
+            {filteredData.length === 0 ? (
+              <div className="text-center py-8 text-gray-500">
+                <p>No {activeCategory} found matching "{searchQuery}"</p>
+                <Button 
+                  variant="outline" 
+                  onClick={resetSearch}
+                  className="mt-4"
+                >
+                  View All {activeCategory}
+                </Button>
+              </div>
+            ) : (
+              <div className="grid md:grid-cols-2 gap-4">
+                {filteredData.map((item, index) => (
+                  <Card 
+                    key={index}
+                    className="hover:shadow-lg transition-all duration-300 cursor-pointer group border-gray-200 hover:border-blue-300"
+                  >
+                    <CardContent className="p-6">
+                      {activeCategory === "countries" && (
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-4">
+                            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
+                              {item.code}
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                                {item.name}
+                              </h4>
+                              <p className="text-sm text-blue-600 font-medium">{item.universities}</p>
+                              <p className="text-sm text-gray-600 mt-1">{item.description}</p>
+                            </div>
+                          </div>
+                          <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
+                        </div>
+                      )}
+                      
+                      {activeCategory === "universities" && (
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-4">
+                            <div className="w-12 h-12 bg-gradient-to-br from-green-600 to-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">
+                              UNI
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                                {item.name}
+                              </h4>
+                              <p className="text-sm text-blue-600 font-medium">{item.ranking} • {item.country}</p>
+                              <p className="text-sm text-gray-600 mt-1">{item.type} • {item.tuition}</p>
+                            </div>
+                          </div>
+                          <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
+                        </div>
+                      )}
+                      
+                      {activeCategory === "courses" && (
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-4">
+                            <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">
+                              {item.field.charAt(0)}
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                                {item.name}
+                              </h4>
+                              <p className="text-sm text-blue-600 font-medium">{item.level} • {item.duration}</p>
+                              <p className="text-sm text-gray-600 mt-1">{item.field} • Popularity: {item.popularity}</p>
+                            </div>
+                          </div>
+                          <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
           </div>
-        </div>
+        ) : (
+          <div className="mb-4">
+            <div className="flex items-center gap-2 mb-4">
+              <Globe className="w-5 h-5 text-blue-600" />
+              <h3 className="text-xl font-semibold text-gray-900">Popular Countries</h3>
+            </div>
+            
+            <div className="grid md:grid-cols-2 gap-4">
+              {allCountries.slice(0, 4).map((country) => (
+                <Card 
+                  key={country.code}
+                  className="hover:shadow-lg transition-all duration-300 cursor-pointer group border-gray-200 hover:border-blue-300"
+                  onClick={() => handleCountryClick(country.name)}
+                >
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
+                          {country.code}
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                            {country.name}
+                          </h4>
+                          <p className="text-sm text-blue-600 font-medium">{country.universities}</p>
+                          <p className="text-sm text-gray-600 mt-1">{country.description}</p>
+                        </div>
+                      </div>
+                      <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
