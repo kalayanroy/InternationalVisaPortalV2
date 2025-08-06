@@ -33,8 +33,13 @@ import {
   Zap,
   RotateCcw,
   Gift,
-  X
+  X,
+  Search,
+  Filter,
+  CreditCard,
+  MessageCircle
 } from "lucide-react";
+import { SiFacebook, SiX, SiInstagram, SiLinkedin } from "react-icons/si";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 
@@ -1518,16 +1523,491 @@ const WhyChooseDTR = () => {
   );
 };
 
+// Simple Booking Process Section
+const SimpleBookingProcess = () => {
+  return (
+    <section className="py-16 bg-gray-50">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center mb-4">
+            <div className="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center mr-4">
+              <Plane className="w-6 h-6 text-white" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+              Simple Booking Process
+            </h2>
+          </div>
+          <p className="text-lg text-gray-600">
+            Book your flight in just 3 easy steps
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8 mb-12">
+          {/* Step 1 - Search Flights */}
+          <div className="text-center">
+            <div className="relative mb-6">
+              <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto relative z-10">
+                <span className="text-3xl font-bold text-white">1</span>
+              </div>
+              <div className="absolute top-10 left-1/2 w-full h-0.5 bg-gradient-to-r from-blue-500 to-green-500 transform -translate-x-1/2 hidden md:block"></div>
+            </div>
+            <h3 className="text-xl font-bold text-gray-900 mb-3">Search Flights</h3>
+            <p className="text-gray-600 mb-6">
+              Enter your departure and destination cities, select your travel dates, and choose the number of passengers.
+            </p>
+            
+            <Card className="bg-blue-50 border-blue-100 p-4">
+              <div className="flex items-center mb-3">
+                <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                  <Search className="w-4 h-4 text-white" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-blue-800">Quick Search</h4>
+                  <p className="text-sm text-blue-600">200+ destinations</p>
+                </div>
+              </div>
+              <p className="text-xs text-blue-700">Average search time: 3 seconds</p>
+            </Card>
+          </div>
+
+          {/* Step 2 - Select & Compare */}
+          <div className="text-center">
+            <div className="relative mb-6">
+              <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto relative z-10">
+                <span className="text-3xl font-bold text-white">2</span>
+              </div>
+              <div className="absolute top-10 left-1/2 w-full h-0.5 bg-gradient-to-r from-green-500 to-purple-500 transform -translate-x-1/2 hidden md:block"></div>
+            </div>
+            <h3 className="text-xl font-bold text-gray-900 mb-3">Select & Compare</h3>
+            <p className="text-gray-600 mb-6">
+              Browse through available flights, compare prices, timings, and airlines to find the perfect option for you.
+            </p>
+            
+            <Card className="bg-green-50 border-green-100 p-4">
+              <div className="flex items-center mb-3">
+                <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                  <Filter className="w-4 h-4 text-white" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-green-800">Smart Filters</h4>
+                  <p className="text-sm text-green-600">Price, time, airline</p>
+                </div>
+              </div>
+              <p className="text-xs text-green-700">Best price guarantee</p>
+            </Card>
+          </div>
+
+          {/* Step 3 - Book & Pay */}
+          <div className="text-center">
+            <div className="relative mb-6">
+              <div className="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto relative z-10">
+                <span className="text-3xl font-bold text-white">3</span>
+              </div>
+            </div>
+            <h3 className="text-xl font-bold text-gray-900 mb-3">Book & Pay</h3>
+            <p className="text-gray-600 mb-6">
+              Enter passenger details, choose your preferred payment method, and complete your secure booking in minutes.
+            </p>
+            
+            <Card className="bg-purple-50 border-purple-100 p-4">
+              <div className="flex items-center mb-3">
+                <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mr-3">
+                  <CreditCard className="w-4 h-4 text-white" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-purple-800">Secure Payment</h4>
+                  <p className="text-sm text-purple-600">SSL encrypted</p>
+                </div>
+              </div>
+              <p className="text-xs text-purple-700">Instant e-ticket delivery</p>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Complete Booking Timeline Section
+const BookingTimeline = () => {
+  return (
+    <section className="py-16 bg-white">
+      <div className="max-w-4xl mx-auto px-4">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Complete Booking Timeline
+          </h2>
+        </div>
+
+        <Card className="bg-white shadow-lg border-0">
+          <CardContent className="p-8">
+            <div className="space-y-8">
+              {/* Step 1 */}
+              <div className="flex items-center">
+                <div className="flex-shrink-0 w-12 h-12 bg-teal-500 rounded-full flex items-center justify-center mr-6">
+                  <Search className="w-6 h-6 text-white" />
+                </div>
+                <div className="flex-grow">
+                  <h3 className="font-bold text-lg text-gray-900">Search & Select Flight</h3>
+                  <p className="text-gray-600">Browse and compare options</p>
+                </div>
+                <div className="flex items-center text-teal-600">
+                  <Clock className="w-4 h-4 mr-2" />
+                  <span className="text-sm font-medium">2-3 minutes</span>
+                </div>
+              </div>
+
+              {/* Connecting Line */}
+              <div className="flex">
+                <div className="w-12 flex justify-center">
+                  <div className="w-0.5 h-8 bg-teal-200"></div>
+                </div>
+              </div>
+
+              {/* Step 2 */}
+              <div className="flex items-center">
+                <div className="flex-shrink-0 w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-6">
+                  <User className="w-6 h-6 text-white" />
+                </div>
+                <div className="flex-grow">
+                  <h3 className="font-bold text-lg text-gray-900">Enter Passenger Details</h3>
+                  <p className="text-gray-600">Fill in traveler information</p>
+                </div>
+                <div className="flex items-center text-green-600">
+                  <Clock className="w-4 h-4 mr-2" />
+                  <span className="text-sm font-medium">3-5 minutes</span>
+                </div>
+              </div>
+
+              {/* Connecting Line */}
+              <div className="flex">
+                <div className="w-12 flex justify-center">
+                  <div className="w-0.5 h-8 bg-green-200"></div>
+                </div>
+              </div>
+
+              {/* Step 3 */}
+              <div className="flex items-center">
+                <div className="flex-shrink-0 w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mr-6">
+                  <CreditCard className="w-6 h-6 text-white" />
+                </div>
+                <div className="flex-grow">
+                  <h3 className="font-bold text-lg text-gray-900">Secure Payment</h3>
+                  <p className="text-gray-600">Multiple payment options</p>
+                </div>
+                <div className="flex items-center text-purple-600">
+                  <Clock className="w-4 h-4 mr-2" />
+                  <span className="text-sm font-medium">1-2 minutes</span>
+                </div>
+              </div>
+
+              {/* Connecting Line */}
+              <div className="flex">
+                <div className="w-12 flex justify-center">
+                  <div className="w-0.5 h-8 bg-purple-200"></div>
+                </div>
+              </div>
+
+              {/* Step 4 */}
+              <div className="flex items-center">
+                <div className="flex-shrink-0 w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center mr-6">
+                  <Mail className="w-6 h-6 text-white" />
+                </div>
+                <div className="flex-grow">
+                  <h3 className="font-bold text-lg text-gray-900">Receive E-Ticket</h3>
+                  <p className="text-gray-600">Email & SMS confirmation</p>
+                </div>
+                <div className="flex items-center text-yellow-600">
+                  <Clock className="w-4 h-4 mr-2" />
+                  <span className="text-sm font-medium">Instant</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Total Time */}
+            <div className="mt-8 bg-green-50 rounded-lg p-6 text-center">
+              <h3 className="text-2xl font-bold text-green-800 mb-2">Total Time: 6-10 Minutes</h3>
+              <p className="text-green-600">From search to confirmed booking</p>
+            </div>
+
+            {/* CTA Button */}
+            <div className="mt-8 text-center">
+              <Button className="bg-gradient-to-r from-teal-500 to-purple-600 hover:from-teal-600 hover:to-purple-700 px-8 py-4 text-lg font-semibold">
+                <Plane className="w-5 h-5 mr-2" />
+                Start Booking Now
+                <span className="block text-sm font-normal">It only takes a few minutes!</span>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </section>
+  );
+};
+
+// Premium Services Section
+const PremiumServices = () => {
+  const services = [
+    {
+      title: "Visa Assistance",
+      description: "Complete visa processing support for all destinations. We handle the paperwork, you enjoy the journey.",
+      icon: FileText,
+      color: "bg-blue-600",
+      features: [
+        "Document verification",
+        "Application submission", 
+        "Status tracking",
+        "Express processing"
+      ],
+      buttonText: "Learn More",
+      buttonColor: "bg-blue-600 hover:bg-blue-700"
+    },
+    {
+      title: "Travel Insurance",
+      description: "Comprehensive coverage for medical emergencies, trip cancellations, and lost luggage worldwide.",
+      icon: Shield,
+      color: "bg-green-600", 
+      features: [
+        "Medical coverage up to $500K",
+        "Trip cancellation protection",
+        "Baggage loss coverage",
+        "24/7 emergency assistance"
+      ],
+      buttonText: "Get Quote",
+      buttonColor: "bg-green-600 hover:bg-green-700"
+    },
+    {
+      title: "Airport Services",
+      description: "Premium airport assistance including lounge access, fast-track security, and meet & greet services.",
+      icon: Plane,
+      color: "bg-purple-600",
+      features: [
+        "VIP lounge access",
+        "Fast-track security",
+        "Meet & greet service", 
+        "Baggage assistance"
+      ],
+      buttonText: "Book Service",
+      buttonColor: "bg-purple-600 hover:bg-purple-700"
+    }
+  ];
+
+  return (
+    <section className="py-16 bg-gray-900 text-white">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center mb-4">
+            <Star className="w-8 h-8 text-yellow-400 mr-3" />
+            <h2 className="text-3xl md:text-4xl font-bold">Premium Services</h2>
+          </div>
+          <p className="text-lg text-gray-300">
+            Experience luxury travel with our comprehensive services
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {services.map((service, index) => {
+            const IconComponent = service.icon;
+            return (
+              <Card key={index} className="bg-gray-800 border-gray-700 hover:bg-gray-750 transition-colors">
+                <CardContent className="p-8">
+                  <div className={`w-16 h-16 ${service.color} rounded-2xl flex items-center justify-center mx-auto mb-6`}>
+                    <IconComponent className="w-8 h-8 text-white" />
+                  </div>
+                  
+                  <h3 className="text-xl font-bold text-white text-center mb-4">{service.title}</h3>
+                  <p className="text-gray-300 text-center mb-6 leading-relaxed">{service.description}</p>
+                  
+                  <div className="space-y-3 mb-8">
+                    {service.features.map((feature, featureIndex) => (
+                      <div key={featureIndex} className="flex items-center">
+                        <CheckCircle className="w-4 h-4 text-green-400 mr-3 flex-shrink-0" />
+                        <span className="text-gray-300 text-sm">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <Button className={`w-full ${service.buttonColor} font-semibold`}>
+                    {service.buttonText}
+                  </Button>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Get In Touch Section
+const GetInTouch = () => {
+  return (
+    <section className="py-16 bg-gray-50">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center mb-4">
+            <Phone className="w-8 h-8 text-teal-600 mr-3" />
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Get In Touch</h2>
+          </div>
+          <p className="text-lg text-gray-600">
+            Ready to book your dream flight? Contact our travel experts
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-12">
+          {/* Contact Information */}
+          <div>
+            <h3 className="text-2xl font-bold text-gray-900 mb-8">Contact Information</h3>
+            
+            <div className="space-y-6">
+              {/* Phone */}
+              <div className="flex items-start">
+                <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                  <Phone className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-gray-900">Phone</h4>
+                  <p className="text-teal-600 font-semibold">+880 1700-000000</p>
+                  <p className="text-sm text-gray-600">Available 24/7</p>
+                </div>
+              </div>
+
+              {/* Email */}
+              <div className="flex items-start">
+                <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                  <Mail className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-gray-900">Email</h4>
+                  <p className="text-teal-600 font-semibold">info@dtreticket.com</p>
+                  <p className="text-sm text-gray-600">Response within 2 hours</p>
+                </div>
+              </div>
+
+              {/* Office */}
+              <div className="flex items-start">
+                <div className="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                  <MapPin className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-gray-900">Office</h4>
+                  <p className="text-gray-700">Gulshan- 2, Dhaka, Bangladesh</p>
+                  <p className="text-sm text-gray-600">Mon-Sat: 9AM-8PM</p>
+                </div>
+              </div>
+
+              {/* Live Chat */}
+              <div className="flex items-start">
+                <div className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                  <MessageCircle className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-gray-900">Live Chat</h4>
+                  <p className="text-gray-700">Instant support available</p>
+                  <p className="text-sm text-gray-600">Click the chat icon</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Social Media */}
+            <div className="mt-8">
+              <h4 className="font-bold text-gray-900 mb-4">Follow Us</h4>
+              <div className="flex space-x-3">
+                <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors cursor-pointer">
+                  <SiFacebook className="w-5 h-5 text-white" />
+                </div>
+                <div className="w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors cursor-pointer">
+                  <SiX className="w-5 h-5 text-white" />
+                </div>
+                <div className="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center hover:bg-pink-700 transition-colors cursor-pointer">
+                  <SiInstagram className="w-5 h-5 text-white" />
+                </div>
+                <div className="w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center hover:bg-blue-900 transition-colors cursor-pointer">
+                  <SiLinkedin className="w-5 h-5 text-white" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <Card className="bg-white shadow-lg">
+            <CardContent className="p-8">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h3>
+              
+              <div className="space-y-4">
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="firstName">First Name</Label>
+                    <Input id="firstName" placeholder="John" />
+                  </div>
+                  <div>
+                    <Label htmlFor="lastName">Last Name</Label>
+                    <Input id="lastName" placeholder="Doe" />
+                  </div>
+                </div>
+
+                <div>
+                  <Label htmlFor="email">Email</Label>
+                  <Input id="email" type="email" placeholder="john@example.com" />
+                </div>
+
+                <div>
+                  <Label htmlFor="phone">Phone</Label>
+                  <Input id="phone" placeholder="+880 1700-000000" />
+                </div>
+
+                <div>
+                  <Label htmlFor="subject">Subject</Label>
+                  <Select>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a subject" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="booking">Flight Booking</SelectItem>
+                      <SelectItem value="visa">Visa Assistance</SelectItem>
+                      <SelectItem value="insurance">Travel Insurance</SelectItem>
+                      <SelectItem value="support">General Support</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
+                  <Label htmlFor="message">Message</Label>
+                  <Textarea 
+                    id="message" 
+                    placeholder="Tell us how we can help you..."
+                    className="min-h-[120px]"
+                  />
+                </div>
+
+                <Button className="w-full bg-teal-600 hover:bg-teal-700 font-semibold">
+                  <Mail className="w-4 h-4 mr-2" />
+                  Send Message
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 // Main E-Ticketing Page Component
 export default function ETicketing() {
   return (
     <div className="min-h-screen">
       <Header />
       <ETicketingHero />
+      <SimpleBookingProcess />
+      <BookingTimeline />
       <LiveTravelInfo />
       <LiveDataSection />
       <PopularDestinations />
       <WhyChooseDTR />
+      <PremiumServices />
+      <GetInTouch />
       <BookingForm />
       <Footer />
     </div>
