@@ -5925,6 +5925,187 @@ export default function MigrationService() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-16">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="grid md:grid-cols-4 gap-8 mb-12">
+            {/* Company Info */}
+            <div className="col-span-2">
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-4">
+                  <Globe className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold">EduVisa Global</h3>
+              </div>
+              <p className="text-gray-300 mb-6 leading-relaxed">
+                Your trusted partner for migration and education services. We help thousands of students and professionals achieve their dreams of studying and working abroad with expert guidance and personalized support.
+              </p>
+              <div className="flex space-x-4">
+                <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors cursor-pointer">
+                  <span className="text-sm font-bold">f</span>
+                </div>
+                <div className="w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors cursor-pointer">
+                  <span className="text-sm font-bold">t</span>
+                </div>
+                <div className="w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center hover:bg-blue-900 transition-colors cursor-pointer">
+                  <span className="text-sm font-bold">in</span>
+                </div>
+                <div className="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center hover:bg-red-700 transition-colors cursor-pointer">
+                  <span className="text-sm font-bold">yt</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Links */}
+            <div>
+              <h4 className="text-lg font-bold mb-6 text-blue-400">Quick Links</h4>
+              <ul className="space-y-3">
+                <li><a href="/home" className="text-gray-300 hover:text-white transition-colors">Home</a></li>
+                <li><a href="/about" className="text-gray-300 hover:text-white transition-colors">About Us</a></li>
+                <li><a href="/migration-service" className="text-gray-300 hover:text-white transition-colors">Migration Services</a></li>
+                <li><a href="/insurance" className="text-gray-300 hover:text-white transition-colors">Insurance</a></li>
+                <li><a href="/e-ticketing" className="text-gray-300 hover:text-white transition-colors">E-Ticketing</a></li>
+                <li><a href="/all-countries" className="text-gray-300 hover:text-white transition-colors">Study Destinations</a></li>
+                <li><a href="/contact" className="text-gray-300 hover:text-white transition-colors">Contact</a></li>
+              </ul>
+            </div>
+
+            {/* Services */}
+            <div>
+              <h4 className="text-lg font-bold mb-6 text-blue-400">Our Services</h4>
+              <ul className="space-y-3">
+                <li className="text-gray-300">Visa Consultation</li>
+                <li className="text-gray-300">University Applications</li>
+                <li className="text-gray-300">Document Preparation</li>
+                <li className="text-gray-300">IELTS/TOEFL Training</li>
+                <li className="text-gray-300">Scholarship Guidance</li>
+                <li className="text-gray-300">Travel Insurance</li>
+                <li className="text-gray-300">Pre-departure Support</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Contact Information */}
+          <div className="border-t border-gray-700 pt-8 mb-8">
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="flex items-center">
+                <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center mr-4">
+                  <Phone className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <div className="text-blue-400 font-semibold">Call Us</div>
+                  <div className="text-gray-300">+880 1700-000000</div>
+                </div>
+              </div>
+              
+              <div className="flex items-center">
+                <div className="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center mr-4">
+                  <Mail className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <div className="text-blue-400 font-semibold">Email Us</div>
+                  <div className="text-gray-300">info@eduvisa-global.com</div>
+                </div>
+              </div>
+              
+              <div className="flex items-center">
+                <div className="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center mr-4">
+                  <MapPin className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <div className="text-blue-400 font-semibold">Visit Us</div>
+                  <div className="text-gray-300">Dhaka, Bangladesh</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Migration Service Stats */}
+          <div className="bg-gray-800 rounded-lg p-8 mb-8">
+            <h4 className="text-xl font-bold mb-6 text-center text-blue-400">Migration Success Statistics</h4>
+            <div className="grid md:grid-cols-4 gap-6 text-center">
+              <div>
+                <div className="text-3xl font-bold text-green-400 mb-2">15,000+</div>
+                <div className="text-gray-300">Successful Visa Applications</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-blue-400 mb-2">98.5%</div>
+                <div className="text-gray-300">Success Rate</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-yellow-400 mb-2">50+</div>
+                <div className="text-gray-300">Countries Served</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-purple-400 mb-2">20+</div>
+                <div className="text-gray-300">Years Experience</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Popular Visa Types */}
+          <div className="mb-8">
+            <h4 className="text-xl font-bold mb-6 text-center text-blue-400">Popular Migration Services</h4>
+            <div className="flex flex-wrap justify-center gap-3">
+              <span className="bg-blue-600 text-white px-4 py-2 rounded-full text-sm hover:bg-blue-700 transition-colors cursor-pointer">
+                Skilled Independent (189)
+              </span>
+              <span className="bg-green-600 text-white px-4 py-2 rounded-full text-sm hover:bg-green-700 transition-colors cursor-pointer">
+                Employer Nomination (186)
+              </span>
+              <span className="bg-purple-600 text-white px-4 py-2 rounded-full text-sm hover:bg-purple-700 transition-colors cursor-pointer">
+                Regional Skilled (491)
+              </span>
+              <span className="bg-orange-600 text-white px-4 py-2 rounded-full text-sm hover:bg-orange-700 transition-colors cursor-pointer">
+                Student Visa (500)
+              </span>
+              <span className="bg-red-600 text-white px-4 py-2 rounded-full text-sm hover:bg-red-700 transition-colors cursor-pointer">
+                Partner Visa (820/801)
+              </span>
+              <span className="bg-teal-600 text-white px-4 py-2 rounded-full text-sm hover:bg-teal-700 transition-colors cursor-pointer">
+                Working Holiday (417)
+              </span>
+            </div>
+          </div>
+
+          {/* Call to Action */}
+          <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-8 text-center">
+            <h4 className="text-2xl font-bold mb-4">Ready to Start Your Migration Journey?</h4>
+            <p className="text-blue-100 mb-6 text-lg">
+              Get expert guidance from our certified migration agents and make your Australian dream a reality.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <Button className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3">
+                <Calendar className="w-5 h-5 mr-2" />
+                Book Free Consultation
+              </Button>
+              <Button className="bg-yellow-500 text-blue-900 hover:bg-yellow-400 px-8 py-3">
+                <CheckCircle className="w-5 h-5 mr-2" />
+                Check Your Eligibility
+              </Button>
+            </div>
+          </div>
+
+          {/* Bottom Copyright */}
+          <div className="border-t border-gray-700 pt-8 mt-8 text-center">
+            <div className="flex flex-col md:flex-row justify-between items-center">
+              <div className="text-gray-400 mb-4 md:mb-0">
+                © 2025 EduVisa Global. All rights reserved. | Migration Agent Registration: MARN 123456
+              </div>
+              <div className="flex space-x-6">
+                <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Privacy Policy</a>
+                <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Terms of Service</a>
+                <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Cookie Policy</a>
+              </div>
+            </div>
+            <div className="text-gray-500 text-sm mt-4">
+              Professional migration services powered by registered migration agents. 
+              Committed to helping you achieve your migration goals with integrity and expertise.
+            </div>
+          </div>
+        </div>
+      </footer>
     </>
   );
 }
