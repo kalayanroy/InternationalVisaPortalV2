@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Search, Globe, GraduationCap, BookOpen, ChevronRight } from "lucide-react";
+import { useLocation } from "wouter";
 
 const categories = [
   { id: "countries", name: "Countries", icon: Globe, active: true },
@@ -45,6 +46,79 @@ const popularCountries = [
 export default function FindPerfectMatch() {
   const [activeCategory, setActiveCategory] = useState("countries");
   const [searchQuery, setSearchQuery] = useState("");
+  const [, setLocation] = useLocation();
+
+  const handleSearch = () => {
+    if (!searchQuery.trim()) return;
+
+    // Route to appropriate page based on active category and search query
+    switch (activeCategory) {
+      case "countries":
+        if (searchQuery.toLowerCase().includes("australia")) {
+          setLocation("/australia-universities");
+        } else if (searchQuery.toLowerCase().includes("canada")) {
+          setLocation("/canada-universities");
+        } else if (searchQuery.toLowerCase().includes("uk") || searchQuery.toLowerCase().includes("united kingdom")) {
+          setLocation("/uk-universities");
+        } else if (searchQuery.toLowerCase().includes("usa") || searchQuery.toLowerCase().includes("united states")) {
+          setLocation("/usa-universities");
+        } else if (searchQuery.toLowerCase().includes("germany")) {
+          setLocation("/germany-universities");
+        } else if (searchQuery.toLowerCase().includes("france")) {
+          setLocation("/france-universities");
+        } else if (searchQuery.toLowerCase().includes("new zealand")) {
+          setLocation("/newzealand-universities");
+        } else if (searchQuery.toLowerCase().includes("japan")) {
+          setLocation("/japan-universities");
+        } else if (searchQuery.toLowerCase().includes("south korea")) {
+          setLocation("/southkorea-universities");
+        } else {
+          // Default to all countries page
+          setLocation("/all-countries");
+        }
+        break;
+      case "universities":
+        // Route to universities pages based on search
+        setLocation("/all-countries");
+        break;
+      case "courses":
+        // Route to courses/programs page
+        setLocation("/all-countries");
+        break;
+      default:
+        setLocation("/all-countries");
+    }
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
+  };
+
+  const handleFieldClick = (field: string) => {
+    setSearchQuery(field);
+    setActiveCategory("courses");
+  };
+
+  const handleCountryClick = (countryName: string) => {
+    switch (countryName.toLowerCase()) {
+      case "australia":
+        setLocation("/australia-universities");
+        break;
+      case "united kingdom":
+        setLocation("/uk-universities");
+        break;
+      case "canada":
+        setLocation("/canada-universities");
+        break;
+      case "united states":
+        setLocation("/usa-universities");
+        break;
+      default:
+        setLocation("/all-countries");
+    }
+  };
 
   return (
     <section className="py-8 bg-gradient-to-br from-purple-50 via-blue-50 to-white">
@@ -90,12 +164,14 @@ export default function FindPerfectMatch() {
           <div className="relative">
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
             <Input
-              placeholder="Search countries..."
+              placeholder={`Search ${activeCategory}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyPress={handleKeyPress}
               className="pl-12 pr-20 py-4 text-lg rounded-full border-gray-200 focus:border-blue-500 focus:ring-blue-500 shadow-lg"
             />
             <Button 
+              onClick={handleSearch}
               className="absolute right-2 top-1/2 transform -translate-y-1/2 rounded-full px-6 bg-blue-600 hover:bg-blue-700"
             >
               Search
@@ -111,6 +187,7 @@ export default function FindPerfectMatch() {
                 key={field}
                 variant="outline"
                 className="px-4 py-2 text-sm bg-white hover:bg-blue-50 hover:border-blue-300 cursor-pointer transition-colors"
+                onClick={() => handleFieldClick(field)}
               >
                 {field}
               </Badge>
@@ -130,6 +207,7 @@ export default function FindPerfectMatch() {
               <Card 
                 key={country.code}
                 className="hover:shadow-lg transition-all duration-300 cursor-pointer group border-gray-200 hover:border-blue-300"
+                onClick={() => handleCountryClick(country.name)}
               >
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">

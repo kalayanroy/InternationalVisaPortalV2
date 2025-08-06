@@ -5925,18 +5925,6 @@ export default function MigrationService() {
           </div>
         </DialogContent>
       </Dialog>
-
-      {/* Footer Link */}
-      <div className="bg-gray-50 py-8 border-t">
-        <div className="max-w-6xl mx-auto px-4 text-center">
-          <a href="/home#footer" className="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition-colors">
-            View Complete Footer Information
-            <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </a>
-        </div>
-      </div>
     </>
   );
 }

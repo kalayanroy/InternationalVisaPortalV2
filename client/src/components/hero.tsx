@@ -1,65 +1,79 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronLeft, ChevronRight, Trophy, FileText, GraduationCap, Plane, Target } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Trophy,
+  FileText,
+  GraduationCap,
+  Plane,
+  Target,
+} from "lucide-react";
 
 // Import your background images
-import successStoriesImage from "@assets/image_1754423666427.png";
-import visaServicesImage from "@assets/image_1754423732466.png";
-import studyAbroadImage from "@assets/image_1754423753499.png";
-import migrationServicesImage from "@assets/image_1754423775003.png";
+import successStoriesImage from "@assets/Hero_page_3.jpg";
+import visaServicesImage from "@assets/Hero_page_5.jpg";
+import studyAbroadImage from "@assets/Hero_page_6.jpg";
+import migrationServicesImage from "@assets/Hero_page_4.jpg";
 import careerCounselingImage from "@assets/image_1754423824155.png";
 
 const slides = [
   {
     id: 1,
     title: "Success Stories",
-    description: "Join thousands of successful students who achieved their dreams with our guidance. From top universities to permanent residency - your success is our mission.",
+    description:
+      "Join thousands of successful students who achieved their dreams with our guidance. From top universities to permanent residency - your success is our mission.",
     backgroundImage: successStoriesImage,
-    icon: Trophy,
+    //icon: "",
     primaryButton: "Read Stories",
     secondaryButton: "Share Your Story",
-    badge: "Success Stories"
+    badge: "Success Stories",
   },
   {
     id: 2,
-    title: "Visa Services", 
-    description: "Navigate complex visa processes with confidence. Our expert team ensures your student visa application is complete, accurate, and submitted on time.",
+    title: "Visa Services",
+    description:
+      "Navigate complex visa processes with confidence. Our expert team ensures your student visa application is complete, accurate, and submitted on time.",
     backgroundImage: visaServicesImage,
-    icon: FileText,
+    //icon: FileText,
     primaryButton: "Apply for Visa",
     secondaryButton: "Check Requirements",
-    badge: "Visa Services"
+    badge: "Visa Services",
   },
   {
     id: 3,
     title: "Study Abroad",
-    description: "Transform your future with world-class education. We guide you through university selection, applications, and visa processes for top destinations worldwide.",
+    description:
+      "Transform your future with world-class education. We guide you through university selection, applications, and visa processes for top destinations worldwide.",
     backgroundImage: studyAbroadImage,
-    icon: GraduationCap,
+    //icon: GraduationCap,
     primaryButton: "Start Your Journey",
     secondaryButton: "View Universities",
-    badge: "Study Abroad"
+    badge: "Study Abroad",
   },
   {
     id: 4,
     title: "Migration Services",
-    description: "Make your dream of permanent residency a reality. We provide comprehensive migration services including skilled worker visas and family reunification programs.",
+    description:
+      "Make your dream of permanent residency a reality. We provide comprehensive migration services including skilled worker visas and family reunification programs.",
     backgroundImage: migrationServicesImage,
-    icon: Plane,
+    //icon: Plane,
     primaryButton: "Start Migration",
     secondaryButton: "Eligibility Check",
-    badge: "Migration Services"
+    badge: "Migration Services",
   },
   {
     id: 5,
     title: "Career Counseling",
-    description: "Discover your perfect career path with personalized guidance. Our expert counselors help you choose the right course and university for your professional goals.",
+    description:
+      "Discover your perfect career path with personalized guidance. Our expert counselors help you choose the right course and university for your professional goals.",
     backgroundImage: careerCounselingImage,
-    icon: Target,
+    //icon: Target,
     primaryButton: "Book Consultation",
     secondaryButton: "Career Assessment",
-    badge: "Career Counseling"
-  }
+    badge: "Career Counseling",
+  },
 ];
 
 export default function Hero() {
@@ -69,7 +83,7 @@ export default function Hero() {
   // Auto-slide functionality
   useEffect(() => {
     if (!isAutoPlaying) return;
-    
+
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 5000); // Change slide every 5 seconds
@@ -97,15 +111,15 @@ export default function Hero() {
   };
 
   const currentSlideData = slides[currentSlide];
-  const IconComponent = currentSlideData.icon;
+  //const IconComponent = currentSlideData.icon;
 
   return (
     <section className="relative h-screen overflow-hidden">
       {/* Background Image with Overlay */}
-      <div 
+      <div
         className="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out"
         style={{
-          backgroundImage: `linear-gradient(135deg, rgba(52, 152, 219, 0.85) 0%, rgba(46, 204, 113, 0.85) 100%), url(${currentSlideData.backgroundImage})`
+          backgroundImage: `linear-gradient(135deg, rgba(52, 152, 219, 0.85) 0%, rgba(46, 204, 113, 0.85) 100%), url(${currentSlideData.backgroundImage})`,
         }}
       />
 
@@ -132,7 +146,7 @@ export default function Hero() {
             <div className="text-left">
               {/* Badge */}
               <div className="inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-full text-white text-sm font-medium mb-6">
-                <IconComponent className="h-4 w-4 mr-2" />
+                {/*<IconComponent className="h-4 w-4 mr-2" />*/}
                 {currentSlideData.badge}
               </div>
 
@@ -148,9 +162,7 @@ export default function Hero() {
 
               {/* Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <Button
-                  className="bg-white text-teal-600 px-8 py-4 text-lg font-semibold hover:bg-white/90 transition-all transform hover:scale-105 shadow-lg group"
-                >
+                <Button className="bg-white text-teal-600 px-8 py-4 text-lg font-semibold hover:bg-white/90 transition-all transform hover:scale-105 shadow-lg group">
                   {currentSlideData.primaryButton}
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -169,11 +181,11 @@ export default function Hero() {
                 {/* Animated floating elements */}
                 <div className="absolute top-10 right-10 w-20 h-20 bg-white/10 rounded-full blur-xl animate-pulse"></div>
                 <div className="absolute bottom-10 left-10 w-32 h-32 bg-white/5 rounded-full blur-2xl animate-pulse delay-1000"></div>
-                
+
                 {/* Character placeholder - matches your design */}
-                <div className="relative w-96 h-96 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/20">
+                {/*<div className="relative w-96 h-96 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/20">
                   <IconComponent className="w-24 h-24 text-white/80" />
-                </div>
+                </div>*/}
               </div>
             </div>
           </div>
@@ -188,9 +200,9 @@ export default function Hero() {
               key={index}
               onClick={() => goToSlide(index)}
               className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                index === currentSlide 
-                  ? 'bg-white scale-125' 
-                  : 'bg-white/50 hover:bg-white/80'
+                index === currentSlide
+                  ? "bg-white scale-125"
+                  : "bg-white/50 hover:bg-white/80"
               }`}
             />
           ))}
@@ -199,10 +211,10 @@ export default function Hero() {
 
       {/* Slide Progress Bar */}
       <div className="absolute bottom-0 left-0 w-full h-1 bg-white/20">
-        <div 
+        <div
           className="h-full bg-white transition-all duration-300 ease-linear"
-          style={{ 
-            width: `${((currentSlide + 1) / slides.length) * 100}%` 
+          style={{
+            width: `${((currentSlide + 1) / slides.length) * 100}%`,
           }}
         />
       </div>
