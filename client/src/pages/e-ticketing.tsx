@@ -1,19 +1,32 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { 
-  Plane, 
-  Shield, 
-  Clock, 
-  DollarSign, 
-  Users, 
-  MapPin, 
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Plane,
+  Shield,
+  Clock,
+  DollarSign,
+  Users,
+  MapPin,
   Calendar,
   User,
   Phone,
@@ -37,7 +50,7 @@ import {
   Search,
   Filter,
   CreditCard,
-  MessageCircle
+  MessageCircle,
 } from "lucide-react";
 import { SiFacebook, SiX, SiInstagram, SiLinkedin } from "react-icons/si";
 import Header from "@/components/header";
@@ -62,18 +75,27 @@ const ETicketingHero = () => {
           {/* Promo Banner */}
           <div className="bg-black bg-opacity-20 rounded-full px-6 py-2 inline-flex items-center mb-8">
             <span className="text-yellow-400 mr-2">✈️</span>
-            <span className="text-sm font-medium">Limited Time: Up to 30% Off International Flights!</span>
+            <span className="text-sm font-medium">
+              Limited Time: Up to 30% Off International Flights!
+            </span>
           </div>
 
           <h1 className="text-5xl md:text-6xl font-bold mb-4">
             Your Dream <span className="text-yellow-400">Journey</span>
           </h1>
           <h2 className="text-3xl font-bold mb-6">Starts Here</h2>
-          
+
           <p className="text-xl mb-8 leading-relaxed">
-            Experience seamless flight booking with our premium e-ticketing service. 
-            <span className="text-yellow-400 font-semibold"> From Bangladesh to Australia</span> and 
-            beyond - <span className="text-pink-300">we make travel dreams come true.</span>
+            Experience seamless flight booking with our premium e-ticketing
+            service.
+            <span className="text-yellow-400 font-semibold">
+              {" "}
+              From Bangladesh to Australia
+            </span>{" "}
+            and beyond -{" "}
+            <span className="text-pink-300">
+              we make travel dreams come true.
+            </span>
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 mb-12">
@@ -81,7 +103,10 @@ const ETicketingHero = () => {
               <Plane className="w-5 h-5 mr-2" />
               Book Now
             </Button>
-            <Button variant="outline" className="border-white text-white hover:bg-white hover:text-teal-600 px-8 py-3 text-lg">
+            <Button
+              variant="outline"
+              className="border-white text-teal-600 hover:bg-white hover:text-teal-600 px-8 py-3 text-lg"
+            >
               ▶ Watch Demo
             </Button>
           </div>
@@ -142,11 +167,17 @@ const ETicketingHero = () => {
                 <div className="text-xs text-gray-300">23:04</div>
               </div>
             </div>
-            
+
             <div className="text-center">
-              <div className="text-2xl font-bold text-yellow-400 mb-1">From $1,299</div>
-              <div className="text-sm text-gray-300 mb-2">Round trip • Economy</div>
-              <div className="text-xs text-gray-300">✈️ Next departure in 7h 56m</div>
+              <div className="text-2xl font-bold text-yellow-400 mb-1">
+                From $1,299
+              </div>
+              <div className="text-sm text-gray-300 mb-2">
+                Round trip • Economy
+              </div>
+              <div className="text-xs text-gray-300">
+                ✈️ Next departure in 7h 56m
+              </div>
             </div>
           </div>
         </div>
@@ -160,28 +191,28 @@ const BookingForm = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
     // Personal Info
-    firstName: '',
-    lastName: '',
-    dateOfBirth: '',
-    gender: '',
-    email: '',
-    phone: '',
-    address: '',
+    firstName: "",
+    lastName: "",
+    dateOfBirth: "",
+    gender: "",
+    email: "",
+    phone: "",
+    address: "",
     // Travel Details
-    tripType: 'roundtrip',
-    from: '',
-    to: '',
-    departureDate: '',
-    returnDate: '',
-    travelClass: '',
-    adults: '1',
-    children: '0',
-    infants: '0',
+    tripType: "roundtrip",
+    from: "",
+    to: "",
+    departureDate: "",
+    returnDate: "",
+    travelClass: "",
+    adults: "1",
+    children: "0",
+    infants: "0",
     // Passport Info
-    passportNumber: '',
-    issuingCountry: '',
-    issuingDate: '',
-    expiryDate: '',
+    passportNumber: "",
+    issuingCountry: "",
+    issuingDate: "",
+    expiryDate: "",
     // Documents
     passportCopy: null,
     visaCopy: null,
@@ -190,18 +221,18 @@ const BookingForm = () => {
     // Terms
     agreeTerms: false,
     confirmAccurate: false,
-    receiveUpdates: false
+    receiveUpdates: false,
   });
 
   const steps = [
-    { number: 1, title: 'Personal Info', icon: User },
-    { number: 2, title: 'Travel Details', icon: Plane },
-    { number: 3, title: 'Passport Info', icon: FileText },
-    { number: 4, title: 'Documents', icon: Upload }
+    { number: 1, title: "Personal Info", icon: User },
+    { number: 2, title: "Travel Details", icon: Plane },
+    { number: 3, title: "Passport Info", icon: FileText },
+    { number: 4, title: "Documents", icon: Upload },
   ];
 
   const updateFormData = (field: string, value: any) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const nextStep = () => {
@@ -234,28 +265,38 @@ const BookingForm = () => {
               const IconComponent = step.icon;
               return (
                 <div key={step.number} className="flex items-center">
-                  <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg ${
-                    currentStep === step.number 
-                      ? 'bg-teal-600 text-white' 
-                      : currentStep > step.number 
-                        ? 'bg-green-500 text-white'
-                        : 'bg-gray-300 text-gray-600'
-                  }`}>
+                  <div
+                    className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg ${
+                      currentStep === step.number
+                        ? "bg-teal-600 text-white"
+                        : currentStep > step.number
+                          ? "bg-green-500 text-white"
+                          : "bg-gray-300 text-gray-600"
+                    }`}
+                  >
                     {currentStep > step.number ? (
                       <CheckCircle className="w-6 h-6" />
                     ) : (
                       step.number
                     )}
                   </div>
-                  <span className={`ml-2 font-medium ${
-                    currentStep === step.number ? 'text-teal-600' : 'text-gray-600'
-                  }`}>
+                  <span
+                    className={`ml-2 font-medium ${
+                      currentStep === step.number
+                        ? "text-teal-600"
+                        : "text-gray-600"
+                    }`}
+                  >
                     {step.title}
                   </span>
                   {index < steps.length - 1 && (
-                    <div className={`w-16 h-1 mx-4 ${
-                      currentStep > step.number ? 'bg-green-500' : 'bg-gray-300'
-                    }`}></div>
+                    <div
+                      className={`w-16 h-1 mx-4 ${
+                        currentStep > step.number
+                          ? "bg-green-500"
+                          : "bg-gray-300"
+                      }`}
+                    ></div>
                   )}
                 </div>
               );
@@ -273,7 +314,9 @@ const BookingForm = () => {
                   <div className="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center mr-4">
                     <User className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900">Personal Information</h3>
+                  <h3 className="text-2xl font-bold text-gray-900">
+                    Personal Information
+                  </h3>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
@@ -282,23 +325,27 @@ const BookingForm = () => {
                       <User className="w-4 h-4 inline mr-2" />
                       First Name *
                     </Label>
-                    <Input 
+                    <Input
                       placeholder="Enter your first name"
                       value={formData.firstName}
-                      onChange={(e) => updateFormData('firstName', e.target.value)}
+                      onChange={(e) =>
+                        updateFormData("firstName", e.target.value)
+                      }
                       className="h-12"
                     />
                   </div>
-                  
+
                   <div>
                     <Label className="text-teal-600 font-medium mb-2 block">
                       <User className="w-4 h-4 inline mr-2" />
                       Last Name *
                     </Label>
-                    <Input 
+                    <Input
                       placeholder="Enter your last name"
                       value={formData.lastName}
-                      onChange={(e) => updateFormData('lastName', e.target.value)}
+                      onChange={(e) =>
+                        updateFormData("lastName", e.target.value)
+                      }
                       className="h-12"
                     />
                   </div>
@@ -308,11 +355,13 @@ const BookingForm = () => {
                       <Calendar className="w-4 h-4 inline mr-2" />
                       Date of Birth *
                     </Label>
-                    <Input 
+                    <Input
                       type="date"
                       placeholder="yyyy-mm-dd"
                       value={formData.dateOfBirth}
-                      onChange={(e) => updateFormData('dateOfBirth', e.target.value)}
+                      onChange={(e) =>
+                        updateFormData("dateOfBirth", e.target.value)
+                      }
                       className="h-12"
                     />
                   </div>
@@ -322,7 +371,10 @@ const BookingForm = () => {
                       <Users className="w-4 h-4 inline mr-2" />
                       Gender *
                     </Label>
-                    <Select value={formData.gender} onValueChange={(value) => updateFormData('gender', value)}>
+                    <Select
+                      value={formData.gender}
+                      onValueChange={(value) => updateFormData("gender", value)}
+                    >
                       <SelectTrigger className="h-12">
                         <SelectValue placeholder="Select Gender" />
                       </SelectTrigger>
@@ -339,11 +391,11 @@ const BookingForm = () => {
                       <Mail className="w-4 h-4 inline mr-2" />
                       Email Address *
                     </Label>
-                    <Input 
+                    <Input
                       type="email"
                       placeholder="your.email@example.com"
                       value={formData.email}
-                      onChange={(e) => updateFormData('email', e.target.value)}
+                      onChange={(e) => updateFormData("email", e.target.value)}
                       className="h-12"
                     />
                   </div>
@@ -353,10 +405,10 @@ const BookingForm = () => {
                       <Phone className="w-4 h-4 inline mr-2" />
                       Phone Number *
                     </Label>
-                    <Input 
+                    <Input
                       placeholder="+880 1700-000000"
                       value={formData.phone}
-                      onChange={(e) => updateFormData('phone', e.target.value)}
+                      onChange={(e) => updateFormData("phone", e.target.value)}
                       className="h-12"
                     />
                   </div>
@@ -367,16 +419,19 @@ const BookingForm = () => {
                     <MapPin className="w-4 h-4 inline mr-2" />
                     Address *
                   </Label>
-                  <Textarea 
+                  <Textarea
                     placeholder="Enter your complete address"
                     value={formData.address}
-                    onChange={(e) => updateFormData('address', e.target.value)}
+                    onChange={(e) => updateFormData("address", e.target.value)}
                     className="min-h-24"
                   />
                 </div>
 
                 <div className="flex justify-end mt-8">
-                  <Button onClick={nextStep} className="bg-teal-600 hover:bg-teal-700 px-8 py-3">
+                  <Button
+                    onClick={nextStep}
+                    className="bg-teal-600 hover:bg-teal-700 px-8 py-3"
+                  >
                     Next: Travel Details
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
@@ -391,7 +446,9 @@ const BookingForm = () => {
                   <div className="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center mr-4">
                     <Plane className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900">Travel Details</h3>
+                  <h3 className="text-2xl font-bold text-gray-900">
+                    Travel Details
+                  </h3>
                 </div>
 
                 {/* Trip Type */}
@@ -401,29 +458,35 @@ const BookingForm = () => {
                     Trip Type *
                   </Label>
                   <div className="grid grid-cols-3 gap-4">
-                    <div 
+                    <div
                       className={`border-2 rounded-lg p-4 cursor-pointer text-center transition-all ${
-                        formData.tripType === 'roundtrip' ? 'border-teal-500 bg-teal-50' : 'border-gray-200'
+                        formData.tripType === "roundtrip"
+                          ? "border-teal-500 bg-teal-50"
+                          : "border-gray-200"
                       }`}
-                      onClick={() => updateFormData('tripType', 'roundtrip')}
+                      onClick={() => updateFormData("tripType", "roundtrip")}
                     >
                       <div className="text-teal-600 mb-2">⇄</div>
                       <div className="font-medium">Round Trip</div>
                     </div>
-                    <div 
+                    <div
                       className={`border-2 rounded-lg p-4 cursor-pointer text-center transition-all ${
-                        formData.tripType === 'oneway' ? 'border-teal-500 bg-teal-50' : 'border-gray-200'
+                        formData.tripType === "oneway"
+                          ? "border-teal-500 bg-teal-50"
+                          : "border-gray-200"
                       }`}
-                      onClick={() => updateFormData('tripType', 'oneway')}
+                      onClick={() => updateFormData("tripType", "oneway")}
                     >
                       <div className="text-teal-600 mb-2">→</div>
                       <div className="font-medium">One Way</div>
                     </div>
-                    <div 
+                    <div
                       className={`border-2 rounded-lg p-4 cursor-pointer text-center transition-all ${
-                        formData.tripType === 'multicity' ? 'border-teal-500 bg-teal-50' : 'border-gray-200'
+                        formData.tripType === "multicity"
+                          ? "border-teal-500 bg-teal-50"
+                          : "border-gray-200"
                       }`}
-                      onClick={() => updateFormData('tripType', 'multicity')}
+                      onClick={() => updateFormData("tripType", "multicity")}
                     >
                       <div className="text-teal-600 mb-2">⊚</div>
                       <div className="font-medium">Multi-City</div>
@@ -437,7 +500,10 @@ const BookingForm = () => {
                       <Plane className="w-4 h-4 inline mr-2" />
                       From *
                     </Label>
-                    <Select value={formData.from} onValueChange={(value) => updateFormData('from', value)}>
+                    <Select
+                      value={formData.from}
+                      onValueChange={(value) => updateFormData("from", value)}
+                    >
                       <SelectTrigger className="h-12">
                         <SelectValue placeholder="Select Departure City" />
                       </SelectTrigger>
@@ -454,7 +520,10 @@ const BookingForm = () => {
                       <MapPin className="w-4 h-4 inline mr-2" />
                       To *
                     </Label>
-                    <Select value={formData.to} onValueChange={(value) => updateFormData('to', value)}>
+                    <Select
+                      value={formData.to}
+                      onValueChange={(value) => updateFormData("to", value)}
+                    >
                       <SelectTrigger className="h-12">
                         <SelectValue placeholder="Select Destination City" />
                       </SelectTrigger>
@@ -472,11 +541,13 @@ const BookingForm = () => {
                       <Calendar className="w-4 h-4 inline mr-2" />
                       Departure Date *
                     </Label>
-                    <Input 
+                    <Input
                       type="date"
                       placeholder="yyyy-mm-dd"
                       value={formData.departureDate}
-                      onChange={(e) => updateFormData('departureDate', e.target.value)}
+                      onChange={(e) =>
+                        updateFormData("departureDate", e.target.value)
+                      }
                       className="h-12"
                     />
                   </div>
@@ -486,13 +557,15 @@ const BookingForm = () => {
                       <Calendar className="w-4 h-4 inline mr-2" />
                       Return Date
                     </Label>
-                    <Input 
+                    <Input
                       type="date"
                       placeholder="yyyy-mm-dd"
                       value={formData.returnDate}
-                      onChange={(e) => updateFormData('returnDate', e.target.value)}
+                      onChange={(e) =>
+                        updateFormData("returnDate", e.target.value)
+                      }
                       className="h-12"
-                      disabled={formData.tripType === 'oneway'}
+                      disabled={formData.tripType === "oneway"}
                     />
                   </div>
 
@@ -501,7 +574,12 @@ const BookingForm = () => {
                       <Plane className="w-4 h-4 inline mr-2" />
                       Travel Class *
                     </Label>
-                    <Select value={formData.travelClass} onValueChange={(value) => updateFormData('travelClass', value)}>
+                    <Select
+                      value={formData.travelClass}
+                      onValueChange={(value) =>
+                        updateFormData("travelClass", value)
+                      }
+                    >
                       <SelectTrigger className="h-12">
                         <SelectValue placeholder="Select Class" />
                       </SelectTrigger>
@@ -521,7 +599,10 @@ const BookingForm = () => {
                       <User className="w-4 h-4 inline mr-2" />
                       Adults (12+ years) *
                     </Label>
-                    <Select value={formData.adults} onValueChange={(value) => updateFormData('adults', value)}>
+                    <Select
+                      value={formData.adults}
+                      onValueChange={(value) => updateFormData("adults", value)}
+                    >
                       <SelectTrigger className="h-12">
                         <SelectValue placeholder="1 Adult" />
                       </SelectTrigger>
@@ -539,7 +620,12 @@ const BookingForm = () => {
                       <Users className="w-4 h-4 inline mr-2" />
                       Children (2-11 years)
                     </Label>
-                    <Select value={formData.children} onValueChange={(value) => updateFormData('children', value)}>
+                    <Select
+                      value={formData.children}
+                      onValueChange={(value) =>
+                        updateFormData("children", value)
+                      }
+                    >
                       <SelectTrigger className="h-12">
                         <SelectValue placeholder="0 Children" />
                       </SelectTrigger>
@@ -557,7 +643,12 @@ const BookingForm = () => {
                       <Users className="w-4 h-4 inline mr-2" />
                       Infants (0-2 years)
                     </Label>
-                    <Select value={formData.infants} onValueChange={(value) => updateFormData('infants', value)}>
+                    <Select
+                      value={formData.infants}
+                      onValueChange={(value) =>
+                        updateFormData("infants", value)
+                      }
+                    >
                       <SelectTrigger className="h-12">
                         <SelectValue placeholder="0 Infants" />
                       </SelectTrigger>
@@ -571,11 +662,18 @@ const BookingForm = () => {
                 </div>
 
                 <div className="flex justify-between mt-8">
-                  <Button onClick={prevStep} variant="outline" className="px-8 py-3">
+                  <Button
+                    onClick={prevStep}
+                    variant="outline"
+                    className="px-8 py-3"
+                  >
                     <ArrowLeft className="w-5 h-5 mr-2" />
                     Previous
                   </Button>
-                  <Button onClick={nextStep} className="bg-teal-600 hover:bg-teal-700 px-8 py-3">
+                  <Button
+                    onClick={nextStep}
+                    className="bg-teal-600 hover:bg-teal-700 px-8 py-3"
+                  >
                     Next: Passport Info
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
@@ -590,7 +688,9 @@ const BookingForm = () => {
                   <div className="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center mr-4">
                     <FileText className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900">Passport Information</h3>
+                  <h3 className="text-2xl font-bold text-gray-900">
+                    Passport Information
+                  </h3>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
@@ -599,10 +699,12 @@ const BookingForm = () => {
                       <FileText className="w-4 h-4 inline mr-2" />
                       Passport Number *
                     </Label>
-                    <Input 
+                    <Input
                       placeholder="344365326456234"
                       value={formData.passportNumber}
-                      onChange={(e) => updateFormData('passportNumber', e.target.value)}
+                      onChange={(e) =>
+                        updateFormData("passportNumber", e.target.value)
+                      }
                       className="h-12"
                     />
                   </div>
@@ -612,7 +714,12 @@ const BookingForm = () => {
                       <MapPin className="w-4 h-4 inline mr-2" />
                       Issuing Country *
                     </Label>
-                    <Select value={formData.issuingCountry} onValueChange={(value) => updateFormData('issuingCountry', value)}>
+                    <Select
+                      value={formData.issuingCountry}
+                      onValueChange={(value) =>
+                        updateFormData("issuingCountry", value)
+                      }
+                    >
                       <SelectTrigger className="h-12">
                         <SelectValue placeholder="🇧🇩 Bangladesh" />
                       </SelectTrigger>
@@ -630,11 +737,13 @@ const BookingForm = () => {
                       <Calendar className="w-4 h-4 inline mr-2" />
                       Issuing Date *
                     </Label>
-                    <Input 
+                    <Input
                       type="date"
                       placeholder="2025-08-09"
                       value={formData.issuingDate}
-                      onChange={(e) => updateFormData('issuingDate', e.target.value)}
+                      onChange={(e) =>
+                        updateFormData("issuingDate", e.target.value)
+                      }
                       className="h-12"
                     />
                   </div>
@@ -644,22 +753,31 @@ const BookingForm = () => {
                       <Calendar className="w-4 h-4 inline mr-2" />
                       Expiry Date *
                     </Label>
-                    <Input 
+                    <Input
                       type="date"
                       placeholder="2025-08-30"
                       value={formData.expiryDate}
-                      onChange={(e) => updateFormData('expiryDate', e.target.value)}
+                      onChange={(e) =>
+                        updateFormData("expiryDate", e.target.value)
+                      }
                       className="h-12"
                     />
                   </div>
                 </div>
 
                 <div className="flex justify-between mt-8">
-                  <Button onClick={prevStep} variant="outline" className="px-8 py-3">
+                  <Button
+                    onClick={prevStep}
+                    variant="outline"
+                    className="px-8 py-3"
+                  >
                     <ArrowLeft className="w-5 h-5 mr-2" />
                     Previous
                   </Button>
-                  <Button onClick={nextStep} className="bg-teal-600 hover:bg-teal-700 px-8 py-3">
+                  <Button
+                    onClick={nextStep}
+                    className="bg-teal-600 hover:bg-teal-700 px-8 py-3"
+                  >
                     Next: Documents
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
@@ -674,7 +792,9 @@ const BookingForm = () => {
                   <div className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mr-4">
                     <Upload className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900">Document Upload</h3>
+                  <h3 className="text-2xl font-bold text-gray-900">
+                    Document Upload
+                  </h3>
                 </div>
 
                 {/* Required Documents Info */}
@@ -683,7 +803,9 @@ const BookingForm = () => {
                     <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center mr-2">
                       <span className="text-white text-sm">i</span>
                     </div>
-                    <h4 className="text-blue-700 font-semibold">Required Documents</h4>
+                    <h4 className="text-blue-700 font-semibold">
+                      Required Documents
+                    </h4>
                   </div>
                   <ul className="text-blue-700 text-sm space-y-1">
                     <li>• Passport copy (clear, colored scan)</li>
@@ -702,8 +824,12 @@ const BookingForm = () => {
                     </Label>
                     <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-teal-500 transition-colors cursor-pointer">
                       <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                      <p className="text-gray-600 font-medium mb-1">Click to upload passport copy</p>
-                      <p className="text-gray-500 text-sm">PDF, JPG, PNG (Max 5MB)</p>
+                      <p className="text-gray-600 font-medium mb-1">
+                        Click to upload passport copy
+                      </p>
+                      <p className="text-gray-500 text-sm">
+                        PDF, JPG, PNG (Max 5MB)
+                      </p>
                     </div>
                   </div>
 
@@ -715,8 +841,12 @@ const BookingForm = () => {
                     </Label>
                     <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-teal-500 transition-colors cursor-pointer">
                       <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                      <p className="text-gray-600 font-medium mb-1">Click to upload visa copy</p>
-                      <p className="text-gray-500 text-sm">PDF, JPG, PNG (Max 5MB)</p>
+                      <p className="text-gray-600 font-medium mb-1">
+                        Click to upload visa copy
+                      </p>
+                      <p className="text-gray-500 text-sm">
+                        PDF, JPG, PNG (Max 5MB)
+                      </p>
                     </div>
                   </div>
 
@@ -728,8 +858,12 @@ const BookingForm = () => {
                     </Label>
                     <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-teal-500 transition-colors cursor-pointer">
                       <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                      <p className="text-gray-600 font-medium mb-1">Click to upload vaccination certificate</p>
-                      <p className="text-gray-500 text-sm">PDF, JPG, PNG (Max 5MB)</p>
+                      <p className="text-gray-600 font-medium mb-1">
+                        Click to upload vaccination certificate
+                      </p>
+                      <p className="text-gray-500 text-sm">
+                        PDF, JPG, PNG (Max 5MB)
+                      </p>
                     </div>
                   </div>
 
@@ -741,8 +875,12 @@ const BookingForm = () => {
                     </Label>
                     <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-teal-500 transition-colors cursor-pointer">
                       <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                      <p className="text-gray-600 font-medium mb-1">Click to upload insurance document</p>
-                      <p className="text-gray-500 text-sm">PDF, JPG, PNG (Max 5MB)</p>
+                      <p className="text-gray-600 font-medium mb-1">
+                        Click to upload insurance document
+                      </p>
+                      <p className="text-gray-500 text-sm">
+                        PDF, JPG, PNG (Max 5MB)
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -753,38 +891,71 @@ const BookingForm = () => {
                     <div className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center mr-3">
                       <FileText className="w-4 h-4 text-white" />
                     </div>
-                    <h4 className="text-xl font-bold text-gray-900">Terms and Conditions</h4>
+                    <h4 className="text-xl font-bold text-gray-900">
+                      Terms and Conditions
+                    </h4>
                   </div>
 
                   {/* Expandable Terms Section */}
                   <div className="bg-gray-50 border rounded-lg mb-6">
                     <button className="w-full p-4 text-left flex items-center justify-between hover:bg-gray-100 transition-colors">
-                      <span className="font-medium text-gray-900">Click to read complete Terms & Conditions</span>
+                      <span className="font-medium text-gray-900">
+                        Click to read complete Terms & Conditions
+                      </span>
                       <ChevronDown className="w-5 h-5 text-gray-600" />
                     </button>
-                    
+
                     <div className="p-6 border-t bg-white">
                       <div className="space-y-6">
                         <div>
-                          <h5 className="font-semibold text-gray-900 mb-3">🇧🇩 Bangladesh Travel Regulations</h5>
+                          <h5 className="font-semibold text-gray-900 mb-3">
+                            🇧🇩 Bangladesh Travel Regulations
+                          </h5>
                           <ul className="text-sm text-gray-700 space-y-1 ml-4">
-                            <li>• Valid passport with minimum 6 months validity required</li>
-                            <li>• Exit clearance from Bangladesh immigration mandatory</li>
-                            <li>• Tax clearance certificate may be required for certain travelers</li>
-                            <li>• Foreign exchange regulations as per Bangladesh Bank guidelines</li>
-                            <li>• COVID-19 vaccination certificate required for international travel</li>
+                            <li>
+                              • Valid passport with minimum 6 months validity
+                              required
+                            </li>
+                            <li>
+                              • Exit clearance from Bangladesh immigration
+                              mandatory
+                            </li>
+                            <li>
+                              • Tax clearance certificate may be required for
+                              certain travelers
+                            </li>
+                            <li>
+                              • Foreign exchange regulations as per Bangladesh
+                              Bank guidelines
+                            </li>
+                            <li>
+                              • COVID-19 vaccination certificate required for
+                              international travel
+                            </li>
                           </ul>
                         </div>
 
                         <div>
-                          <h5 className="font-semibold text-gray-900 mb-3">🇦🇺 Australia Entry Requirements</h5>
+                          <h5 className="font-semibold text-gray-900 mb-3">
+                            🇦🇺 Australia Entry Requirements
+                          </h5>
                           <ul className="text-sm text-gray-700 space-y-1 ml-4">
-                            <li>• Valid visa required for all Bangladeshi passport holders</li>
-                            <li>• Passport must be valid for entire stay duration</li>
-                            <li>• Proof of sufficient funds for stay required</li>
+                            <li>
+                              • Valid visa required for all Bangladeshi passport
+                              holders
+                            </li>
+                            <li>
+                              • Passport must be valid for entire stay duration
+                            </li>
+                            <li>
+                              • Proof of sufficient funds for stay required
+                            </li>
                             <li>• Return or onward travel ticket mandatory</li>
                             <li>• Health insurance coverage recommended</li>
-                            <li>• Quarantine requirements as per current health protocols</li>
+                            <li>
+                              • Quarantine requirements as per current health
+                              protocols
+                            </li>
                           </ul>
                         </div>
                       </div>
@@ -794,42 +965,64 @@ const BookingForm = () => {
                   {/* Checkboxes */}
                   <div className="space-y-4">
                     <div className="flex items-start space-x-3">
-                      <Checkbox 
+                      <Checkbox
                         id="terms"
                         checked={formData.agreeTerms}
-                        onCheckedChange={(checked) => updateFormData('agreeTerms', checked)}
+                        onCheckedChange={(checked) =>
+                          updateFormData("agreeTerms", checked)
+                        }
                       />
-                      <Label htmlFor="terms" className="text-gray-700 leading-relaxed">
-                        I have read and agree to the <strong>Terms and Conditions</strong> mentioned above. *
+                      <Label
+                        htmlFor="terms"
+                        className="text-gray-700 leading-relaxed"
+                      >
+                        I have read and agree to the{" "}
+                        <strong>Terms and Conditions</strong> mentioned above. *
                       </Label>
                     </div>
 
                     <div className="flex items-start space-x-3">
-                      <Checkbox 
+                      <Checkbox
                         id="accurate"
                         checked={formData.confirmAccurate}
-                        onCheckedChange={(checked) => updateFormData('confirmAccurate', checked)}
+                        onCheckedChange={(checked) =>
+                          updateFormData("confirmAccurate", checked)
+                        }
                       />
-                      <Label htmlFor="accurate" className="text-gray-700 leading-relaxed">
-                        I confirm that all the information provided is accurate and complete. *
+                      <Label
+                        htmlFor="accurate"
+                        className="text-gray-700 leading-relaxed"
+                      >
+                        I confirm that all the information provided is accurate
+                        and complete. *
                       </Label>
                     </div>
 
                     <div className="flex items-start space-x-3">
-                      <Checkbox 
+                      <Checkbox
                         id="updates"
                         checked={formData.receiveUpdates}
-                        onCheckedChange={(checked) => updateFormData('receiveUpdates', checked)}
+                        onCheckedChange={(checked) =>
+                          updateFormData("receiveUpdates", checked)
+                        }
                       />
-                      <Label htmlFor="updates" className="text-gray-700 leading-relaxed">
-                        I would like to receive updates and promotional offers via email and SMS.
+                      <Label
+                        htmlFor="updates"
+                        className="text-gray-700 leading-relaxed"
+                      >
+                        I would like to receive updates and promotional offers
+                        via email and SMS.
                       </Label>
                     </div>
                   </div>
 
                   {/* Submit Section */}
                   <div className="flex justify-between items-center mt-8">
-                    <Button onClick={prevStep} variant="outline" className="px-8 py-3">
+                    <Button
+                      onClick={prevStep}
+                      variant="outline"
+                      className="px-8 py-3"
+                    >
                       <ArrowLeft className="w-5 h-5 mr-2" />
                       Previous
                     </Button>
@@ -840,12 +1033,17 @@ const BookingForm = () => {
                   </div>
 
                   <p className="text-center text-gray-600 text-sm mt-4">
-                    After submission, our team will review your request and contact you within 2 hours with flight options and pricing.
+                    After submission, our team will review your request and
+                    contact you within 2 hours with flight options and pricing.
                   </p>
                 </div>
 
                 <div className="flex justify-between mt-8">
-                  <Button onClick={prevStep} variant="outline" className="px-8 py-3">
+                  <Button
+                    onClick={prevStep}
+                    variant="outline"
+                    className="px-8 py-3"
+                  >
                     <ArrowLeft className="w-5 h-5 mr-2" />
                     Previous
                   </Button>
@@ -884,7 +1082,9 @@ const LiveTravelInfo = () => {
                 <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4">
                   <FileText className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900">Essential Travel Documents</h3>
+                <h3 className="text-xl font-bold text-gray-900">
+                  Essential Travel Documents
+                </h3>
               </div>
 
               <div className="space-y-4">
@@ -893,8 +1093,12 @@ const LiveTravelInfo = () => {
                     <FileText className="w-3 h-3 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-blue-700">Valid Passport</h4>
-                    <p className="text-sm text-blue-600">Must be valid for at least 6 months from travel date</p>
+                    <h4 className="font-semibold text-blue-700">
+                      Valid Passport
+                    </h4>
+                    <p className="text-sm text-blue-600">
+                      Must be valid for at least 6 months from travel date
+                    </p>
                   </div>
                 </div>
 
@@ -903,8 +1107,12 @@ const LiveTravelInfo = () => {
                     <CheckCircle className="w-3 h-3 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-green-700">Australian Visa</h4>
-                    <p className="text-sm text-green-600">Required for all Bangladeshi passport holders</p>
+                    <h4 className="font-semibold text-green-700">
+                      Australian Visa
+                    </h4>
+                    <p className="text-sm text-green-600">
+                      Required for all Bangladeshi passport holders
+                    </p>
                   </div>
                 </div>
 
@@ -913,8 +1121,12 @@ const LiveTravelInfo = () => {
                     <Shield className="w-3 h-3 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-purple-700">Health Certificate</h4>
-                    <p className="text-sm text-purple-600">COVID-19 vaccination proof may be required</p>
+                    <h4 className="font-semibold text-purple-700">
+                      Health Certificate
+                    </h4>
+                    <p className="text-sm text-purple-600">
+                      COVID-19 vaccination proof may be required
+                    </p>
                   </div>
                 </div>
 
@@ -923,8 +1135,12 @@ const LiveTravelInfo = () => {
                     <Shield className="w-3 h-3 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-orange-700">Travel Insurance</h4>
-                    <p className="text-sm text-orange-600">Highly recommended for international travel</p>
+                    <h4 className="font-semibold text-orange-700">
+                      Travel Insurance
+                    </h4>
+                    <p className="text-sm text-orange-600">
+                      Highly recommended for international travel
+                    </p>
                   </div>
                 </div>
               </div>
@@ -938,7 +1154,9 @@ const LiveTravelInfo = () => {
                 <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4">
                   <Upload className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900">Smart Packing Tips</h3>
+                <h3 className="text-xl font-bold text-gray-900">
+                  Smart Packing Tips
+                </h3>
               </div>
 
               <div className="space-y-4">
@@ -947,8 +1165,12 @@ const LiveTravelInfo = () => {
                     <Upload className="w-3 h-3 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-700">Baggage Allowance</h4>
-                    <p className="text-sm text-gray-600">Economy: 23kg, Business: 32kg, First: 40kg</p>
+                    <h4 className="font-semibold text-gray-700">
+                      Baggage Allowance
+                    </h4>
+                    <p className="text-sm text-gray-600">
+                      Economy: 23kg, Business: 32kg, First: 40kg
+                    </p>
                   </div>
                 </div>
 
@@ -957,8 +1179,13 @@ const LiveTravelInfo = () => {
                     <X className="w-3 h-3 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-red-700">Prohibited Items</h4>
-                    <p className="text-sm text-red-600">Liquids over 100ml, sharp objects, batteries in checked bags</p>
+                    <h4 className="font-semibold text-red-700">
+                      Prohibited Items
+                    </h4>
+                    <p className="text-sm text-red-600">
+                      Liquids over 100ml, sharp objects, batteries in checked
+                      bags
+                    </p>
                   </div>
                 </div>
 
@@ -967,8 +1194,12 @@ const LiveTravelInfo = () => {
                     <Cloud className="w-3 h-3 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-blue-700">Climate Preparation</h4>
-                    <p className="text-sm text-blue-600">Australia has opposite seasons - pack accordingly</p>
+                    <h4 className="font-semibold text-blue-700">
+                      Climate Preparation
+                    </h4>
+                    <p className="text-sm text-blue-600">
+                      Australia has opposite seasons - pack accordingly
+                    </p>
                   </div>
                 </div>
 
@@ -977,8 +1208,12 @@ const LiveTravelInfo = () => {
                     <Zap className="w-3 h-3 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-yellow-700">Power Adapters</h4>
-                    <p className="text-sm text-yellow-600">Australia uses Type I plugs (3-pin flat)</p>
+                    <h4 className="font-semibold text-yellow-700">
+                      Power Adapters
+                    </h4>
+                    <p className="text-sm text-yellow-600">
+                      Australia uses Type I plugs (3-pin flat)
+                    </p>
                   </div>
                 </div>
               </div>
@@ -990,8 +1225,32 @@ const LiveTravelInfo = () => {
   );
 };
 
-// Live Data Section (Weather, Currency, News)
+// Live Data Section (Weather, Currency, News) - Now with real API integration
 const LiveDataSection = () => {
+  // Fetch live weather data
+  const { data: weatherData, isLoading: weatherLoading, refetch: refetchWeather } = useQuery({
+    queryKey: ["/api/live/weather"],
+    refetchInterval: 60000, // Refresh every minute
+  });
+
+  // Fetch live currency data  
+  const { data: currencyData, isLoading: currencyLoading, refetch: refetchCurrency } = useQuery({
+    queryKey: ["/api/live/currency"],
+    refetchInterval: 300000, // Refresh every 5 minutes
+  });
+
+  // Fetch live news data
+  const { data: newsData, isLoading: newsLoading, refetch: refetchNews } = useQuery({
+    queryKey: ["/api/live/news"], 
+    refetchInterval: 600000, // Refresh every 10 minutes
+  });
+
+  const getWeatherIcon = (condition: string) => {
+    if (condition.includes("Clear") || condition.includes("Sunny")) return Sun;
+    if (condition.includes("Rain") || condition.includes("Overcast")) return CloudRain;
+    return Cloud;
+  };
+
   return (
     <section className="py-16 bg-gray-50">
       <div className="max-w-6xl mx-auto px-4">
@@ -1007,85 +1266,49 @@ const LiveDataSection = () => {
                   <h3 className="font-bold text-gray-900">Live Weather</h3>
                   <span className="ml-2 text-xs bg-green-500 text-white px-2 py-1 rounded-full">LIVE</span>
                 </div>
-                <RefreshCw className="w-4 h-4 text-gray-400" />
+                <button onClick={() => refetchWeather()}>
+                  <RefreshCw className={`w-4 h-4 text-gray-400 hover:text-gray-600 ${weatherLoading ? 'animate-spin' : ''}`} />
+                </button>
               </div>
 
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="flex items-center">
-                      <span className="text-xs text-gray-500 mr-2">AU</span>
-                      <span className="font-medium">Sydney</span>
-                    </div>
-                    <div className="text-xs text-gray-500">03:37 AM</div>
+                {weatherLoading ? (
+                  <div className="text-center py-8">
+                    <RefreshCw className="w-6 h-6 animate-spin text-gray-400 mx-auto" />
+                    <p className="text-sm text-gray-500 mt-2">Loading weather data...</p>
                   </div>
-                  <div className="text-right">
-                    <div className="flex items-center">
-                      <Sun className="w-5 h-5 text-yellow-500 mr-2" />
-                      <span className="text-2xl font-bold">8°C</span>
-                    </div>
-                    <div className="text-xs text-gray-600">Mainly Clear</div>
-                    <div className="text-xs text-gray-500">Feels 6°C • 71% humidity</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="flex items-center">
-                      <span className="text-xs text-gray-500 mr-2">AE</span>
-                      <span className="font-medium">Dubai</span>
-                    </div>
-                    <div className="text-xs text-gray-500">06:17 PM</div>
-                  </div>
-                  <div className="text-right">
-                    <div className="flex items-center">
-                      <Sun className="w-5 h-5 text-yellow-500 mr-2" />
-                      <span className="text-2xl font-bold">35°C</span>
-                    </div>
-                    <div className="text-xs text-gray-600">Clear Sky</div>
-                    <div className="text-xs text-gray-500">Feels 43°C • 56% humidity</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="flex items-center">
-                      <span className="text-xs text-gray-500 mr-2">BD</span>
-                      <span className="font-medium">Dhaka</span>
-                    </div>
-                    <div className="text-xs text-gray-500">11:17 PM</div>
-                  </div>
-                  <div className="text-right">
-                    <div className="flex items-center">
-                      <CloudRain className="w-5 h-5 text-gray-500 mr-2" />
-                      <span className="text-2xl font-bold">27°C</span>
-                    </div>
-                    <div className="text-xs text-gray-600">Overcast</div>
-                    <div className="text-xs text-gray-500">Feels 33°C • 92% humidity</div>
-                    <div className="text-xs text-blue-600">💧 Rain: 0.1mm</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="flex items-center">
-                      <span className="text-xs text-gray-500 mr-2">SG</span>
-                      <span className="font-medium">Singapore</span>
-                    </div>
-                    <div className="text-xs text-gray-500">01:17 AM</div>
-                  </div>
-                  <div className="text-right">
-                    <div className="flex items-center">
-                      <Cloud className="w-5 h-5 text-gray-500 mr-2" />
-                      <span className="text-2xl font-bold">27°C</span>
-                    </div>
-                    <div className="text-xs text-gray-600">Partly Cloudy</div>
-                    <div className="text-xs text-gray-500">Feels 33°C • 90% humidity</div>
-                  </div>
-                </div>
+                ) : weatherData?.cities ? (
+                  weatherData.cities.map((city: any, index: number) => {
+                    const WeatherIcon = getWeatherIcon(city.condition);
+                    return (
+                      <div key={index} className="flex items-center justify-between">
+                        <div>
+                          <div className="flex items-center">
+                            <span className="text-xs text-gray-500 mr-2">{city.code}</span>
+                            <span className="font-medium">{city.city}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">{city.time}</div>
+                        </div>
+                        <div className="text-right">
+                          <div className="flex items-center">
+                            <WeatherIcon className="w-5 h-5 text-yellow-500 mr-2" />
+                            <span className="text-2xl font-bold">{city.temp}</span>
+                          </div>
+                          <div className="text-xs text-gray-600">{city.condition}</div>
+                          <div className="text-xs text-gray-500">Feels {city.feels} • {city.humidity} humidity</div>
+                          {city.rain && <div className="text-xs text-blue-600">💧 Rain: {city.rain}</div>}
+                        </div>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <div className="text-center py-4 text-gray-500">Weather data unavailable</div>
+                )}
               </div>
 
-              <div className="text-xs text-gray-500 text-center mt-4">Updated 11:17:46 PM</div>
+              <div className="text-xs text-gray-500 text-center mt-4">
+                Updated {weatherData?.lastUpdated || 'Never'}
+              </div>
             </CardContent>
           </Card>
 
@@ -1100,87 +1323,59 @@ const LiveDataSection = () => {
                   <h3 className="font-bold text-gray-900">Live Currency Rates</h3>
                   <span className="ml-2 text-xs bg-green-500 text-white px-2 py-1 rounded-full">LIVE</span>
                 </div>
-                <RefreshCw className="w-4 h-4 text-gray-400" />
+                <button onClick={() => refetchCurrency()}>
+                  <RefreshCw className={`w-4 h-4 text-gray-400 hover:text-gray-600 ${currencyLoading ? 'animate-spin' : ''}`} />
+                </button>
               </div>
 
               <div className="bg-green-50 rounded-lg p-3 mb-4 text-center">
                 <div className="text-sm text-green-700 font-medium">Base Currency</div>
-                <div className="text-2xl font-bold text-green-800">1 AUD =</div>
+                <div className="text-2xl font-bold text-green-800">1 {currencyData?.base || 'AUD'} =</div>
               </div>
 
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center">
-                    <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded mr-2">AU</span>
-                    <div>
-                      <div className="font-medium text-sm">AUD</div>
-                      <div className="text-xs text-gray-500">Australian Dollar</div>
-                    </div>
+                {currencyLoading ? (
+                  <div className="text-center py-8">
+                    <RefreshCw className="w-6 h-6 animate-spin text-gray-400 mx-auto" />
+                    <p className="text-sm text-gray-500 mt-2">Loading rates...</p>
                   </div>
-                  <div className="text-right">
-                    <div className="font-bold">1.00</div>
-                    <div className="text-xs text-gray-500">Base</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center">
-                    <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded mr-2">BD</span>
-                    <div>
-                      <div className="font-medium text-sm">BDT</div>
-                      <div className="text-xs text-gray-500">Bangladeshi Taka</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-bold">78.74</div>
-                    <div className="text-xs text-gray-500">—</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center">
-                    <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded mr-2">US</span>
-                    <div>
-                      <div className="font-medium text-sm">USD</div>
-                      <div className="text-xs text-gray-500">US Dollar</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-bold">0.6470</div>
-                    <div className="text-xs text-gray-500">—</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center">
-                    <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded mr-2">AE</span>
-                    <div>
-                      <div className="font-medium text-sm">AED</div>
-                      <div className="text-xs text-gray-500">UAE Dirham</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-bold">2.380</div>
-                    <div className="text-xs text-gray-500">—</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center">
-                    <span className="text-xs bg-red-100 text-red-700 px-2 py-1 rounded mr-2">SG</span>
-                    <div>
-                      <div className="font-medium text-sm">SGD</div>
-                      <div className="text-xs text-gray-500">Singapore Dollar</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-bold">0.8330</div>
-                    <div className="text-xs text-gray-500">—</div>
-                  </div>
-                </div>
+                ) : currencyData?.rates ? (
+                  Object.entries(currencyData.rates).map(([code, rate]: [string, any]) => {
+                    const currencies = {
+                      AUD: { name: "Australian Dollar", flag: "AU", color: "blue" },
+                      BDT: { name: "Bangladeshi Taka", flag: "BD", color: "green" },
+                      USD: { name: "US Dollar", flag: "US", color: "blue" },
+                      AED: { name: "UAE Dirham", flag: "AE", color: "orange" },
+                      SGD: { name: "Singapore Dollar", flag: "SG", color: "red" }
+                    };
+                    const currency = currencies[code as keyof typeof currencies];
+                    
+                    return (
+                      <div key={code} className="flex items-center justify-between">
+                        <div className="flex items-center">
+                          <span className={`text-xs bg-${currency?.color || 'gray'}-100 text-${currency?.color || 'gray'}-700 px-2 py-1 rounded mr-2`}>
+                            {currency?.flag || code}
+                          </span>
+                          <div>
+                            <div className="font-medium text-sm">{code}</div>
+                            <div className="text-xs text-gray-500">{currency?.name || code}</div>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-bold">{typeof rate === 'number' ? rate.toFixed(rate < 1 ? 4 : 2) : rate}</div>
+                          <div className="text-xs text-gray-500">{code === currencyData.base ? 'Base' : '—'}</div>
+                        </div>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <div className="text-center py-4 text-gray-500">Currency data unavailable</div>
+                )}
               </div>
 
-              <div className="text-xs text-gray-500 text-center mt-4">Updated 11:17:45 PM</div>
+              <div className="text-xs text-gray-500 text-center mt-4">
+                Updated {currencyData?.lastUpdated || 'Never'}
+              </div>
             </CardContent>
           </Card>
 
@@ -1195,48 +1390,44 @@ const LiveDataSection = () => {
                   <h3 className="font-bold text-gray-900">Live Travel News</h3>
                   <span className="ml-2 text-xs bg-green-500 text-white px-2 py-1 rounded-full">LIVE</span>
                 </div>
-                <RefreshCw className="w-4 h-4 text-gray-400" />
+                <button onClick={() => refetchNews()}>
+                  <RefreshCw className={`w-4 h-4 text-gray-400 hover:text-gray-600 ${newsLoading ? 'animate-spin' : ''}`} />
+                </button>
               </div>
 
               <div className="space-y-4">
-                <div className="border-l-4 border-blue-500 pl-3">
-                  <div className="flex items-center mb-1">
-                    <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded mr-2">GB</span>
-                    <span className="text-sm font-medium">UK Travel</span>
-                    <span className="text-xs text-gray-500 ml-auto">GB</span>
+                {newsLoading ? (
+                  <div className="text-center py-8">
+                    <RefreshCw className="w-6 h-6 animate-spin text-gray-400 mx-auto" />
+                    <p className="text-sm text-gray-500 mt-2">Loading news...</p>
                   </div>
-                  <h4 className="text-sm font-semibold text-gray-900 mb-1">
-                    Texas redistricting battle live updates: Beto O'Rourke'...
-                  </h4>
-                  <p className="text-xs text-gray-600 mb-2">
-                    Texas Tribune reports that the former Texas congressman has been a top funder coverin...
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-blue-600">Just now</span>
-                    <span className="text-xs text-gray-500">The Guardian</span>
-                  </div>
-                </div>
-
-                <div className="border-l-4 border-green-500 pl-3">
-                  <div className="flex items-center mb-1">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                    <span className="text-sm font-medium">Global News</span>
-                    <span className="text-xs text-gray-500 ml-auto">GB</span>
-                  </div>
-                  <h4 className="text-sm font-semibold text-gray-900 mb-1">
-                    Was everything brighter 40 years ago? How color change...
-                  </h4>
-                  <p className="text-xs text-gray-600 mb-2">
-                    Do things look duller? As we age, the way we see the world can change - literally
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-green-600">1h ago</span>
-                    <span className="text-xs text-gray-500">The Guardian</span>
-                  </div>
-                </div>
+                ) : newsData?.articles?.length ? (
+                  newsData.articles.map((article: any, index: number) => (
+                    <div key={index} className="border-l-4 border-blue-500 pl-3">
+                      <div className="flex items-center mb-1">
+                        <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded mr-2">{article.code}</span>
+                        <span className="text-sm font-medium">{article.category}</span>
+                      </div>
+                      <h4 className="text-sm font-semibold text-gray-900 mb-1">
+                        {article.title}
+                      </h4>
+                      <p className="text-xs text-gray-600 mb-2">
+                        {article.description}
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs text-blue-600">{article.time}</span>
+                        <span className="text-xs text-gray-500">{article.source}</span>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <div className="text-center py-4 text-gray-500">No news available</div>
+                )}
               </div>
 
-              <div className="text-xs text-gray-500 text-center mt-4">Updated 11:12:51 PM</div>
+              <div className="text-xs text-gray-500 text-center mt-4">
+                Updated {newsData?.lastUpdated || 'Never'}
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -1253,47 +1444,51 @@ const PopularDestinations = () => {
     {
       city: "Sydney",
       country: "Australia",
-      description: "Iconic Opera House, Harbour Bridge, and stunning beaches await in this vibrant city.",
+      description:
+        "Iconic Opera House, Harbour Bridge, and stunning beaches await in this vibrant city.",
       price: "$1,299",
       rating: 4.9,
       duration: "14h 30m",
       stops: "Direct",
       gradient: "from-blue-400 to-blue-600",
-      icon: "🏙️"
+      icon: "🏙️",
     },
     {
       city: "Melbourne",
-      country: "Australia", 
-      description: "Cultural capital with amazing coffee culture, street art, and world-class dining scene.",
+      country: "Australia",
+      description:
+        "Cultural capital with amazing coffee culture, street art, and world-class dining scene.",
       price: "$1,399",
       rating: 4.8,
       duration: "15h 45m",
       stops: "1 Stop",
       gradient: "from-purple-400 to-purple-600",
-      icon: "☕"
+      icon: "☕",
     },
     {
       city: "Brisbane",
       country: "Australia",
-      description: "Gateway to Gold Coast and Great Barrier Reef with perfect subtropical climate.",
+      description:
+        "Gateway to Gold Coast and Great Barrier Reef with perfect subtropical climate.",
       price: "$1,199",
       rating: 4.7,
-      duration: "16h 20m", 
+      duration: "16h 20m",
       stops: "1 Stop",
       gradient: "from-green-400 to-green-600",
-      icon: "🌴"
+      icon: "🌴",
     },
     {
       city: "Perth",
       country: "Australia",
-      description: "Beautiful beaches, wine regions, and one of the world's most isolated major cities.",
+      description:
+        "Beautiful beaches, wine regions, and one of the world's most isolated major cities.",
       price: "$1,599",
       rating: 4.6,
       duration: "18h 15m",
-      stops: "2 Stops", 
+      stops: "2 Stops",
       gradient: "from-orange-400 to-red-500",
-      icon: "🏖️"
-    }
+      icon: "🏖️",
+    },
   ];
 
   const allDestinations = [
@@ -1302,7 +1497,7 @@ const PopularDestinations = () => {
     { city: "Gold Coast", country: "Australia", price: "$1,249", icon: "🏄" },
     { city: "Dubai", country: "UAE", price: "$899", icon: "🏗️" },
     { city: "Singapore", country: "Singapore", price: "$699", icon: "🏙️" },
-    { city: "Kuala Lumpur", country: "Malaysia", price: "$599", icon: "🏢" }
+    { city: "Kuala Lumpur", country: "Malaysia", price: "$599", icon: "🏢" },
   ];
 
   return (
@@ -1324,8 +1519,13 @@ const PopularDestinations = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {destinations.map((destination, index) => (
-            <Card key={index} className="overflow-hidden hover:shadow-lg transition-all duration-300 group cursor-pointer">
-              <div className={`h-32 bg-gradient-to-br ${destination.gradient} relative overflow-hidden`}>
+            <Card
+              key={index}
+              className="overflow-hidden hover:shadow-lg transition-all duration-300 group cursor-pointer"
+            >
+              <div
+                className={`h-32 bg-gradient-to-br ${destination.gradient} relative overflow-hidden`}
+              >
                 <div className="absolute top-2 left-2">
                   <span className="text-xs bg-white bg-opacity-90 text-gray-800 px-2 py-1 rounded-full font-medium">
                     AU {destination.country}
@@ -1335,7 +1535,9 @@ const PopularDestinations = () => {
                   <div className="text-4xl opacity-80">{destination.icon}</div>
                 </div>
                 <div className="absolute bottom-2 right-2">
-                  <div className="text-white font-bold text-lg">{destination.city}</div>
+                  <div className="text-white font-bold text-lg">
+                    {destination.city}
+                  </div>
                 </div>
                 {destination.city === "Brisbane" && (
                   <div className="absolute top-2 right-2">
@@ -1343,24 +1545,35 @@ const PopularDestinations = () => {
                   </div>
                 )}
               </div>
-              
+
               <CardContent className="p-4">
-                <h3 className="font-bold text-lg text-gray-900 mb-2">{destination.city}, {destination.country}</h3>
-                <p className="text-sm text-gray-600 mb-4 line-clamp-2">{destination.description}</p>
-                
+                <h3 className="font-bold text-lg text-gray-900 mb-2">
+                  {destination.city}, {destination.country}
+                </h3>
+                <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+                  {destination.description}
+                </p>
+
                 <div className="flex items-center mb-3">
                   <div className="flex items-center">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className={`w-4 h-4 ${i < Math.floor(destination.rating) ? 'text-yellow-400 fill-current' : 'text-gray-300'}`} />
+                      <Star
+                        key={i}
+                        className={`w-4 h-4 ${i < Math.floor(destination.rating) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
+                      />
                     ))}
                   </div>
-                  <span className="text-sm text-gray-600 ml-2">({destination.rating})</span>
+                  <span className="text-sm text-gray-600 ml-2">
+                    ({destination.rating})
+                  </span>
                 </div>
 
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <div className="text-2xl font-bold text-teal-600">From</div>
-                    <div className="text-2xl font-bold text-teal-600">{destination.price}</div>
+                    <div className="text-2xl font-bold text-teal-600">
+                      {destination.price}
+                    </div>
                   </div>
                 </div>
 
@@ -1380,7 +1593,10 @@ const PopularDestinations = () => {
         </div>
 
         <div className="text-center">
-          <Dialog open={showAllDestinations} onOpenChange={setShowAllDestinations}>
+          <Dialog
+            open={showAllDestinations}
+            onOpenChange={setShowAllDestinations}
+          >
             <DialogTrigger asChild>
               <Button className="bg-teal-600 hover:bg-teal-700 px-8 py-3 text-lg">
                 🌍 View All Destinations (50+ Cities)
@@ -1388,23 +1604,34 @@ const PopularDestinations = () => {
             </DialogTrigger>
             <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
               <DialogHeader>
-                <DialogTitle className="text-2xl font-bold mb-4">All Destinations</DialogTitle>
-                <p className="text-gray-600">Choose from 50+ amazing destinations worldwide</p>
+                <DialogTitle className="text-2xl font-bold mb-4">
+                  All Destinations
+                </DialogTitle>
+                <p className="text-gray-600">
+                  Choose from 50+ amazing destinations worldwide
+                </p>
               </DialogHeader>
-              
+
               <div className="grid md:grid-cols-3 gap-4 mt-6">
                 {allDestinations.map((dest, index) => (
-                  <Card key={index} className="p-4 hover:shadow-md transition-shadow">
+                  <Card
+                    key={index}
+                    className="p-4 hover:shadow-md transition-shadow"
+                  >
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center">
                         <span className="text-2xl mr-3">{dest.icon}</span>
                         <div>
                           <h4 className="font-bold">{dest.city}</h4>
-                          <p className="text-sm text-gray-500">{dest.country}</p>
+                          <p className="text-sm text-gray-500">
+                            {dest.country}
+                          </p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-lg font-bold text-teal-600">{dest.price}</div>
+                        <div className="text-lg font-bold text-teal-600">
+                          {dest.price}
+                        </div>
                         <div className="text-xs text-gray-500">from</div>
                       </div>
                     </div>
@@ -1414,9 +1641,12 @@ const PopularDestinations = () => {
                   </Card>
                 ))}
               </div>
-              
+
               <div className="text-center mt-6">
-                <Button variant="outline" onClick={() => setShowAllDestinations(false)}>
+                <Button
+                  variant="outline"
+                  onClick={() => setShowAllDestinations(false)}
+                >
                   Close
                 </Button>
               </div>
@@ -1433,52 +1663,58 @@ const WhyChooseDTR = () => {
   const features = [
     {
       title: "Best Price Guarantee",
-      description: "We guarantee the lowest prices on flights. Find a better deal elsewhere? We'll match it plus give you an extra 5% off!",
+      description:
+        "We guarantee the lowest prices on flights. Find a better deal elsewhere? We'll match it plus give you an extra 5% off!",
       icon: DollarSign,
       color: "bg-green-500",
       highlight: "Save up to 30%",
-      subtext: "compared to other booking sites"
+      subtext: "compared to other booking sites",
     },
     {
-      title: "24/7 Expert Support", 
-      description: "Our travel experts are available round the clock to assist you with bookings, changes, and any travel-related queries.",
+      title: "24/7 Expert Support",
+      description:
+        "Our travel experts are available round the clock to assist you with bookings, changes, and any travel-related queries.",
       icon: Clock,
-      color: "bg-blue-500", 
+      color: "bg-blue-500",
       highlight: "Average Response",
-      subtext: "under 2 minutes"
+      subtext: "under 2 minutes",
     },
     {
       title: "100% Secure Booking",
-      description: "Your personal and payment information is protected with bank-level SSL encryption and secure payment gateways.",
+      description:
+        "Your personal and payment information is protected with bank-level SSL encryption and secure payment gateways.",
       icon: Shield,
       color: "bg-purple-500",
-      highlight: "SSL Encrypted", 
-      subtext: "Bank-level security"
+      highlight: "SSL Encrypted",
+      subtext: "Bank-level security",
     },
     {
       title: "Instant Confirmation",
-      description: "Get your e-tickets instantly via email and SMS. No waiting, no delays - your booking is confirmed immediately.",
+      description:
+        "Get your e-tickets instantly via email and SMS. No waiting, no delays - your booking is confirmed immediately.",
       icon: Zap,
       color: "bg-orange-500",
       highlight: "Instant Delivery",
-      subtext: "E-tickets in seconds"
+      subtext: "E-tickets in seconds",
     },
     {
       title: "Flexible Changes",
-      description: "Plans changed? No problem! Modify your bookings easily with our flexible change and cancellation policies.",
+      description:
+        "Plans changed? No problem! Modify your bookings easily with our flexible change and cancellation policies.",
       icon: RotateCcw,
       color: "bg-teal-500",
       highlight: "Free Changes",
-      subtext: "within 24 hours"
+      subtext: "within 24 hours",
     },
     {
       title: "Loyalty Rewards",
-      description: "Earn points with every booking and unlock exclusive discounts, upgrades, and special offers for future travels.",
+      description:
+        "Earn points with every booking and unlock exclusive discounts, upgrades, and special offers for future travels.",
       icon: Gift,
       color: "bg-yellow-500",
       highlight: "Earn Points",
-      subtext: "on every booking"
-    }
+      subtext: "on every booking",
+    },
   ];
 
   return (
@@ -1500,18 +1736,31 @@ const WhyChooseDTR = () => {
           {features.map((feature, index) => {
             const IconComponent = feature.icon;
             return (
-              <Card key={index} className="bg-gray-50 border-gray-100 hover:shadow-lg transition-all duration-300 group">
+              <Card
+                key={index}
+                className="bg-gray-50 border-gray-100 hover:shadow-lg transition-all duration-300 group"
+              >
                 <CardContent className="p-8 text-center">
-                  <div className={`w-16 h-16 ${feature.color} rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                  <div
+                    className={`w-16 h-16 ${feature.color} rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300`}
+                  >
                     <IconComponent className="w-8 h-8 text-white" />
                   </div>
-                  
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">{feature.description}</p>
-                  
+
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">
+                    {feature.title}
+                  </h3>
+                  <p className="text-gray-600 mb-4 leading-relaxed">
+                    {feature.description}
+                  </p>
+
                   <div className="bg-white rounded-lg p-3 border">
-                    <div className="font-semibold text-gray-900">{feature.highlight}</div>
-                    <div className="text-sm text-gray-600">{feature.subtext}</div>
+                    <div className="font-semibold text-gray-900">
+                      {feature.highlight}
+                    </div>
+                    <div className="text-sm text-gray-600">
+                      {feature.subtext}
+                    </div>
                   </div>
                 </CardContent>
               </Card>
@@ -1549,13 +1798,15 @@ const SimpleBookingProcess = () => {
               <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto relative z-10">
                 <span className="text-3xl font-bold text-white">1</span>
               </div>
-              <div className="absolute top-10 left-1/2 w-full h-0.5 bg-gradient-to-r from-blue-500 to-green-500 transform -translate-x-1/2 hidden md:block"></div>
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Search Flights</h3>
+            <h3 className="text-xl font-bold text-gray-900 mb-3">
+              Search Flights
+            </h3>
             <p className="text-gray-600 mb-6">
-              Enter your departure and destination cities, select your travel dates, and choose the number of passengers.
+              Enter your departure and destination cities, select your travel
+              dates, and choose the number of passengers.
             </p>
-            
+
             <Card className="bg-blue-50 border-blue-100 p-4">
               <div className="flex items-center mb-3">
                 <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3">
@@ -1566,7 +1817,9 @@ const SimpleBookingProcess = () => {
                   <p className="text-sm text-blue-600">200+ destinations</p>
                 </div>
               </div>
-              <p className="text-xs text-blue-700">Average search time: 3 seconds</p>
+              <p className="text-xs text-blue-700">
+                Average search time: 3 seconds
+              </p>
             </Card>
           </div>
 
@@ -1576,20 +1829,24 @@ const SimpleBookingProcess = () => {
               <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto relative z-10">
                 <span className="text-3xl font-bold text-white">2</span>
               </div>
-              <div className="absolute top-10 left-1/2 w-full h-0.5 bg-gradient-to-r from-green-500 to-purple-500 transform -translate-x-1/2 hidden md:block"></div>
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Select & Compare</h3>
+            <h3 className="text-xl font-bold text-gray-900 mb-3">
+              Select & Compare
+            </h3>
             <p className="text-gray-600 mb-6">
-              Browse through available flights, compare prices, timings, and airlines to find the perfect option for you.
+              Browse through available flights, compare prices, timings, and
+              airlines to find the perfect option for you.
             </p>
-            
+
             <Card className="bg-green-50 border-green-100 p-4">
               <div className="flex items-center mb-3">
                 <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-3">
                   <Filter className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-green-800">Smart Filters</h4>
+                  <h4 className="font-semibold text-green-800">
+                    Smart Filters
+                  </h4>
                   <p className="text-sm text-green-600">Price, time, airline</p>
                 </div>
               </div>
@@ -1606,20 +1863,25 @@ const SimpleBookingProcess = () => {
             </div>
             <h3 className="text-xl font-bold text-gray-900 mb-3">Book & Pay</h3>
             <p className="text-gray-600 mb-6">
-              Enter passenger details, choose your preferred payment method, and complete your secure booking in minutes.
+              Enter passenger details, choose your preferred payment method, and
+              complete your secure booking in minutes.
             </p>
-            
+
             <Card className="bg-purple-50 border-purple-100 p-4">
               <div className="flex items-center mb-3">
                 <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mr-3">
                   <CreditCard className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-purple-800">Secure Payment</h4>
+                  <h4 className="font-semibold text-purple-800">
+                    Secure Payment
+                  </h4>
                   <p className="text-sm text-purple-600">SSL encrypted</p>
                 </div>
               </div>
-              <p className="text-xs text-purple-700">Instant e-ticket delivery</p>
+              <p className="text-xs text-purple-700">
+                Instant e-ticket delivery
+              </p>
             </Card>
           </div>
         </div>
@@ -1648,7 +1910,9 @@ const BookingTimeline = () => {
                   <Search className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-grow">
-                  <h3 className="font-bold text-lg text-gray-900">Search & Select Flight</h3>
+                  <h3 className="font-bold text-lg text-gray-900">
+                    Search & Select Flight
+                  </h3>
                   <p className="text-gray-600">Browse and compare options</p>
                 </div>
                 <div className="flex items-center text-teal-600">
@@ -1670,7 +1934,9 @@ const BookingTimeline = () => {
                   <User className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-grow">
-                  <h3 className="font-bold text-lg text-gray-900">Enter Passenger Details</h3>
+                  <h3 className="font-bold text-lg text-gray-900">
+                    Enter Passenger Details
+                  </h3>
                   <p className="text-gray-600">Fill in traveler information</p>
                 </div>
                 <div className="flex items-center text-green-600">
@@ -1692,7 +1958,9 @@ const BookingTimeline = () => {
                   <CreditCard className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-grow">
-                  <h3 className="font-bold text-lg text-gray-900">Secure Payment</h3>
+                  <h3 className="font-bold text-lg text-gray-900">
+                    Secure Payment
+                  </h3>
                   <p className="text-gray-600">Multiple payment options</p>
                 </div>
                 <div className="flex items-center text-purple-600">
@@ -1714,7 +1982,9 @@ const BookingTimeline = () => {
                   <Mail className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-grow">
-                  <h3 className="font-bold text-lg text-gray-900">Receive E-Ticket</h3>
+                  <h3 className="font-bold text-lg text-gray-900">
+                    Receive E-Ticket
+                  </h3>
                   <p className="text-gray-600">Email & SMS confirmation</p>
                 </div>
                 <div className="flex items-center text-yellow-600">
@@ -1726,7 +1996,9 @@ const BookingTimeline = () => {
 
             {/* Total Time */}
             <div className="mt-8 bg-green-50 rounded-lg p-6 text-center">
-              <h3 className="text-2xl font-bold text-green-800 mb-2">Total Time: 6-10 Minutes</h3>
+              <h3 className="text-2xl font-bold text-green-800 mb-2">
+                Total Time: 6-10 Minutes
+              </h3>
               <p className="text-green-600">From search to confirmed booking</p>
             </div>
 
@@ -1735,7 +2007,9 @@ const BookingTimeline = () => {
               <Button className="bg-gradient-to-r from-teal-500 to-purple-600 hover:from-teal-600 hover:to-purple-700 px-8 py-4 text-lg font-semibold">
                 <Plane className="w-5 h-5 mr-2" />
                 Start Booking Now
-                <span className="block text-sm font-normal">It only takes a few minutes!</span>
+                <span className="block text-sm font-normal">
+                  It only takes a few minutes!
+                </span>
               </Button>
             </div>
           </CardContent>
@@ -1750,46 +2024,49 @@ const PremiumServices = () => {
   const services = [
     {
       title: "Visa Assistance",
-      description: "Complete visa processing support for all destinations. We handle the paperwork, you enjoy the journey.",
+      description:
+        "Complete visa processing support for all destinations. We handle the paperwork, you enjoy the journey.",
       icon: FileText,
       color: "bg-blue-600",
       features: [
         "Document verification",
-        "Application submission", 
+        "Application submission",
         "Status tracking",
-        "Express processing"
+        "Express processing",
       ],
       buttonText: "Learn More",
-      buttonColor: "bg-blue-600 hover:bg-blue-700"
+      buttonColor: "bg-blue-600 hover:bg-blue-700",
     },
     {
       title: "Travel Insurance",
-      description: "Comprehensive coverage for medical emergencies, trip cancellations, and lost luggage worldwide.",
+      description:
+        "Comprehensive coverage for medical emergencies, trip cancellations, and lost luggage worldwide.",
       icon: Shield,
-      color: "bg-green-600", 
+      color: "bg-green-600",
       features: [
         "Medical coverage up to $500K",
         "Trip cancellation protection",
         "Baggage loss coverage",
-        "24/7 emergency assistance"
+        "24/7 emergency assistance",
       ],
       buttonText: "Get Quote",
-      buttonColor: "bg-green-600 hover:bg-green-700"
+      buttonColor: "bg-green-600 hover:bg-green-700",
     },
     {
       title: "Airport Services",
-      description: "Premium airport assistance including lounge access, fast-track security, and meet & greet services.",
+      description:
+        "Premium airport assistance including lounge access, fast-track security, and meet & greet services.",
       icon: Plane,
       color: "bg-purple-600",
       features: [
         "VIP lounge access",
         "Fast-track security",
-        "Meet & greet service", 
-        "Baggage assistance"
+        "Meet & greet service",
+        "Baggage assistance",
       ],
       buttonText: "Book Service",
-      buttonColor: "bg-purple-600 hover:bg-purple-700"
-    }
+      buttonColor: "bg-purple-600 hover:bg-purple-700",
+    },
   ];
 
   return (
@@ -1809,15 +2086,24 @@ const PremiumServices = () => {
           {services.map((service, index) => {
             const IconComponent = service.icon;
             return (
-              <Card key={index} className="bg-gray-800 border-gray-700 hover:bg-gray-750 transition-colors">
+              <Card
+                key={index}
+                className="bg-gray-800 border-gray-700 hover:bg-gray-750 transition-colors"
+              >
                 <CardContent className="p-8">
-                  <div className={`w-16 h-16 ${service.color} rounded-2xl flex items-center justify-center mx-auto mb-6`}>
+                  <div
+                    className={`w-16 h-16 ${service.color} rounded-2xl flex items-center justify-center mx-auto mb-6`}
+                  >
                     <IconComponent className="w-8 h-8 text-white" />
                   </div>
-                  
-                  <h3 className="text-xl font-bold text-white text-center mb-4">{service.title}</h3>
-                  <p className="text-gray-300 text-center mb-6 leading-relaxed">{service.description}</p>
-                  
+
+                  <h3 className="text-xl font-bold text-white text-center mb-4">
+                    {service.title}
+                  </h3>
+                  <p className="text-gray-300 text-center mb-6 leading-relaxed">
+                    {service.description}
+                  </p>
+
                   <div className="space-y-3 mb-8">
                     {service.features.map((feature, featureIndex) => (
                       <div key={featureIndex} className="flex items-center">
@@ -1826,8 +2112,10 @@ const PremiumServices = () => {
                       </div>
                     ))}
                   </div>
-                  
-                  <Button className={`w-full ${service.buttonColor} font-semibold`}>
+
+                  <Button
+                    className={`w-full ${service.buttonColor} font-semibold`}
+                  >
                     {service.buttonText}
                   </Button>
                 </CardContent>
@@ -1848,7 +2136,9 @@ const GetInTouch = () => {
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
             <Phone className="w-8 h-8 text-teal-600 mr-3" />
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Get In Touch</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+              Get In Touch
+            </h2>
           </div>
           <p className="text-lg text-gray-600">
             Ready to book your dream flight? Contact our travel experts
@@ -1858,8 +2148,10 @@ const GetInTouch = () => {
         <div className="grid md:grid-cols-2 gap-12">
           {/* Contact Information */}
           <div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-8">Contact Information</h3>
-            
+            <h3 className="text-2xl font-bold text-gray-900 mb-8">
+              Contact Information
+            </h3>
+
             <div className="space-y-6">
               {/* Phone */}
               <div className="flex items-start">
@@ -1868,7 +2160,9 @@ const GetInTouch = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-gray-900">Phone</h4>
-                  <p className="text-teal-600 font-semibold">+880 1700-000000</p>
+                  <p className="text-teal-600 font-semibold">
+                    +880 1700-000000
+                  </p>
                   <p className="text-sm text-gray-600">Available 24/7</p>
                 </div>
               </div>
@@ -1880,8 +2174,12 @@ const GetInTouch = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-gray-900">Email</h4>
-                  <p className="text-teal-600 font-semibold">info@dtreticket.com</p>
-                  <p className="text-sm text-gray-600">Response within 2 hours</p>
+                  <p className="text-teal-600 font-semibold">
+                    info@dtreticket.com
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    Response within 2 hours
+                  </p>
                 </div>
               </div>
 
@@ -1933,8 +2231,10 @@ const GetInTouch = () => {
           {/* Contact Form */}
           <Card className="bg-white shadow-lg">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h3>
-              
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">
+                Send us a Message
+              </h3>
+
               <div className="space-y-4">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
@@ -1949,7 +2249,11 @@ const GetInTouch = () => {
 
                 <div>
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" placeholder="john@example.com" />
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="john@example.com"
+                  />
                 </div>
 
                 <div>
@@ -1966,7 +2270,9 @@ const GetInTouch = () => {
                     <SelectContent>
                       <SelectItem value="booking">Flight Booking</SelectItem>
                       <SelectItem value="visa">Visa Assistance</SelectItem>
-                      <SelectItem value="insurance">Travel Insurance</SelectItem>
+                      <SelectItem value="insurance">
+                        Travel Insurance
+                      </SelectItem>
                       <SelectItem value="support">General Support</SelectItem>
                     </SelectContent>
                   </Select>
@@ -1974,8 +2280,8 @@ const GetInTouch = () => {
 
                 <div>
                   <Label htmlFor="message">Message</Label>
-                  <Textarea 
-                    id="message" 
+                  <Textarea
+                    id="message"
                     placeholder="Tell us how we can help you..."
                     className="min-h-[120px]"
                   />
@@ -2000,15 +2306,15 @@ export default function ETicketing() {
     <div className="min-h-screen">
       <Header />
       <ETicketingHero />
-      <SimpleBookingProcess />
-      <BookingTimeline />
+      <BookingForm />
       <LiveTravelInfo />
       <LiveDataSection />
       <PopularDestinations />
       <WhyChooseDTR />
+      <SimpleBookingProcess />
+      <BookingTimeline />
       <PremiumServices />
       <GetInTouch />
-      <BookingForm />
       <Footer />
     </div>
   );
