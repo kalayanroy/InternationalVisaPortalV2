@@ -119,7 +119,7 @@ export default function Hero() {
       <div
         className="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out"
         style={{
-          backgroundImage: `linear-gradient(135deg, rgba(52, 152, 219, 0.4) 0%, rgba(46, 204, 113, 0.4) 100%), url(${currentSlideData.backgroundImage})`,
+          backgroundImage: `linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(46, 204, 113, 0.1) 100%), url(${currentSlideData.backgroundImage})`,
         }}
       />
 
