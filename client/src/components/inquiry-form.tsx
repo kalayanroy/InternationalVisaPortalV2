@@ -28,9 +28,12 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { Link } from "wouter";
 import {
   User,
   Mail,
@@ -47,7 +50,6 @@ import {
   TrendingUp,
   Award,
 } from "lucide-react";
-import getStartedImage from "../assets/get-started-section.png";
 
 // Form validation schema
 const inquiryFormSchema = z.object({
@@ -450,58 +452,14 @@ export default function InquiryForm() {
               </Card>
             </div>
 
-            {/* Right side - Info graphic */}
+            {/* Right side - Image */}
             <div className="order-1 lg:order-2">
-              <div className="relative">
-                {/* Main circle with successful students image */}
-                <div className="relative w-80 h-80 mx-auto mb-8">
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full shadow-2xl"></div>
-                  <div className="absolute inset-4 bg-white rounded-full overflow-hidden">
-                    <img
-                      src="https://www.aacrao.org/images/default-source/connect-images/connect-student-success.jpg?sfvrsn=d2f12ede_5"
-                      alt="Successful Students"
-                      className="w-full h-full object-cover rounded-full"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-full"></div>
-                    <div className="absolute bottom-0 left-0 right-0 p-6 text-center text-white">
-                      <h3 className="text-xl font-bold mb-1">
-                        Join Thousands of
-                      </h3>
-                      <h4 className="text-lg font-semibold text-yellow-300">
-                        Successful Students
-                      </h4>
-                    </div>
-                  </div>
-
-                  {/* Floating elements */}
-                  <div className="absolute -top-4 -left-4 w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center shadow-lg animate-bounce">
-                    <span className="text-xl">🎓</span>
-                  </div>
-                  <div className="absolute -top-8 right-8 w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center shadow-lg animate-pulse">
-                    <span className="text-white text-sm">📚</span>
-                  </div>
-                  <div
-                    className="absolute top-20 -right-8 w-8 h-8 bg-green-400 rounded-full flex items-center justify-center shadow-lg animate-bounce"
-                    style={{ animationDelay: "0.5s" }}
-                  >
-                    <span className="text-xs">✨</span>
-                  </div>
-                  <div
-                    className="absolute bottom-8 -right-4 w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center shadow-lg animate-pulse"
-                    style={{ animationDelay: "1s" }}
-                  >
-                    <span className="text-white text-sm">🌍</span>
-                  </div>
-                </div>
-
-                {/* Get Started Image Section */}
-                <div className="text-center">
-                  <img
-                    src={getStartedImage}
-                    alt="Get Started Today - Join Thousands of Successful Students"
-                    className="w-full max-w-lg mx-auto rounded-xl shadow-lg"
-                  />
-                </div>
+              <div className="relative h-full flex items-center justify-center">
+                <img
+                  src="https://plus.unsplash.com/premium_photo-1753715478180-07bde85ac083?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                  alt="International Education Journey"
+                  className="w-full max-w-lg mx-auto rounded-xl shadow-lg object-cover"
+                />
               </div>
             </div>
           </div>
