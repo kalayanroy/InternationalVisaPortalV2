@@ -117,9 +117,11 @@ export default function Hero() {
     <section className="relative h-[70vh] overflow-hidden">
       {/* Background Image without blur */}
       <div
-        className="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-1000 ease-in-out"
         style={{
           backgroundImage: `linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(46, 204, 113, 0.1) 100%), url(${currentSlideData.backgroundImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center center',
         }}
       />
 
