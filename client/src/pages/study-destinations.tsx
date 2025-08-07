@@ -1149,56 +1149,6 @@ export default function StudyDestinations() {
         </div>
       </section>
 
-      {/* Contact CTA Section */}
-      <section className="py-16 bg-gradient-to-br from-blue-50 to-purple-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="bg-white rounded-2xl shadow-lg p-8 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-teal-100 to-blue-100 rounded-full transform translate-x-16 -translate-y-16"></div>
-            <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-purple-100 to-pink-100 rounded-full transform -translate-x-12 translate-y-12"></div>
-
-            <div className="relative">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                DTR can help you
-              </h2>
-              <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-                Enter your details and one of our expert counsellors will reach
-                out to connect you to the right course, country, university —
-                and even scholarships!
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/contact">
-                  <Button className="bg-teal-500 hover:bg-teal-600 text-white px-8 py-3 rounded-lg">
-                    <Phone className="w-4 h-4 mr-2" />
-                    Enquire now
-                  </Button>
-                </Link>
-                <Link href="/resources">
-                  <Button
-                    variant="outline"
-                    className="border-teal-500 text-teal-600 hover:bg-teal-50 px-8 py-3 rounded-lg"
-                  >
-                    <BookOpen className="w-4 h-4 mr-2" />
-                    Download Guide
-                  </Button>
-                </Link>
-              </div>
-            </div>
-
-            {/* Consultant Image - Right side */}
-            <div className="absolute right-4 top-1/2 transform -translate-y-1/2 hidden lg:block">
-              <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-lg">
-                <img
-                  src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&auto=format"
-                  alt="DTR Consultant"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* DTR Contact Form Section */}
       <section className="py-16 bg-gradient-to-br from-blue-50 to-teal-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1210,14 +1160,19 @@ export default function StudyDestinations() {
                   DTR can help you
                 </h2>
                 <p className="text-gray-600 mb-8">
-                  Enter your details and one of our expert counsellors will reach out to connect you to the right course, country, university — and even scholarships!
+                  Enter your details and one of our expert counsellors will
+                  reach out to connect you to the right course, country,
+                  university — and even scholarships!
                 </p>
 
                 <form className="space-y-6">
                   {/* Name Fields */}
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="firstName" className="text-sm font-medium text-gray-700">
+                      <Label
+                        htmlFor="firstName"
+                        className="text-sm font-medium text-gray-700"
+                      >
                         First name <span className="text-red-500">*</span>
                       </Label>
                       <Input
@@ -1228,7 +1183,10 @@ export default function StudyDestinations() {
                       />
                     </div>
                     <div>
-                      <Label htmlFor="lastName" className="text-sm font-medium text-gray-700">
+                      <Label
+                        htmlFor="lastName"
+                        className="text-sm font-medium text-gray-700"
+                      >
                         Last name <span className="text-red-500">*</span>
                       </Label>
                       <Input
@@ -1243,7 +1201,10 @@ export default function StudyDestinations() {
                   {/* Contact Fields */}
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="email" className="text-sm font-medium text-gray-700">
+                      <Label
+                        htmlFor="email"
+                        className="text-sm font-medium text-gray-700"
+                      >
                         Email address <span className="text-red-500">*</span>
                       </Label>
                       <Input
@@ -1255,7 +1216,10 @@ export default function StudyDestinations() {
                       />
                     </div>
                     <div>
-                      <Label htmlFor="mobile" className="text-sm font-medium text-gray-700">
+                      <Label
+                        htmlFor="mobile"
+                        className="text-sm font-medium text-gray-700"
+                      >
                         Mobile number <span className="text-red-500">*</span>
                       </Label>
                       <div className="flex mt-1">
@@ -1278,8 +1242,12 @@ export default function StudyDestinations() {
                   {/* Preference Fields */}
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="destination" className="text-sm font-medium text-gray-700">
-                        Your preferred study destination <span className="text-red-500">*</span>
+                      <Label
+                        htmlFor="destination"
+                        className="text-sm font-medium text-gray-700"
+                      >
+                        Your preferred study destination{" "}
+                        <span className="text-red-500">*</span>
                       </Label>
                       <Select>
                         <SelectTrigger className="mt-1">
@@ -1297,8 +1265,12 @@ export default function StudyDestinations() {
                       </Select>
                     </div>
                     <div>
-                      <Label htmlFor="startDate" className="text-sm font-medium text-gray-700">
-                        When would you like to start? <span className="text-red-500">*</span>
+                      <Label
+                        htmlFor="startDate"
+                        className="text-sm font-medium text-gray-700"
+                      >
+                        When would you like to start?{" "}
+                        <span className="text-red-500">*</span>
                       </Label>
                       <Select>
                         <SelectTrigger className="mt-1">
@@ -1306,9 +1278,13 @@ export default function StudyDestinations() {
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="2024-fall">Fall 2024</SelectItem>
-                          <SelectItem value="2025-spring">Spring 2025</SelectItem>
+                          <SelectItem value="2025-spring">
+                            Spring 2025
+                          </SelectItem>
                           <SelectItem value="2025-fall">Fall 2025</SelectItem>
-                          <SelectItem value="2026-spring">Spring 2026</SelectItem>
+                          <SelectItem value="2026-spring">
+                            Spring 2026
+                          </SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -1317,8 +1293,12 @@ export default function StudyDestinations() {
                   {/* Additional Preferences */}
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="counselling" className="text-sm font-medium text-gray-700">
-                        Preferred mode of counselling <span className="text-red-500">*</span>
+                      <Label
+                        htmlFor="counselling"
+                        className="text-sm font-medium text-gray-700"
+                      >
+                        Preferred mode of counselling{" "}
+                        <span className="text-red-500">*</span>
                       </Label>
                       <Select>
                         <SelectTrigger className="mt-1">
@@ -1332,8 +1312,12 @@ export default function StudyDestinations() {
                       </Select>
                     </div>
                     <div>
-                      <Label htmlFor="funding" className="text-sm font-medium text-gray-700">
-                        How would you fund your education? <span className="text-red-500">*</span>
+                      <Label
+                        htmlFor="funding"
+                        className="text-sm font-medium text-gray-700"
+                      >
+                        How would you fund your education?{" "}
+                        <span className="text-red-500">*</span>
                       </Label>
                       <Select>
                         <SelectTrigger className="mt-1">
@@ -1341,7 +1325,9 @@ export default function StudyDestinations() {
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="self">Self Funded</SelectItem>
-                          <SelectItem value="scholarship">Scholarship</SelectItem>
+                          <SelectItem value="scholarship">
+                            Scholarship
+                          </SelectItem>
                           <SelectItem value="loan">Education Loan</SelectItem>
                           <SelectItem value="family">Family Support</SelectItem>
                         </SelectContent>
@@ -1352,33 +1338,51 @@ export default function StudyDestinations() {
                   {/* Study Level and Office */}
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="studyLevel" className="text-sm font-medium text-gray-700">
-                        Preferred study level <span className="text-red-500">*</span>
+                      <Label
+                        htmlFor="studyLevel"
+                        className="text-sm font-medium text-gray-700"
+                      >
+                        Preferred study level{" "}
+                        <span className="text-red-500">*</span>
                       </Label>
                       <Select>
                         <SelectTrigger className="mt-1">
                           <SelectValue placeholder="Select level" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="bachelor">Bachelor's Degree</SelectItem>
-                          <SelectItem value="master">Master's Degree</SelectItem>
+                          <SelectItem value="bachelor">
+                            Bachelor's Degree
+                          </SelectItem>
+                          <SelectItem value="master">
+                            Master's Degree
+                          </SelectItem>
                           <SelectItem value="phd">PhD</SelectItem>
                           <SelectItem value="diploma">Diploma</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                     <div>
-                      <Label htmlFor="office" className="text-sm font-medium text-gray-700">
-                        Nearest DTR Office <span className="text-red-500">*</span>
+                      <Label
+                        htmlFor="office"
+                        className="text-sm font-medium text-gray-700"
+                      >
+                        Nearest DTR Office{" "}
+                        <span className="text-red-500">*</span>
                       </Label>
                       <Select>
                         <SelectTrigger className="mt-1">
                           <SelectValue placeholder="Select office" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="dhaka">Dhaka, Bangladesh</SelectItem>
-                          <SelectItem value="sydney">Sydney, Australia</SelectItem>
-                          <SelectItem value="toronto">Toronto, Canada</SelectItem>
+                          <SelectItem value="dhaka">
+                            Dhaka, Bangladesh
+                          </SelectItem>
+                          <SelectItem value="sydney">
+                            Sydney, Australia
+                          </SelectItem>
+                          <SelectItem value="toronto">
+                            Toronto, Canada
+                          </SelectItem>
                           <SelectItem value="london">London, UK</SelectItem>
                         </SelectContent>
                       </Select>
@@ -1389,19 +1393,40 @@ export default function StudyDestinations() {
                   <div className="space-y-3">
                     <div className="flex items-start space-x-2">
                       <Checkbox id="terms" />
-                      <Label htmlFor="terms" className="text-sm text-gray-600 leading-relaxed">
-                        I agree to <Link href="/terms" className="text-teal-600 underline">DTR Terms</Link> and <Link href="/privacy" className="text-teal-600 underline">privacy policy</Link> <span className="text-red-500">*</span>
+                      <Label
+                        htmlFor="terms"
+                        className="text-sm text-gray-600 leading-relaxed"
+                      >
+                        I agree to{" "}
+                        <Link href="/terms" className="text-teal-600 underline">
+                          DTR Terms
+                        </Link>{" "}
+                        and{" "}
+                        <Link
+                          href="/privacy"
+                          className="text-teal-600 underline"
+                        >
+                          privacy policy
+                        </Link>{" "}
+                        <span className="text-red-500">*</span>
                       </Label>
                     </div>
                     <div className="flex items-start space-x-2">
                       <Checkbox id="contact" />
-                      <Label htmlFor="contact" className="text-sm text-gray-600 leading-relaxed">
-                        Please contact me by phone, email or SMS to assist with my enquiry
+                      <Label
+                        htmlFor="contact"
+                        className="text-sm text-gray-600 leading-relaxed"
+                      >
+                        Please contact me by phone, email or SMS to assist with
+                        my enquiry
                       </Label>
                     </div>
                     <div className="flex items-start space-x-2">
                       <Checkbox id="updates" />
-                      <Label htmlFor="updates" className="text-sm text-gray-600 leading-relaxed">
+                      <Label
+                        htmlFor="updates"
+                        className="text-sm text-gray-600 leading-relaxed"
+                      >
                         I would like to receive updates and offers from DTR
                       </Label>
                     </div>
