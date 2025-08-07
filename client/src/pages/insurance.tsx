@@ -1408,7 +1408,7 @@ const ReadyToGetCovered = () => {
             </div>
             <p className="text-sm text-gray-600">Response within 24 hours</p>
             <p className="text-sm font-medium text-teal-600">
-              forhad.hossain@dtrconsultation.com
+              insurance@dtrconsultation.com
             </p>
           </div>
 
