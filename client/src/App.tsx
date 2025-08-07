@@ -39,6 +39,7 @@ import EnglishTestBook from "@/pages/english-test-book";
 import Countries from "@/pages/countries";
 import DemoNavigation from "@/pages/demonavigation";
 import AllCountries from "@/pages/all-countries";
+import StudyDestinations from "@/pages/study-destinations";
 import StudentInformation from "@/pages/student-information";
 import Insurance from "@/pages/insurance";
 import ETicketing from "@/pages/e-ticketing";
@@ -84,6 +85,7 @@ function Router() {
       <Route path="/english-test-book" component={EnglishTestBook} />
       <Route path="/countries" component={Countries} />
       <Route path="/all-countries" component={AllCountries} />
+      <Route path="/study-destinations" component={StudyDestinations} />
       <Route path="/student-information" component={StudentInformation} />
       <Route path="/insurance" component={Insurance} />
       <Route path="/e-ticketing" component={ETicketing} />
