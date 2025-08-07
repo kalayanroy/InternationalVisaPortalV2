@@ -144,7 +144,21 @@ const countries = [
       "Rich cultural heritage and arts",
       "Affordable education with excellent quality"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1502602898536-47ad22581b52?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1502602898536-47ad22581b52?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "France offers world-renowned education with rich cultural heritage, excellent cuisine, and affordable tuition fees at public universities.",
+      topUniversities: [
+        "Sorbonne University (#44 World)",
+        "École Normale Supérieure (#45 World)",
+        "École Polytechnique (#61 World)",
+        "University of Paris-Saclay (#69 World)"
+      ],
+      livingCost: "$9,000 - $15,000 EUR/year",
+      workRights: "20 hours/week during studies, full-time during holidays",
+      visaProcessingTime: "2-4 weeks",
+      intakeSeasons: ["September", "February"],
+      popularPrograms: ["Art & Design", "Culinary Arts", "Business", "Engineering", "Fashion"]
+    }
   },
   {
     code: "DE",
@@ -155,7 +169,21 @@ const countries = [
       "Free education at public universities",
       "Europe's strongest economy"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "Germany provides free education at public universities and is renowned for its engineering, research excellence, and strong economy.",
+      topUniversities: [
+        "Technical University of Munich (#37 World)",
+        "LMU Munich (#46 World)",
+        "Heidelberg University (#64 World)",
+        "KIT Karlsruhe (#119 World)"
+      ],
+      livingCost: "$10,000 - $15,000 EUR/year",
+      workRights: "120 full days or 240 half days per year",
+      visaProcessingTime: "4-8 weeks",
+      intakeSeasons: ["October", "April"],
+      popularPrograms: ["Engineering", "Computer Science", "Business", "Medicine", "Research"]
+    }
   },
   {
     code: "HU",
@@ -166,7 +194,21 @@ const countries = [
       "Affordable tuition and living costs",
       "Gateway to European Union"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "Hungary offers affordable European education with EU membership benefits and rich cultural heritage in the heart of Europe.",
+      topUniversities: [
+        "University of Debrecen",
+        "Eötvös Loránd University",
+        "University of Szeged",
+        "Budapest University of Technology"
+      ],
+      livingCost: "$5,000 - $8,000 EUR/year",
+      workRights: "20 hours/week during studies",
+      visaProcessingTime: "2-4 weeks",
+      intakeSeasons: ["September", "February"],
+      popularPrograms: ["Medicine", "Engineering", "Business", "Dentistry", "Veterinary"]
+    }
   },
   {
     code: "IN",
@@ -177,7 +219,21 @@ const countries = [
       "Very affordable education costs",
       "Strong IT and engineering programs"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "India provides world-class education at extremely affordable costs, particularly strong in technology, engineering, and medical fields.",
+      topUniversities: [
+        "Indian Institute of Technology (IIT) Bombay",
+        "Indian Institute of Science (IISc)",
+        "Indian Institute of Technology (IIT) Delhi",
+        "University of Delhi"
+      ],
+      livingCost: "$2,000 - $4,000 USD/year",
+      workRights: "Limited work opportunities for international students",
+      visaProcessingTime: "2-3 weeks",
+      intakeSeasons: ["July", "January"],
+      popularPrograms: ["Engineering", "IT", "Medicine", "Business", "Research"]
+    }
   },
   {
     code: "JP",
@@ -188,7 +244,21 @@ const countries = [
       "World leader in technology and innovation",
       "Unique blend of traditional and modern culture"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "Japan offers cutting-edge technology education with unique cultural experiences and excellent research opportunities in a safe environment.",
+      topUniversities: [
+        "University of Tokyo (#23 World)",
+        "Kyoto University (#36 World)",
+        "Tokyo Institute of Technology (#56 World)",
+        "Osaka University (#68 World)"
+      ],
+      livingCost: "$10,000 - $15,000 USD/year",
+      workRights: "28 hours/week with work permit",
+      visaProcessingTime: "1-3 weeks",
+      intakeSeasons: ["April", "October"],
+      popularPrograms: ["Engineering", "Technology", "Robotics", "Business", "Japanese Studies"]
+    }
   },
   {
     code: "MY",
@@ -199,7 +269,21 @@ const countries = [
       "Very affordable tuition and living costs",
       "English-taught programs widely available"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "Malaysia provides affordable quality education in English with multicultural environment and strategic location in Southeast Asia.",
+      topUniversities: [
+        "University of Malaya (#65 World)",
+        "Universiti Putra Malaysia (#132 World)",
+        "Universiti Kebangsaan Malaysia (#144 World)",
+        "Universiti Sains Malaysia (#147 World)"
+      ],
+      livingCost: "$3,000 - $6,000 USD/year",
+      workRights: "20 hours/week during holidays only",
+      visaProcessingTime: "2-4 weeks",
+      intakeSeasons: ["February", "September"],
+      popularPrograms: ["Business", "Engineering", "Medicine", "IT", "Hospitality"]
+    }
   },
   {
     code: "NZ",
@@ -210,7 +294,21 @@ const countries = [
       "Stunning natural beauty and outdoor lifestyle",
       "High quality of life and safety"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "New Zealand offers world-class education in one of the world's most beautiful and safe countries with excellent work opportunities.",
+      topUniversities: [
+        "University of Auckland (#68 World)",
+        "University of Otago (#194 World)",
+        "Victoria University of Wellington (#236 World)",
+        "University of Canterbury (#256 World)"
+      ],
+      livingCost: "$15,000 - $20,000 NZD/year",
+      workRights: "20 hours/week during studies, 3-year post-study work visa",
+      visaProcessingTime: "4-6 weeks",
+      intakeSeasons: ["February", "July"],
+      popularPrograms: ["Agriculture", "Environmental Science", "Tourism", "Engineering", "Business"]
+    }
   },
   {
     code: "NO",
@@ -221,7 +319,21 @@ const countries = [
       "Completely free education for all",
       "World's highest living standards"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "Norway provides completely free education with the world's highest living standards, stunning natural beauty, and excellent research opportunities.",
+      topUniversities: [
+        "University of Oslo (#101 World)",
+        "Norwegian University of Science and Technology (#362 World)",
+        "University of Bergen (#194 World)",
+        "University of Tromsø"
+      ],
+      livingCost: "$15,000 - $25,000 USD/year",
+      workRights: "20 hours/week during studies",
+      visaProcessingTime: "1-3 months",
+      intakeSeasons: ["August", "January"],
+      popularPrograms: ["Petroleum Engineering", "Marine Science", "Environmental Studies", "Technology", "Social Sciences"]
+    }
   },
   {
     code: "PL",
@@ -232,7 +344,21 @@ const countries = [
       "Very affordable tuition and living costs",
       "Rich history and cultural heritage"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "Poland offers affordable European education with rich cultural heritage, growing economy, and excellent value for money in the heart of Europe.",
+      topUniversities: [
+        "University of Warsaw",
+        "Jagiellonian University",
+        "Warsaw University of Technology",
+        "AGH University of Science and Technology"
+      ],
+      livingCost: "$5,000 - $8,000 EUR/year",
+      workRights: "20 hours/week during studies",
+      visaProcessingTime: "2-4 weeks",
+      intakeSeasons: ["October", "February"],
+      popularPrograms: ["Engineering", "Medicine", "Business", "IT", "Arts"]
+    }
   },
   {
     code: "QA",
@@ -243,7 +369,21 @@ const countries = [
       "Tax-free income and top salaries",
       "World-class facilities and infrastructure"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1539650116574-75c0c6d8da96?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1539650116574-75c0c6d8da96?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "Qatar provides world-class education with state-of-the-art facilities, tax-free lifestyle, and excellent career opportunities in the Middle East.",
+      topUniversities: [
+        "Qatar University",
+        "Hamad Bin Khalifa University",
+        "Northwestern University in Qatar",
+        "Georgetown University in Qatar"
+      ],
+      livingCost: "$10,000 - $20,000 USD/year",
+      workRights: "Limited work opportunities",
+      visaProcessingTime: "2-4 weeks",
+      intakeSeasons: ["September", "January"],
+      popularPrograms: ["Business", "Engineering", "Medicine", "International Affairs", "Energy"]
+    }
   },
   {
     code: "KR",
@@ -254,7 +394,21 @@ const countries = [
       "Advanced technology and innovation hub",
       "Rich cultural heritage and K-culture"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "South Korea offers cutting-edge technology education with rich cultural experiences, K-culture immersion, and excellent research opportunities.",
+      topUniversities: [
+        "Seoul National University (#37 World)",
+        "KAIST (#39 World)",
+        "POSTECH (#77 World)",
+        "Yonsei University (#85 World)"
+      ],
+      livingCost: "$8,000 - $12,000 USD/year",
+      workRights: "20 hours/week during studies",
+      visaProcessingTime: "2-4 weeks",
+      intakeSeasons: ["March", "September"],
+      popularPrograms: ["Technology", "Engineering", "Business", "Korean Studies", "Design"]
+    }
   },
   {
     code: "SE",
@@ -265,7 +419,21 @@ const countries = [
       "High quality of life and innovation",
       "Strong focus on sustainability"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1509356843151-3e7d96241e11?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1509356843151-3e7d96241e11?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "Sweden provides innovative education with focus on sustainability, high quality of life, and excellent work-life balance in a progressive society.",
+      topUniversities: [
+        "Karolinska Institute (#38 World)",
+        "KTH Royal Institute of Technology (#89 World)",
+        "Lund University (#87 World)",
+        "University of Gothenburg (#187 World)"
+      ],
+      livingCost: "$12,000 - $18,000 EUR/year",
+      workRights: "Unlimited work hours for EU students, limited for non-EU",
+      visaProcessingTime: "1-3 months",
+      intakeSeasons: ["August", "January"],
+      popularPrograms: ["Engineering", "Sustainability", "Design", "Business", "Life Sciences"]
+    }
   },
   {
     code: "GB",
