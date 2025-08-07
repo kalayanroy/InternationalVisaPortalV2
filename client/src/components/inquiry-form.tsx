@@ -290,111 +290,114 @@ export default function InquiryForm() {
                         </h3>
                       </div>
 
-                      <FormField
-                        control={form.control}
-                        name="fullName"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-gray-700 font-medium">
-                              Full Name <span className="text-red-500">*</span>
-                            </FormLabel>
-                            <FormControl>
-                              <div className="relative">
-                                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-                                <Input
-                                  placeholder="Enter your full name"
-                                  className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                                  {...field}
-                                />
-                              </div>
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-gray-700 font-medium">
-                              Email Address{" "}
-                              <span className="text-red-500">*</span>
-                            </FormLabel>
-                            <FormControl>
-                              <div className="relative">
-                                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-                                <Input
-                                  type="email"
-                                  placeholder="your.email@example.com"
-                                  className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                                  {...field}
-                                />
-                              </div>
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="mobile"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-gray-700 font-medium">
-                              Mobile Number{" "}
-                              <span className="text-red-500">*</span>
-                            </FormLabel>
-                            <FormControl>
-                              <div className="relative">
-                                <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-                                <Input
-                                  placeholder="+1 (555) 123-4567"
-                                  className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                                  {...field}
-                                />
-                              </div>
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="countryOfInterest"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-gray-700 font-medium">
-                              Country of Interest{" "}
-                              <span className="text-red-500">*</span>
-                            </FormLabel>
-                            <Select
-                              onValueChange={field.onChange}
-                              defaultValue={field.value}
-                            >
+                      {/* Two column layout for form fields */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <FormField
+                          control={form.control}
+                          name="fullName"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-gray-700 font-medium">
+                                Full Name <span className="text-red-500">*</span>
+                              </FormLabel>
                               <FormControl>
                                 <div className="relative">
-                                  <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 z-10" />
-                                  <SelectTrigger className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500">
-                                    <SelectValue placeholder="Select a country" />
-                                  </SelectTrigger>
+                                  <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                                  <Input
+                                    placeholder="Enter your full name"
+                                    className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                                    {...field}
+                                  />
                                 </div>
                               </FormControl>
-                              <SelectContent>
-                                {countries.map((country) => (
-                                  <SelectItem key={country} value={country}>
-                                    {country}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+
+                        <FormField
+                          control={form.control}
+                          name="email"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-gray-700 font-medium">
+                                Email Address{" "}
+                                <span className="text-red-500">*</span>
+                              </FormLabel>
+                              <FormControl>
+                                <div className="relative">
+                                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                                  <Input
+                                    type="email"
+                                    placeholder="your.email@example.com"
+                                    className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                                    {...field}
+                                  />
+                                </div>
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+
+                        <FormField
+                          control={form.control}
+                          name="mobile"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-gray-700 font-medium">
+                                Mobile Number{" "}
+                                <span className="text-red-500">*</span>
+                              </FormLabel>
+                              <FormControl>
+                                <div className="relative">
+                                  <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                                  <Input
+                                    placeholder="+1 (555) 123-4567"
+                                    className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                                    {...field}
+                                  />
+                                </div>
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+
+                        <FormField
+                          control={form.control}
+                          name="countryOfInterest"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-gray-700 font-medium">
+                                Country of Interest{" "}
+                                <span className="text-red-500">*</span>
+                              </FormLabel>
+                              <Select
+                                onValueChange={field.onChange}
+                                defaultValue={field.value}
+                              >
+                                <FormControl>
+                                  <div className="relative">
+                                    <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 z-10" />
+                                    <SelectTrigger className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                                      <SelectValue placeholder="Select a country" />
+                                    </SelectTrigger>
+                                  </div>
+                                </FormControl>
+                                <SelectContent>
+                                  {countries.map((country) => (
+                                    <SelectItem key={country} value={country}>
+                                      {country}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </div>
 
                       <FormField
                         control={form.control}
@@ -452,14 +455,30 @@ export default function InquiryForm() {
               </Card>
             </div>
 
-            {/* Right side - Image */}
+            {/* Right side - Image and Statistics */}
             <div className="order-1 lg:order-2">
-              <div className="relative h-full flex items-center justify-center">
+              <div className="relative h-full flex flex-col items-center justify-center space-y-6">
                 <img
                   src="https://plus.unsplash.com/premium_photo-1753715478180-07bde85ac083?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                   alt="International Education Journey"
                   className="w-full max-w-md mx-auto rounded-xl shadow-lg object-cover h-96"
                 />
+                
+                {/* Statistics */}
+                <div className="grid grid-cols-3 gap-4 max-w-md mx-auto w-full">
+                  <div className="text-center bg-white rounded-lg p-3 shadow-md">
+                    <div className="text-2xl font-bold text-blue-600">5000+</div>
+                    <div className="text-sm text-gray-600">Students Placed</div>
+                  </div>
+                  <div className="text-center bg-white rounded-lg p-3 shadow-md">
+                    <div className="text-2xl font-bold text-green-600">95%</div>
+                    <div className="text-sm text-gray-600">Visa Success</div>
+                  </div>
+                  <div className="text-center bg-white rounded-lg p-3 shadow-md">
+                    <div className="text-2xl font-bold text-purple-600">18</div>
+                    <div className="text-sm text-gray-600">Countries</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
