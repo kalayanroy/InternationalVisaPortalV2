@@ -263,29 +263,29 @@ export default function InquiryForm() {
 
   return (
     <>
-      <section className="py-8 bg-gradient-to-br from-blue-50 via-white to-purple-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
+      <section className="py-6 bg-gradient-to-br from-blue-50 via-white to-purple-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-8 items-start">
             {/* Left side - Form */}
             <div className="order-2 lg:order-1">
-              <Card className="shadow-2xl border-0 bg-white/80 backdrop-blur-sm">
-                <CardHeader className="text-center pb-8">
-                  <CardTitle className="text-3xl font-bold text-gray-900 mb-2">
+              <Card className="shadow-lg border-0 bg-white/90 backdrop-blur-sm">
+                <CardHeader className="text-center pb-4">
+                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
                     Get Started Today
                   </CardTitle>
-                  <CardDescription className="text-lg text-gray-600">
+                  <CardDescription className="text-base text-gray-600">
                     Ready to begin your study abroad journey? Let's connect!
                   </CardDescription>
                 </CardHeader>
 
-                <CardContent>
+                <CardContent className="px-6">
                   <Form {...form}>
                     <form
                       onSubmit={form.handleSubmit(onSubmit)}
-                      className="space-y-6"
+                      className="space-y-4"
                     >
                       <div className="text-left">
-                        <h3 className="text-xl font-semibold text-gray-900 mb-4">
+                        <h3 className="text-lg font-semibold text-gray-900 mb-3">
                           General Inquiry Form
                         </h3>
                       </div>
@@ -303,7 +303,7 @@ export default function InquiryForm() {
                                 <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                                 <Input
                                   placeholder="Enter your full name"
-                                  className="pl-10 py-3 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                                  className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
                                   {...field}
                                 />
                               </div>
@@ -328,7 +328,7 @@ export default function InquiryForm() {
                                 <Input
                                   type="email"
                                   placeholder="your.email@example.com"
-                                  className="pl-10 py-3 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                                  className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
                                   {...field}
                                 />
                               </div>
@@ -352,7 +352,7 @@ export default function InquiryForm() {
                                 <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                                 <Input
                                   placeholder="+1 (555) 123-4567"
-                                  className="pl-10 py-3 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                                  className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
                                   {...field}
                                 />
                               </div>
@@ -378,7 +378,7 @@ export default function InquiryForm() {
                               <FormControl>
                                 <div className="relative">
                                   <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 z-10" />
-                                  <SelectTrigger className="pl-10 py-3 border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                                  <SelectTrigger className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500">
                                     <SelectValue placeholder="Select a country" />
                                   </SelectTrigger>
                                 </div>
@@ -423,7 +423,7 @@ export default function InquiryForm() {
                         <Button
                           type="submit"
                           disabled={submitInquiry.isPending}
-                          className="w-full bg-teal-600 hover:bg-teal-700 text-white py-4 text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+                          className="w-full bg-teal-600 hover:bg-teal-700 text-white py-3 text-base font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
                         >
                           {submitInquiry.isPending ? (
                             <div className="flex items-center justify-center">
@@ -458,7 +458,7 @@ export default function InquiryForm() {
                 <img
                   src="https://plus.unsplash.com/premium_photo-1753715478180-07bde85ac083?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                   alt="International Education Journey"
-                  className="w-full max-w-lg mx-auto rounded-xl shadow-lg object-cover"
+                  className="w-full max-w-md mx-auto rounded-xl shadow-lg object-cover h-96"
                 />
               </div>
             </div>
