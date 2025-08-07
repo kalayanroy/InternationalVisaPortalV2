@@ -60,7 +60,7 @@ export default function Header() {
     if (isAUUniversityPage) return "bg-[#0891b2]";
     if (isUKUniversityPage) return "bg-[#0891b2]";
     if (isUSAUniversityPage) return "bg-[#0891b2]";
-    if (isStudyDestinationsPage && !isScrolled) return "bg-transparent";
+    if (isStudyDestinationsPage && !isScrolled) return "bg-[#0891b2]";
     if (isScrolled) return "bg-white shadow-lg";
     if (isFindCourseUndergraduatePage) return "bg-[#2dd4bf]";
     if (isFindCoursePostgraduatePage) return "bg-[#2dd4bf]";
