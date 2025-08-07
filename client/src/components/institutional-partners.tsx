@@ -20,6 +20,12 @@ const partners: Partner[] = [
   { id: 4, name: "Research Institute", icon: Search, category: "education", url: "/universities", description: "Research and development center" },
   { id: 5, name: "Study Abroad", icon: FileText, category: "education", url: "/universities", description: "International study programs" },
   { id: 6, name: "Campus Global", icon: Building2, category: "education", url: "/universities", description: "Global campus network" },
+  { id: 19, name: "Student Hub", icon: TrendingUp, category: "education", url: "/universities", description: "Student community platform" },
+  { id: 20, name: "Edu Connect", icon: Shield, category: "education", url: "/universities", description: "Educational networking" },
+  { id: 21, name: "Learning Path", icon: Scale, category: "education", url: "/universities", description: "Career development programs" },
+  { id: 22, name: "Global Studies", icon: Info, category: "education", url: "/universities", description: "International study solutions" },
+  { id: 23, name: "Knowledge Base", icon: ExternalLink, category: "education", url: "/universities", description: "Educational resources" },
+  { id: 24, name: "Future Skills", icon: Monitor, category: "education", url: "/universities", description: "Skill development programs" },
   
   // Insurance Partners
   { id: 7, name: "Student Shield", icon: Shield, category: "insurance", url: "/services", description: "Student insurance coverage" },
@@ -28,6 +34,12 @@ const partners: Partner[] = [
   { id: 10, name: "Visa Protect", icon: FileText, category: "insurance", url: "/services", description: "Visa protection services" },
   { id: 11, name: "Study Safe", icon: Users, category: "insurance", url: "/services", description: "Student safety insurance" },
   { id: 12, name: "Global Cover", icon: Search, category: "insurance", url: "/services", description: "Comprehensive coverage" },
+  { id: 25, name: "Care Plus", icon: GraduationCap, category: "insurance", url: "/services", description: "Medical care insurance" },
+  { id: 26, name: "Safety Net", icon: Building2, category: "insurance", url: "/services", description: "Emergency assistance" },
+  { id: 27, name: "Secure Life", icon: Scale, category: "insurance", url: "/services", description: "Life insurance coverage" },
+  { id: 28, name: "Travel Ease", icon: Info, category: "insurance", url: "/services", description: "Travel insurance solutions" },
+  { id: 29, name: "Health Guard", icon: ExternalLink, category: "insurance", url: "/services", description: "Health protection plans" },
+  { id: 30, name: "Student Care", icon: Monitor, category: "insurance", url: "/services", description: "Comprehensive student coverage" },
   
   // Legal Partners
   { id: 13, name: "Immigration Law", icon: Scale, category: "legal", url: "/services", description: "Immigration legal services" },
@@ -35,7 +47,13 @@ const partners: Partner[] = [
   { id: 15, name: "Visa Experts", icon: Monitor, category: "legal", url: "/services", description: "Visa legal consultation" },
   { id: 16, name: "Education Law", icon: GraduationCap, category: "legal", url: "/services", description: "Education legal services" },
   { id: 17, name: "Legal Aid", icon: Building2, category: "legal", url: "/services", description: "Legal aid and support" },
-  { id: 18, name: "Rights Protect", icon: Shield, category: "legal", url: "/services", description: "Rights protection services" }
+  { id: 18, name: "Rights Protect", icon: Shield, category: "legal", url: "/services", description: "Rights protection services" },
+  { id: 31, name: "Law Associates", icon: Users, category: "legal", url: "/services", description: "Legal consulting firm" },
+  { id: 32, name: "Visa Law", icon: Search, category: "legal", url: "/services", description: "Specialized visa law" },
+  { id: 33, name: "Legal Support", icon: TrendingUp, category: "legal", url: "/services", description: "Legal advisory services" },
+  { id: 34, name: "Rights First", icon: Info, category: "legal", url: "/services", description: "Human rights advocacy" },
+  { id: 35, name: "Legal Plus", icon: ExternalLink, category: "legal", url: "/services", description: "Premium legal services" },
+  { id: 36, name: "Justice Hub", icon: Monitor, category: "legal", url: "/services", description: "Legal justice platform" }
 ];
 
 export default function InstitutionalPartners() {
@@ -137,13 +155,19 @@ export default function InstitutionalPartners() {
           </div>
         </div>
 
-        {/* Partner Icons - Sliding Animation */}
-        <div className="space-y-12">
+        {/* Partner Icons - Sliding Animation with 4 rows */}
+        <div className="space-y-8">
           {/* Row 1 - Sliding Left */}
           <SlidingRow partners={getPartnersForCategory(activeCategory).slice(0, 6)} direction="left" />
           
           {/* Row 2 - Sliding Right */}
           <SlidingRow partners={getPartnersForCategory(activeCategory).slice(6, 12)} direction="right" />
+          
+          {/* Row 3 - Sliding Left (repeat first set with different animation) */}
+          <SlidingRow partners={getPartnersForCategory(activeCategory).slice(12, 18)} direction="left" />
+          
+          {/* Row 4 - Sliding Right (repeat second set with different animation) */}
+          <SlidingRow partners={[...getPartnersForCategory(activeCategory), ...getPartnersForCategory(activeCategory)].slice(0, 6)} direction="right" />
         </div>
 
         {/* Stats */}

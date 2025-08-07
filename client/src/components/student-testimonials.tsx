@@ -73,49 +73,28 @@ export default function StudentTestimonials() {
     return () => window.removeEventListener('resize', updateVisibleCards);
   }, []);
 
-  // Auto-slide functionality
+  // Auto-slide functionality - non-stop sliding
   useEffect(() => {
-    if (!isAutoPlaying) return;
-    
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => {
-        // Reset to beginning when reaching the end of first set
-        if (prevIndex >= testimonials.length) {
-          return 1;
-        }
+        // Continuous sliding - never pause
         return prevIndex + 1;
       });
-    }, 3000); // Change slide every 3 seconds
+    }, 2500); // Faster sliding - every 2.5 seconds
 
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+  }, []);
 
   const goToSlide = (index: number) => {
     setCurrentIndex(index);
-    setIsAutoPlaying(false);
-    setTimeout(() => setIsAutoPlaying(true), 8000); // Resume auto-play after 8 seconds
   };
 
   const goToPrevious = () => {
-    setCurrentIndex((prevIndex) => {
-      if (prevIndex <= 0) {
-        return testimonials.length - 1;
-      }
-      return prevIndex - 1;
-    });
-    setIsAutoPlaying(false);
-    setTimeout(() => setIsAutoPlaying(true), 8000);
+    setCurrentIndex((prevIndex) => prevIndex - 1);
   };
 
   const goToNext = () => {
-    setCurrentIndex((prevIndex) => {
-      if (prevIndex >= testimonials.length) {
-        return 1;
-      }
-      return prevIndex + 1;
-    });
-    setIsAutoPlaying(false);
-    setTimeout(() => setIsAutoPlaying(true), 8000);
+    setCurrentIndex((prevIndex) => prevIndex + 1);
   };
 
   const renderStars = (rating: number) => {

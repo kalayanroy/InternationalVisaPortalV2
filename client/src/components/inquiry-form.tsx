@@ -381,14 +381,19 @@ export default function InquiryForm() {
             {/* Right side - Info graphic */}
             <div className="order-1 lg:order-2">
               <div className="relative">
-                {/* Main circle */}
+                {/* Main circle with successful students image */}
                 <div className="relative w-80 h-80 mx-auto mb-8">
                   <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full shadow-2xl"></div>
-                  <div className="absolute inset-4 bg-white rounded-full flex items-center justify-center">
-                    <div className="text-center">
-                      <Users className="h-16 w-16 text-blue-600 mx-auto mb-4" />
-                      <h3 className="text-2xl font-bold text-gray-800">Join Thousands of</h3>
-                      <h4 className="text-xl font-semibold text-blue-600">Successful Students</h4>
+                  <div className="absolute inset-4 bg-white rounded-full overflow-hidden">
+                    <img 
+                      src="/attached_assets/WebsiteCover.jpg" 
+                      alt="Successful Students" 
+                      className="w-full h-full object-cover rounded-full"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-full"></div>
+                    <div className="absolute bottom-0 left-0 right-0 p-6 text-center text-white">
+                      <h3 className="text-xl font-bold mb-1">Join Thousands of</h3>
+                      <h4 className="text-lg font-semibold text-yellow-300">Successful Students</h4>
                     </div>
                   </div>
 
