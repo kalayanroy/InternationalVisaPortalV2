@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Phone, BookOpen, FileText } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Phone, BookOpen, FileText, Globe, DollarSign, Star, Users, MapPin, Clock, Award } from "lucide-react";
 import { Link } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -18,7 +19,21 @@ const countries = [
       "Post-study work visa up to 4 years",
       "High quality of life and safety"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "Australia offers world-class education in a vibrant multicultural environment with excellent weather and lifestyle opportunities.",
+      topUniversities: [
+        "University of Melbourne (#33 World)",
+        "Australian National University (#27 World)", 
+        "University of Sydney (#41 World)",
+        "University of Queensland (#43 World)"
+      ],
+      livingCost: "$20,000 - $25,000 AUD/year",
+      workRights: "20 hours/week during studies, unlimited during breaks",
+      visaProcessingTime: "4-6 weeks",
+      intakeSeasons: ["February", "July"],
+      popularPrograms: ["Engineering", "Business", "Medicine", "IT", "Mining"]
+    }
   },
   {
     code: "CA",
@@ -29,7 +44,21 @@ const countries = [
       "Pathway to permanent residency",
       "Affordable tuition compared to US/UK"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1517935706615-2717063c2225?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1517935706615-2717063c2225?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "Canada provides excellent education opportunities with a clear pathway to permanent residency and affordable tuition fees.",
+      topUniversities: [
+        "University of Toronto (#18 World)",
+        "McGill University (#31 World)",
+        "University of British Columbia (#46 World)",
+        "University of Waterloo (Top for Engineering)"
+      ],
+      livingCost: "$12,000 - $20,000 CAD/year",
+      workRights: "20 hours/week during studies, unlimited during breaks",
+      visaProcessingTime: "4-12 weeks",
+      intakeSeasons: ["September", "January", "May"],
+      popularPrograms: ["Engineering", "Computer Science", "Business", "Healthcare", "Natural Resources"]
+    }
   },
   {
     code: "CN",
@@ -40,7 +69,21 @@ const countries = [
       "Very affordable tuition and living costs",
       "World's second largest economy"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "China offers affordable world-class education with opportunities to learn in the world's second largest economy.",
+      topUniversities: [
+        "Tsinghua University (#17 World)",
+        "Peking University (#18 World)",
+        "Fudan University (#40 World)",
+        "Shanghai Jiao Tong University (#46 World)"
+      ],
+      livingCost: "$3,000 - $8,000 USD/year",
+      workRights: "Limited work opportunities for international students",
+      visaProcessingTime: "2-4 weeks",
+      intakeSeasons: ["September", "February"],
+      popularPrograms: ["Engineering", "Business", "Medicine", "Chinese Studies", "Technology"]
+    }
   },
   {
     code: "DK",
@@ -51,7 +94,21 @@ const countries = [
       "High quality of life and happiness index",
       "Strong focus on sustainability and innovation"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "Denmark offers free education for EU students and is known for its high quality of life, innovative approach to education, and sustainability focus.",
+      topUniversities: [
+        "University of Copenhagen (#76 World)",
+        "Technical University of Denmark (#104 World)",
+        "Aarhus University (#139 World)",
+        "Copenhagen Business School"
+      ],
+      livingCost: "$12,000 - $18,000 EUR/year",
+      workRights: "20 hours/week during studies",
+      visaProcessingTime: "2-3 months",
+      intakeSeasons: ["September", "February"],
+      popularPrograms: ["Engineering", "Business", "Design", "Renewable Energy", "Social Sciences"]
+    }
   },
   {
     code: "AE",
@@ -62,7 +119,21 @@ const countries = [
       "Tax-free income and lifestyle",
       "Gateway between East and West"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "Dubai offers a unique blend of modern education and cultural diversity in a tax-free environment, serving as a global business hub.",
+      topUniversities: [
+        "American University of Dubai",
+        "Heriot-Watt University Dubai",
+        "Murdoch University Dubai",
+        "University of Wollongong Dubai"
+      ],
+      livingCost: "$8,000 - $15,000 USD/year",
+      workRights: "Limited part-time work opportunities",
+      visaProcessingTime: "2-4 weeks",
+      intakeSeasons: ["September", "January", "May"],
+      popularPrograms: ["Business", "Engineering", "Hospitality", "Finance", "International Relations"]
+    }
   },
   {
     code: "FR",
@@ -205,7 +276,21 @@ const countries = [
       "World's most prestigious universities",
       "Rich academic and cultural heritage"
     ],
-    backgroundImage: "https://images.unsplash.com/photo-1520637736862-4d197d17c90a?w=500&h=300&fit=crop&auto=format"
+    backgroundImage: "https://images.unsplash.com/photo-1520637736862-4d197d17c90a?w=500&h=300&fit=crop&auto=format",
+    detailedInfo: {
+      description: "The UK is home to some of the world's most prestigious universities with centuries of academic excellence and rich cultural heritage.",
+      topUniversities: [
+        "University of Cambridge (#2 World)",
+        "University of Oxford (#4 World)",
+        "Imperial College London (#6 World)",
+        "University College London (#8 World)"
+      ],
+      livingCost: "$15,000 - $25,000 GBP/year",
+      workRights: "20 hours/week during studies, 2-year post-study work visa",
+      visaProcessingTime: "3-6 weeks",
+      intakeSeasons: ["September", "January"],
+      popularPrograms: ["Business", "Engineering", "Medicine", "Law", "Arts & Humanities"]
+    }
   }
 ];
 
@@ -261,10 +346,144 @@ const countryTabs = ["All Countries", "Australia", "Canada", "UK", "US", "German
 
 export default function StudyDestinations() {
   const [activeTab, setActiveTab] = useState("All Countries");
+  const [selectedCountry, setSelectedCountry] = useState<any>(null);
 
   const filteredArticles = activeTab === "All Countries" 
     ? relatedArticles 
     : relatedArticles.filter(article => article.country === activeTab);
+
+  // Modal component for country details
+  const CountryModal = ({ country }: { country: any }) => (
+    <DialogContent className="max-w-4xl max-h-[85vh] overflow-y-auto">
+      <DialogHeader>
+        <DialogTitle className="flex items-center gap-3 text-2xl">
+          <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-teal-600 rounded-lg flex items-center justify-center text-white font-bold">
+            {country.code}
+          </div>
+          Study in {country.name}
+        </DialogTitle>
+      </DialogHeader>
+      
+      <div className="space-y-6">
+        {/* Country Overview */}
+        <div className="bg-gradient-to-r from-blue-50 to-teal-50 p-6 rounded-lg">
+          <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
+            <Globe className="w-5 h-5" />
+            Overview
+          </h3>
+          <p className="text-gray-700 mb-4">{country.detailedInfo?.description}</p>
+          
+          <div className="grid md:grid-cols-2 gap-4">
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <DollarSign className="w-4 h-4 text-green-600" />
+                <span className="font-medium">Tuition Fee:</span>
+              </div>
+              <p className="text-sm text-gray-600">{country.tuitionFee}</p>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <BookOpen className="w-4 h-4 text-blue-600" />
+                <span className="font-medium">English Requirement:</span>
+              </div>
+              <p className="text-sm text-gray-600">{country.englishRequirement}</p>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <DollarSign className="w-4 h-4 text-orange-600" />
+                <span className="font-medium">Living Cost:</span>
+              </div>
+              <p className="text-sm text-gray-600">{country.detailedInfo?.livingCost}</p>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <Clock className="w-4 h-4 text-purple-600" />
+                <span className="font-medium">Visa Processing:</span>
+              </div>
+              <p className="text-sm text-gray-600">{country.detailedInfo?.visaProcessingTime}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Key Benefits */}
+        <div className="bg-white border border-gray-200 p-6 rounded-lg">
+          <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
+            <Star className="w-5 h-5 text-yellow-500" />
+            Key Benefits
+          </h3>
+          <ul className="space-y-2">
+            {country.keyBenefits.map((benefit: string, index: number) => (
+              <li key={index} className="text-gray-600 flex items-start gap-2">
+                <span className="text-green-500 mt-1">✓</span>
+                {benefit}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Top Universities */}
+        <div className="bg-white border border-gray-200 p-6 rounded-lg">
+          <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
+            <Award className="w-5 h-5 text-blue-500" />
+            Top Universities
+          </h3>
+          <ul className="space-y-2">
+            {country.detailedInfo?.topUniversities?.map((university: string, index: number) => (
+              <li key={index} className="text-gray-600 flex items-start gap-2">
+                <span className="text-blue-500 mt-1">•</span>
+                {university}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Additional Information */}
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="bg-white border border-gray-200 p-6 rounded-lg">
+            <h4 className="font-semibold mb-3 flex items-center gap-2">
+              <Users className="w-4 h-4 text-teal-500" />
+              Work Rights
+            </h4>
+            <p className="text-sm text-gray-600">{country.detailedInfo?.workRights}</p>
+          </div>
+          
+          <div className="bg-white border border-gray-200 p-6 rounded-lg">
+            <h4 className="font-semibold mb-3 flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-red-500" />
+              Intake Seasons
+            </h4>
+            <p className="text-sm text-gray-600">{country.detailedInfo?.intakeSeasons?.join(", ")}</p>
+          </div>
+        </div>
+
+        {/* Popular Programs */}
+        <div className="bg-white border border-gray-200 p-6 rounded-lg">
+          <h4 className="font-semibold mb-3">Popular Study Programs</h4>
+          <div className="flex flex-wrap gap-2">
+            {country.detailedInfo?.popularPrograms?.map((program: string, index: number) => (
+              <Badge key={index} variant="secondary" className="bg-teal-100 text-teal-700">
+                {program}
+              </Badge>
+            ))}
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex gap-4 pt-4">
+          <Link href={getCountryRoute(country.code)} className="flex-1">
+            <Button className="w-full bg-teal-500 hover:bg-teal-600 text-white">
+              View Universities
+            </Button>
+          </Link>
+          <Link href="/student-application" className="flex-1">
+            <Button variant="outline" className="w-full border-teal-500 text-teal-600 hover:bg-teal-50">
+              Apply Now
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </DialogContent>
+  );
 
   // Function to get country-specific routes
   const getCountryRoute = (countryCode: string) => {
@@ -408,11 +627,17 @@ export default function StudyDestinations() {
 
                   {/* Bottom section - Action buttons */}
                   <div className="flex gap-3 mt-4">
-                    <Link href={getCountryRoute(country.code)} className="flex-1">
-                      <Button className="w-full bg-teal-500 hover:bg-teal-600 text-white text-sm py-2">
-                        Learn More
-                      </Button>
-                    </Link>
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button 
+                          className="flex-1 bg-teal-500 hover:bg-teal-600 text-white text-sm py-2"
+                          onClick={() => setSelectedCountry(country)}
+                        >
+                          Learn More
+                        </Button>
+                      </DialogTrigger>
+                      {selectedCountry?.code === country.code && <CountryModal country={selectedCountry} />}
+                    </Dialog>
                     <Link href="/student-application" className="flex-1">
                       <Button variant="outline" className="w-full border-white text-white hover:bg-white hover:text-gray-900 text-sm py-2">
                         Apply Now
