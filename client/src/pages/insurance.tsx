@@ -10,53 +10,150 @@ import Footer from "@/components/footer";
 // Hero Section Component
 const InsuranceHero = () => {
   return (
-    <section className="bg-gradient-to-br from-teal-500 to-teal-600 text-white py-20 px-4 relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute top-10 left-10 opacity-20">
-        <Shield className="w-16 h-16" />
-      </div>
-      <div className="absolute bottom-10 right-10 opacity-20">
-        <Heart className="w-12 h-12" />
-      </div>
-      <div className="absolute top-20 right-20 opacity-10">
-        <Users className="w-20 h-20" />
-      </div>
-
-      <div className="max-w-6xl mx-auto text-center">
-        <h1 className="text-5xl md:text-6xl font-bold mb-4">
-          DTA Consultation
-        </h1>
-        <h2 className="text-2xl md:text-3xl font-semibold mb-6 opacity-90">
-          Student Insurance Services
-        </h2>
-        <p className="text-xl md:text-2xl mb-12 max-w-4xl mx-auto leading-relaxed">
-          Comprehensive Overseas Student Health Cover for your educational journey in Australia
-        </p>
-
-        {/* Statistics */}
-        <div className="grid md:grid-cols-3 gap-8 mb-12">
-          <div className="text-center">
-            <div className="text-4xl md:text-5xl font-bold mb-2 text-teal-200">50K+</div>
-            <div className="text-lg opacity-90">Students Covered</div>
+    <section className="min-h-[70vh] bg-gradient-to-br from-teal-500 to-teal-600 text-white py-16 px-4 relative overflow-hidden flex items-center">
+      <div className="max-w-6xl mx-auto w-full">
+        {/* Badge */}
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 text-sm font-medium">
+            <Shield className="w-4 h-4 mr-2" />
+            🇦🇺 Australia's #1 Student Insurance Platform
           </div>
-          <div className="text-center">
-            <div className="text-4xl md:text-5xl font-bold mb-2 text-teal-200">99.8%</div>
-            <div className="text-lg opacity-90">Satisfaction Rate</div>
+        </div>
+
+        {/* Main Title */}
+        <div className="text-center mb-8">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+            Secure Your Future with
+          </h1>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-yellow-300 mb-6">
+            OSHC Coverage
+          </h2>
+          <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed opacity-95">
+            Mandatory health insurance made simple for international students. <span className="font-semibold">Compare prices, choose coverage, get protected</span> - all in minutes.
+          </p>
+        </div>
+
+        {/* Feature Cards */}
+        <div className="grid md:grid-cols-3 gap-6 mb-8">
+          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center border border-white/20">
+            <div className="flex justify-center mb-4">
+              <Zap className="w-8 h-8 text-yellow-300" />
+            </div>
+            <h3 className="text-lg font-bold mb-2">Instant Quotes</h3>
+            <p className="text-sm opacity-90">Get accurate pricing in under 30 seconds</p>
           </div>
-          <div className="text-center">
-            <div className="text-4xl md:text-5xl font-bold mb-2 text-teal-200">24/7</div>
-            <div className="text-lg opacity-90">Support Available</div>
+
+          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center border border-white/20">
+            <div className="flex justify-center mb-4">
+              <CheckCircle className="w-8 h-8 text-yellow-300" />
+            </div>
+            <h3 className="text-lg font-bold mb-2">100% Compliant</h3>
+            <p className="text-sm opacity-90">Meets all Australian visa requirements</p>
+          </div>
+
+          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center border border-white/20">
+            <div className="flex justify-center mb-4">
+              <Star className="w-8 h-8 text-yellow-300" />
+            </div>
+            <h3 className="text-lg font-bold mb-2">Best Prices</h3>
+            <p className="text-sm opacity-90">Compare Bupa & Allianz side-by-side</p>
           </div>
         </div>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold">
-            Get Quote Now
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <Button className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold rounded-lg">
+            📋 Get Your Quote Now
           </Button>
-          <Button className="border-2 border-white text-white hover:bg-white hover:text-teal-600 px-8 py-3 text-lg font-semibold">
-            Contact Expert
+          <Button className="border-2 border-white/50 text-white hover:bg-white/10 px-8 py-3 text-lg font-semibold rounded-lg backdrop-blur-sm">
+            📞 Speak to Expert
           </Button>
+        </div>
+
+        {/* Trust Indicators */}
+        <div className="flex flex-wrap justify-center items-center gap-6 text-sm opacity-90">
+          <div className="flex items-center gap-1">
+            <div className="flex">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-4 h-4 text-yellow-300 fill-current" />
+              ))}
+            </div>
+            <span className="ml-1">4.9/5 Rating</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <Users className="w-4 h-4" />
+            <span>50,000+ Students Protected</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <Shield className="w-4 h-4" />
+            <span>Official Partner</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <Lock className="w-4 h-4" />
+            <span>Secure & Instant</span>
+          </div>
+        </div>
+
+        {/* Popular Coverage Pricing Section */}
+        <div className="mt-12">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <h3 className="text-2xl font-bold text-center mb-6">Popular Coverage Pricing</h3>
+            <p className="text-center mb-8 opacity-90">Starting prices for international students</p>
+            
+            <div className="grid md:grid-cols-2 gap-6">
+              {/* Bupa OSHC */}
+              <div className="bg-white/15 rounded-xl p-6 border border-white/30">
+                <div className="flex items-center gap-2 mb-4">
+                  <Shield className="w-5 h-5 text-red-400" />
+                  <span className="font-bold">Bupa OSHC</span>
+                </div>
+                <div className="text-3xl font-bold mb-2">$699<span className="text-lg font-normal">/year</span></div>
+                <div className="text-sm opacity-90 mb-4">Singles Coverage • 12 months</div>
+                <div className="space-y-2 text-sm">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-green-300" />
+                    <span>Hospital Cover</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-green-300" />
+                    <span>GP Visits</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-green-300" />
+                    <span>Emergency Care</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Allianz Care */}
+              <div className="bg-white/15 rounded-xl p-6 border border-white/30">
+                <div className="flex items-center gap-2 mb-4">
+                  <Shield className="w-5 h-5 text-blue-400" />
+                  <span className="font-bold">Allianz Care</span>
+                </div>
+                <div className="text-3xl font-bold mb-2">$665<span className="text-lg font-normal">/year</span></div>
+                <div className="text-sm opacity-90 mb-4">Singles Coverage • 12 months</div>
+                <div className="space-y-2 text-sm">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-green-300" />
+                    <span>Comprehensive Cover</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-green-300" />
+                    <span>Mental Health</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-green-300" />
+                    <span>24/7 Support</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="text-center mt-6">
+              <p className="text-sm opacity-75">📍 Compare all coverage types and durations below</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

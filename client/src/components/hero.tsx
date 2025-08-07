@@ -12,10 +12,10 @@ import {
 } from "lucide-react";
 
 // Import your background images
-import successStoriesImage from "@assets/Hero_page_3.jpg";
-import visaServicesImage from "@assets/Hero_page_5.jpg";
-import studyAbroadImage from "@assets/Hero_page_6.jpg";
-import migrationServicesImage from "@assets/Hero_page_4.jpg";
+import successStoriesImage from "@assets/Hero_page_3_1.jpg";
+import visaServicesImage from "@assets/Hero_page_5_2.jpg";
+import studyAbroadImage from "@assets/Hero_page_6_1.jpg";
+import migrationServicesImage from "@assets/Hero_page_4_1.jpg";
 import careerCounselingImage from "@assets/image_1754423824155.png";
 
 const slides = [
@@ -116,12 +116,14 @@ export default function Hero() {
   return (
     <section className="relative h-[70vh] overflow-hidden">
       {/* Background Image without blur */}
+      {/* Background Image with gradient overlay */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-1000 ease-in-out"
+        className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat transition-all duration-1000 ease-in-out z-0"
+        aria-hidden="true"
         style={{
           backgroundImage: `linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(46, 204, 113, 0.1) 100%), url(${currentSlideData.backgroundImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center center',
+          backgroundSize: "cover",
+          backgroundPosition: "center center",
         }}
       />
 
@@ -153,7 +155,7 @@ export default function Hero() {
               </div>
 
               {/* Title */}
-              <h1 className="text-5xl lg:text-7xl font-bold text-black mb-6 leading-tight">
+              <h1 className="text-3xl lg:text-5xl font-bold text-black mb-6 leading-tight">
                 {currentSlideData.title}
               </h1>
 
