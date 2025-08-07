@@ -1,9 +1,33 @@
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { User, Users, Heart, Shield, Star, Zap, Lock, Phone, CheckCircle, Check, X, FileText, Calendar, CreditCard, AlertTriangle, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  User,
+  Users,
+  Heart,
+  Shield,
+  Star,
+  Zap,
+  Lock,
+  Phone,
+  CheckCircle,
+  Check,
+  X,
+  FileText,
+  Calendar,
+  CreditCard,
+  AlertTriangle,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 
@@ -29,7 +53,11 @@ const InsuranceHero = () => {
             OSHC Coverage
           </h2>
           <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed opacity-95">
-            Mandatory health insurance made simple for international students. <span className="font-semibold">Compare prices, choose coverage, get protected</span> - all in minutes.
+            Mandatory health insurance made simple for international students.{" "}
+            <span className="font-semibold">
+              Compare prices, choose coverage, get protected
+            </span>{" "}
+            - all in minutes.
           </p>
         </div>
 
@@ -40,7 +68,9 @@ const InsuranceHero = () => {
               <Zap className="w-8 h-8 text-yellow-300" />
             </div>
             <h3 className="text-lg font-bold mb-2">Instant Quotes</h3>
-            <p className="text-sm opacity-90">Get accurate pricing in under 30 seconds</p>
+            <p className="text-sm opacity-90">
+              Get accurate pricing in under 30 seconds
+            </p>
           </div>
 
           <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center border border-white/20">
@@ -48,7 +78,9 @@ const InsuranceHero = () => {
               <CheckCircle className="w-8 h-8 text-yellow-300" />
             </div>
             <h3 className="text-lg font-bold mb-2">100% Compliant</h3>
-            <p className="text-sm opacity-90">Meets all Australian visa requirements</p>
+            <p className="text-sm opacity-90">
+              Meets all Australian visa requirements
+            </p>
           </div>
 
           <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center border border-white/20">
@@ -56,7 +88,9 @@ const InsuranceHero = () => {
               <Star className="w-8 h-8 text-yellow-300" />
             </div>
             <h3 className="text-lg font-bold mb-2">Best Prices</h3>
-            <p className="text-sm opacity-90">Compare Bupa & Allianz side-by-side</p>
+            <p className="text-sm opacity-90">
+              Compare Bupa & Allianz side-by-side
+            </p>
           </div>
         </div>
 
@@ -75,7 +109,10 @@ const InsuranceHero = () => {
           <div className="flex items-center gap-1">
             <div className="flex">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 text-yellow-300 fill-current" />
+                <Star
+                  key={i}
+                  className="w-4 h-4 text-yellow-300 fill-current"
+                />
               ))}
             </div>
             <span className="ml-1">4.9/5 Rating</span>
@@ -97,9 +134,13 @@ const InsuranceHero = () => {
         {/* Popular Coverage Pricing Section */}
         <div className="mt-12">
           <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-            <h3 className="text-2xl font-bold text-center mb-6">Popular Coverage Pricing</h3>
-            <p className="text-center mb-8 opacity-90">Starting prices for international students</p>
-            
+            <h3 className="text-2xl font-bold text-center mb-6">
+              Popular Coverage Pricing
+            </h3>
+            <p className="text-center mb-8 opacity-90">
+              Starting prices for international students
+            </p>
+
             <div className="grid md:grid-cols-2 gap-6">
               {/* Bupa OSHC */}
               <div className="bg-white/15 rounded-xl p-6 border border-white/30">
@@ -107,8 +148,12 @@ const InsuranceHero = () => {
                   <Shield className="w-5 h-5 text-red-400" />
                   <span className="font-bold">Bupa OSHC</span>
                 </div>
-                <div className="text-3xl font-bold mb-2">$699<span className="text-lg font-normal">/year</span></div>
-                <div className="text-sm opacity-90 mb-4">Singles Coverage • 12 months</div>
+                <div className="text-3xl font-bold mb-2">
+                  $699<span className="text-lg font-normal">/year</span>
+                </div>
+                <div className="text-sm opacity-90 mb-4">
+                  Singles Coverage • 12 months
+                </div>
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-green-300" />
@@ -131,8 +176,12 @@ const InsuranceHero = () => {
                   <Shield className="w-5 h-5 text-blue-400" />
                   <span className="font-bold">Allianz Care</span>
                 </div>
-                <div className="text-3xl font-bold mb-2">$665<span className="text-lg font-normal">/year</span></div>
-                <div className="text-sm opacity-90 mb-4">Singles Coverage • 12 months</div>
+                <div className="text-3xl font-bold mb-2">
+                  $665<span className="text-lg font-normal">/year</span>
+                </div>
+                <div className="text-sm opacity-90 mb-4">
+                  Singles Coverage • 12 months
+                </div>
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-green-300" />
@@ -151,7 +200,9 @@ const InsuranceHero = () => {
             </div>
 
             <div className="text-center mt-6">
-              <p className="text-sm opacity-75">📍 Compare all coverage types and durations below</p>
+              <p className="text-sm opacity-75">
+                📍 Compare all coverage types and durations below
+              </p>
             </div>
           </div>
         </div>
@@ -167,7 +218,7 @@ const TrustedUniversities = () => {
     { name: "Monash University", icon: "🎓" },
     { name: "UNSW Sydney", icon: "📚" },
     { name: "University of Melbourne", icon: "🏫" },
-    { name: "ANU Canberra", icon: "🌟" }
+    { name: "ANU Canberra", icon: "🌟" },
   ];
 
   return (
@@ -207,16 +258,17 @@ const CoverageOptions = () => {
       icon: User,
       badge: "Most Popular",
       badgeColor: "bg-teal-500",
-      borderColor: "border-teal-500"
+      borderColor: "border-teal-500",
     },
     {
       id: 2,
       title: "Couples/Dual Cover",
-      description: "Covers student and partner, or student and dependent children",
+      description:
+        "Covers student and partner, or student and dependent children",
       icon: Users,
       badge: "For Couples",
       badgeColor: "bg-gray-500",
-      borderColor: "border-gray-300"
+      borderColor: "border-gray-300",
     },
     {
       id: 3,
@@ -225,17 +277,18 @@ const CoverageOptions = () => {
       icon: Heart,
       badge: "Family Friendly",
       badgeColor: "bg-teal-500",
-      borderColor: "border-teal-500"
+      borderColor: "border-teal-500",
     },
     {
       id: 4,
       title: "Family/Multi Cover",
-      description: "Covers student, partner, and all dependent children under 18",
+      description:
+        "Covers student, partner, and all dependent children under 18",
       icon: Shield,
       badge: "Complete Family",
       badgeColor: "bg-gray-500",
-      borderColor: "border-gray-300"
-    }
+      borderColor: "border-gray-300",
+    },
   ];
 
   return (
@@ -251,8 +304,8 @@ const CoverageOptions = () => {
           {coverageTypes.map((coverage) => {
             const IconComponent = coverage.icon;
             return (
-              <Card 
-                key={coverage.id} 
+              <Card
+                key={coverage.id}
                 className={`border-l-4 ${coverage.borderColor} hover:shadow-lg transition-all duration-300 group cursor-pointer`}
               >
                 <CardContent className="p-6">
@@ -261,12 +314,14 @@ const CoverageOptions = () => {
                       <IconComponent className="w-6 h-6 text-teal-600" />
                     </div>
                     <div className="flex-1">
-                      <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium text-white ${coverage.badgeColor} mb-2`}>
+                      <span
+                        className={`inline-block px-3 py-1 rounded-full text-xs font-medium text-white ${coverage.badgeColor} mb-2`}
+                      >
                         {coverage.badge}
                       </span>
                     </div>
                   </div>
-                  
+
                   <h3 className="text-xl font-bold text-gray-900 mb-3">
                     {coverage.title}
                   </h3>
@@ -293,7 +348,8 @@ const StudentTestimonials = () => {
       avatar: "A",
       avatarColor: "bg-blue-500",
       rating: 5,
-      testimonial: "DTA made getting OSHC so simple! The process was quick and the support team answered all my questions. I recommend for all international students."
+      testimonial:
+        "DTA made getting OSHC so simple! The process was quick and the support team answered all my questions. I recommend for all international students.",
     },
     {
       id: 2,
@@ -302,7 +358,8 @@ const StudentTestimonials = () => {
       avatar: "M",
       avatarColor: "bg-pink-500",
       rating: 5,
-      testimonial: "Excellent service! They helped me compare different providers and saved me money. The payment process was secure and hassle-free."
+      testimonial:
+        "Excellent service! They helped me compare different providers and saved me money. The payment process was secure and hassle-free.",
     },
     {
       id: 3,
@@ -311,17 +368,20 @@ const StudentTestimonials = () => {
       avatar: "L",
       avatarColor: "bg-green-500",
       rating: 5,
-      testimonial: "Professional and reliable service. They guided me through the entire process and made sure I had the right coverage for my family."
-    }
+      testimonial:
+        "Professional and reliable service. They guided me through the entire process and made sure I had the right coverage for my family.",
+    },
   ];
 
   const renderStars = (rating: number) => {
-    return Array(5).fill(0).map((_, index) => (
-      <Star 
-        key={index} 
-        className={`w-4 h-4 ${index < rating ? 'text-yellow-400 fill-current' : 'text-gray-300'}`}
-      />
-    ));
+    return Array(5)
+      .fill(0)
+      .map((_, index) => (
+        <Star
+          key={index}
+          className={`w-4 h-4 ${index < rating ? "text-yellow-400 fill-current" : "text-gray-300"}`}
+        />
+      ));
   };
 
   return (
@@ -332,21 +392,31 @@ const StudentTestimonials = () => {
             What Our Students Say
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Real experiences from international students who chose DTA Consultation for their insurance needs
+            Real experiences from international students who chose DTA
+            Consultation for their insurance needs
           </p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
           {testimonials.map((testimonial) => (
-            <Card key={testimonial.id} className="bg-white hover:shadow-lg transition-shadow duration-300">
+            <Card
+              key={testimonial.id}
+              className="bg-white hover:shadow-lg transition-shadow duration-300"
+            >
               <CardContent className="p-6">
                 <div className="flex items-center mb-4">
-                  <div className={`w-12 h-12 rounded-full ${testimonial.avatarColor} flex items-center justify-center text-white font-bold text-lg mr-4`}>
+                  <div
+                    className={`w-12 h-12 rounded-full ${testimonial.avatarColor} flex items-center justify-center text-white font-bold text-lg mr-4`}
+                  >
                     {testimonial.avatar}
                   </div>
                   <div>
-                    <h4 className="font-bold text-gray-900">{testimonial.name}</h4>
-                    <p className="text-sm text-gray-600">{testimonial.university}</p>
+                    <h4 className="font-bold text-gray-900">
+                      {testimonial.name}
+                    </h4>
+                    <p className="text-sm text-gray-600">
+                      {testimonial.university}
+                    </p>
                   </div>
                 </div>
 
@@ -373,15 +443,23 @@ const CalculateInsuranceCost = () => {
   const [duration, setDuration] = useState("12");
 
   const providers = [
-    { id: "bupa", name: "Bupa OSHC Coverage", effective: "Effective 30 June 2025" },
-    { id: "allianz", name: "Allianz Care Australia", effective: "Effective 1 April 2025" }
+    {
+      id: "bupa",
+      name: "Bupa OSHC Coverage",
+      effective: "Effective 30 June 2025",
+    },
+    {
+      id: "allianz",
+      name: "Allianz Care Australia",
+      effective: "Effective 1 April 2025",
+    },
   ];
 
   const coverageTypes = [
     { value: "singles", label: "Singles Cover" },
     { value: "couples", label: "Couples/Dual Cover" },
     { value: "single-parent", label: "Single Parent Cover" },
-    { value: "family", label: "Family/Multi Cover" }
+    { value: "family", label: "Family/Multi Cover" },
   ];
 
   const getPricing = (provider: string, type: string, months: string) => {
@@ -390,16 +468,20 @@ const CalculateInsuranceCost = () => {
         singles: { 12: 699, 24: 1419, 36: 2129, 48: 3432 },
         couples: { 12: 5026, 24: 10261, 36: 15391, 48: 26131 },
         "single-parent": { 12: 5026, 24: 10261, 36: 15391, 48: 26131 },
-        family: { 12: 12447, 24: 28602, 36: 42903, 48: 69348 }
+        family: { 12: 12447, 24: 28602, 36: 42903, 48: 69348 },
       },
       allianz: {
         singles: { 12: 665, 24: 1350, 36: 2126, 48: 3202 },
         couples: { 12: 5266, 24: 10307, 36: 15624, 48: 26585 },
         "single-parent": { 12: 5266, 24: 10307, 36: 15624, 48: 26585 },
-        family: { 12: 9937, 24: 22667, 36: 35672, 48: 54022 }
-      }
+        family: { 12: 9937, 24: 22667, 36: 35672, 48: 54022 },
+      },
     };
-    return prices[provider as keyof typeof prices]?.[type as keyof typeof prices.bupa]?.[parseInt(months) as keyof typeof prices.bupa.singles] || 0;
+    return (
+      prices[provider as keyof typeof prices]?.[
+        type as keyof typeof prices.bupa
+      ]?.[parseInt(months) as keyof typeof prices.bupa.singles] || 0
+    );
   };
 
   const bupaPrice = getPricing("bupa", coverageType, duration);
@@ -419,30 +501,42 @@ const CalculateInsuranceCost = () => {
         <div className="space-y-8">
           {/* Provider Selection */}
           <div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Choose Insurance Provider</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              Choose Insurance Provider
+            </h3>
             <div className="grid md:grid-cols-2 gap-4">
               {providers.map((provider) => (
-                <Card 
+                <Card
                   key={provider.id}
                   className={`cursor-pointer border-2 transition-all duration-300 ${
-                    selectedProvider === provider.id ? 'border-teal-500 bg-teal-50' : 'border-gray-200 hover:border-gray-300'
+                    selectedProvider === provider.id
+                      ? "border-teal-500 bg-teal-50"
+                      : "border-gray-200 hover:border-gray-300"
                   }`}
                   onClick={() => setSelectedProvider(provider.id)}
                 >
                   <CardContent className="p-4">
                     <div className="flex items-center gap-3">
-                      <div className={`w-4 h-4 rounded-full border-2 ${
-                        selectedProvider === provider.id ? 'border-teal-500 bg-teal-500' : 'border-gray-300'
-                      }`}>
+                      <div
+                        className={`w-4 h-4 rounded-full border-2 ${
+                          selectedProvider === provider.id
+                            ? "border-teal-500 bg-teal-500"
+                            : "border-gray-300"
+                        }`}
+                      >
                         {selectedProvider === provider.id && (
                           <div className="w-2 h-2 bg-white rounded-full mx-auto mt-0.5"></div>
                         )}
                       </div>
                       <div>
-                        <div className={`font-semibold ${selectedProvider === provider.id ? 'text-teal-700' : 'text-gray-900'}`}>
+                        <div
+                          className={`font-semibold ${selectedProvider === provider.id ? "text-teal-700" : "text-gray-900"}`}
+                        >
                           {provider.name}
                         </div>
-                        <div className="text-sm text-gray-600">{provider.effective}</div>
+                        <div className="text-sm text-gray-600">
+                          {provider.effective}
+                        </div>
                       </div>
                     </div>
                   </CardContent>
@@ -454,7 +548,9 @@ const CalculateInsuranceCost = () => {
           {/* Coverage Options */}
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-lg font-semibold text-gray-900 mb-3">Coverage Type</label>
+              <label className="block text-lg font-semibold text-gray-900 mb-3">
+                Coverage Type
+              </label>
               <Select value={coverageType} onValueChange={setCoverageType}>
                 <SelectTrigger className="h-12">
                   <SelectValue />
@@ -470,10 +566,12 @@ const CalculateInsuranceCost = () => {
             </div>
 
             <div>
-              <label className="block text-lg font-semibold text-gray-900 mb-3">Coverage Duration (Months)</label>
-              <Input 
-                type="number" 
-                value={duration} 
+              <label className="block text-lg font-semibold text-gray-900 mb-3">
+                Coverage Duration (Months)
+              </label>
+              <Input
+                type="number"
+                value={duration}
                 onChange={(e) => setDuration(e.target.value)}
                 className="h-12"
                 min="1"
@@ -494,11 +592,21 @@ const CalculateInsuranceCost = () => {
           <div className="grid md:grid-cols-2 gap-6">
             <Card className="border-2 border-teal-500">
               <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-teal-700 mb-2">Bupa OSHC</h3>
-                <div className="text-3xl font-bold text-teal-600 mb-2">${bupaPrice.toLocaleString()}</div>
-                <div className="text-sm text-gray-600 mb-1">Couples/Dual Cover for {duration} months</div>
-                <div className="text-sm text-gray-500 mb-1">✓ Effective 30 June 2025</div>
-                <div className="text-sm text-gray-500 mb-4">✓ Prices include GST</div>
+                <h3 className="text-xl font-bold text-teal-700 mb-2">
+                  Bupa OSHC
+                </h3>
+                <div className="text-3xl font-bold text-teal-600 mb-2">
+                  ${bupaPrice.toLocaleString()}
+                </div>
+                <div className="text-sm text-gray-600 mb-1">
+                  Couples/Dual Cover for {duration} months
+                </div>
+                <div className="text-sm text-gray-500 mb-1">
+                  ✓ Effective 30 June 2025
+                </div>
+                <div className="text-sm text-gray-500 mb-4">
+                  ✓ Prices include GST
+                </div>
                 <Button className="w-full bg-teal-600 hover:bg-teal-700">
                   Choose Bupa OSHC
                 </Button>
@@ -507,11 +615,21 @@ const CalculateInsuranceCost = () => {
 
             <Card className="border-2 border-gray-300">
               <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-gray-700 mb-2">Allianz Care Australia</h3>
-                <div className="text-3xl font-bold text-gray-600 mb-2">${allianzPrice.toLocaleString()}</div>
-                <div className="text-sm text-gray-600 mb-1">Couples/Dual Cover for {duration} months</div>
-                <div className="text-sm text-gray-500 mb-1">✓ Effective 1 April 2025</div>
-                <div className="text-sm text-gray-500 mb-4">✓ Authorised by Dept. of Health</div>
+                <h3 className="text-xl font-bold text-gray-700 mb-2">
+                  Allianz Care Australia
+                </h3>
+                <div className="text-3xl font-bold text-gray-600 mb-2">
+                  ${allianzPrice.toLocaleString()}
+                </div>
+                <div className="text-sm text-gray-600 mb-1">
+                  Couples/Dual Cover for {duration} months
+                </div>
+                <div className="text-sm text-gray-500 mb-1">
+                  ✓ Effective 1 April 2025
+                </div>
+                <div className="text-sm text-gray-500 mb-4">
+                  ✓ Authorised by Dept. of Health
+                </div>
                 <Button className="w-full bg-gray-700 hover:bg-gray-800">
                   Choose Allianz Care
                 </Button>
@@ -520,13 +638,14 @@ const CalculateInsuranceCost = () => {
           </div>
 
           {/* Savings Banner */}
-          {savings > 0 && (
+          {/*{savings > 0 && (
             <div className="text-center">
               <div className="inline-block bg-teal-100 text-teal-700 px-6 py-2 rounded-full font-semibold">
                 {cheaperProvider === "bupa" ? "Bupa OSHC" : "Allianz Care"} saves you ${savings.toLocaleString()}!
               </div>
             </div>
           )}
+          */}
         </div>
       </div>
     </section>
@@ -539,23 +658,25 @@ const WhyChooseDTA = () => {
     {
       icon: Zap,
       title: "Instant Quotes",
-      description: "Get accurate pricing in seconds with our advanced calculator"
+      description:
+        "Get accurate pricing in seconds with our advanced calculator",
     },
     {
       icon: Shield,
       title: "Secure Payments",
-      description: "256-bit SSL encryption ensures your data is always protected"
+      description:
+        "256-bit SSL encryption ensures your data is always protected",
     },
     {
       icon: Phone,
       title: "Expert Support",
-      description: "Dedicated team available 24/7 to assist with your needs"
+      description: "Dedicated team available 24/7 to assist with your needs",
     },
     {
       icon: CheckCircle,
       title: "Compliance Guaranteed",
-      description: "100% compliant with Australian visa requirements"
-    }
+      description: "100% compliant with Australian visa requirements",
+    },
   ];
 
   return (
@@ -575,8 +696,12 @@ const WhyChooseDTA = () => {
                 <div className="w-16 h-16 rounded-full bg-teal-600 flex items-center justify-center mx-auto mb-4">
                   <IconComponent className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{benefit.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{benefit.description}</p>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">
+                  {benefit.title}
+                </h3>
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  {benefit.description}
+                </p>
               </div>
             );
           })}
@@ -591,10 +716,34 @@ const PricingTables = () => {
   const [activeProvider, setActiveProvider] = useState("bupa");
 
   const bupaData = [
-    { duration: "12 months", singles: 699, couples: 5026, singleParent: 5026, family: 12447 },
-    { duration: "24 months", singles: 1419, couples: 10261, singleParent: 10261, family: 28602 },
-    { duration: "36 months", singles: 2129, couples: 15391, singleParent: 15391, family: 42903 },
-    { duration: "48 months", singles: 3432, couples: 26131, singleParent: 26131, family: 69348 }
+    {
+      duration: "12 months",
+      singles: 699,
+      couples: 5026,
+      singleParent: 5026,
+      family: 12447,
+    },
+    {
+      duration: "24 months",
+      singles: 1419,
+      couples: 10261,
+      singleParent: 10261,
+      family: 28602,
+    },
+    {
+      duration: "36 months",
+      singles: 2129,
+      couples: 15391,
+      singleParent: 15391,
+      family: 42903,
+    },
+    {
+      duration: "48 months",
+      singles: 3432,
+      couples: 26131,
+      singleParent: 26131,
+      family: 69348,
+    },
   ];
 
   const allianzData = [
@@ -605,7 +754,7 @@ const PricingTables = () => {
     { duration: "60 months", single: 4211, dual: 34383, multi: 69889 },
     { duration: "72 months", single: 5553, dual: 45232, multi: 85908 },
     { duration: "84 months", single: 7035, dual: 57260, multi: 106095 },
-    { duration: "96 months", single: 8517, dual: 69329, multi: 126282 }
+    { duration: "96 months", single: 8517, dual: 69329, multi: 126282 },
   ];
 
   return (
@@ -622,8 +771,8 @@ const PricingTables = () => {
           <div className="bg-gray-100 rounded-lg p-1 flex">
             <button
               className={`px-6 py-2 rounded-md font-medium transition-all duration-300 ${
-                activeProvider === "bupa" 
-                  ? "bg-teal-600 text-white shadow-md" 
+                activeProvider === "bupa"
+                  ? "bg-teal-600 text-white shadow-md"
                   : "text-gray-600 hover:text-gray-900"
               }`}
               onClick={() => setActiveProvider("bupa")}
@@ -632,8 +781,8 @@ const PricingTables = () => {
             </button>
             <button
               className={`px-6 py-2 rounded-md font-medium transition-all duration-300 ${
-                activeProvider === "allianz" 
-                  ? "bg-gray-700 text-white shadow-md" 
+                activeProvider === "allianz"
+                  ? "bg-gray-700 text-white shadow-md"
                   : "text-gray-600 hover:text-gray-900"
               }`}
               onClick={() => setActiveProvider("allianz")}
@@ -647,27 +796,49 @@ const PricingTables = () => {
         {activeProvider === "bupa" && (
           <div className="bg-white rounded-lg shadow-lg overflow-hidden">
             <div className="bg-teal-600 text-white p-4 text-center">
-              <h3 className="text-xl font-bold">Bupa OSHC Pricing (Effective 30 June 2025)</h3>
+              <h3 className="text-xl font-bold">
+                Bupa OSHC Pricing (Effective 30 June 2025)
+              </h3>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-6 py-3 text-left text-sm font-medium text-gray-900">Duration</th>
-                    <th className="px-6 py-3 text-center text-sm font-medium text-gray-900">Singles</th>
-                    <th className="px-6 py-3 text-center text-sm font-medium text-gray-900">Couples</th>
-                    <th className="px-6 py-3 text-center text-sm font-medium text-teal-600">Single Parent</th>
-                    <th className="px-6 py-3 text-center text-sm font-medium text-gray-900">Family</th>
+                    <th className="px-6 py-3 text-left text-sm font-medium text-gray-900">
+                      Duration
+                    </th>
+                    <th className="px-6 py-3 text-center text-sm font-medium text-gray-900">
+                      Singles
+                    </th>
+                    <th className="px-6 py-3 text-center text-sm font-medium text-gray-900">
+                      Couples
+                    </th>
+                    <th className="px-6 py-3 text-center text-sm font-medium text-teal-600">
+                      Single Parent
+                    </th>
+                    <th className="px-6 py-3 text-center text-sm font-medium text-gray-900">
+                      Family
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
                   {bupaData.map((row, index) => (
                     <tr key={index} className="hover:bg-gray-50">
-                      <td className="px-6 py-4 text-sm font-medium text-gray-900">{row.duration}</td>
-                      <td className="px-6 py-4 text-sm text-center text-gray-900">${row.singles.toLocaleString()}</td>
-                      <td className="px-6 py-4 text-sm text-center text-gray-900">${row.couples.toLocaleString()}</td>
-                      <td className="px-6 py-4 text-sm text-center text-teal-600">${row.singleParent.toLocaleString()}</td>
-                      <td className="px-6 py-4 text-sm text-center text-gray-900">${row.family.toLocaleString()}</td>
+                      <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                        {row.duration}
+                      </td>
+                      <td className="px-6 py-4 text-sm text-center text-gray-900">
+                        ${row.singles.toLocaleString()}
+                      </td>
+                      <td className="px-6 py-4 text-sm text-center text-gray-900">
+                        ${row.couples.toLocaleString()}
+                      </td>
+                      <td className="px-6 py-4 text-sm text-center text-teal-600">
+                        ${row.singleParent.toLocaleString()}
+                      </td>
+                      <td className="px-6 py-4 text-sm text-center text-gray-900">
+                        ${row.family.toLocaleString()}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -680,25 +851,43 @@ const PricingTables = () => {
         {activeProvider === "allianz" && (
           <div className="bg-white rounded-lg shadow-lg overflow-hidden">
             <div className="bg-gray-700 text-white p-4 text-center">
-              <h3 className="text-xl font-bold">Allianz Care Australia Pricing (Effective 1 April 2025)</h3>
+              <h3 className="text-xl font-bold">
+                Allianz Care Australia Pricing (Effective 1 April 2025)
+              </h3>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-6 py-3 text-left text-sm font-medium text-gray-900">Duration</th>
-                    <th className="px-6 py-3 text-center text-sm font-medium text-teal-600">Single</th>
-                    <th className="px-6 py-3 text-center text-sm font-medium text-gray-900">Dual</th>
-                    <th className="px-6 py-3 text-center text-sm font-medium text-teal-600">Multi</th>
+                    <th className="px-6 py-3 text-left text-sm font-medium text-gray-900">
+                      Duration
+                    </th>
+                    <th className="px-6 py-3 text-center text-sm font-medium text-teal-600">
+                      Single
+                    </th>
+                    <th className="px-6 py-3 text-center text-sm font-medium text-gray-900">
+                      Dual
+                    </th>
+                    <th className="px-6 py-3 text-center text-sm font-medium text-teal-600">
+                      Multi
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
                   {allianzData.map((row, index) => (
                     <tr key={index} className="hover:bg-gray-50">
-                      <td className="px-6 py-4 text-sm font-medium text-gray-900">{row.duration}</td>
-                      <td className="px-6 py-4 text-sm text-center text-teal-600">${row.single.toLocaleString()}</td>
-                      <td className="px-6 py-4 text-sm text-center text-gray-900">${row.dual.toLocaleString()}</td>
-                      <td className="px-6 py-4 text-sm text-center text-teal-600">${row.multi.toLocaleString()}</td>
+                      <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                        {row.duration}
+                      </td>
+                      <td className="px-6 py-4 text-sm text-center text-teal-600">
+                        ${row.single.toLocaleString()}
+                      </td>
+                      <td className="px-6 py-4 text-sm text-center text-gray-900">
+                        ${row.dual.toLocaleString()}
+                      </td>
+                      <td className="px-6 py-4 text-sm text-center text-teal-600">
+                        ${row.multi.toLocaleString()}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -716,10 +905,10 @@ const OSHCInformation = () => {
   const coveredItems = [
     "Doctor visits and consultations",
     "Hospital accommodation and treatment",
-    "Emergency ambulance services", 
+    "Emergency ambulance services",
     "Prescription medications (PBS listed)",
     "Basic dental and optical services",
-    "Mental health services"
+    "Mental health services",
   ];
 
   const notCoveredItems = [
@@ -728,7 +917,7 @@ const OSHCInformation = () => {
     "Non-emergency dental treatment",
     "Pregnancy and birth (waiting periods apply)",
     "Alternative therapies",
-    "Treatment outside Australia"
+    "Treatment outside Australia",
   ];
 
   return (
@@ -739,8 +928,9 @@ const OSHCInformation = () => {
             What is Overseas Student Health Cover (OSHC)?
           </h2>
           <p className="text-lg text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            OSHC is mandatory health insurance for international students studying in Australia. It helps cover the 
-            cost of medical and hospital care you may need while studying.
+            OSHC is mandatory health insurance for international students
+            studying in Australia. It helps cover the cost of medical and
+            hospital care you may need while studying.
           </p>
         </div>
 
@@ -790,13 +980,33 @@ const OSHCInformation = () => {
 const CompareProviderBenefits = () => {
   const benefits = [
     { benefit: "Hospital Cover", bupa: "100% of MBS", allianz: "100% of MBS" },
-    { benefit: "Doctor Visits (GP)", bupa: "100% of MBS", allianz: "100% of MBS" },
-    { benefit: "Specialist Consultations", bupa: "100% of MBS", allianz: "100% of MBS" },
+    {
+      benefit: "Doctor Visits (GP)",
+      bupa: "100% of MBS",
+      allianz: "100% of MBS",
+    },
+    {
+      benefit: "Specialist Consultations",
+      bupa: "100% of MBS",
+      allianz: "100% of MBS",
+    },
     { benefit: "Emergency Ambulance", bupa: "Unlimited", allianz: "Unlimited" },
-    { benefit: "Prescription Medicines", bupa: "PBS co-payment", allianz: "PBS co-payment" },
-    { benefit: "Dental (General)", bupa: "$300 per year", allianz: "$300 per year" },
+    {
+      benefit: "Prescription Medicines",
+      bupa: "PBS co-payment",
+      allianz: "PBS co-payment",
+    },
+    {
+      benefit: "Dental (General)",
+      bupa: "$300 per year",
+      allianz: "$300 per year",
+    },
     { benefit: "Optical", bupa: "$300 per year", allianz: "$300 per year" },
-    { benefit: "Mental Health", bupa: "10 sessions per year", allianz: "10 sessions per year" }
+    {
+      benefit: "Mental Health",
+      bupa: "10 sessions per year",
+      allianz: "10 sessions per year",
+    },
   ];
 
   return (
@@ -813,17 +1023,29 @@ const CompareProviderBenefits = () => {
             <table className="w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-4 text-left text-lg font-bold text-gray-900">Benefit</th>
-                  <th className="px-6 py-4 text-center text-lg font-bold text-teal-600">Bupa OSHC</th>
-                  <th className="px-6 py-4 text-center text-lg font-bold text-gray-700">Allianz Care</th>
+                  <th className="px-6 py-4 text-left text-lg font-bold text-gray-900">
+                    Benefit
+                  </th>
+                  <th className="px-6 py-4 text-center text-lg font-bold text-teal-600">
+                    Bupa OSHC
+                  </th>
+                  <th className="px-6 py-4 text-center text-lg font-bold text-gray-700">
+                    Allianz Care
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
                 {benefits.map((row, index) => (
                   <tr key={index} className="hover:bg-gray-50">
-                    <td className="px-6 py-4 text-sm font-medium text-gray-900">{row.benefit}</td>
-                    <td className="px-6 py-4 text-sm text-center text-gray-700">{row.bupa}</td>
-                    <td className="px-6 py-4 text-sm text-center text-gray-700">{row.allianz}</td>
+                    <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                      {row.benefit}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-center text-gray-700">
+                      {row.bupa}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-center text-gray-700">
+                      {row.allianz}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -841,27 +1063,30 @@ const HowToApply = () => {
     {
       step: "1",
       title: "Choose Provider",
-      description: "Select between Bupa OSHC or Allianz Care based on your needs and budget",
-      bgColor: "bg-teal-600"
+      description:
+        "Select between Bupa OSHC or Allianz Care based on your needs and budget",
+      bgColor: "bg-teal-600",
     },
     {
-      step: "2", 
+      step: "2",
       title: "Gather Documents",
-      description: "Prepare your passport, visa details, and enrollment confirmation",
-      bgColor: "bg-gray-700"
+      description:
+        "Prepare your passport, visa details, and enrollment confirmation",
+      bgColor: "bg-gray-700",
     },
     {
       step: "3",
       title: "Submit Application",
-      description: "Complete the online application form with accurate information",
-      bgColor: "bg-teal-600"
+      description:
+        "Complete the online application form with accurate information",
+      bgColor: "bg-teal-600",
     },
     {
       step: "4",
       title: "Receive Coverage",
       description: "Get your membership card and policy documents via email",
-      bgColor: "bg-gray-700"
-    }
+      bgColor: "bg-gray-700",
+    },
   ];
 
   return (
@@ -876,11 +1101,19 @@ const HowToApply = () => {
         <div className="grid md:grid-cols-4 gap-8">
           {steps.map((step, index) => (
             <div key={index} className="text-center">
-              <div className={`w-16 h-16 ${step.bgColor} rounded-full flex items-center justify-center mx-auto mb-4`}>
-                <span className="text-2xl font-bold text-white">{step.step}</span>
+              <div
+                className={`w-16 h-16 ${step.bgColor} rounded-full flex items-center justify-center mx-auto mb-4`}
+              >
+                <span className="text-2xl font-bold text-white">
+                  {step.step}
+                </span>
               </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">{step.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{step.description}</p>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">
+                {step.title}
+              </h3>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                {step.description}
+              </p>
             </div>
           ))}
         </div>
@@ -893,10 +1126,10 @@ const HowToApply = () => {
 const RequiredDocuments = () => {
   const allStudents = [
     "Valid passport (photo page)",
-    "Student visa grant notice", 
+    "Student visa grant notice",
     "Confirmation of Enrollment (CoE)",
     "Australian residential address",
-    "Contact details (phone & email)"
+    "Contact details (phone & email)",
   ];
 
   const familyCoverage = [
@@ -904,7 +1137,7 @@ const RequiredDocuments = () => {
     "Marriage certificate (if applicable)",
     "Children's passports and visas",
     "Birth certificates for children",
-    "Proof of dependency (if required)"
+    "Proof of dependency (if required)",
   ];
 
   return (
@@ -964,27 +1197,30 @@ const ImportantInformation = () => {
     {
       icon: AlertTriangle,
       title: "Mandatory Requirement",
-      description: "OSHC is mandatory for all international students. You must maintain coverage for the entire duration of your student visa.",
+      description:
+        "OSHC is mandatory for all international students. You must maintain coverage for the entire duration of your student visa.",
       bgColor: "bg-red-50",
       borderColor: "border-l-red-500",
-      iconColor: "text-red-600"
+      iconColor: "text-red-600",
     },
     {
       icon: Calendar,
-      title: "Coverage Dates", 
-      description: "Your OSHC must start before you arrive in Australia and continue until your visa expires or you leave Australia.",
+      title: "Coverage Dates",
+      description:
+        "Your OSHC must start before you arrive in Australia and continue until your visa expires or you leave Australia.",
       bgColor: "bg-blue-50",
-      borderColor: "border-l-blue-500", 
-      iconColor: "text-blue-600"
+      borderColor: "border-l-blue-500",
+      iconColor: "text-blue-600",
     },
     {
       icon: CreditCard,
       title: "Payment Options",
-      description: "Pay annually, bi-annually, or monthly. Annual payments often offer better value and convenience.",
+      description:
+        "Pay annually, bi-annually, or monthly. Annual payments often offer better value and convenience.",
       bgColor: "bg-green-50",
       borderColor: "border-l-green-500",
-      iconColor: "text-green-600"
-    }
+      iconColor: "text-green-600",
+    },
   ];
 
   const importantNotes = [
@@ -992,7 +1228,7 @@ const ImportantInformation = () => {
     "You can only change providers at policy renewal or with a valid reason",
     "Keep your membership card with you at all times",
     "Notify your provider of any changes to your visa or contact details",
-    "Claims can be made online, by phone, or through provider mobile apps"
+    "Claims can be made online, by phone, or through provider mobile apps",
   ];
 
   return (
@@ -1008,13 +1244,22 @@ const ImportantInformation = () => {
           {infoCards.map((card, index) => {
             const IconComponent = card.icon;
             return (
-              <Card key={index} className={`${card.bgColor} border-l-4 ${card.borderColor}`}>
+              <Card
+                key={index}
+                className={`${card.bgColor} border-l-4 ${card.borderColor}`}
+              >
                 <CardContent className="p-6">
                   <div className="flex items-center mb-3">
-                    <IconComponent className={`w-6 h-6 ${card.iconColor} mr-2`} />
-                    <h3 className={`text-lg font-bold ${card.iconColor}`}>{card.title}</h3>
+                    <IconComponent
+                      className={`w-6 h-6 ${card.iconColor} mr-2`}
+                    />
+                    <h3 className={`text-lg font-bold ${card.iconColor}`}>
+                      {card.title}
+                    </h3>
                   </div>
-                  <p className="text-gray-700 text-sm leading-relaxed">{card.description}</p>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    {card.description}
+                  </p>
                 </CardContent>
               </Card>
             );
@@ -1050,20 +1295,24 @@ const FAQSection = () => {
   const faqs = [
     {
       question: "Can I use OSHC immediately after arrival?",
-      answer: "Yes, your OSHC coverage begins from the policy start date. However, waiting periods may apply for certain services like pregnancy (12 months) and pre-existing conditions (12 months)."
+      answer:
+        "Yes, your OSHC coverage begins from the policy start date. However, waiting periods may apply for certain services like pregnancy (12 months) and pre-existing conditions (12 months).",
     },
     {
       question: "What happens if I need emergency treatment?",
-      answer: "Emergency treatment is covered immediately with no waiting periods. This includes emergency hospital treatment, ambulance services, and urgent medical care."
+      answer:
+        "Emergency treatment is covered immediately with no waiting periods. This includes emergency hospital treatment, ambulance services, and urgent medical care.",
     },
     {
       question: "Can I extend my OSHC if my visa is extended?",
-      answer: "Yes, you can extend your OSHC coverage to match your extended visa. Contact your provider or DTA Consultation to arrange the extension before your current policy expires."
+      answer:
+        "Yes, you can extend your OSHC coverage to match your extended visa. Contact your provider or DTA Consultation to arrange the extension before your current policy expires.",
     },
     {
       question: "How do I make a claim?",
-      answer: "You can make claims online through your provider's website, via their mobile app, by phone, or by visiting a provider office. Keep all receipts and medical documents for claim processing."
-    }
+      answer:
+        "You can make claims online through your provider's website, via their mobile app, by phone, or by visiting a provider office. Keep all receipts and medical documents for claim processing.",
+    },
   ];
 
   const toggleFAQ = (index: number) => {
@@ -1087,7 +1336,9 @@ const FAQSection = () => {
                   className="w-full p-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors duration-200"
                   onClick={() => toggleFAQ(index)}
                 >
-                  <span className="text-lg font-semibold text-gray-900">{faq.question}</span>
+                  <span className="text-lg font-semibold text-gray-900">
+                    {faq.question}
+                  </span>
                   {openFAQ === index ? (
                     <ChevronUp className="w-5 h-5 text-gray-600" />
                   ) : (
@@ -1096,7 +1347,9 @@ const FAQSection = () => {
                 </button>
                 {openFAQ === index && (
                   <div className="px-6 pb-6">
-                    <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
+                    <p className="text-gray-700 leading-relaxed">
+                      {faq.answer}
+                    </p>
                   </div>
                 )}
               </CardContent>
@@ -1117,7 +1370,7 @@ const ReadyToGetCovered = () => {
           Ready to Get Covered?
         </h2>
         <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-          Contact DTA Consultation today to secure your student insurance and 
+          Contact DTA Consultation today to secure your student insurance and
           focus on your studies with peace of mind.
         </p>
 
@@ -1126,7 +1379,10 @@ const ReadyToGetCovered = () => {
             <CheckCircle className="w-5 h-5 mr-2" />
             Get Quote Now
           </Button>
-          <Button variant="outline" className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-3 text-lg">
+          <Button
+            variant="outline"
+            className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-3 text-lg"
+          >
             <Phone className="w-5 h-5 mr-2" />
             Contact Us
           </Button>
@@ -1139,7 +1395,9 @@ const ReadyToGetCovered = () => {
               <Phone className="w-5 h-5 text-teal-600 mr-2" />
               <span className="font-semibold text-gray-900">Phone Support</span>
             </div>
-            <p className="text-sm text-gray-600">Mon-Fri: 9:00 AM - 6:00 PM AEST</p>
+            <p className="text-sm text-gray-600">
+              Mon-Fri: 9:00 AM - 6:00 PM AEST
+            </p>
             <p className="text-sm font-medium text-teal-600">1300 138 867</p>
           </div>
 
@@ -1149,17 +1407,27 @@ const ReadyToGetCovered = () => {
               <span className="font-semibold text-gray-900">Email Support</span>
             </div>
             <p className="text-sm text-gray-600">Response within 24 hours</p>
-            <p className="text-sm font-medium text-teal-600">forhad.hossain@dtrconsultation.com</p>
+            <p className="text-sm font-medium text-teal-600">
+              forhad.hossain@dtrconsultation.com
+            </p>
           </div>
 
           <div>
             <div className="flex items-center justify-center mb-2">
               <Shield className="w-5 h-5 text-teal-600 mr-2" />
-              <span className="font-semibold text-gray-900">Office Address</span>
+              <span className="font-semibold text-gray-900">
+                Office Address
+              </span>
             </div>
-            <p className="text-sm text-gray-600">Level 35, International Tower One</p>
-            <p className="text-sm text-gray-600">100 Barangaroo Avenue, Sydney, NSW 2000</p>
-            <p className="text-sm font-medium text-teal-600">Mon-Fri: 9:00 AM - 5:00 PM</p>
+            <p className="text-sm text-gray-600">
+              Level 35, International Tower One
+            </p>
+            <p className="text-sm text-gray-600">
+              100 Barangaroo Avenue, Sydney, NSW 2000
+            </p>
+            <p className="text-sm font-medium text-teal-600">
+              Mon-Fri: 9:00 AM - 5:00 PM
+            </p>
           </div>
         </div>
       </div>
