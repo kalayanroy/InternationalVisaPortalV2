@@ -114,7 +114,7 @@ export default function Hero() {
   //const IconComponent = currentSlideData.icon;
 
   return (
-    <section className="relative h-screen overflow-hidden">
+    <section className="relative h-[70vh] overflow-hidden">
       {/* Background Image without blur */}
       <div
         className="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out"
