@@ -263,9 +263,9 @@ export default function InquiryForm() {
 
   return (
     <>
-      <section className="py-6 bg-gradient-to-br from-blue-50 via-white to-purple-50">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-8 items-start">
+      <section className="min-h-[70vh] flex items-center py-6 bg-gradient-to-br from-blue-50 via-white to-purple-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
             {/* Left side - Form */}
             <div className="order-2 lg:order-1">
               <Card className="shadow-lg border-0 bg-white/90 backdrop-blur-sm">
