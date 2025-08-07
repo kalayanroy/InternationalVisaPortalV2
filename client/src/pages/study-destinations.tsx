@@ -3,6 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Phone, BookOpen, FileText } from "lucide-react";
+import { Link } from "wouter";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
 
 // Country data based on the provided images
 const countries = [
@@ -263,10 +266,38 @@ export default function StudyDestinations() {
     ? relatedArticles 
     : relatedArticles.filter(article => article.country === activeTab);
 
+  // Function to get country-specific routes
+  const getCountryRoute = (countryCode: string) => {
+    const routes: Record<string, string> = {
+      'AU': '/australia-universities',
+      'CA': '/canada-universities', 
+      'GB': '/uk-universities',
+      'US': '/usa-university',
+      'DE': '/germany-universities',
+      'FR': '/universities',
+      'CN': '/universities',
+      'DK': '/universities',
+      'AE': '/universities',
+      'HU': '/universities',
+      'IN': '/universities',
+      'JP': '/universities',
+      'MY': '/universities',
+      'NZ': '/universities',
+      'NO': '/universities',
+      'PL': '/universities',
+      'QA': '/universities',
+      'KR': '/universities',
+      'SE': '/universities'
+    };
+    return routes[countryCode] || '/universities';
+  };
+
   return (
     <div className="min-h-screen bg-white">
+      <Header />
+      
       {/* Hero Section */}
-      <section className="relative h-64 bg-gradient-to-r from-blue-900 to-purple-900 overflow-hidden">
+      <section className="relative h-64 bg-gradient-to-r from-blue-900 to-purple-900 overflow-hidden mt-20">
         <div 
           className="absolute inset-0 bg-cover bg-center opacity-40"
           style={{
@@ -284,10 +315,12 @@ export default function StudyDestinations() {
             <p className="text-lg opacity-90 mb-6 max-w-2xl mx-auto">
               Learn more about exciting places where you can study.
             </p>
-            <Button className="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-lg">
-              <Phone className="w-4 h-4 mr-2" />
-              Contact DTR
-            </Button>
+            <Link href="/contact">
+              <Button className="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-lg">
+                <Phone className="w-4 h-4 mr-2" />
+                Contact DTR
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -375,12 +408,16 @@ export default function StudyDestinations() {
 
                   {/* Bottom section - Action buttons */}
                   <div className="flex gap-3 mt-4">
-                    <Button className="flex-1 bg-teal-500 hover:bg-teal-600 text-white text-sm py-2">
-                      Learn More
-                    </Button>
-                    <Button variant="outline" className="flex-1 border-white text-white hover:bg-white hover:text-gray-900 text-sm py-2">
-                      Apply Now
-                    </Button>
+                    <Link href={getCountryRoute(country.code)} className="flex-1">
+                      <Button className="w-full bg-teal-500 hover:bg-teal-600 text-white text-sm py-2">
+                        Learn More
+                      </Button>
+                    </Link>
+                    <Link href="/student-application" className="flex-1">
+                      <Button variant="outline" className="w-full border-white text-white hover:bg-white hover:text-gray-900 text-sm py-2">
+                        Apply Now
+                      </Button>
+                    </Link>
                   </div>
                 </CardContent>
               </Card>
@@ -460,12 +497,14 @@ export default function StudyDestinations() {
                   <p className="text-sm text-gray-600 mb-4 line-clamp-3">
                     {article.description}
                   </p>
-                  <Button 
-                    variant="outline" 
-                    className="text-teal-600 border-teal-600 hover:bg-teal-50 text-sm"
-                  >
-                    Read full article →
-                  </Button>
+                  <Link href="/events">
+                    <Button 
+                      variant="outline" 
+                      className="text-teal-600 border-teal-600 hover:bg-teal-50 text-sm"
+                    >
+                      Read full article →
+                    </Button>
+                  </Link>
                 </CardContent>
               </Card>
             ))}
@@ -489,14 +528,18 @@ export default function StudyDestinations() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button className="bg-teal-500 hover:bg-teal-600 text-white px-8 py-3 rounded-lg">
-                  <Phone className="w-4 h-4 mr-2" />
-                  Enquire now
-                </Button>
-                <Button variant="outline" className="border-teal-500 text-teal-600 hover:bg-teal-50 px-8 py-3 rounded-lg">
-                  <BookOpen className="w-4 h-4 mr-2" />
-                  Download Guide
-                </Button>
+                <Link href="/contact">
+                  <Button className="bg-teal-500 hover:bg-teal-600 text-white px-8 py-3 rounded-lg">
+                    <Phone className="w-4 h-4 mr-2" />
+                    Enquire now
+                  </Button>
+                </Link>
+                <Link href="/resources">
+                  <Button variant="outline" className="border-teal-500 text-teal-600 hover:bg-teal-50 px-8 py-3 rounded-lg">
+                    <BookOpen className="w-4 h-4 mr-2" />
+                    Download Guide
+                  </Button>
+                </Link>
               </div>
             </div>
             
@@ -513,6 +556,8 @@ export default function StudyDestinations() {
           </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 }

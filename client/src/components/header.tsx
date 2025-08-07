@@ -140,7 +140,7 @@ export default function Header() {
               <img
                 src={websiteLogo}
                 alt="DTR Consultation Logo"
-                className={`h-20 w-auto transition-all duration-300 ${isScrolled ? 'brightness-100' : 'brightness-0 invert'}`}
+                className={`h-20 w-auto transition-all duration-300 ${isScrolled ? "brightness-100" : "brightness-0 invert"}`}
               />
               <span
                 className={`text-lg font-bold transition-colors ${getTextColor()}`}
@@ -219,7 +219,7 @@ export default function Header() {
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem>
-                    <Link href="/countries" className="w-full">
+                    <Link href="/study-destinations" className="w-full">
                       View All Countries
                     </Link>
                   </DropdownMenuItem>
