@@ -47,6 +47,7 @@ import {
   TrendingUp,
   Award,
 } from "lucide-react";
+import getStartedImage from "../assets/get-started-section.png";
 
 // Form validation schema
 const inquiryFormSchema = z.object({
@@ -493,48 +494,13 @@ export default function InquiryForm() {
                   </div>
                 </div>
 
-                {/* Statistics */}
-                <div className="text-center space-y-4">
-                  <h2 className="text-2xl font-bold text-gray-800 mb-6">
-                    Take the first step towards your international education
-                    journey.
-                  </h2>
-                  <p className="text-gray-600 mb-8">
-                    Our expert consultants are here to guide you every step of
-                    the way.
-                  </p>
-
-                  <div className="grid grid-cols-3 gap-4 max-w-md mx-auto">
-                    <div className="text-center">
-                      <div className="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-2">
-                        <TrendingUp className="h-8 w-8 text-blue-600" />
-                      </div>
-                      <div className="text-2xl font-bold text-blue-600">
-                        5000+
-                      </div>
-                      <div className="text-sm text-gray-600">
-                        Students Placed
-                      </div>
-                    </div>
-                    <div className="text-center">
-                      <div className="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-2">
-                        <Award className="h-8 w-8 text-green-600" />
-                      </div>
-                      <div className="text-2xl font-bold text-green-600">
-                        95%
-                      </div>
-                      <div className="text-sm text-gray-600">Visa Success</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-2">
-                        <Globe className="h-8 w-8 text-purple-600" />
-                      </div>
-                      <div className="text-2xl font-bold text-purple-600">
-                        18
-                      </div>
-                      <div className="text-sm text-gray-600">Countries</div>
-                    </div>
-                  </div>
+                {/* Get Started Image Section */}
+                <div className="text-center">
+                  <img
+                    src={getStartedImage}
+                    alt="Get Started Today - Join Thousands of Successful Students"
+                    className="w-full max-w-lg mx-auto rounded-xl shadow-lg"
+                  />
                 </div>
               </div>
             </div>

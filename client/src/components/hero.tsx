@@ -145,30 +145,30 @@ export default function Hero() {
             {/* Left Content */}
             <div className="text-left">
               {/* Badge */}
-              <div className="inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-full text-white text-sm font-medium mb-6">
+              <div className="inline-flex items-center px-4 py-2 bg-black/20 backdrop-blur-sm border border-white/30 rounded-full text-white text-sm font-medium mb-6">
                 {/*<IconComponent className="h-4 w-4 mr-2" />*/}
                 {currentSlideData.badge}
               </div>
 
               {/* Title */}
-              <h1 className="text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+              <h1 className="text-5xl lg:text-7xl font-bold text-black mb-6 leading-tight">
                 {currentSlideData.title}
               </h1>
 
               {/* Description */}
-              <p className="text-xl text-white/90 mb-8 leading-relaxed max-w-xl">
+              <p className="text-xl text-black/90 mb-8 leading-relaxed max-w-xl">
                 {currentSlideData.description}
               </p>
 
               {/* Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <Button className="bg-white text-teal-600 px-8 py-4 text-lg font-semibold hover:bg-white/90 transition-all transform hover:scale-105 shadow-lg group">
+                <Button className="bg-white text-black-600 px-8 py-4 text-lg font-semibold hover:bg-white/90 transition-all transform hover:scale-105 shadow-lg group">
                   {currentSlideData.primaryButton}
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
                 <Button
                   variant="outline"
-                  className="bg-transparent border-2 border-white text-white px-8 py-4 text-lg font-semibold hover:bg-white hover:text-teal-600 transition-all duration-300"
+                  className="bg-transparent border-2 border-white text-black px-8 py-4 text-lg font-semibold hover:bg-white hover:text-teal-600 transition-all duration-300"
                 >
                   {currentSlideData.secondaryButton}
                 </Button>
