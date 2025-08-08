@@ -31,6 +31,14 @@ const popularFields = [
   "MBA",
 ];
 
+const popularCourseLevels = [
+  "Undergraduate",
+  "Master", 
+  "PhD",
+  "Certificate",
+  "Diploma",
+];
+
 const allCountries = [
   {
     code: "AU",
@@ -373,6 +381,14 @@ export default function FindPerfectMatch() {
     setShowResults(true);
   };
 
+  const handleCourseLevelClick = (level: string) => {
+    if (level === "Undergraduate") {
+      setLocation("/courses/undergraduate");
+    } else {
+      setLocation(`/courses/${level.toLowerCase()}`);
+    }
+  };
+
   const handleCountryClick = (countryName: string) => {
     const country = allCountries.find(c => c.name === countryName);
     if (country && country.route) {
@@ -451,19 +467,32 @@ export default function FindPerfectMatch() {
           </div>
         </div>
 
-        {/* Popular Fields */}
+        {/* Popular Fields or Course Levels */}
         <div className="text-center mb-6">
           <div className="flex flex-wrap justify-center gap-3">
-            {popularFields.map((field) => (
-              <Badge
-                key={field}
-                variant="outline"
-                className="px-4 py-2 text-sm bg-white hover:bg-blue-50 hover:border-blue-300 cursor-pointer transition-colors"
-                onClick={() => handleFieldClick(field)}
-              >
-                {field}
-              </Badge>
-            ))}
+            {activeCategory === "courses" ? (
+              popularCourseLevels.map((level) => (
+                <Badge
+                  key={level}
+                  variant="outline"
+                  className="px-4 py-2 text-sm bg-white hover:bg-blue-50 hover:border-blue-300 cursor-pointer transition-colors"
+                  onClick={() => handleCourseLevelClick(level)}
+                >
+                  {level}
+                </Badge>
+              ))
+            ) : (
+              popularFields.map((field) => (
+                <Badge
+                  key={field}
+                  variant="outline"
+                  className="px-4 py-2 text-sm bg-white hover:bg-blue-50 hover:border-blue-300 cursor-pointer transition-colors"
+                  onClick={() => handleFieldClick(field)}
+                >
+                  {field}
+                </Badge>
+              ))
+            )}
           </div>
         </div>
 

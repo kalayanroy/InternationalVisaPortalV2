@@ -51,12 +51,9 @@ export default function Footer() {
             <h4 className="text-lg font-semibold mb-6">Quick Links</h4>
             <ul className="space-y-3 text-gray-300">
               <li>
-                <button
-                  onClick={() => scrollToSection("home")}
-                  className="hover:text-white transition-colors"
-                >
+                <a href="/" className="hover:text-white transition-colors">
                   Home
-                </button>
+                </a>
               </li>
               <li>
                 <button

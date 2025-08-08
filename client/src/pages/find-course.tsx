@@ -212,6 +212,72 @@ const sampleCourses: Course[] = [
       { name: "International Grant", amount: "€3,000" },
     ],
   },
+  {
+    id: "7",
+    name: "Bachelor of Computer Science",
+    university: "University of Melbourne",
+    country: "Australia",
+    level: "Bachelor",
+    field: "Computer Science",
+    duration: "3 years",
+    fee: "42,000",
+    currency: "AUD",
+    description:
+      "Comprehensive undergraduate program in computer science with focus on software development and AI.",
+    ranking: "#1 in Australia",
+    logo: "💻",
+    about:
+      "Comprehensive undergraduate program in computer science with focus on software development and AI.",
+    requirements: ["High school completion", "Mathematics", "English proficiency"],
+    scholarships: [
+      { name: "Merit Scholarship", amount: "AUD $15,000" },
+      { name: "International Student Award", amount: "AUD $10,000" },
+    ],
+  },
+  {
+    id: "8",
+    name: "Bachelor of Business Administration",
+    university: "University of Toronto",
+    country: "Canada",
+    level: "Bachelor",
+    field: "Business",
+    duration: "4 years",
+    fee: "28,000",
+    currency: "CAD",
+    description:
+      "Comprehensive business program covering management, finance, and marketing.",
+    ranking: "#1 in Canada",
+    logo: "📊",
+    about:
+      "Comprehensive business program covering management, finance, and marketing.",
+    requirements: ["High school diploma", "English proficiency", "Mathematics"],
+    scholarships: [
+      { name: "Excellence Scholarship", amount: "CAD $12,000" },
+      { name: "International Bursary", amount: "CAD $8,000" },
+    ],
+  },
+  {
+    id: "9",
+    name: "Bachelor of Medicine",
+    university: "Oxford University",
+    country: "UK",
+    level: "Bachelor",
+    field: "Medicine",
+    duration: "6 years",
+    fee: "45,000",
+    currency: "GBP",
+    description:
+      "Prestigious medical program preparing students for careers in healthcare and medical research.",
+    ranking: "#1 in UK",
+    logo: "🏥",
+    about:
+      "Prestigious medical program preparing students for careers in healthcare and medical research.",
+    requirements: ["A-levels AAA", "Biology and Chemistry A*", "UCAT exam"],
+    scholarships: [
+      { name: "Medical Excellence Award", amount: "£25,000" },
+      { name: "Healthcare Scholarship", amount: "£15,000" },
+    ],
+  },
 ];
 
 const countries = [
@@ -238,9 +304,16 @@ export default function FindCourse() {
   const [filteredCourses, setFilteredCourses] = useState<Course[]>(sampleCourses);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  
+  // Extract level from URL path
+  const levelFromUrl = location.split('/courses/')[1];
+  const initialLevel = levelFromUrl === 'undergraduate' ? 'Bachelor' : 
+                     levelFromUrl === 'master' ? 'Master' :
+                     levelFromUrl === 'phd' ? 'PhD' : 'All Levels';
+  
   const [filters, setFilters] = useState({
     country: "All Countries",
-    level: "All Levels",
+    level: initialLevel,
     field: "All Fields",
     courseName: "",
   });
