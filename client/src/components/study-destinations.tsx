@@ -13,7 +13,8 @@ const studyDestinations = [
     topUnis: ["University of Melbourne", "Australian National University"],
     tuition: "AUD 20k-45k/year",
     bgColor: "bg-gradient-to-br from-blue-500 to-blue-600",
-    bgImage: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+    bgImage:
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
     route: "/australia-universities",
   },
   {
@@ -25,7 +26,8 @@ const studyDestinations = [
     topUnis: ["University of Toronto", "McGill University"],
     tuition: "CAD 15k-35k/year",
     bgColor: "bg-gradient-to-br from-red-500 to-red-600",
-    bgImage: "https://images.unsplash.com/photo-1503614472-8c93d56ca72d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+    bgImage:
+      "https://images.unsplash.com/photo-1517935706615-2717063c2225?w=500&h=300&auto=format&fit=crop&w=1000&q=80",
     route: "/canada-universities",
   },
   {
@@ -37,7 +39,8 @@ const studyDestinations = [
     topUnis: ["Oxford University", "Cambridge University"],
     tuition: "£15k-35k/year",
     bgColor: "bg-gradient-to-br from-indigo-500 to-purple-600",
-    bgImage: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+    bgImage:
+      "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     route: "/uk-universities",
   },
   {
@@ -49,7 +52,8 @@ const studyDestinations = [
     topUnis: ["Harvard University", "Stanford University"],
     tuition: "$30k-60k/year",
     bgColor: "bg-gradient-to-br from-purple-600 to-purple-700",
-    bgImage: "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+    bgImage:
+      "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     route: "/usa-universities",
   },
   {
@@ -61,7 +65,8 @@ const studyDestinations = [
     topUnis: ["TU Munich", "Heidelberg University"],
     tuition: "€0-20k/year",
     bgColor: "bg-gradient-to-br from-gray-700 to-gray-800",
-    bgImage: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+    bgImage:
+      "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     route: "/germany-universities",
   },
   {
@@ -73,7 +78,8 @@ const studyDestinations = [
     topUnis: ["Sorbonne University", "École Polytechnique"],
     tuition: "€2k-15k/year",
     bgColor: "bg-gradient-to-br from-blue-600 to-indigo-700",
-    bgImage: "https://images.unsplash.com/photo-1502602898536-47ad22581b52?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+    bgImage:
+      "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     route: "/universities",
   },
   {
@@ -85,7 +91,8 @@ const studyDestinations = [
     topUnis: ["University of Auckland", "University of Otago"],
     tuition: "NZD 22k-35k/year",
     bgColor: "bg-gradient-to-br from-green-500 to-green-600",
-    bgImage: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+    bgImage:
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     route: "/universities",
   },
   {
@@ -97,7 +104,8 @@ const studyDestinations = [
     topUnis: ["University of Tokyo", "Kyoto University"],
     tuition: "¥500k-1.5M/year",
     bgColor: "bg-gradient-to-br from-red-500 to-pink-600",
-    bgImage: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+    bgImage:
+      "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     route: "/universities",
   },
   {
@@ -109,7 +117,8 @@ const studyDestinations = [
     topUnis: ["Seoul National University", "KAIST"],
     tuition: "₩4M-12M/year",
     bgColor: "bg-gradient-to-br from-blue-600 to-purple-700",
-    bgImage: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+    bgImage:
+      "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     route: "/universities",
   },
 ];
@@ -146,13 +155,13 @@ export default function StudyDestinations() {
               key={country.code}
               className="overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group"
             >
-              <div 
+              <div
                 className="text-white p-6 relative min-h-[140px] flex items-end"
                 style={{
                   backgroundImage: `linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 100%), url(${country.bgImage})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center center',
-                  backgroundRepeat: 'no-repeat'
+                  backgroundSize: "cover",
+                  backgroundPosition: "center center",
+                  backgroundRepeat: "no-repeat",
                 }}
               >
                 <div className="absolute top-4 right-4">
@@ -164,7 +173,9 @@ export default function StudyDestinations() {
                   </Badge>
                 </div>
                 <div className="space-y-2 relative z-10">
-                  <h3 className="text-2xl font-bold drop-shadow-lg">{country.name}</h3>
+                  <h3 className="text-2xl font-bold drop-shadow-lg">
+                    {country.name}
+                  </h3>
                   <p className="text-white/95 font-medium drop-shadow-md">
                     {country.subtitle}
                   </p>
