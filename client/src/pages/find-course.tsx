@@ -278,6 +278,116 @@ const sampleCourses: Course[] = [
       { name: "Healthcare Scholarship", amount: "£15,000" },
     ],
   },
+  {
+    id: "10",
+    name: "PhD in Artificial Intelligence",
+    university: "MIT",
+    country: "USA",
+    level: "PhD",
+    field: "Computer Science",
+    duration: "4-5 years",
+    fee: "55,000",
+    currency: "USD",
+    description:
+      "Advanced research program in artificial intelligence and machine learning.",
+    ranking: "#1 in USA",
+    logo: "🤖",
+    about:
+      "Advanced research program in artificial intelligence and machine learning with focus on cutting-edge research.",
+    requirements: ["Master's in CS or related field", "Research experience", "GRE 325+"],
+    scholarships: [
+      { name: "PhD Fellowship", amount: "Full funding + stipend" },
+      { name: "Research Grant", amount: "$35,000" },
+    ],
+  },
+  {
+    id: "11",
+    name: "PhD in Biomedical Engineering",
+    university: "University of Cambridge",
+    country: "UK",
+    level: "PhD",
+    field: "Engineering",
+    duration: "4 years",
+    fee: "25,000",
+    currency: "GBP",
+    description:
+      "Research-focused program combining engineering principles with biological sciences.",
+    ranking: "#1 in UK",
+    logo: "🧬",
+    about:
+      "Research-focused program combining engineering principles with biological sciences.",
+    requirements: ["Master's in Engineering", "Research proposal", "Strong academic record"],
+    scholarships: [
+      { name: "Cambridge Research Scholarship", amount: "Full tuition + stipend" },
+      { name: "Engineering Excellence", amount: "£20,000" },
+    ],
+  },
+  {
+    id: "12",
+    name: "Diploma in Digital Marketing",
+    university: "University of Toronto",
+    country: "Canada",
+    level: "Diploma",
+    field: "Marketing",
+    duration: "1 year",
+    fee: "15,000",
+    currency: "CAD",
+    description:
+      "Professional diploma program focusing on digital marketing strategies and analytics.",
+    ranking: "Top Rated",
+    logo: "📱",
+    about:
+      "Professional diploma program focusing on digital marketing strategies and analytics.",
+    requirements: ["High school completion", "Basic computer skills", "English proficiency"],
+    scholarships: [
+      { name: "Professional Development Award", amount: "CAD $5,000" },
+      { name: "Digital Skills Grant", amount: "CAD $3,000" },
+    ],
+  },
+  {
+    id: "13",
+    name: "Diploma in Web Development",
+    university: "University of Melbourne",
+    country: "Australia",
+    level: "Diploma",
+    field: "Technology",
+    duration: "18 months",
+    fee: "22,000",
+    currency: "AUD",
+    description:
+      "Practical diploma program covering full-stack web development and modern frameworks.",
+    ranking: "Industry Recognized",
+    logo: "🌐",
+    about:
+      "Practical diploma program covering full-stack web development and modern frameworks.",
+    requirements: ["High school completion", "Basic mathematics", "English proficiency"],
+    scholarships: [
+      { name: "Tech Innovation Grant", amount: "AUD $8,000" },
+      { name: "Skills Development Award", amount: "AUD $5,000" },
+    ],
+  },
+  {
+    id: "14",
+    name: "Diploma in Project Management",
+    university: "University of London",
+    country: "UK",
+    level: "Diploma",
+    field: "Business",
+    duration: "1 year",
+    fee: "18,000",
+    currency: "GBP",
+    description:
+      "Professional diploma in project management with industry-recognized certification preparation.",
+    ranking: "PMI Accredited",
+    logo: "📋",
+    about:
+      "Professional diploma in project management with industry-recognized certification preparation.",
+    requirements: ["Work experience preferred", "English proficiency", "Basic computer skills"],
+    scholarships: [
+      { name: "Professional Excellence", amount: "£6,000" },
+      { name: "Career Development Grant", amount: "£4,000" },
+    ],
+  },
 ];
 
 const countries = [
@@ -288,7 +398,7 @@ const countries = [
   "Canada",
   "France",
 ];
-const levels = ["All Levels", "Bachelor", "Master", "PhD"];
+const levels = ["All Levels", "Bachelor", "Master", "PhD", "Diploma"];
 const fields = [
   "All Fields",
   "Business",
@@ -297,6 +407,9 @@ const fields = [
   "Public Health",
   "Astrophysics",
   "Fine Arts",
+  "Medicine",
+  "Marketing",
+  "Technology",
 ];
 
 export default function FindCourse() {
@@ -308,8 +421,9 @@ export default function FindCourse() {
   // Extract level from URL path
   const levelFromUrl = location.split('/courses/')[1];
   const initialLevel = levelFromUrl === 'undergraduate' ? 'Bachelor' : 
-                     levelFromUrl === 'master' ? 'Master' :
-                     levelFromUrl === 'phd' ? 'PhD' : 'All Levels';
+                     levelFromUrl === 'postgraduate' ? 'Master' :
+                     levelFromUrl === 'phd' ? 'PhD' :
+                     levelFromUrl === 'diploma' ? 'Diploma' : 'All Levels';
   
   const [filters, setFilters] = useState({
     country: "All Countries",

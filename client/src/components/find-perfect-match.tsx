@@ -33,7 +33,7 @@ const popularFields = [
 
 const popularCourseLevels = [
   "Undergraduate",
-  "Master", 
+  "Postgraduate", 
   "PhD",
   "Certificate",
   "Diploma",
@@ -384,6 +384,12 @@ export default function FindPerfectMatch() {
   const handleCourseLevelClick = (level: string) => {
     if (level === "Undergraduate") {
       setLocation("/courses/undergraduate");
+    } else if (level === "Postgraduate") {
+      setLocation("/courses/postgraduate");
+    } else if (level === "PhD") {
+      setLocation("/courses/phd");
+    } else if (level === "Diploma") {
+      setLocation("/courses/diploma");
     } else {
       setLocation(`/courses/${level.toLowerCase()}`);
     }
