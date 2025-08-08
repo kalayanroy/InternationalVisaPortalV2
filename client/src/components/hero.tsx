@@ -12,11 +12,11 @@ import {
 } from "lucide-react";
 
 // Import your background images
-import successStoriesImage from "@assets/Hero_page_3_1.jpg";
-import visaServicesImage from "@assets/Hero_page_5_2.jpg";
-import studyAbroadImage from "@assets/Hero_page_6_1.jpg";
-import migrationServicesImage from "@assets/Hero_page_4_1.jpg";
-import careerCounselingImage from "@assets/image_1754423824155.png";
+import successStoriesImage from "@assets/1.png";
+import visaServicesImage from "@assets/2.png";
+import studyAbroadImage from "@assets/3.png";
+import migrationServicesImage from "@assets/4.png";
+import careerCounselingImage from "@assets/5.png";
 
 const slides = [
   {
