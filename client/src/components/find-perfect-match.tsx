@@ -37,18 +37,21 @@ const allCountries = [
     name: "Australia",
     universities: "26 Universities",
     description: "Top education destination with excellent work opportunities",
+    route: "/australia-universities",
   },
   {
     code: "CA",
     name: "Canada",
     universities: "15+ Universities",
     description: "Affordable education with immigration pathways",
+    route: "/canada-universities",
   },
   {
     code: "CN",
     name: "China",
     universities: "15+ Universities",
     description: "China offers affordable education with rapid economic growth",
+    route: "/universities",
   },
   {
     code: "DK",
@@ -56,6 +59,7 @@ const allCountries = [
     universities: "15+ Universities",
     description:
       "Denmark offers high-quality education with focus on innovation",
+    route: "/universities",
   },
   {
     code: "AE",
@@ -63,6 +67,7 @@ const allCountries = [
     universities: "15+ Universities",
     description:
       "Dubai offers modern education in a tax-free environment with excellent business opportunities",
+    route: "/universities",
   },
   {
     code: "HU",
@@ -70,6 +75,7 @@ const allCountries = [
     universities: "15+ Universities",
     description:
       "Hungary offers affordable European education with strong programs in medicine and engineering",
+    route: "/universities",
   },
   {
     code: "IN",
@@ -77,48 +83,56 @@ const allCountries = [
     universities: "15+ Universities",
     description:
       "India offers affordable education with strong technical programs and rich cultural experiences",
+    route: "/universities",
   },
   {
     code: "UK",
     name: "United Kingdom",
     universities: "22 Universities",
     description: "Historic universities with world-class research",
+    route: "/uk-universities",
   },
   {
     code: "US",
     name: "United States",
     universities: "100+ Universities",
     description: "Leading innovation and research opportunities",
+    route: "/usa-universities",
   },
   {
     code: "DE",
     name: "Germany",
     universities: "18+ Universities",
     description: "World-class engineering and research programs",
+    route: "/germany-universities",
   },
   {
     code: "FR",
     name: "France",
     universities: "12+ Universities",
     description: "Excellence in business and luxury management",
+    route: "/universities",
   },
   {
     code: "NZ",
     name: "New Zealand",
     universities: "8+ Universities",
     description: "Beautiful landscapes with quality education",
+    route: "/universities",
   },
   {
     code: "JP",
     name: "Japan",
     universities: "10+ Universities",
     description: "Technology innovation and cultural diversity",
+    route: "/universities",
   },
   {
     code: "KR",
     name: "South Korea",
     universities: "8+ Universities",
     description: "Advanced technology and competitive programs",
+    route: "/universities",
   },
   {
     code: "MY",
@@ -360,8 +374,13 @@ export default function FindPerfectMatch() {
   };
 
   const handleCountryClick = (countryName: string) => {
-    setSearchQuery(countryName);
-    setShowResults(true);
+    const country = allCountries.find(c => c.name === countryName);
+    if (country && country.route) {
+      setLocation(country.route);
+    } else {
+      setSearchQuery(countryName);
+      setShowResults(true);
+    }
   };
 
   const resetSearch = () => {
@@ -495,6 +514,11 @@ export default function FindPerfectMatch() {
                   <Card
                     key={index}
                     className="hover:shadow-lg transition-all duration-300 cursor-pointer group border-gray-200 hover:border-blue-300"
+                    onClick={() => {
+                      if (activeCategory === "countries") {
+                        handleCountryClick(item.name);
+                      }
+                    }}
                   >
                     <CardContent className="p-6">
                       {activeCategory === "countries" && (
