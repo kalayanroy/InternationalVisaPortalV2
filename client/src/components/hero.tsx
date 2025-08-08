@@ -15,7 +15,7 @@ import {
 import successStoriesImage from "@assets/Hero_page_3_1.jpg";
 import visaServicesImage from "@assets/Hero_page_5_2.jpg";
 import studyAbroadImage from "@assets/Hero_page_6_1.jpg";
-import migrationServicesImage from "@assets/Hero_page_4_1.jpg";
+import migrationServicesImage from "@assets/Herro_page_4_2.jpg";
 import careerCounselingImage from "@assets/image_1754423824155.png";
 
 const slides = [
