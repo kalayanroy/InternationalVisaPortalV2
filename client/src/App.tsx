@@ -17,7 +17,7 @@ import SuccessStories from "@/pages/success-stories";
 import Consultation from "@/pages/consultation";
 import USAUniversities from "@/pages/usa-university";
 import UKUniversities from "@/pages/uk-university";
-import CanadaUniversities from "@/pages/canada-universities";
+import CanadaUniversities from "@/pages/canada-university";
 import AustraliaUniversities from "@/pages/australia-universities";
 import GermanyUniversities from "@/pages/germany-universities";
 import SingaporeUniversities from "@/pages/singapore-universities";
@@ -63,7 +63,7 @@ function Router() {
       <Route path="/usa-university" component={USAUniversities} />
       <Route path="/uk-universities" component={UKUniversities} />
       <Route path="/uk-university" component={UKUniversities} />
-      <Route path="/canada-universities" component={CanadaUniversities} />
+      <Route path="/canada-university" component={CanadaUniversities} />
       <Route path="/australia-universities" component={AustraliaUniversities} />
       <Route path="/germany-universities" component={GermanyUniversities} />
       <Route path="/singapore-universities" component={SingaporeUniversities} />

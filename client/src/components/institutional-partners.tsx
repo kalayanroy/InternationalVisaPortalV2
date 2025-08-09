@@ -6,26 +6,27 @@ import { Info, ExternalLink, GraduationCap, Shield, Scale, Building2, Users, Fil
 interface Partner {
   id: number;
   name: string;
-  icon: any;
+  icon?: any;
+  imageUrl?: string;
   category: string;
   url: string;
   description: string;
 }
 
 const partners: Partner[] = [
-  // Education Partners
-  { id: 1, name: "University Network", icon: GraduationCap, category: "education", url: "/universities", description: "Global university partnerships" },
-  { id: 2, name: "Academic Alliance", icon: Users, category: "education", url: "/universities", description: "Academic collaboration network" },
-  { id: 3, name: "Education Board", icon: Monitor, category: "education", url: "/universities", description: "Educational certification body" },
-  { id: 4, name: "Research Institute", icon: Search, category: "education", url: "/universities", description: "Research and development center" },
-  { id: 5, name: "Study Abroad", icon: FileText, category: "education", url: "/universities", description: "International study programs" },
-  { id: 6, name: "Campus Global", icon: Building2, category: "education", url: "/universities", description: "Global campus network" },
-  { id: 19, name: "Student Hub", icon: TrendingUp, category: "education", url: "/universities", description: "Student community platform" },
-  { id: 20, name: "Edu Connect", icon: Shield, category: "education", url: "/universities", description: "Educational networking" },
-  { id: 21, name: "Learning Path", icon: Scale, category: "education", url: "/universities", description: "Career development programs" },
-  { id: 22, name: "Global Studies", icon: Info, category: "education", url: "/universities", description: "International study solutions" },
-  { id: 23, name: "Knowledge Base", icon: ExternalLink, category: "education", url: "/universities", description: "Educational resources" },
-  { id: 24, name: "Future Skills", icon: Monitor, category: "education", url: "/universities", description: "Skill development programs" },
+  // Education Partners - Real University/Education Institution Images
+  { id: 1, name: "Harvard University", imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Harvard_University_coat_of_arms.svg/200px-Harvard_University_coat_of_arms.svg.png", category: "education", url: "/universities", description: "Prestigious Ivy League institution" },
+  { id: 2, name: "Stanford University", imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Stanford_Cardinal_logo.svg/200px-Stanford_Cardinal_logo.svg.png", category: "education", url: "/universities", description: "Leading research university" },
+  { id: 3, name: "MIT", imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/MIT_logo.svg/200px-MIT_logo.svg.png", category: "education", url: "/universities", description: "Massachusetts Institute of Technology" },
+  { id: 4, name: "Oxford University", imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Oxford-University-Circlet.svg/200px-Oxford-University-Circlet.svg.png", category: "education", url: "/universities", description: "Historic British university" },
+  { id: 5, name: "Cambridge University", imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/University_of_Cambridge_coat_of_arms_official.svg/200px-University_of_Cambridge_coat_of_arms_official.svg.png", category: "education", url: "/universities", description: "World-renowned institution" },
+  { id: 6, name: "University of Toronto", imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/University_of_Toronto_coat_of_arms.svg/200px-University_of_Toronto_coat_of_arms.svg.png", category: "education", url: "/universities", description: "Top Canadian university" },
+  { id: 19, name: "Australian National University", imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Australian_National_University_Logo.svg/200px-Australian_National_University_Logo.svg.png", category: "education", url: "/universities", description: "Leading Australian institution" },
+  { id: 20, name: "University of Melbourne", imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/University_of_Melbourne_Logo.svg/200px-University_of_Melbourne_Logo.svg.png", category: "education", url: "/universities", description: "Premier Australian university" },
+  { id: 21, name: "Imperial College London", imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Imperial_College_London_logo.svg/200px-Imperial_College_London_logo.svg.png", category: "education", url: "/universities", description: "Science and technology focus" },
+  { id: 22, name: "University College London", imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/UCL_logo.svg/200px-UCL_logo.svg.png", category: "education", url: "/universities", description: "London's global university" },
+  { id: 23, name: "ETH Zurich", imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/ETH_Zurich_logo.svg/200px-ETH_Zurich_logo.svg.png", category: "education", url: "/universities", description: "Swiss technology institute" },
+  { id: 24, name: "University of Edinburgh", imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/University_of_Edinburgh_ceremonial_roundel.svg/200px-University_of_Edinburgh_ceremonial_roundel.svg.png", category: "education", url: "/universities", description: "Historic Scottish university" },
   
   // Insurance Partners
   { id: 7, name: "Student Shield", icon: Shield, category: "insurance", url: "/services", description: "Student insurance coverage" },
@@ -83,13 +84,32 @@ export default function InstitutionalPartners() {
             flex items-center justify-center cursor-pointer
             transition-all duration-300
             animate-slide-in
+            overflow-hidden
           `}
           style={{
             animationDelay: `${index * 0.1}s`,
             animationFillMode: 'both'
           }}
         >
-          <IconComponent className="w-8 h-8 text-teal-600" />
+          {partner.imageUrl ? (
+            <img 
+              src={partner.imageUrl} 
+              alt={partner.name}
+              className="w-12 h-12 object-contain"
+              loading="lazy"
+              onError={(e) => {
+                // Fallback to icon if image fails to load
+                const target = e.target as HTMLElement;
+                target.style.display = 'none';
+                target.nextElementSibling?.classList.remove('hidden');
+              }}
+            />
+          ) : (
+            <IconComponent className="w-8 h-8 text-teal-600" />
+          )}
+          {partner.imageUrl && IconComponent && (
+            <IconComponent className="w-8 h-8 text-teal-600 hidden" />
+          )}
         </div>
 
       </div>

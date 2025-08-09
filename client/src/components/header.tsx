@@ -37,6 +37,7 @@ export default function Header() {
   const isAUUniversityPage = location === "/australia-universities";
   const isUKUniversityPage = location === "/uk-university";
   const isUSAUniversityPage = location === "/usa-university";
+  const isCanadaAUniversityPage = location === "/canada-university";
   const isFindCourseUndergraduatePage = location === "/courses/undergraduate";
   const isFindCoursePostgraduatePage = location === "/courses/postgraduate";
   const isFindCoursePhdPage = location === "/courses/phd";
@@ -60,6 +61,7 @@ export default function Header() {
     if (isAUUniversityPage) return "bg-[#0891b2]";
     if (isUKUniversityPage) return "bg-[#0891b2]";
     if (isUSAUniversityPage) return "bg-[#0891b2]";
+    if (isCanadaAUniversityPage) return "bg-[#0891b2]";
     if (isStudyDestinationsPage && !isScrolled) return "bg-[#0891b2]";
     if (isScrolled) return "bg-white shadow-lg";
     if (isFindCourseUndergraduatePage) return "bg-[#2dd4bf]";
@@ -87,6 +89,7 @@ export default function Header() {
     if (isAUUniversityPage) return "text-white";
     if (isUKUniversityPage) return "text-white";
     if (isUSAUniversityPage) return "text-white";
+    if (isCanadaAUniversityPage) return "text-white";
     if (isStudyDestinationsPage && !isScrolled) return "text-white";
     if (isScrolled) return "text-navy";
     if (isFindCourseUndergraduatePage) return "text-white";
@@ -114,6 +117,7 @@ export default function Header() {
     if (isAUUniversityPage) return "hover:bg-black/10";
     if (isUKUniversityPage) return "hover:bg-black/10";
     if (isUSAUniversityPage) return "hover:bg-black/10";
+    if (isCanadaAUniversityPage) return "hover:bg-black/10";
     if (isStudyDestinationsPage && !isScrolled) return "hover:bg-white/10";
     if (isFindCourseUndergraduatePage) return "hover:bg-black/10";
     if (isFindCoursePostgraduatePage) return "hover:bg-black/10";
@@ -211,16 +215,11 @@ export default function Header() {
                   </DropdownMenuItem>
 
                   <DropdownMenuItem>
-                    <Link href="/canada-universities" className="w-full">
+                    <Link href="/canada-university" className="w-full">
                       Canada
                     </Link>
                   </DropdownMenuItem>
 
-                  <DropdownMenuItem>
-                    <Link href="/ireland-universities" className="w-full">
-                      Ireland
-                    </Link>
-                  </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem>
                     <Link href="/study-destinations" className="w-full">
