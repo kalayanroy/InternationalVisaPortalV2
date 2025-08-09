@@ -142,7 +142,7 @@ export default function StudyDestinations() {
         {/* View All Countries Button */}
         <div className="text-center mb-8">
           <Link href="/all-countries">
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg">
+            <Button className="bg-teal-600 hover:bg-blue-700 text-white px-8 py-3 text-lg">
               View All Countries
             </Button>
           </Link>
@@ -219,7 +219,7 @@ export default function StudyDestinations() {
                 <div className="pt-4">
                   <Link href={country.route}>
                     <Button
-                      className="w-full bg-blue-600 hover:bg-blue-700 text-white transition-colors duration-200 group-hover:bg-blue-700"
+                      className="w-full bg-teal-600 hover:bg-blue-700 text-white transition-colors duration-200 group-hover:bg-blue-700"
                       size="lg"
                     >
                       Learn More

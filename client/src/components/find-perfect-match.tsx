@@ -33,7 +33,7 @@ const popularFields = [
 
 const popularCourseLevels = [
   "Undergraduate",
-  "Postgraduate", 
+  "Postgraduate",
   "PhD",
   "Certificate",
   "Diploma",
@@ -396,7 +396,7 @@ export default function FindPerfectMatch() {
   };
 
   const handleCountryClick = (countryName: string) => {
-    const country = allCountries.find(c => c.name === countryName);
+    const country = allCountries.find((c) => c.name === countryName);
     if (country && country.route) {
       setLocation(country.route);
     } else {
@@ -476,29 +476,27 @@ export default function FindPerfectMatch() {
         {/* Popular Fields or Course Levels */}
         <div className="text-center mb-6">
           <div className="flex flex-wrap justify-center gap-3">
-            {activeCategory === "courses" ? (
-              popularCourseLevels.map((level) => (
-                <Badge
-                  key={level}
-                  variant="outline"
-                  className="px-4 py-2 text-sm bg-white hover:bg-teal-50 hover:border-teal-300 cursor-pointer transition-colors"
-                  onClick={() => handleCourseLevelClick(level)}
-                >
-                  {level}
-                </Badge>
-              ))
-            ) : (
-              popularFields.map((field) => (
-                <Badge
-                  key={field}
-                  variant="outline"
-                  className="px-4 py-2 text-sm bg-white hover:bg-teal-50 hover:border-teal-300 cursor-pointer transition-colors"
-                  onClick={() => handleFieldClick(field)}
-                >
-                  {field}
-                </Badge>
-              ))
-            )}
+            {activeCategory === "courses"
+              ? popularCourseLevels.map((level) => (
+                  <Badge
+                    key={level}
+                    variant="outline"
+                    className="px-4 py-2 text-sm bg-white hover:bg-teal-50 hover:border-teal-300 cursor-pointer transition-colors"
+                    onClick={() => handleCourseLevelClick(level)}
+                  >
+                    {level}
+                  </Badge>
+                ))
+              : popularFields.map((field) => (
+                  <Badge
+                    key={field}
+                    variant="outline"
+                    className="px-4 py-2 text-sm bg-white hover:bg-teal-50 hover:border-teal-300 cursor-pointer transition-colors"
+                    onClick={() => handleFieldClick(field)}
+                  >
+                    {field}
+                  </Badge>
+                ))}
           </div>
         </div>
 
@@ -646,7 +644,7 @@ export default function FindPerfectMatch() {
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
+                        <div className="w-12 h-12 bg-gradient-to-br from-teal-600 to-teal-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
                           {country.code}
                         </div>
                         <div>
