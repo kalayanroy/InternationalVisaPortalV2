@@ -6,22 +6,22 @@ const features = [
     icon: Target,
     title: "Personalized Matching",
     description: "Find universities that match your academic profile, budget, and career goals perfectly.",
-    iconColor: "text-red-500",
-    bgColor: "bg-red-50"
+    iconColor: "text-teal-600",
+    bgColor: "bg-teal-50"
   },
   {
     icon: FileCheck,
     title: "Application Support", 
     description: "Get expert guidance through every step of your application process.",
-    iconColor: "text-blue-500",
-    bgColor: "bg-blue-50"
+    iconColor: "text-cyan-600",
+    bgColor: "bg-cyan-50"
   },
   {
     icon: Plane,
     title: "Visa Assistance",
     description: "Complete visa support to ensure a smooth transition to your new country.",
-    iconColor: "text-green-500", 
-    bgColor: "bg-green-50"
+    iconColor: "text-teal-500", 
+    bgColor: "bg-teal-50"
   }
 ];
 
@@ -72,19 +72,19 @@ export default function WhyChooseUs() {
         {/* Additional Trust Indicators */}
         <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div className="space-y-2">
-            <div className="text-3xl font-bold text-blue-600">10,000+</div>
+            <div className="text-3xl font-bold text-teal-600">10,000+</div>
             <div className="text-sm text-gray-600">Students Placed</div>
           </div>
           <div className="space-y-2">
-            <div className="text-3xl font-bold text-green-600">500+</div>
+            <div className="text-3xl font-bold text-cyan-600">500+</div>
             <div className="text-sm text-gray-600">Partner Universities</div>
           </div>
           <div className="space-y-2">
-            <div className="text-3xl font-bold text-purple-600">15+</div>
+            <div className="text-3xl font-bold text-teal-500">15+</div>
             <div className="text-sm text-gray-600">Years Experience</div>
           </div>
           <div className="space-y-2">
-            <div className="text-3xl font-bold text-orange-600">98%</div>
+            <div className="text-3xl font-bold text-cyan-500">98%</div>
             <div className="text-sm text-gray-600">Success Rate</div>
           </div>
         </div>

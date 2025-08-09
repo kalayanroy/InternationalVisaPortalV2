@@ -183,7 +183,7 @@ function CredentialsModal({
             </div>
           </div>
 
-          <div className="bg-blue-50 p-3 rounded-lg text-sm text-blue-800">
+          <div className="bg-teal-50 p-3 rounded-lg text-sm text-teal-800">
             <p className="font-medium mb-1">Important:</p>
             <ul className="text-xs space-y-1">
               <li>• Save these credentials securely</li>
@@ -194,7 +194,7 @@ function CredentialsModal({
 
           <Button
             onClick={onClose}
-            className="w-full bg-green-600 hover:bg-green-700"
+            className="w-full bg-teal-600 hover:bg-teal-700"
           >
             Continue
           </Button>
@@ -305,7 +305,7 @@ export default function InquiryForm() {
                                   <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                                   <Input
                                     placeholder="Enter your full name"
-                                    className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                                    className="pl-10 py-2 border-gray-300 focus:border-teal-500 focus:ring-teal-500"
                                     {...field}
                                   />
                                 </div>
@@ -330,7 +330,7 @@ export default function InquiryForm() {
                                   <Input
                                     type="email"
                                     placeholder="your.email@example.com"
-                                    className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                                    className="pl-10 py-2 border-gray-300 focus:border-teal-500 focus:ring-teal-500"
                                     {...field}
                                   />
                                 </div>
@@ -354,7 +354,7 @@ export default function InquiryForm() {
                                   <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                                   <Input
                                     placeholder="+1 (555) 123-4567"
-                                    className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                                    className="pl-10 py-2 border-gray-300 focus:border-teal-500 focus:ring-teal-500"
                                     {...field}
                                   />
                                 </div>
@@ -412,7 +412,7 @@ export default function InquiryForm() {
                                 <MessageSquare className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                                 <Textarea
                                   placeholder="Tell us about your study goals, preferred programs, or any questions you have..."
-                                  className="pl-10 pt-3 min-h-[100px] border-gray-300 focus:border-blue-500 focus:ring-blue-500 resize-none"
+                                  className="pl-10 pt-3 min-h-[100px] border-gray-300 focus:border-teal-500 focus:ring-teal-500 resize-none"
                                   {...field}
                                 />
                               </div>
@@ -444,7 +444,7 @@ export default function InquiryForm() {
 
                       <div className="text-center pt-2">
                         <p className="text-sm text-gray-500 flex items-center justify-center">
-                          <span className="inline-block w-3 h-3 bg-green-500 rounded-full mr-2"></span>
+                          <span className="inline-block w-3 h-3 bg-teal-500 rounded-full mr-2"></span>
                           Your information is secure and will only be used to
                           contact you about study opportunities.
                         </p>
@@ -467,15 +467,15 @@ export default function InquiryForm() {
                 {/* Statistics */}
                 <div className="grid grid-cols-3 gap-4 max-w-md mx-auto w-full">
                   <div className="text-center bg-white rounded-lg p-3 shadow-md">
-                    <div className="text-2xl font-bold text-blue-600">5000+</div>
+                    <div className="text-2xl font-bold text-teal-600">5000+</div>
                     <div className="text-sm text-gray-600">Students Placed</div>
                   </div>
                   <div className="text-center bg-white rounded-lg p-3 shadow-md">
-                    <div className="text-2xl font-bold text-green-600">95%</div>
+                    <div className="text-2xl font-bold text-cyan-600">95%</div>
                     <div className="text-sm text-gray-600">Visa Success</div>
                   </div>
                   <div className="text-center bg-white rounded-lg p-3 shadow-md">
-                    <div className="text-2xl font-bold text-purple-600">18</div>
+                    <div className="text-2xl font-bold text-teal-500">18</div>
                     <div className="text-sm text-gray-600">Countries</div>
                   </div>
                 </div>

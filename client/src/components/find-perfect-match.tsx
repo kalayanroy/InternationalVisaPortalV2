@@ -413,11 +413,11 @@ export default function FindPerfectMatch() {
   const filteredData = getFilteredData();
 
   return (
-    <section className="py-8 bg-gradient-to-br from-purple-50 via-blue-50 to-white">
+    <section className="py-8 bg-gradient-to-br from-teal-50 via-cyan-50 to-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent mb-4">
             Find Your Perfect Match
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -439,8 +439,8 @@ export default function FindPerfectMatch() {
                     rounded-full px-6 py-3 transition-all duration-300
                     ${
                       activeCategory === category.id
-                        ? "bg-blue-600 text-white shadow-md"
-                        : "text-gray-600 hover:text-blue-600 hover:bg-blue-50"
+                        ? "bg-teal-600 text-white shadow-md"
+                        : "text-gray-600 hover:text-teal-600 hover:bg-teal-50"
                     }
                   `}
                   onClick={() => setActiveCategory(category.id)}
@@ -462,11 +462,11 @@ export default function FindPerfectMatch() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyPress={handleKeyPress}
-              className="pl-12 pr-20 py-4 text-lg rounded-full border-gray-200 focus:border-blue-500 focus:ring-blue-500 shadow-lg"
+              className="pl-12 pr-20 py-4 text-lg rounded-full border-gray-200 focus:border-teal-500 focus:ring-teal-500 shadow-lg"
             />
             <Button
               onClick={handleSearch}
-              className="absolute right-2 top-1/2 transform -translate-y-1/2 rounded-full px-6 bg-blue-600 hover:bg-blue-700"
+              className="absolute right-2 top-1/2 transform -translate-y-1/2 rounded-full px-6 bg-teal-600 hover:bg-teal-700"
             >
               Search
             </Button>
@@ -481,7 +481,7 @@ export default function FindPerfectMatch() {
                 <Badge
                   key={level}
                   variant="outline"
-                  className="px-4 py-2 text-sm bg-white hover:bg-blue-50 hover:border-blue-300 cursor-pointer transition-colors"
+                  className="px-4 py-2 text-sm bg-white hover:bg-teal-50 hover:border-teal-300 cursor-pointer transition-colors"
                   onClick={() => handleCourseLevelClick(level)}
                 >
                   {level}
@@ -492,7 +492,7 @@ export default function FindPerfectMatch() {
                 <Badge
                   key={field}
                   variant="outline"
-                  className="px-4 py-2 text-sm bg-white hover:bg-blue-50 hover:border-blue-300 cursor-pointer transition-colors"
+                  className="px-4 py-2 text-sm bg-white hover:bg-teal-50 hover:border-teal-300 cursor-pointer transition-colors"
                   onClick={() => handleFieldClick(field)}
                 >
                   {field}
@@ -508,13 +508,13 @@ export default function FindPerfectMatch() {
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 {activeCategory === "countries" && (
-                  <Globe className="w-5 h-5 text-blue-600" />
+                  <Globe className="w-5 h-5 text-teal-600" />
                 )}
                 {activeCategory === "universities" && (
-                  <GraduationCap className="w-5 h-5 text-blue-600" />
+                  <GraduationCap className="w-5 h-5 text-teal-600" />
                 )}
                 {activeCategory === "courses" && (
-                  <BookOpen className="w-5 h-5 text-blue-600" />
+                  <BookOpen className="w-5 h-5 text-teal-600" />
                 )}
                 <h3 className="text-xl font-semibold text-gray-900">
                   Search Results for "{searchQuery}" ({filteredData.length}{" "}
@@ -524,7 +524,7 @@ export default function FindPerfectMatch() {
               <Button
                 variant="outline"
                 onClick={resetSearch}
-                className="text-gray-600 hover:text-blue-600"
+                className="text-gray-600 hover:text-teal-600"
               >
                 Clear Search
               </Button>
@@ -548,7 +548,7 @@ export default function FindPerfectMatch() {
                 {filteredData.map((item, index) => (
                   <Card
                     key={index}
-                    className="hover:shadow-lg transition-all duration-300 cursor-pointer group border-gray-200 hover:border-blue-300"
+                    className="hover:shadow-lg transition-all duration-300 cursor-pointer group border-gray-200 hover:border-teal-300"
                     onClick={() => {
                       if (activeCategory === "countries") {
                         handleCountryClick(item.name);

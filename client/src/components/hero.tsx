@@ -121,7 +121,7 @@ export default function Hero() {
         className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat transition-all duration-1000 ease-in-out z-0"
         aria-hidden="true"
         style={{
-          backgroundImage: `linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(46, 204, 113, 0.1) 100%), url(${currentSlideData.backgroundImage})`,
+          backgroundImage: `linear-gradient(135deg, rgba(45, 212, 191, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%), url(${currentSlideData.backgroundImage})`,
           backgroundSize: "cover",
           backgroundPosition: "center center",
         }}
