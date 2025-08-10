@@ -112,6 +112,7 @@ export default function AustraliaUniversities() {
       fees: "$47,000+ AUD/year",
       color: "bg-blue-50 border-blue-200",
       codeColor: "bg-blue-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/9/9c/Australian_National_University_logo.svg/1200px-Australian_National_University_logo.svg.png",
     },
     {
       name: "Bond University",
@@ -121,6 +122,7 @@ export default function AustraliaUniversities() {
       fees: "$52,000+ AUD/year",
       color: "bg-purple-50 border-purple-200",
       codeColor: "bg-purple-500 text-white",
+      universityLogo: "https://www.bond.edu.au/sites/default/files/logo_0.png",
     },
     {
       name: "Central Queensland University (CQU)",
@@ -130,6 +132,7 @@ export default function AustraliaUniversities() {
       fees: "$30,000+ AUD/year",
       color: "bg-red-50 border-red-200",
       codeColor: "bg-red-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/2/2e/Central_Queensland_University_logo.svg/1200px-Central_Queensland_University_logo.svg.png",
     },
     {
       name: "Charles Darwin University",
@@ -139,6 +142,7 @@ export default function AustraliaUniversities() {
       fees: "$28,000+ AUD/year",
       color: "bg-green-50 border-green-200",
       codeColor: "bg-green-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/a/a3/Charles_Darwin_University_Logo.svg/1200px-Charles_Darwin_University_Logo.svg.png",
     },
     {
       name: "Charles Sturt University",
@@ -148,6 +152,7 @@ export default function AustraliaUniversities() {
       fees: "$29,000+ AUD/year",
       color: "bg-orange-50 border-orange-200",
       codeColor: "bg-orange-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/1/1f/Charles_Sturt_University_logo.svg/1200px-Charles_Sturt_University_logo.svg.png",
     },
     {
       name: "Curtin University",
@@ -157,6 +162,7 @@ export default function AustraliaUniversities() {
       fees: "$35,000+ AUD/year",
       color: "bg-cyan-50 border-cyan-200",
       codeColor: "bg-cyan-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/7/7b/Curtin_University_Logo.svg/1200px-Curtin_University_Logo.svg.png",
     },
     {
       name: "Deakin University",
@@ -166,6 +172,7 @@ export default function AustraliaUniversities() {
       fees: "$37,000+ AUD/year",
       color: "bg-yellow-50 border-yellow-200",
       codeColor: "bg-yellow-600 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/c/c6/Deakin_University_Logo.svg/1200px-Deakin_University_Logo.svg.png",
     },
     {
       name: "Griffith University",
@@ -175,6 +182,7 @@ export default function AustraliaUniversities() {
       fees: "$33,000+ AUD/year",
       color: "bg-pink-50 border-pink-200",
       codeColor: "bg-pink-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/8/8b/Griffith_University_logo.svg/1200px-Griffith_University_logo.svg.png",
     },
     {
       name: "Macquarie University",
@@ -184,6 +192,7 @@ export default function AustraliaUniversities() {
       fees: "$41,000+ AUD/year",
       color: "bg-indigo-50 border-indigo-200",
       codeColor: "bg-indigo-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/5e/Macquarie_University_Logo.svg/1200px-Macquarie_University_Logo.svg.png",
     },
     {
       name: "Monash University",
@@ -193,6 +202,7 @@ export default function AustraliaUniversities() {
       fees: "$44,000+ AUD/year",
       color: "bg-teal-50 border-teal-200",
       codeColor: "bg-teal-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/d/d5/Monash_University_Logo.svg/1200px-Monash_University_Logo.svg.png",
     },
     {
       name: "RMIT University",
@@ -202,6 +212,7 @@ export default function AustraliaUniversities() {
       fees: "$38,000+ AUD/year",
       color: "bg-gray-50 border-gray-200",
       codeColor: "bg-gray-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/c/c7/RMIT_University_Logo.svg/1200px-RMIT_University_Logo.svg.png",
     },
     {
       name: "Southern Cross University",
@@ -211,6 +222,7 @@ export default function AustraliaUniversities() {
       fees: "$26,000+ AUD/year",
       color: "bg-emerald-50 border-emerald-200",
       codeColor: "bg-emerald-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/e/e7/Southern_Cross_University_logo.svg/1200px-Southern_Cross_University_logo.svg.png",
     },
     {
       name: "TAFE Queensland",
@@ -220,6 +232,7 @@ export default function AustraliaUniversities() {
       fees: "$18,000+ AUD/year",
       color: "bg-lime-50 border-lime-200",
       codeColor: "bg-lime-600 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/56/TAFE_Queensland_logo.svg/1200px-TAFE_Queensland_logo.svg.png",
     },
     {
       name: "Torrens University",
@@ -229,6 +242,7 @@ export default function AustraliaUniversities() {
       fees: "$35,000+ AUD/year",
       color: "bg-amber-50 border-amber-200",
       codeColor: "bg-amber-600 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/0/09/Torrens_University_Australia_logo.svg/1200px-Torrens_University_Australia_logo.svg.png",
     },
     {
       name: "University of Adelaide",
@@ -238,6 +252,7 @@ export default function AustraliaUniversities() {
       fees: "$43,000+ AUD/year",
       color: "bg-rose-50 border-rose-200",
       codeColor: "bg-rose-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/7/7e/University_of_Adelaide_Logo.svg/1200px-University_of_Adelaide_Logo.svg.png",
     },
     {
       name: "University of Melbourne",
@@ -247,6 +262,7 @@ export default function AustraliaUniversities() {
       fees: "$47,000+ AUD/year",
       color: "bg-violet-50 border-violet-200",
       codeColor: "bg-violet-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/56/University_of_Melbourne_Logo.svg/1200px-University_of_Melbourne_Logo.svg.png",
     },
     {
       name: "University of New England",
@@ -256,6 +272,7 @@ export default function AustraliaUniversities() {
       fees: "$31,000+ AUD/year",
       color: "bg-sky-50 border-sky-200",
       codeColor: "bg-sky-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/4/4a/University_of_New_England_%28Australia%29_Logo.svg/1200px-University_of_New_England_%28Australia%29_Logo.svg.png",
     },
     {
       name: "University of Queensland",
@@ -265,6 +282,7 @@ export default function AustraliaUniversities() {
       fees: "$45,000+ AUD/year",
       color: "bg-red-50 border-red-200",
       codeColor: "bg-red-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/b/bf/University_of_Queensland_Logo.svg/1200px-University_of_Queensland_Logo.svg.png",
     },
     {
       name: "University of Southern Queensland",
@@ -274,6 +292,7 @@ export default function AustraliaUniversities() {
       fees: "$30,000+ AUD/year",
       color: "bg-green-50 border-green-200",
       codeColor: "bg-green-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/0/0a/University_of_Southern_Queensland_logo.svg/1200px-University_of_Southern_Queensland_logo.svg.png",
     },
     {
       name: "University of Sunshine Coast",
@@ -283,6 +302,7 @@ export default function AustraliaUniversities() {
       fees: "$28,000+ AUD/year",
       color: "bg-orange-50 border-orange-200",
       codeColor: "bg-orange-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/52/University_of_the_Sunshine_Coast_logo.svg/1200px-University_of_the_Sunshine_Coast_logo.svg.png",
     },
     {
       name: "University of Sydney",
@@ -292,6 +312,7 @@ export default function AustraliaUniversities() {
       fees: "$48,000+ AUD/year",
       color: "bg-blue-50 border-blue-200",
       codeColor: "bg-blue-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/0/0c/University_of_Sydney_Logo.svg/1200px-University_of_Sydney_Logo.svg.png",
     },
     {
       name: "University of Technology Sydney",
@@ -301,6 +322,7 @@ export default function AustraliaUniversities() {
       fees: "$40,000+ AUD/year",
       color: "bg-cyan-50 border-cyan-200",
       codeColor: "bg-cyan-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/51/University_of_Technology_Sydney_Logo.svg/1200px-University_of_Technology_Sydney_Logo.svg.png",
     },
     {
       name: "University of Western Australia",
@@ -310,6 +332,7 @@ export default function AustraliaUniversities() {
       fees: "$42,000+ AUD/year",
       color: "bg-purple-50 border-purple-200",
       codeColor: "bg-purple-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/c/c3/University_of_Western_Australia_Logo.svg/1200px-University_of_Western_Australia_Logo.svg.png",
     },
     {
       name: "University of Wollongong",
@@ -319,6 +342,7 @@ export default function AustraliaUniversities() {
       fees: "$35,000+ AUD/year",
       color: "bg-teal-50 border-teal-200",
       codeColor: "bg-teal-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/a/a5/University_of_Wollongong_Logo.svg/1200px-University_of_Wollongong_Logo.svg.png",
     },
     {
       name: "UNSW Sydney",
@@ -328,6 +352,7 @@ export default function AustraliaUniversities() {
       fees: "$47,000+ AUD/year",
       color: "bg-yellow-50 border-yellow-200",
       codeColor: "bg-yellow-600 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/9/9d/UNSW_Australia_Logo.svg/1200px-UNSW_Australia_Logo.svg.png",
     },
     {
       name: "Victoria University",
@@ -337,6 +362,7 @@ export default function AustraliaUniversities() {
       fees: "$31,000+ AUD/year",
       color: "bg-indigo-50 border-indigo-200",
       codeColor: "bg-indigo-500 text-white",
+      universityLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/e/e5/Victoria_University_%28Australia%29_Logo.svg/1200px-Victoria_University_%28Australia%29_Logo.svg.png",
     },
   ];
 
@@ -507,32 +533,26 @@ export default function AustraliaUniversities() {
                 >
                   <CardHeader className="text-center">
                     <div className="w-16 h-16 bg-white rounded-lg flex items-center justify-center mx-auto mb-4 overflow-hidden border border-gray-200">
-                      {university.code === "ANU" && (
+                      {university.universityLogo ? (
                         <img 
-                          src="https://upload.wikimedia.org/wikipedia/en/thumb/9/9c/Australian_National_University_logo.svg/1200px-Australian_National_University_logo.svg.png"
-                          alt="Australian National University"
+                          src={university.universityLogo}
+                          alt={university.name}
                           className="w-12 h-12 object-contain"
+                          onError={(e) => {
+                            // Fallback to code display if logo fails to load
+                            const target = e.target as HTMLElement;
+                            target.style.display = 'none';
+                            const fallback = target.nextElementSibling as HTMLElement;
+                            if (fallback) fallback.style.display = 'flex';
+                          }}
                         />
-                      )}
-                      {university.code === "BU" && (
-                        <img 
-                          src="https://www.bond.edu.au/sites/default/files/logo_0.png"
-                          alt="Bond University"
-                          className="w-12 h-12 object-contain"
-                        />
-                      )}
-                      {university.code === "CQU" && (
-                        <img 
-                          src="https://upload.wikimedia.org/wikipedia/en/thumb/2/2e/Central_Queensland_University_logo.svg/1200px-Central_Queensland_University_logo.svg.png"
-                          alt="Central Queensland University"
-                          className="w-12 h-12 object-contain"
-                        />
-                      )}
-                      {!["ANU", "BU", "CQU"].includes(university.code) && (
-                        <div className={`w-full h-full ${university.codeColor} rounded-lg flex items-center justify-center text-lg font-bold`}>
-                          {university.code}
-                        </div>
-                      )}
+                      ) : null}
+                      <div 
+                        className={`w-full h-full ${university.codeColor} rounded-lg flex items-center justify-center text-lg font-bold ${university.universityLogo ? 'hidden' : 'flex'}`}
+                        style={{ display: university.universityLogo ? 'none' : 'flex' }}
+                      >
+                        {university.code}
+                      </div>
                     </div>
                     <CardTitle className="text-lg text-gray-900">
                       {university.name}
