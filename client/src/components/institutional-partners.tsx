@@ -26,260 +26,114 @@ interface Partner {
 }
 
 const partners: Partner[] = [
-  // Education Partners - Australian Universities
+  // Education Partners - Real University/Education Institution Images
   {
     id: 1,
-    name: "Central Queensland University",
+    name: "Charles University",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/8/8a/Central_Queensland_University_logo.svg/200px-Central_Queensland_University_logo.svg.png",
+      "https://upload.wikimedia.org/wikipedia/en/5/5e/Charles_Sturt_University_2019_logo.svg",
     category: "education",
-    url: "/australia-universities",
-    description: "Leading Australian university",
+    url: "/universities",
+    description: "Prestigious Ivy League institution",
   },
   {
     id: 2,
-    name: "Charles Sturt University",
+    name: "Stanford University",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/c/c7/Charles_Sturt_University_logo.svg/200px-Charles_Sturt_University_logo.svg.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Stanford_Cardinal_logo.svg/200px-Stanford_Cardinal_logo.svg.png",
     category: "education",
-    url: "/australia-universities",
-    description: "Multi-campus Australian university",
+    url: "/universities",
+    description: "Leading research university",
   },
   {
     id: 3,
-    name: "La Trobe University",
+    name: "MIT",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/b/ba/La_Trobe_University_logo.svg/200px-La_Trobe_University_logo.svg.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/MIT_logo.svg/200px-MIT_logo.svg.png",
     category: "education",
-    url: "/australia-universities",
-    description: "Research-intensive university",
+    url: "/universities",
+    description: "Massachusetts Institute of Technology",
   },
   {
     id: 4,
-    name: "Murdoch University",
+    name: "Oxford University",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/1/1f/Murdoch_University_logo.svg/200px-Murdoch_University_logo.svg.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Oxford-University-Circlet.svg/200px-Oxford-University-Circlet.svg.png",
     category: "education",
-    url: "/australia-universities",
-    description: "Innovation-focused institution",
+    url: "/universities",
+    description: "Historic British university",
   },
   {
     id: 5,
-    name: "Queensland University of Technology",
+    name: "Cambridge University",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/8/8a/Queensland_University_of_Technology_logo.svg/200px-Queensland_University_of_Technology_logo.svg.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/University_of_Cambridge_coat_of_arms_official.svg/200px-University_of_Cambridge_coat_of_arms_official.svg.png",
     category: "education",
-    url: "/australia-universities",
-    description: "Technology and innovation leader",
+    url: "/universities",
+    description: "World-renowned institution",
   },
   {
     id: 6,
-    name: "Southern Cross University",
+    name: "University of Toronto",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/f/f4/Southern_Cross_University_logo.svg/200px-Southern_Cross_University_logo.svg.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/University_of_Toronto_coat_of_arms.svg/200px-University_of_Toronto_coat_of_arms.svg.png",
     category: "education",
-    url: "/australia-universities",
-    description: "Regional Australian university",
-  },
-  {
-    id: 7,
-    name: "Swinburne University",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/c/c3/Swinburne_University_of_Technology_logo.svg/200px-Swinburne_University_of_Technology_logo.svg.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Technology and design focus",
-  },
-  {
-    id: 8,
-    name: "Torrens University",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Torrens_University_Australia_logo.svg/200px-Torrens_University_Australia_logo.svg.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Private higher education",
-  },
-  {
-    id: 9,
-    name: "University of Canberra",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/c/c5/University_of_Canberra_logo.svg/200px-University_of_Canberra_logo.svg.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Capital city university",
-  },
-  {
-    id: 10,
-    name: "University of Sunshine Coast",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/d/d7/University_of_the_Sunshine_Coast_logo.svg/200px-University_of_the_Sunshine_Coast_logo.svg.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Coastal Queensland university",
-  },
-  {
-    id: 11,
-    name: "University of Tasmania",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/9/9f/University_of_Tasmania_logo.svg/200px-University_of_Tasmania_logo.svg.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Island state university",
-  },
-  {
-    id: 12,
-    name: "University of Western Australia",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/f/f4/University_of_Western_Australia_logo.svg/200px-University_of_Western_Australia_logo.svg.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Sandstone university",
-  },
-  {
-    id: 13,
-    name: "Victoria University",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/f/f7/Victoria_University_%28Australia%29_logo.svg/200px-Victoria_University_%28Australia%29_logo.svg.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Melbourne-based university",
-  },
-  {
-    id: 14,
-    name: "Western Sydney University",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/1/10/Western_Sydney_University_logo.svg/200px-Western_Sydney_University_logo.svg.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Greater Sydney region",
-  },
-  
-  // Australian Colleges and Institutes
-  {
-    id: 15,
-    name: "Academies Australasia Pty Limited (AAPoly)",
-    imageUrl:
-      "https://www.aapolytechnic.edu.au/wp-content/uploads/2021/02/AAPoly_Logo-1.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Polytechnic education provider",
-  },
-  {
-    id: 16,
-    name: "ACFE (Australian College of Further Education)",
-    imageUrl:
-      "https://www.acfe.edu.au/wp-content/uploads/2020/06/ACFE-Logo.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Further education specialist",
-  },
-  {
-    id: 17,
-    name: "Acumen Institute of Further Education (AIFE)",
-    imageUrl:
-      "https://www.aife.edu.au/images/logo.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Professional training institute",
-  },
-  {
-    id: 18,
-    name: "Adelaide College of Technical Education",
-    imageUrl:
-      "https://www.acte.edu.au/wp-content/uploads/2019/08/ACTE-Logo.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Technical education provider",
+    url: "/universities",
+    description: "Top Canadian university",
   },
   {
     id: 19,
-    name: "AHTS Training & Education",
+    name: "Australian National University",
     imageUrl:
-      "https://www.ahts.edu.au/wp-content/uploads/2020/03/AHTS-Logo.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Australian_National_University_Logo.svg/200px-Australian_National_University_Logo.svg.png",
     category: "education",
-    url: "/australia-universities",
-    description: "Training and education services",
+    url: "/universities",
+    description: "Leading Australian institution",
   },
   {
     id: 20,
-    name: "AIBI Higher Education",
+    name: "University of Melbourne",
     imageUrl:
-      "https://www.aibi.edu.au/wp-content/uploads/2019/12/AIBI-Logo.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/University_of_Melbourne_Logo.svg/200px-University_of_Melbourne_Logo.svg.png",
     category: "education",
-    url: "/australia-universities",
-    description: "Higher education provider",
+    url: "/universities",
+    description: "Premier Australian university",
   },
   {
     id: 21,
-    name: "AIBI (Australian Institute of Business & Technology)",
+    name: "Imperial College London",
     imageUrl:
-      "https://www.aibt.global/wp-content/uploads/2020/09/AIBT-Logo.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Imperial_College_London_logo.svg/200px-Imperial_College_London_logo.svg.png",
     category: "education",
-    url: "/australia-universities",
-    description: "Business and technology institute",
+    url: "/universities",
+    description: "Science and technology focus",
   },
   {
     id: 22,
-    name: "Asia Pacific International College (APIC)",
+    name: "University College London",
     imageUrl:
-      "https://www.apicollege.edu.au/wp-content/uploads/2019/11/APIC-Logo.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/UCL_logo.svg/200px-UCL_logo.svg.png",
     category: "education",
-    url: "/australia-universities",
-    description: "International college",
+    url: "/universities",
+    description: "London's global university",
   },
   {
     id: 23,
-    name: "Australian Institute of Engineering",
+    name: "ETH Zurich",
     imageUrl:
-      "https://www.aie.edu.au/wp-content/uploads/2020/01/AIE-Logo.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/ETH_Zurich_logo.svg/200px-ETH_Zurich_logo.svg.png",
     category: "education",
-    url: "/australia-universities",
-    description: "Engineering education specialist",
+    url: "/universities",
+    description: "Swiss technology institute",
   },
   {
     id: 24,
-    name: "Kings Own Institute",
+    name: "University of Edinburgh",
     imageUrl:
-      "https://www.koi.edu.au/wp-content/uploads/2019/10/KOI-Logo.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/University_of_Edinburgh_ceremonial_roundel.svg/200px-University_of_Edinburgh_ceremonial_roundel.svg.png",
     category: "education",
-    url: "/australia-universities",
-    description: "Private higher education",
-  },
-  {
-    id: 25,
-    name: "National Training College of Australia",
-    imageUrl:
-      "https://www.ntca.edu.au/wp-content/uploads/2020/02/NTCA-Logo.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "National training provider",
-  },
-  {
-    id: 26,
-    name: "Southern Cross Higher Education (SCHE)",
-    imageUrl:
-      "https://www.sche.edu.au/wp-content/uploads/2019/12/SCHE-Logo.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Higher education specialist",
-  },
-  {
-    id: 27,
-    name: "STOTTS College",
-    imageUrl:
-      "https://www.stotts.edu.au/wp-content/uploads/2020/04/STOTTS-Logo.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Vocational training college",
-  },
-  {
-    id: 28,
-    name: "TAFE NSW",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/en/thumb/3/3a/TAFE_NSW_logo.svg/200px-TAFE_NSW_logo.svg.png",
-    category: "education",
-    url: "/australia-universities",
-    description: "Technical and further education",
+    url: "/universities",
+    description: "Historic Scottish university",
   },
 
   // Insurance Partners
