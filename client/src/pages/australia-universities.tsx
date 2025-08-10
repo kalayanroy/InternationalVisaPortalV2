@@ -331,7 +331,7 @@ export default function AustraliaUniversities() {
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
         <div
-          className="relative text-white py-20 mt-20 bg-cover bg-center bg-no-repeat"
+          className="relative text-white py-20 mt-05 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${heroImage})`,
             backgroundSize: "cover",
@@ -341,12 +341,12 @@ export default function AustraliaUniversities() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <h1 className="text-4xl md:text-5xl font-bold mb-6">
+                <h1 className="text-4xl text-black md:text-5xl font-bold mb-6">
                   Study in Australia with
                   <br />
                   DTR Consultancy
                 </h1>
-                <p className="text-xl mb-8 opacity-90">
+                <p className="text-xl text-black mb-8 opacity-90">
                   Your trusted partner for international education and migration
                   services in Australia. Turn your dreams into reality with
                   world-class education.

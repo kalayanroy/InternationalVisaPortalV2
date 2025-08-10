@@ -228,7 +228,11 @@ const sampleCourses: Course[] = [
     logo: "💻",
     about:
       "Comprehensive undergraduate program in computer science with focus on software development and AI.",
-    requirements: ["High school completion", "Mathematics", "English proficiency"],
+    requirements: [
+      "High school completion",
+      "Mathematics",
+      "English proficiency",
+    ],
     scholarships: [
       { name: "Merit Scholarship", amount: "AUD $15,000" },
       { name: "International Student Award", amount: "AUD $10,000" },
@@ -294,7 +298,11 @@ const sampleCourses: Course[] = [
     logo: "🤖",
     about:
       "Advanced research program in artificial intelligence and machine learning with focus on cutting-edge research.",
-    requirements: ["Master's in CS or related field", "Research experience", "GRE 325+"],
+    requirements: [
+      "Master's in CS or related field",
+      "Research experience",
+      "GRE 325+",
+    ],
     scholarships: [
       { name: "PhD Fellowship", amount: "Full funding + stipend" },
       { name: "Research Grant", amount: "$35,000" },
@@ -316,9 +324,16 @@ const sampleCourses: Course[] = [
     logo: "🧬",
     about:
       "Research-focused program combining engineering principles with biological sciences.",
-    requirements: ["Master's in Engineering", "Research proposal", "Strong academic record"],
+    requirements: [
+      "Master's in Engineering",
+      "Research proposal",
+      "Strong academic record",
+    ],
     scholarships: [
-      { name: "Cambridge Research Scholarship", amount: "Full tuition + stipend" },
+      {
+        name: "Cambridge Research Scholarship",
+        amount: "Full tuition + stipend",
+      },
       { name: "Engineering Excellence", amount: "£20,000" },
     ],
   },
@@ -338,7 +353,11 @@ const sampleCourses: Course[] = [
     logo: "📱",
     about:
       "Professional diploma program focusing on digital marketing strategies and analytics.",
-    requirements: ["High school completion", "Basic computer skills", "English proficiency"],
+    requirements: [
+      "High school completion",
+      "Basic computer skills",
+      "English proficiency",
+    ],
     scholarships: [
       { name: "Professional Development Award", amount: "CAD $5,000" },
       { name: "Digital Skills Grant", amount: "CAD $3,000" },
@@ -360,7 +379,11 @@ const sampleCourses: Course[] = [
     logo: "🌐",
     about:
       "Practical diploma program covering full-stack web development and modern frameworks.",
-    requirements: ["High school completion", "Basic mathematics", "English proficiency"],
+    requirements: [
+      "High school completion",
+      "Basic mathematics",
+      "English proficiency",
+    ],
     scholarships: [
       { name: "Tech Innovation Grant", amount: "AUD $8,000" },
       { name: "Skills Development Award", amount: "AUD $5,000" },
@@ -382,7 +405,11 @@ const sampleCourses: Course[] = [
     logo: "📋",
     about:
       "Professional diploma in project management with industry-recognized certification preparation.",
-    requirements: ["Work experience preferred", "English proficiency", "Basic computer skills"],
+    requirements: [
+      "Work experience preferred",
+      "English proficiency",
+      "Basic computer skills",
+    ],
     scholarships: [
       { name: "Professional Excellence", amount: "£6,000" },
       { name: "Career Development Grant", amount: "£4,000" },
@@ -414,17 +441,24 @@ const fields = [
 
 export default function FindCourse() {
   const [location] = useLocation();
-  const [filteredCourses, setFilteredCourses] = useState<Course[]>(sampleCourses);
+  const [filteredCourses, setFilteredCourses] =
+    useState<Course[]>(sampleCourses);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
+
   // Extract level from URL path
-  const levelFromUrl = location.split('/courses/')[1];
-  const initialLevel = levelFromUrl === 'undergraduate' ? 'Bachelor' : 
-                     levelFromUrl === 'postgraduate' ? 'Master' :
-                     levelFromUrl === 'phd' ? 'PhD' :
-                     levelFromUrl === 'diploma' ? 'Diploma' : 'All Levels';
-  
+  const levelFromUrl = location.split("/courses/")[1];
+  const initialLevel =
+    levelFromUrl === "undergraduate"
+      ? "Bachelor"
+      : levelFromUrl === "postgraduate"
+        ? "Master"
+        : levelFromUrl === "phd"
+          ? "PhD"
+          : levelFromUrl === "diploma"
+            ? "Diploma"
+            : "All Levels";
+
   const [filters, setFilters] = useState({
     country: "All Countries",
     level: initialLevel,
@@ -478,7 +512,7 @@ export default function FindCourse() {
     <div className="min-h-screen bg-gray-100">
       <Header />
 
-      <div className="pt-20">
+      <div className="pt-10">
         {/* DTR Consultation Header */}
         <div className="bg-gradient-to-r from-teal-400 to-teal-600 py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -494,7 +528,8 @@ export default function FindCourse() {
                   Dream to Reality ✨ Kindle
                 </p>
                 <p className="text-white/80 text-sm mt-1">
-                  Turn your education dreams into reality with trusted consultation
+                  Turn your education dreams into reality with trusted
+                  consultation
                 </p>
               </div>
             </div>
@@ -597,12 +632,14 @@ export default function FindCourse() {
                         </CardDescription>
                       </div>
                     </div>
-                    <Badge 
-                      variant="secondary" 
+                    <Badge
+                      variant="secondary"
                       className={`text-xs px-2 py-1 ${
-                        course.level === 'Master' ? 'bg-blue-100 text-blue-800' : 
-                        course.level === 'Bachelor' ? 'bg-green-100 text-green-800' : 
-                        'bg-purple-100 text-purple-800'
+                        course.level === "Master"
+                          ? "bg-blue-100 text-blue-800"
+                          : course.level === "Bachelor"
+                            ? "bg-green-100 text-green-800"
+                            : "bg-purple-100 text-purple-800"
                       }`}
                     >
                       {course.level.toLowerCase()}
@@ -687,11 +724,17 @@ export default function FindCourse() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-2">About the Program</h4>
-                    <p className="text-gray-700 text-sm">{selectedCourse.about}</p>
+                    <h4 className="font-semibold text-gray-900 mb-2">
+                      About the Program
+                    </h4>
+                    <p className="text-gray-700 text-sm">
+                      {selectedCourse.about}
+                    </p>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-2">Program Details</h4>
+                    <h4 className="font-semibold text-gray-900 mb-2">
+                      Program Details
+                    </h4>
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center">
                         <Clock className="h-4 w-4 mr-2 text-gray-500" />
@@ -699,7 +742,10 @@ export default function FindCourse() {
                       </div>
                       <div className="flex items-center">
                         <DollarSign className="h-4 w-4 mr-2 text-gray-500" />
-                        <span>Fee: {selectedCourse.currency} {selectedCourse.fee} per year</span>
+                        <span>
+                          Fee: {selectedCourse.currency} {selectedCourse.fee}{" "}
+                          per year
+                        </span>
                       </div>
                       <div className="flex items-center">
                         <Award className="h-4 w-4 mr-2 text-gray-500" />
@@ -710,7 +756,9 @@ export default function FindCourse() {
                 </div>
 
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Entry Requirements</h4>
+                  <h4 className="font-semibold text-gray-900 mb-2">
+                    Entry Requirements
+                  </h4>
                   <ul className="list-disc list-inside text-sm text-gray-700 space-y-1">
                     {selectedCourse.requirements.map((req, index) => (
                       <li key={index}>{req}</li>
@@ -719,12 +767,18 @@ export default function FindCourse() {
                 </div>
 
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Available Scholarships</h4>
+                  <h4 className="font-semibold text-gray-900 mb-2">
+                    Available Scholarships
+                  </h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {selectedCourse.scholarships.map((scholarship, index) => (
                       <div key={index} className="bg-teal-50 p-3 rounded-lg">
-                        <p className="font-medium text-teal-900">{scholarship.name}</p>
-                        <p className="text-sm text-teal-700">{scholarship.amount}</p>
+                        <p className="font-medium text-teal-900">
+                          {scholarship.name}
+                        </p>
+                        <p className="text-sm text-teal-700">
+                          {scholarship.amount}
+                        </p>
                       </div>
                     ))}
                   </div>

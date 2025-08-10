@@ -223,7 +223,7 @@ export default function MigrationService() {
       <Header />
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
-        <div className="bg-gradient-to-r from-teal-500 to-cyan-500 text-white py-20 mt-20">
+        <div className="bg-gradient-to-r from-teal-500 to-cyan-500 text-white py-20 mt-05">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
               Professional Migration & Legal Services

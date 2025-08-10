@@ -1,7 +1,16 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown, User, LogOut, Settings, Phone, Mail } from "lucide-react";
+import {
+  Menu,
+  X,
+  ChevronDown,
+  User,
+  LogOut,
+  Settings,
+  Phone,
+  Mail,
+} from "lucide-react";
 import { useAuthState } from "@/hooks/useAuth";
 import {
   DropdownMenu,
@@ -31,11 +40,11 @@ export default function Header() {
             <div className="flex items-center space-x-6">
               <div className="flex items-center space-x-2">
                 <Phone className="h-4 w-4" />
-                <span>+61 2 1234 5678</span>
+                <span>+ 1300 138 867</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="h-4 w-4" />
-                <span>info@studyvisa.com</span>
+                <span>application@dtrconsultation.com</span>
               </div>
             </div>
             <div className="flex items-center">
@@ -113,11 +122,11 @@ export default function Header() {
               <div className="flex items-center">
                 <img
                   src={websiteLogo}
-                  alt="VisaExpert Logo"
-                  className="h-10 w-auto mr-2"
+                  alt="DTRConsulation Logo"
+                  className="h-20 w-auto mr-2"
                 />
                 <span className="text-xl font-bold text-[#0891b2]">
-                  VisaExpert
+                  DTR Consultation
                 </span>
               </div>
             </Link>
@@ -132,10 +141,16 @@ export default function Header() {
                 </button>
                 <div className="absolute top-full left-0 mt-1 w-56 bg-white border border-gray-200 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                   <div className="py-2">
-                    <Link href="/migration-service" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/migration-service"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       Migration Service
                     </Link>
-                    <Link href="/english-test-book" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/english-test-book"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       English Test Book
                     </Link>
                   </div>
@@ -150,20 +165,35 @@ export default function Header() {
                 </button>
                 <div className="absolute top-full left-0 mt-1 w-56 bg-white border border-gray-200 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                   <div className="py-2">
-                    <Link href="/australia-universities" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/australia-universities"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       Australia
                     </Link>
-                    <Link href="/uk-university" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/uk-university"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       UK
                     </Link>
-                    <Link href="/usa-university" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/usa-university"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       USA
                     </Link>
-                    <Link href="/canada-university" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/canada-university"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       Canada
                     </Link>
                     <div className="border-t border-gray-200 my-2"></div>
-                    <Link href="/study-destinations" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/study-destinations"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       All Destinations
                     </Link>
                   </div>
@@ -178,16 +208,28 @@ export default function Header() {
                 </button>
                 <div className="absolute top-full left-0 mt-1 w-56 bg-white border border-gray-200 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                   <div className="py-2">
-                    <Link href="/courses/undergraduate" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/courses/undergraduate"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       Undergraduate
                     </Link>
-                    <Link href="/courses/postgraduate" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/courses/postgraduate"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       Postgraduate
                     </Link>
-                    <Link href="/courses/phd" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/courses/phd"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       PhD
                     </Link>
-                    <Link href="/courses/diploma" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/courses/diploma"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       Diploma
                     </Link>
                   </div>
@@ -202,13 +244,22 @@ export default function Header() {
                 </button>
                 <div className="absolute top-full left-0 mt-1 w-56 bg-white border border-gray-200 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                   <div className="py-2">
-                    <Link href="/consultation" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/consultation"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       Book Consultation
                     </Link>
-                    <Link href="/insurance" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/insurance"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       Insurance
                     </Link>
-                    <Link href="/e-ticketing" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/e-ticketing"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       E-Ticketing
                     </Link>
                   </div>
@@ -216,7 +267,10 @@ export default function Header() {
               </div>
 
               {/* Apply Now */}
-              <Link href="/student-application" className="text-gray-700 hover:text-[#0891b2] px-3 py-2 text-sm font-medium transition-colors">
+              <Link
+                href="/student-application"
+                className="text-gray-700 hover:text-[#0891b2] px-3 py-2 text-sm font-medium transition-colors"
+              >
                 Apply Now
               </Link>
 
@@ -228,17 +282,43 @@ export default function Header() {
                 </button>
                 <div className="absolute top-full left-0 mt-1 w-56 bg-white border border-gray-200 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                   <div className="py-2">
-                    <Link href="/our-teams" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/our-teams"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       Our Team
                     </Link>
-                    <Link href="/our-office" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/our-office"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       Our Office
                     </Link>
-                    <Link href="/contact-fixed" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/contact-fixed"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       Contact Us
                     </Link>
-                    <Link href="/faqs" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]">
+                    <Link
+                      href="/faqs"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                    >
                       FAQs
+                    </Link>
+                    <Link
+                      href="/resources"
+                      className="block px-3 py-2 text-navy hover:text-main text-sm"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Resources
+                    </Link>
+                    <Link
+                      href="/events"
+                      className="block px-3 py-2 text-navy hover:text-main text-sm"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Events
                     </Link>
                   </div>
                 </div>
@@ -252,7 +332,11 @@ export default function Header() {
                 size="sm"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
               >
-                {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                {isMenuOpen ? (
+                  <X className="h-5 w-5" />
+                ) : (
+                  <Menu className="h-5 w-5" />
+                )}
               </Button>
             </div>
           </div>
@@ -264,71 +348,135 @@ export default function Header() {
         <div className="lg:hidden bg-white border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4 py-4 space-y-2">
             <div className="space-y-1">
-              <div className="font-medium text-gray-900 px-3 py-2">Offers in Australia</div>
-              <Link href="/migration-service" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <div className="font-medium text-gray-900 px-3 py-2">
+                Offers in Australia
+              </div>
+              <Link
+                href="/migration-service"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 Migration Service
               </Link>
-              <Link href="/english-test-book" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <Link
+                href="/english-test-book"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 English Test Book
               </Link>
             </div>
             <div className="space-y-1">
-              <div className="font-medium text-gray-900 px-3 py-2">Study Destination</div>
-              <Link href="/australia-universities" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <div className="font-medium text-gray-900 px-3 py-2">
+                Study Destination
+              </div>
+              <Link
+                href="/australia-universities"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 Australia
               </Link>
-              <Link href="/uk-university" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <Link
+                href="/uk-university"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 UK
               </Link>
-              <Link href="/usa-university" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <Link
+                href="/usa-university"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 USA
               </Link>
-              <Link href="/canada-university" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <Link
+                href="/canada-university"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 Canada
               </Link>
             </div>
             <div className="space-y-1">
-              <div className="font-medium text-gray-900 px-3 py-2">Find Course</div>
-              <Link href="/courses/undergraduate" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <div className="font-medium text-gray-900 px-3 py-2">
+                Find Course
+              </div>
+              <Link
+                href="/courses/undergraduate"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 Undergraduate
               </Link>
-              <Link href="/courses/postgraduate" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <Link
+                href="/courses/postgraduate"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 Postgraduate
               </Link>
-              <Link href="/courses/phd" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <Link
+                href="/courses/phd"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 PhD
               </Link>
-              <Link href="/courses/diploma" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <Link
+                href="/courses/diploma"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 Diploma
               </Link>
             </div>
             <div className="space-y-1">
-              <div className="font-medium text-gray-900 px-3 py-2">Our Services</div>
-              <Link href="/consultation" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <div className="font-medium text-gray-900 px-3 py-2">
+                Our Services
+              </div>
+              <Link
+                href="/consultation"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 Book Consultation
               </Link>
-              <Link href="/insurance" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <Link
+                href="/insurance"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 Insurance
               </Link>
-              <Link href="/e-ticketing" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <Link
+                href="/e-ticketing"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 E-Ticketing
               </Link>
             </div>
-            <Link href="/student-application" className="block px-3 py-2 text-gray-700 hover:text-[#0891b2] font-medium">
+            <Link
+              href="/student-application"
+              className="block px-3 py-2 text-gray-700 hover:text-[#0891b2] font-medium"
+            >
               Apply Now
             </Link>
             <div className="space-y-1">
-              <div className="font-medium text-gray-900 px-3 py-2">About Us</div>
-              <Link href="/our-teams" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <div className="font-medium text-gray-900 px-3 py-2">
+                About Us
+              </div>
+              <Link
+                href="/our-teams"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 Our Team
               </Link>
-              <Link href="/our-office" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <Link
+                href="/our-office"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 Our Office
               </Link>
-              <Link href="/contact-fixed" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <Link
+                href="/contact-fixed"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 Contact Us
               </Link>
-              <Link href="/faqs" className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]">
+              <Link
+                href="/faqs"
+                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
+              >
                 FAQs
               </Link>
             </div>
