@@ -26,6 +26,8 @@ import {
 } from "lucide-react";
 import Header from "@/components/header";
 
+import heroImage from "@assets/Australia.jpg";
+
 export default function AustraliaUniversities() {
   const popularCourses = [
     {
@@ -364,12 +366,12 @@ export default function AustraliaUniversities() {
       <Header />
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
-        <div 
+        <div
           className="relative text-white py-20 mt-20 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.8) 0%, rgba(14, 165, 233, 0.7) 100%), url('https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')`,
+            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${heroImage})`,
             backgroundSize: "cover",
-            backgroundPosition: "center center"
+            backgroundPosition: "center center",
           }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -392,17 +394,6 @@ export default function AustraliaUniversities() {
                   🌟 Get Free Consultation
                 </Button>
               </div>
-              <div className="flex justify-center">
-                <Card className="bg-white text-black p-8 text-center max-w-sm">
-                  <div className="text-4xl font-bold text-cyan-600 mb-2">
-                    AU
-                  </div>
-                  <h3 className="text-2xl font-bold mb-2">Australia Awaits</h3>
-                  <p className="text-gray-600">
-                    Join 700,000+ international students
-                  </p>
-                </Card>
-              </div>
             </div>
           </div>
         </div>
@@ -424,7 +415,7 @@ export default function AustraliaUniversities() {
               {popularCourses.map((course, index) => (
                 <Card
                   key={index}
-                  className="border-gray-200 hover:shadow-lg transition-shadow"
+                  className="border-gray-200 hover:shadow-lg transition-shadow h-full flex flex-col"
                 >
                   <CardHeader className="pb-4">
                     <div className="w-16 h-16 bg-cyan-100 rounded-lg flex items-center justify-center mb-4 text-cyan-600">
@@ -434,18 +425,20 @@ export default function AustraliaUniversities() {
                       {course.title}
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-2">
-                    <div className="flex items-center text-sm text-gray-600">
-                      <Clock className="h-4 w-4 mr-2" />
-                      Duration: {course.duration}
-                    </div>
-                    <div className="flex items-center text-sm text-gray-600">
-                      <DollarSign className="h-4 w-4 mr-2" />
-                      Tuition: {course.tuition}
-                    </div>
-                    <div className="flex items-center text-sm text-gray-600">
-                      <BookOpen className="h-4 w-4 mr-2" />
-                      IELTS: {course.ielts}
+                  <CardContent className="space-y-2 flex-grow flex flex-col">
+                    <div className="space-y-2 flex-grow">
+                      <div className="flex items-center text-sm text-gray-600">
+                        <Clock className="h-4 w-4 mr-2" />
+                        Duration: {course.duration}
+                      </div>
+                      <div className="flex items-center text-sm text-gray-600">
+                        <DollarSign className="h-4 w-4 mr-2" />
+                        Tuition: {course.tuition}
+                      </div>
+                      <div className="flex items-center text-sm text-gray-600">
+                        <BookOpen className="h-4 w-4 mr-2" />
+                        IELTS: {course.ielts}
+                      </div>
                     </div>
                     <Button className="w-full bg-cyan-500 hover:bg-cyan-600 text-white mt-4">
                       Learn More
