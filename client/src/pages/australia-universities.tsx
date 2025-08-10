@@ -499,157 +499,37 @@ export default function AustraliaUniversities() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-              {/* University of Melbourne */}
-              <div className="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition-shadow">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/University_of_Melbourne_Logo.svg/200px-University_of_Melbourne_Logo.svg.png" 
-                  alt="University of Melbourne"
-                  className="w-16 h-16 object-contain mb-3"
-                  loading="lazy"
-                />
-                <p className="text-sm font-medium text-gray-900 text-center">University of Melbourne</p>
-                <p className="text-xs text-gray-600 text-center">#33 QS World</p>
-              </div>
-
-              {/* Australian National University */}
-              <div className="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition-shadow">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Australian_National_University_Logo.svg/200px-Australian_National_University_Logo.svg.png" 
-                  alt="Australian National University"
-                  className="w-16 h-16 object-contain mb-3"
-                  loading="lazy"
-                />
-                <p className="text-sm font-medium text-gray-900 text-center">Australian National University</p>
-                <p className="text-xs text-gray-600 text-center">#34 QS World</p>
-              </div>
-
-              {/* University of Sydney */}
-              <div className="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition-shadow">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/University_of_Sydney_Logo.svg/200px-University_of_Sydney_Logo.svg.png" 
-                  alt="University of Sydney"
-                  className="w-16 h-16 object-contain mb-3"
-                  loading="lazy"
-                />
-                <p className="text-sm font-medium text-gray-900 text-center">University of Sydney</p>
-                <p className="text-xs text-gray-600 text-center">#19 QS World</p>
-              </div>
-
-              {/* UNSW Sydney */}
-              <div className="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition-shadow">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/UNSW_Sydney_Logo.svg/200px-UNSW_Sydney_Logo.svg.png" 
-                  alt="UNSW Sydney"
-                  className="w-16 h-16 object-contain mb-3"
-                  loading="lazy"
-                />
-                <p className="text-sm font-medium text-gray-900 text-center">UNSW Sydney</p>
-                <p className="text-xs text-gray-600 text-center">#19 QS World</p>
-              </div>
-
-              {/* University of Queensland */}
-              <div className="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition-shadow">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/The_University_of_Queensland_Logo.svg/200px-The_University_of_Queensland_Logo.svg.png" 
-                  alt="University of Queensland"
-                  className="w-16 h-16 object-contain mb-3"
-                  loading="lazy"
-                />
-                <p className="text-sm font-medium text-gray-900 text-center">University of Queensland</p>
-                <p className="text-xs text-gray-600 text-center">#43 QS World</p>
-              </div>
-
-              {/* Monash University */}
-              <div className="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition-shadow">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Monash_University_Logo.svg/200px-Monash_University_Logo.svg.png" 
-                  alt="Monash University"
-                  className="w-16 h-16 object-contain mb-3"
-                  loading="lazy"
-                />
-                <p className="text-sm font-medium text-gray-900 text-center">Monash University</p>
-                <p className="text-xs text-gray-600 text-center">#42 QS World</p>
-              </div>
-
-              {/* University of Western Australia */}
-              <div className="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition-shadow">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/University_of_Western_Australia_Logo.svg/200px-University_of_Western_Australia_Logo.svg.png" 
-                  alt="University of Western Australia"
-                  className="w-16 h-16 object-contain mb-3"
-                  loading="lazy"
-                />
-                <p className="text-sm font-medium text-gray-900 text-center">University of Western Australia</p>
-                <p className="text-xs text-gray-600 text-center">#72 QS World</p>
-              </div>
-
-              {/* University of Adelaide */}
-              <div className="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition-shadow">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/University_of_Adelaide_Logo.svg/200px-University_of_Adelaide_Logo.svg.png" 
-                  alt="University of Adelaide"
-                  className="w-16 h-16 object-contain mb-3"
-                  loading="lazy"
-                />
-                <p className="text-sm font-medium text-gray-900 text-center">University of Adelaide</p>
-                <p className="text-xs text-gray-600 text-center">#89 QS World</p>
-              </div>
-
-              {/* University of Technology Sydney */}
-              <div className="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition-shadow">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/University_of_Technology_Sydney_logo.svg/200px-University_of_Technology_Sydney_logo.svg.png" 
-                  alt="University of Technology Sydney"
-                  className="w-16 h-16 object-contain mb-3"
-                  loading="lazy"
-                />
-                <p className="text-sm font-medium text-gray-900 text-center">University of Technology Sydney</p>
-                <p className="text-xs text-gray-600 text-center">#90 QS World</p>
-              </div>
-
-              {/* Macquarie University */}
-              <div className="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition-shadow">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Macquarie_University_Logo.svg/200px-Macquarie_University_Logo.svg.png" 
-                  alt="Macquarie University"
-                  className="w-16 h-16 object-contain mb-3"
-                  loading="lazy"
-                />
-                <p className="text-sm font-medium text-gray-900 text-center">Macquarie University</p>
-                <p className="text-xs text-gray-600 text-center">#195 QS World</p>
-              </div>
-
-              {/* Griffith University */}
-              <div className="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition-shadow">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Griffith_University_Logo.svg/200px-Griffith_University_Logo.svg.png" 
-                  alt="Griffith University"
-                  className="w-16 h-16 object-contain mb-3"
-                  loading="lazy"
-                />
-                <p className="text-sm font-medium text-gray-900 text-center">Griffith University</p>
-                <p className="text-xs text-gray-600 text-center">#300+ QS World</p>
-              </div>
-
-              {/* RMIT University */}
-              <div className="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition-shadow">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/RMIT_University_Logo.svg/200px-RMIT_University_Logo.svg.png" 
-                  alt="RMIT University"
-                  className="w-16 h-16 object-contain mb-3"
-                  loading="lazy"
-                />
-                <p className="text-sm font-medium text-gray-900 text-center">RMIT University</p>
-                <p className="text-xs text-gray-600 text-center">#190 QS World</p>
-              </div>
-            </div>
-
-            {/* Call to Action */}
-            <div className="text-center mt-12">
-              <Button size="lg" className="bg-cyan-500 hover:bg-cyan-600 text-white px-8 py-3 text-lg">
-                View All Universities
-              </Button>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {topUniversities.map((university, index) => (
+                <Card
+                  key={index}
+                  className={`${university.color} hover:shadow-lg transition-shadow`}
+                >
+                  <CardHeader className="text-center">
+                    <div
+                      className={`w-16 h-16 ${university.codeColor} rounded-lg flex items-center justify-center mx-auto mb-4 text-2xl font-bold`}
+                    >
+                      {university.code}
+                    </div>
+                    <CardTitle className="text-lg text-gray-900">
+                      {university.name}
+                    </CardTitle>
+                    <p className="text-sm text-gray-600">
+                      {university.location}
+                    </p>
+                  </CardHeader>
+                  <CardContent className="text-center space-y-2">
+                    <div className="flex items-center justify-center text-sm text-cyan-600">
+                      <Award className="h-4 w-4 mr-1" />
+                      QS Ranking: {university.ranking}
+                    </div>
+                    <div className="flex items-center justify-center text-sm text-gray-600">
+                      <DollarSign className="h-4 w-4 mr-1" />
+                      Fees: {university.fees}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </div>
