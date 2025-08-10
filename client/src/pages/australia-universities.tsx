@@ -506,10 +506,33 @@ export default function AustraliaUniversities() {
                   className={`${university.color} hover:shadow-lg transition-shadow`}
                 >
                   <CardHeader className="text-center">
-                    <div
-                      className={`w-16 h-16 ${university.codeColor} rounded-lg flex items-center justify-center mx-auto mb-4 text-2xl font-bold`}
-                    >
-                      {university.code}
+                    <div className="w-16 h-16 bg-white rounded-lg flex items-center justify-center mx-auto mb-4 overflow-hidden border border-gray-200">
+                      {university.code === "ANU" && (
+                        <img 
+                          src="https://upload.wikimedia.org/wikipedia/en/thumb/9/9c/Australian_National_University_logo.svg/1200px-Australian_National_University_logo.svg.png"
+                          alt="Australian National University"
+                          className="w-12 h-12 object-contain"
+                        />
+                      )}
+                      {university.code === "BU" && (
+                        <img 
+                          src="https://www.bond.edu.au/sites/default/files/logo_0.png"
+                          alt="Bond University"
+                          className="w-12 h-12 object-contain"
+                        />
+                      )}
+                      {university.code === "CQU" && (
+                        <img 
+                          src="https://upload.wikimedia.org/wikipedia/en/thumb/2/2e/Central_Queensland_University_logo.svg/1200px-Central_Queensland_University_logo.svg.png"
+                          alt="Central Queensland University"
+                          className="w-12 h-12 object-contain"
+                        />
+                      )}
+                      {!["ANU", "BU", "CQU"].includes(university.code) && (
+                        <div className={`w-full h-full ${university.codeColor} rounded-lg flex items-center justify-center text-lg font-bold`}>
+                          {university.code}
+                        </div>
+                      )}
                     </div>
                     <CardTitle className="text-lg text-gray-900">
                       {university.name}
