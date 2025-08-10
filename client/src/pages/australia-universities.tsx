@@ -364,46 +364,82 @@ export default function AustraliaUniversities() {
       <Header />
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
-        <div 
-          className="relative text-white py-20 mt-20 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.8) 0%, rgba(14, 165, 233, 0.7) 100%), url('https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')`,
-            backgroundSize: "cover",
-            backgroundPosition: "center center"
-          }}
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                  Study in Australia with
-                  <br />
-                  DTR Consultancy
-                </h1>
-                <p className="text-xl mb-8 opacity-90">
-                  Your trusted partner for international education and migration
-                  services in Australia. Turn your dreams into reality with
-                  world-class education.
-                </p>
-                <Button
-                  size="lg"
-                  className="bg-black hover:bg-gray-800 text-white px-8 py-3 text-lg font-semibold rounded-full"
-                >
-                  🌟 Get Free Consultation
-                </Button>
-              </div>
-              <div className="flex justify-center">
-                <Card className="bg-white text-black p-8 text-center max-w-sm">
-                  <div className="text-4xl font-bold text-cyan-600 mb-2">
-                    AU
-                  </div>
-                  <h3 className="text-2xl font-bold mb-2">Australia Awaits</h3>
-                  <p className="text-gray-600">
-                    Join 700,000+ international students
+        <div className="relative bg-gradient-to-r from-cyan-400 to-blue-500 text-white py-20 mt-20 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[500px]">
+              {/* Left Side - Content */}
+              <div className="space-y-8">
+                <div>
+                  <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                    Study in Australia with
+                    <br />
+                    <span className="text-yellow-300">DTR Consultancy</span>
+                  </h1>
+                  <p className="text-xl mb-8 opacity-90 leading-relaxed">
+                    Your trusted partner for international education and migration
+                    services in Australia. Turn your dreams into reality with
+                    world-class education.
                   </p>
-                </Card>
+                </div>
+                
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Button
+                    size="lg"
+                    className="bg-white hover:bg-gray-100 text-cyan-600 px-8 py-4 text-lg font-semibold rounded-full shadow-lg"
+                  >
+                    Get Free Consultation
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-white text-white hover:bg-white hover:text-cyan-600 px-8 py-4 text-lg font-semibold rounded-full"
+                  >
+                    Download Guide
+                  </Button>
+                </div>
+
+                {/* Stats */}
+                <div className="grid grid-cols-3 gap-6 pt-8">
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-yellow-300">700K+</div>
+                    <div className="text-sm opacity-80">International Students</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-yellow-300">43</div>
+                    <div className="text-sm opacity-80">Universities</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-yellow-300">98%</div>
+                    <div className="text-sm opacity-80">Success Rate</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Side - Student Image */}
+              <div className="flex justify-center lg:justify-end relative">
+                <div className="relative">
+                  <img
+                    src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                    alt="Happy international student with books"
+                    className="w-80 h-96 object-cover rounded-3xl shadow-2xl"
+                  />
+                  {/* Floating badge */}
+                  <div className="absolute -top-4 -right-4 bg-yellow-400 text-cyan-900 px-4 py-2 rounded-full font-bold text-sm shadow-lg">
+                    #1 Choice
+                  </div>
+                  {/* Bottom accent */}
+                  <div className="absolute -bottom-6 -left-6 bg-white text-cyan-600 px-6 py-3 rounded-2xl shadow-lg">
+                    <div className="font-bold text-lg">AU</div>
+                    <div className="text-xs">Australia Awaits</div>
+                  </div>
+                </div>
               </div>
             </div>
+          </div>
+          
+          {/* Background decoration */}
+          <div className="absolute top-0 right-0 w-1/2 h-full opacity-10">
+            <div className="w-full h-full bg-gradient-to-l from-white to-transparent"></div>
           </div>
         </div>
 
