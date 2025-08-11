@@ -23,6 +23,7 @@ import {
   Camera,
   TrendingUp,
 } from "lucide-react";
+import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 export default function CanadaUniversity() {
@@ -128,6 +129,7 @@ export default function CanadaUniversity() {
       fees: "$30,000 - $35,000 CAD/year",
       color: "bg-blue-50 border-blue-200",
       codeColor: "bg-blue-500 text-white",
+      universityLogo: "",
     },
     {
       name: "University of Waterloo",
@@ -137,6 +139,7 @@ export default function CanadaUniversity() {
       fees: "$30,000 - $65,000 CAD/year",
       color: "bg-purple-50 border-purple-200",
       codeColor: "bg-purple-500 text-white",
+      universityLogo: "",
     },
     {
       name: "University of Toronto",
@@ -146,6 +149,7 @@ export default function CanadaUniversity() {
       fees: "$40,000 - $70,000 CAD/year",
       color: "bg-red-50 border-red-200",
       codeColor: "bg-red-500 text-white",
+      universityLogo: "",
     },
     {
       name: "University of Manitoba",
@@ -155,6 +159,7 @@ export default function CanadaUniversity() {
       fees: "$20,000 - $25,000 CAD/year",
       color: "bg-green-50 border-green-200",
       codeColor: "bg-green-500 text-white",
+      universityLogo: "",
     },
     {
       name: "University of British Columbia (UBC)",
@@ -164,6 +169,7 @@ export default function CanadaUniversity() {
       fees: "$45,000 - $55,000 CAD/year",
       color: "bg-orange-50 border-orange-200",
       codeColor: "bg-orange-500 text-white",
+      universityLogo: "",
     },
     {
       name: "University of Alberta",
@@ -173,6 +179,7 @@ export default function CanadaUniversity() {
       fees: "$25,000 - $35,000 CAD/year",
       color: "bg-cyan-50 border-cyan-200",
       codeColor: "bg-cyan-500 text-white",
+      universityLogo: "",
     },
     {
       name: "Simon Fraser University",
@@ -182,6 +189,7 @@ export default function CanadaUniversity() {
       fees: "$27,000 - $31,000 CAD/year",
       color: "bg-cyan-50 border-cyan-200",
       codeColor: "bg-cyan-500 text-white",
+      universityLogo: "",
     },
     {
       name: "Memorial University of Newfoundland",
@@ -192,6 +200,7 @@ export default function CanadaUniversity() {
       fees: "$20,000 - $22,000 CAD/year",
       color: "bg-cyan-50 border-cyan-200",
       codeColor: "bg-cyan-500 text-white",
+      universityLogo: "",
     },
     {
       name: "McMaster University",
@@ -201,6 +210,7 @@ export default function CanadaUniversity() {
       fees: "$35,000 - $50,000 CAD/year",
       color: "bg-cyan-50 border-cyan-200",
       codeColor: "bg-cyan-500 text-white",
+      universityLogo: "",
     },
     {
       name: "McGill University",
@@ -210,6 +220,7 @@ export default function CanadaUniversity() {
       fees: "$25,000 - $60,000 CAD /year",
       color: "bg-cyan-50 border-cyan-200",
       codeColor: "bg-cyan-500 text-white",
+      universityLogo: "",
     },
     {
       name: "Lakehead University",
@@ -219,6 +230,7 @@ export default function CanadaUniversity() {
       fees: "$25,000 - $30,000 CAD/year",
       color: "bg-cyan-50 border-cyan-200",
       codeColor: "bg-cyan-500 text-white",
+      universityLogo: "",
     },
     {
       name: "Brandon University",
@@ -228,6 +240,7 @@ export default function CanadaUniversity() {
       fees: "$10,000 - $15,000 CAD/year",
       color: "bg-cyan-50 border-cyan-200",
       codeColor: "bg-cyan-500 text-white",
+      universityLogo: "",
     },
   ];
 
@@ -251,6 +264,15 @@ export default function CanadaUniversity() {
     "Beautiful beaches, national parks, and outdoor activities",
     "Modern cities with excellent public transport and healthcare",
   ];
+
+  const [, setLocation] = useLocation();
+
+  const handleClick = () => {
+    setLocation("/consultation");
+  };
+  const handleApplicationClick = () => {
+    setLocation("/student-application");
+  };
 
   return (
     <>
@@ -313,7 +335,7 @@ export default function CanadaUniversity() {
                   className="border-gray-200 hover:shadow-lg transition-shadow"
                 >
                   <CardHeader className="pb-4">
-                    <div className="w-16 h-16 bg-cyan-100 rounded-lg flex items-center justify-center mb-4 text-cyan-600">
+                    <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center mx-auto mb-4 overflow-hidden border border-gray-200">
                       {course.icon}
                     </div>
                     <CardTitle className="text-lg text-gray-900">
@@ -744,12 +766,14 @@ export default function CanadaUniversity() {
 
             <div className="space-x-4">
               <Button
+                onClick={handleApplicationClick}
                 size="lg"
                 className="bg-white text-cyan-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold"
               >
                 Start Your Application
               </Button>
               <Button
+                onClick={handleClick}
                 size="lg"
                 variant="outline"
                 className="border-white text-cyan-600 hover:bg-white hover:text-cyan-600 px-8 py-3 text-lg font-semibold"

@@ -23,6 +23,7 @@ import {
   Camera,
   TrendingUp,
 } from "lucide-react";
+import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import heroImage from "@assets/book-engoish.jpg";
@@ -384,7 +385,14 @@ export default function UKUniversity() {
     "Beautiful beaches, national parks, and outdoor activities",
     "Modern cities with excellent public transport and healthcare",
   ];
+  const [, setLocation] = useLocation();
 
+  const handleClick = () => {
+    setLocation("/consultation");
+  };
+  const handleApplicationClick = () => {
+    setLocation("/student-application");
+  };
   return (
     <>
       <Header />
@@ -893,12 +901,14 @@ export default function UKUniversity() {
 
             <div className="space-x-4">
               <Button
+                onClick={handleApplicationClick}
                 size="lg"
                 className="bg-white text-cyan-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold"
               >
                 Start Your Application
               </Button>
               <Button
+                onClick={handleClick}
                 size="lg"
                 variant="outline"
                 className="border-white text-cyan-600 hover:bg-white hover:text-cyan-600 px-8 py-3 text-lg font-semibold"

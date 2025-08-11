@@ -13,7 +13,7 @@ import {
   Clock,
 } from "lucide-react";
 import Header from "@/components/header";
-
+import { Switch, Route, useLocation } from "wouter";
 export default function EnglishTestBook() {
   const availableTests = [
     {
@@ -128,6 +128,12 @@ export default function EnglishTestBook() {
         "The TOEFL intensive prep course exceeded my expectations. The strategies and practice materials were top-notch, and I achieved my dream score of 110. Highly recommended for serious students!",
     },
   ];
+
+  const [, setLocation] = useLocation();
+
+  const handleResourceClick = () => {
+    setLocation("/resources");
+  };
 
   return (
     <>
@@ -369,6 +375,7 @@ export default function EnglishTestBook() {
                 Book a Test Now
               </Button>
               <Button
+                onClick={handleResourceClick}
                 size="lg"
                 variant="outline"
                 className="bg-white text-cyan-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold"

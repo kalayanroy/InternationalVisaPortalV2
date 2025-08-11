@@ -22,6 +22,7 @@ import {
   MapPin,
   X,
 } from "lucide-react";
+import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import { useState } from "react";
 import heroImage from "@assets/6.png";
@@ -218,6 +219,11 @@ export default function MigrationService() {
     "Habitual Offender Get Services",
     "Speeding and Steep Racing",
   ];
+  const [, setLocation] = useLocation();
+
+  const handleClick = () => {
+    setLocation("/consultation");
+  };
 
   return (
     <>
@@ -244,6 +250,7 @@ export default function MigrationService() {
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-12">
                   <Button
+                    onClick={handleClick}
                     size="lg"
                     className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
                   >
@@ -744,6 +751,7 @@ export default function MigrationService() {
             <div className="text-center">
               <Button
                 size="lg"
+                onClick={handleClick}
                 className="bg-white text-teal-600 hover:bg-white/90 px-8 py-3 text-lg font-semibold"
               >
                 Schedule Your Consultation
