@@ -1,603 +1,295 @@
-import { useLocation, Link } from "wouter";
+import { useRoute } from "wouter";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import Footer from "@/components/footer";
 import Header from "@/components/header";
+import { countriesData } from "@/data/countries-data";
 import {
-  ArrowLeft,
-  MapPin,
-  Users,
-  GraduationCap,
-  DollarSign,
-  FileText,
-  BookOpen,
-  Calendar,
-  Globe,
-  Award,
-  Building,
-  Star,
   CheckCircle,
-  Menu,
-  X,
+  Trophy,
+  Briefcase,
   Clock,
+  Users,
+  Globe,
+  MapPin,
+  Star,
+  Award,
+  TrendingUp,
 } from "lucide-react";
 
-// Country data - in a real app this would come from an API
-const countryData = {
-  australia: {
-    id: "australia",
-    name: "Australia",
-    code: "AU",
-    flag: "🇦🇺",
-    description:
-      "World-class education in a vibrant multicultural environment with great weather.",
-    image:
-      "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    stats: {
-      universities: "4,000+",
-      internationalStudents: "1M+",
-      programs: "15,000+",
-      states: "50",
-    },
-    topUniversities: [
-      "Australian National University",
-      "Bond University",
-      "University of Sydney",
-      "More +",
-    ],
-    keyBenefits: [
-      //"Silicon Valley Access",
-      //"Research Excellence",
-      //"Career Opportunities",
-    ],
-    universities: [
-      {
-        id: "nationalUniversity",
-        name: "Australian National University",
-        location: "Canberra, the capital city of Australia",
-        ranking: "#32",
-        acceptance: "35%",
-        tuition: "AUD 27,916",
-        image:
-          "https://images.unsplash.com/photo-1562774053-701939374585?w=400&h=300&fit=crop&auto=format",
-        specialties: ["Business", "Medicine", "Law", "Engineering"],
-        topCourses: [
-          "Undergraduate",
-          "Postgraduate",
-          "PhD (HDR)",
-          "OSHC (Health Cover)",
-        ],
-      },
-      {
-        id: "bond",
-        name: "Bond University",
-        location: "Robina on the Gold Coast in Queensland, Australia",
-        ranking: "#600",
-        acceptance: "60-70%",
-        tuition: "AUD 33,000",
-        image:
-          "https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=400&h=300&fit=crop&auto=format",
-        specialties: [
-          "Computer Science",
-          "Engineering",
-          "Business",
-          "Medicine",
-        ],
-        topCourses: ["Undergraduate", "Postgraduate", "MBA Program"],
-      },
-    ],
-  },
-  usa: {
-    id: "usa",
-    name: "United States",
-    code: "US",
-    flag: "🇺🇸",
-    description:
-      "Home to the world's most prestigious institutions with cutting-edge research and innovation.",
-    image:
-      "https://images.unsplash.com/photo-1626157150198-4cdec90f15a8?q=80&w=2069&auto=format&fit=crop",
-    stats: {
-      universities: "4,000+",
-      internationalStudents: "1M+",
-      programs: "15,000+",
-      states: "50",
-    },
-    topUniversities: ["Harvard University", "Stanford University", "MIT"],
-    keyBenefits: [
-      "Silicon Valley Access",
-      "Research Excellence",
-      "Career Opportunities",
-    ],
-    universities: [
-      {
-        id: "harvard",
-        name: "Harvard University",
-        location: "Cambridge, Massachusetts",
-        ranking: "#1",
-        acceptance: "3.4%",
-        tuition: "$59,076",
-        image:
-          "https://images.unsplash.com/photo-1562774053-701939374585?w=400&h=300&fit=crop&auto=format",
-        specialties: ["Business", "Medicine", "Law", "Engineering"],
-        topCourses: [
-          "MBA Program",
-          "Medical School",
-          "Law School",
-          "Computer Science",
-          "Economics",
-          "Machine Learning",
-        ],
-      },
-      {
-        id: "stanford",
-        name: "Stanford University",
-        location: "Stanford, California",
-        ranking: "#2",
-        acceptance: "3.9%",
-        tuition: "$61,731",
-        image:
-          "https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=400&h=300&fit=crop&auto=format",
-        specialties: [
-          "Computer Science",
-          "Engineering",
-          "Business",
-          "Medicine",
-        ],
-        topCourses: [
-          "Computer Science",
-          "Artificial Intelligence",
-          "Engineering",
-          "MBA Program",
-          "Data Science",
-        ],
-      },
-      {
-        id: "mit",
-        name: "Massachusetts Institute of Technology",
-        location: "Cambridge, Massachusetts",
-        ranking: "#3",
-        acceptance: "4.1%",
-        tuition: "$59,750",
-        image:
-          "https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=400&h=300&fit=crop&auto=format",
-        specialties: [
-          "Engineering",
-          "Computer Science",
-          "Physics",
-          "Economics",
-        ],
-        topCourses: [
-          "Electrical Engineering",
-          "Computer Science",
-          "Physics",
-          "Mathematics",
-          "Aerospace Engineering",
-        ],
-      },
-    ],
-  },
-  uk: {
-    id: "uk",
-    name: "United Kingdom",
-    code: "GB",
-    flag: "🇬🇧",
-    description:
-      "Rich academic heritage with world-renowned universities and shorter degree programs.",
-    image:
-      "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=2069&auto=format&fit=crop",
-    stats: {
-      universities: "500+",
-      internationalStudents: "500K+",
-      programs: "50,000+",
-      cities: "100+",
-    },
-    topUniversities: [
-      "Oxford University",
-      "Cambridge University",
-      "Imperial College",
-    ],
-    keyBenefits: ["Historic Excellence", "Shorter Degrees", "Global Network"],
-    universities: [
-      {
-        id: "oxford",
-        name: "Oxford University",
-        location: "Oxford, England",
-        ranking: "#1",
-        acceptance: "17.5%",
-        tuition: "£28,950",
-        image:
-          "https://images.unsplash.com/photo-1566408669057-4cd39b3bb1a0?w=400&h=300&fit=crop&auto=format",
-        specialties: ["Philosophy", "Politics", "Economics", "Medicine"],
-        topCourses: ["PPE", "Medicine", "Law", "History", "English Literature"],
-      },
-      {
-        id: "cambridge",
-        name: "Cambridge University",
-        location: "Cambridge, England",
-        ranking: "#2",
-        acceptance: "21%",
-        tuition: "£28,950",
-        image:
-          "https://images.unsplash.com/photo-1559409030-0b0fb6d6b23e?w=400&h=300&fit=crop&auto=format",
-        specialties: [
-          "Mathematics",
-          "Physics",
-          "Engineering",
-          "Natural Sciences",
-        ],
-        topCourses: [
-          "Mathematics",
-          "Natural Sciences",
-          "Engineering",
-          "Computer Science",
-          "Medicine",
-        ],
-      },
-      {
-        id: "imperial",
-        name: "Imperial College London",
-        location: "London, England",
-        ranking: "#8",
-        acceptance: "14.3%",
-        tuition: "£32,000",
-        image:
-          "https://images.unsplash.com/photo-1551740952-9ba0661ba9be?w=400&h=300&fit=crop&auto=format",
-        specialties: ["Engineering", "Medicine", "Business", "Science"],
-        topCourses: [
-          "Engineering",
-          "Medicine",
-          "Business School",
-          "Computing",
-          "Physics",
-        ],
-      },
-    ],
-  },
-  canada: {
-    id: "canada",
-    name: "Canada",
-    code: "CA",
-    flag: "🇨🇦",
-    description:
-      "High-quality education with affordable tuition and post-graduation work opportunities.",
-    image:
-      "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?q=80&w=2069&auto=format&fit=crop",
-    stats: {
-      universities: "400+",
-      internationalStudents: "650K+",
-      programs: "25,000+",
-      provinces: "10",
-    },
-    topUniversities: ["University of Toronto", "McGill University", "UBC"],
-    keyBenefits: [
-      "Affordable Education",
-      "Work Opportunities",
-      "Quality of Life",
-    ],
-    universities: [
-      {
-        id: "toronto",
-        name: "University of Toronto",
-        location: "Toronto, Ontario",
-        ranking: "#21",
-        acceptance: "43%",
-        tuition: "CAD $58,160",
-        image:
-          "https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=400&h=300&fit=crop&auto=format",
-        specialties: ["Medicine", "Engineering", "Business", "Arts"],
-        topCourses: [
-          "Medicine",
-          "Engineering",
-          "Business",
-          "Computer Science",
-          "Law",
-        ],
-      },
-      {
-        id: "mcgill",
-        name: "McGill University",
-        location: "Montreal, Quebec",
-        ranking: "#31",
-        acceptance: "46%",
-        tuition: "CAD $50,000",
-        image:
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop&auto=format",
-        specialties: ["Medicine", "Engineering", "Arts", "Science"],
-        topCourses: [
-          "Medicine",
-          "Engineering",
-          "Arts",
-          "Management",
-          "Science",
-        ],
-      },
-      {
-        id: "ubc",
-        name: "University of British Columbia",
-        location: "Vancouver, BC",
-        ranking: "#46",
-        acceptance: "65%",
-        tuition: "CAD $45,000",
-        image:
-          "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400&h=300&fit=crop&auto=format",
-        specialties: ["Business", "Engineering", "Medicine", "Arts"],
-        topCourses: [
-          "Business",
-          "Engineering",
-          "Medicine",
-          "Computer Science",
-          "Forestry",
-        ],
-      },
-    ],
-  },
-};
-
 export default function CountryUniversities() {
-  const [location] = useLocation();
+  const [, params] = useRoute("/country/:country");
+  const countryKey = params?.country || "australia";
+  const countryData = countriesData[countryKey];
 
-  // Extract country ID from URL path
-  const pathParts = location.split("/");
-  const countryId = pathParts[pathParts.length - 1];
-
-  const country = countryData[countryId as keyof typeof countryData];
-
-  if (!country) {
+  if (!countryData) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-white flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-navy mb-4">
-            Country Not Found
-          </h1>
-          <p className="text-slate-600 mb-6">
-            The country you're looking for doesn't exist.
-          </p>
-          <Link href="/">
-            <Button className="bg-gold hover:bg-gold/90 text-navy">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Home
-            </Button>
-          </Link>
+      <div className="min-h-screen">
+        <Header />
+        <div className="flex items-center justify-center min-h-[50vh]">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold mb-4">Country Not Found</h1>
+            <p className="text-gray-600">The requested country information is not available.</p>
+          </div>
         </div>
+        <Footer />
       </div>
     );
   }
 
+  const statistics = [
+    { label: "World Ranking", value: "Top 10", icon: <Trophy className="h-8 w-8" /> },
+    { label: "Universities", value: countryData.universities, icon: <Award className="h-8 w-8" /> },
+    { label: "International Students", value: "500K+", icon: <Users className="h-8 w-8" /> },
+    { label: "Graduate Employment", value: "85%+", icon: <Briefcase className="h-8 w-8" /> },
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-white ">
-      c{/* Hero Section with Video Background */}
-      <div className="relative h-screen overflow-hidden bg-slate-100">
-        <div className="absolute inset-0">
-          {/* Video Background */}
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="w-full h-full object-cover"
-          >
-            <source
-              src="https://player.vimeo.com/external/430233971.sd.mp4?s=e90dcaba73c19842bf035b87b9b69f8b78a87a60&profile_id=164&oauth2_token_id=57447761"
-              type="video/mp4"
-            />
-            {/* Fallback image if video doesn't load */}
-            <img
-              src={country.image}
-              alt={`${country.name} Universities`}
-              className="w-full h-full object-cover"
-            />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30" />
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
-          <div className="max-w-2xl">
-            <h1 className="text-6xl md:text-7xl font-bold text-white mb-6">
-              {country.code}
-            </h1>
-            <p className="text-xl text-white/90 mb-8 max-w-2xl">
-              {country.description}
-            </p>
-            <div className="mb-8">
-              <Button className="bg-gold hover:bg-gold/90 text-navy font-semibold px-8 py-3 rounded-md">
-                Explore Universities
-              </Button>
-            </div>
+    <div className="min-h-screen">
+      <Header />
+      
+      {/* Hero Section */}
+      <section 
+        className="relative min-h-[80vh] flex items-center justify-center"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('${countryData.heroImage}')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/40"></div>
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <h1 className="text-5xl md:text-7xl font-bold">Study in {countryData.name}</h1>
           </div>
-        </div>
-      </div>
-      {/* Statistics Banner - Premium Design */}
-      <div className="relative bg-gradient-to-r from-slate-50 to-white overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-50/50 to-indigo-50/50"></div>
-        <div className="absolute inset-0">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-gold/10 to-transparent rounded-full transform -translate-x-48 -translate-y-48"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-navy/5 to-transparent rounded-full transform translate-x-48 translate-y-48"></div>
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {Object.entries(country.stats).map(([key, value], index) => (
-              <div key={index} className="group">
-                <div className="text-4xl md:text-5xl font-bold text-navy mb-2 group-hover:text-gold transition-colors duration-300">
-                  {value}
+          <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed">
+            {countryData.description}
+          </p>
+          
+          {/* Statistics */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+            {statistics.map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="flex justify-center mb-3 text-teal-400">
+                  {stat.icon}
                 </div>
-                <div className="text-slate-700 font-medium capitalize">
-                  {key === "internationalStudents"
-                    ? "International Students"
-                    : key.replace(/([A-Z])/g, " $1").trim()}
-                </div>
+                <div className="text-2xl md:text-3xl font-bold">{stat.value}</div>
+                <div className="text-sm md:text-base opacity-90">{stat.label}</div>
               </div>
             ))}
           </div>
-        </div>
-      </div>
-      {/* Universities Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-navy mb-4">
-            Top Universities in {country.name}
-          </h2>
-          <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-            Explore world-class universities with excellent academic programs
-            and research opportunities.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {country.universities.map((university, index) => (
-            <Card
-              key={index}
-              className="group overflow-hidden hover:shadow-2xl transition-all duration-500 border-0 bg-gradient-to-br from-white to-slate-50"
+          
+          <div className="mt-8">
+            <Button 
+              size="lg" 
+              className="bg-teal-600 hover:bg-teal-700 text-white px-8 py-4 text-lg font-semibold rounded-full shadow-lg transition-all duration-300 hover:scale-105"
             >
-              {/* University Header */}
-              <div className="relative h-48">
-                <img
-                  src={university.image}
-                  alt={university.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute top-4 right-4">
-                  <Badge className="bg-gold text-navy shadow-lg">
-                    {university.ranking} Ranking
-                  </Badge>
-                </div>
-                <div className="absolute bottom-4 left-4 right-4">
-                  <h3 className="text-xl font-bold text-white mb-1">
-                    {university.name}
-                  </h3>
-                  <p className="text-white/90 text-sm flex items-center">
-                    <MapPin className="h-4 w-4 mr-1" />
-                    {university.location}
-                  </p>
-                </div>
-              </div>
-
-              <CardContent className="p-0">
-                <div className="flex">
-                  {/* Left side - University Details */}
-                  <div className="flex-1 p-6 flex flex-col">
-                    {/* Basic Stats */}
-                    <div className="grid grid-cols-2 gap-4 mb-4">
-                      <div className="text-center p-2 bg-slate-50 rounded-lg">
-                        <div className="text-base font-bold text-navy">
-                          {university.acceptance}
-                        </div>
-                        <div className="text-xs text-slate-600">Acceptance</div>
-                      </div>
-                      <div className="text-center p-2 bg-slate-50 rounded-lg">
-                        <div className="text-base font-bold text-navy">
-                          {university.tuition}
-                        </div>
-                        <div className="text-xs text-slate-600">Tuition</div>
-                      </div>
-                    </div>
-
-                    {/* Specialties */}
-                    <div className="mb-4">
-                      <h4 className="font-semibold text-navy mb-2 text-sm">
-                        Key Specialties
-                      </h4>
-                      <div className="flex flex-wrap gap-1">
-                        {university.specialties
-                          .slice(0, 3)
-                          .map((specialty: string, idx: number) => (
-                            <Badge
-                              key={idx}
-                              variant="outline"
-                              className="text-xs px-2 py-1 border-navy/20 text-navy"
-                            >
-                              {specialty}
-                            </Badge>
-                          ))}
-                        {university.specialties.length > 3 && (
-                          <Badge
-                            variant="outline"
-                            className="text-xs px-2 py-1 border-slate-300 text-slate-600"
-                          >
-                            +{university.specialties.length - 3} more
-                          </Badge>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* View Details Button */}
-                    <div className="mt-auto">
-                      <Link href={`/university/${university.id}`}>
-                        <Button className="w-full bg-navy hover:bg-navy/90 text-white">
-                          View Details
-                        </Button>
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Right side - Top Courses */}
-                  <div className="w-64 bg-gradient-to-b from-yellow-50 to-gold/10 p-4 border-l border-yellow-200">
-                    <h4 className="font-semibold text-navy mb-3 flex items-center">
-                      <BookOpen className="h-4 w-4 mr-2" />
-                      Top Courses
-                    </h4>
-                    <div className="space-y-2">
-                      {/* One course per row */}
-                      {university.topCourses
-                        .slice(0, 5)
-                        .map((course: string, idx: number) => (
-                          <Button
-                            key={idx}
-                            variant="outline"
-                            size="sm"
-                            className="w-full text-left justify-start bg-gold hover:bg-gold/90 border-gold text-navy hover:text-navy font-medium text-xs px-3 py-2 h-auto"
-                          >
-                            {course}
-                          </Button>
-                        ))}
-
-                      {/* More Courses button if there are more than 5 */}
-                      {university.topCourses.length > 5 && (
-                        <div className="pt-2 border-t border-yellow-300">
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="w-full text-center bg-yellow-100 hover:bg-yellow-200 border-yellow-300 text-navy hover:text-navy font-medium text-xs px-3 py-2 h-auto"
-                          >
-                            More Courses
-                          </Button>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+              Apply Now
+            </Button>
+          </div>
         </div>
+      </section>
 
-        {/* Call to Action */}
-        <div className="text-center mt-16">
-          <Card className="bg-navy text-white">
-            <CardContent className="p-12">
-              <h3 className="text-3xl font-bold mb-6 text-gold">
-                Ready to Study in {country.name}?
-              </h3>
-              <p className="text-xl mb-8 text-slate-200 max-w-2xl mx-auto">
-                Our expert counselors will guide you through each university's
-                unique requirements, from application to visa approval.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button className="bg-gold text-navy hover:bg-gold/90 px-8 py-3">
-                  Schedule Free Consultation
-                </Button>
-                <Button
-                  variant="outline"
-                  className="border-white text-white hover:bg-white hover:text-navy px-8 py-3"
-                >
-                  Download {country.name} Guide
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+      {/* Main Content */}
+      <main className="py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          {/* Popular Courses Section */}
+          <section className="mb-16">
+            <h2 className="text-3xl font-bold text-center mb-8">Popular Courses</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {countryData.popularCourses.map((course, index) => {
+                const IconComponent = course.icon;
+                return (
+                  <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
+                    <CardHeader className="text-center pb-4">
+                      <div className="mx-auto mb-4 p-4 bg-teal-100 rounded-full w-fit">
+                        <IconComponent className="h-8 w-8 text-teal-600" />
+                      </div>
+                      <CardTitle className="text-lg">{course.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-center">
+                      <div className="space-y-2 text-sm text-gray-600">
+                        <div className="flex items-center justify-center gap-2">
+                          <Clock className="h-4 w-4" />
+                          <span>{course.duration}</span>
+                        </div>
+                        <div className="font-semibold text-teal-600">{course.tuition}</div>
+                        <div className="text-xs bg-gray-100 px-2 py-1 rounded">
+                          IELTS: {course.ielts}
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Top Universities Section */}
+          <section className="mb-16">
+            <h2 className="text-3xl font-bold text-center mb-8">Top Universities</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {countryData.topUniversities.map((university, index) => (
+                <Card key={index} className={`${university.color} hover:shadow-xl transition-all duration-300 transform hover:scale-105`}>
+                  <CardHeader className="text-center">
+                    <div className="flex justify-center mb-4">
+                      <img 
+                        src={university.universityLogo} 
+                        alt={`${university.name} logo`}
+                        className="w-16 h-16 object-contain rounded-lg"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iOCIgZmlsbD0iIzMzNzNkYyIvPgo8dGV4dCB4PSIzMiIgeT0iMzgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5VPC90ZXh0Pgo8L3N2Zz4K';
+                        }}
+                      />
+                    </div>
+                    <div className="flex justify-center mb-2">
+                      <Badge className={`${university.codeColor} text-xs font-bold px-3 py-1`}>
+                        {university.code}
+                      </Badge>
+                    </div>
+                    <CardTitle className="text-lg font-bold">{university.name}</CardTitle>
+                    <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
+                      <MapPin className="h-4 w-4" />
+                      <span>{university.location}</span>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <div className="flex items-center justify-center gap-2 mb-2">
+                      <Star className="h-4 w-4 text-yellow-500" />
+                      <span className="font-semibold">{university.ranking} Global</span>
+                    </div>
+                    <div className="text-lg font-bold text-teal-600">{university.fees}</div>
+                    <Button className="mt-4 w-full bg-teal-600 hover:bg-teal-700">
+                      Learn More
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </section>
+
+          {/* Quick Info Cards */}
+          <section className="mb-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <Card className="bg-blue-50 border-blue-200">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-blue-700">
+                    <TrendingUp className="h-5 w-5" />
+                    Study Costs
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2 text-sm">
+                    <div><strong>Tuition:</strong> {countryData.costs.tuition}</div>
+                    <div><strong>Living:</strong> {countryData.costs.living}</div>
+                    <div><strong>Total:</strong> {countryData.costs.total}</div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-green-50 border-green-200">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-green-700">
+                    <Briefcase className="h-5 w-5" />
+                    Work Rights
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2 text-sm">
+                    <div><strong>During Studies:</strong></div>
+                    <div>{countryData.workPermit}</div>
+                    <div><strong>After Graduation:</strong></div>
+                    <div>{countryData.postStudyWork}</div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-purple-50 border-purple-200">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-purple-700">
+                    <Globe className="h-5 w-5" />
+                    Visa Requirements
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-1 text-sm">
+                    {countryData.visaRequirements.slice(0, 3).map((req, index) => (
+                      <div key={index} className="flex items-start gap-2">
+                        <CheckCircle className="h-3 w-3 text-green-500 mt-1 flex-shrink-0" />
+                        <span>{req}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-orange-50 border-orange-200">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-orange-700">
+                    <Award className="h-5 w-5" />
+                    Quick Facts
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2 text-sm">
+                    <div><strong>Universities:</strong> {countryData.universities}</div>
+                    <div><strong>Language:</strong> English</div>
+                    <div><strong>Currency:</strong> {countryData.code === 'AU' ? 'AUD' : countryData.code === 'US' ? 'USD' : countryData.code === 'CA' ? 'CAD' : countryData.code === 'GB' ? 'GBP' : countryData.code === 'CN' ? 'CNY' : 'Local'}</div>
+                    <div><strong>Time Zone:</strong> Multiple</div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </section>
+
+          {/* Admission Requirements */}
+          <section className="mb-16">
+            <h2 className="text-3xl font-bold text-center mb-8">Admission Requirements</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {countryData.admissionRequirements.map((req, index) => {
+                const IconComponent = req.icon;
+                return (
+                  <Card key={index} className="text-center hover:shadow-lg transition-shadow duration-300">
+                    <CardHeader>
+                      <div className="mx-auto mb-3 p-3 bg-gray-100 rounded-full w-fit">
+                        <IconComponent className="h-6 w-6 text-gray-600" />
+                      </div>
+                      <CardTitle className="text-lg">{req.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-gray-600">{req.description}</p>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* CTA Section */}
+          <section className="text-center py-16 bg-gradient-to-r from-teal-600 to-blue-600 rounded-2xl text-white">
+            <h2 className="text-3xl font-bold mb-4">Ready to Start Your Journey?</h2>
+            <p className="text-xl mb-8 max-w-2xl mx-auto">
+              Get expert guidance for your {countryData.name} study abroad journey. 
+              Our counselors will help you choose the right university and course.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button size="lg" className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-4 font-semibold rounded-full">
+                Get Free Consultation
+              </Button>
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-teal-600 px-8 py-4 font-semibold rounded-full">
+                Download Brochure
+              </Button>
+            </div>
+          </section>
+
         </div>
-      </div>
+      </main>
+
+      <Footer />
     </div>
   );
 }

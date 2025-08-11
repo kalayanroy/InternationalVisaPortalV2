@@ -52,7 +52,7 @@ const allCountries = [
     name: "Canada",
     universities: "15+ Universities",
     description: "Affordable education with immigration pathways",
-    route: "/canada-universities",
+    route: "/canada-university",
   },
   {
     code: "CN",

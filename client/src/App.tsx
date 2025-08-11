@@ -23,7 +23,7 @@ import GermanyUniversities from "@/pages/germany-universities";
 import SingaporeUniversities from "@/pages/singapore-universities";
 import HarvardUniversity from "@/pages/harvard-university";
 import UniversityDetail from "@/pages/university-detail";
-import CountryUniversities from "@/pages/country-universities-fixed";
+import CountryUniversities from "@/pages/country-universities";
 import NotFound from "@/pages/not-found";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
@@ -69,7 +69,8 @@ function Router() {
       <Route path="/singapore-universities" component={SingaporeUniversities} />
       <Route path="/harvard-university" component={HarvardUniversity} />
       <Route path="/university/:id" component={UniversityDetail} />
-      <Route path="/country/:id" component={CountryUniversities} />
+      <Route path="/country/:country" component={CountryUniversities} />
+      <Route path="/china-universities" component={() => <CountryUniversities />} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       <Route path="/admin-dashboard" component={AdminDashboard} />
@@ -89,6 +90,8 @@ function Router() {
       <Route path="/student-information" component={StudentInformation} />
       <Route path="/insurance" component={Insurance} />
       <Route path="/e-ticketing" component={ETicketing} />
+      <Route path="/country/:country" component={CountryUniversities} />
+      <Route path="/china-universities" component={() => <CountryUniversities />} />
       <Route path="/demonavigation" component={DemoNavigation} />
       <Route component={NotFound} />
     </Switch>
@@ -99,7 +102,7 @@ function FloatingButton() {
   const [, setLocation] = useLocation();
 
   const handleClick = () => {
-    setLocation("/consultation");
+    setLocation("/student-application");
   };
 
   return (

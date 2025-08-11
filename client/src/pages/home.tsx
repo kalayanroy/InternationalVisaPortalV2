@@ -24,41 +24,41 @@ export default function Home() {
     <div className="min-h-screen">
       <Header />
       <Hero />
-      
+
       {/* Find Perfect Match Section */}
       <div id="find-match">
         <FindPerfectMatch />
       </div>
-      
+
       {/* Main Content Sections - Compact Professional Design */}
       <div id="inquiry">
         <InquiryForm />
       </div>
-      
+
       <div id="study-destinations">
         <StudyDestinations />
       </div>
-      
+
       <div id="why-choose-us">
         <WhyChooseUs />
       </div>
-      
+
       <div id="student-testimonials">
         <StudentTestimonials />
       </div>
-      
+
       <div id="partners-testimonials">
         <PartnersTestimonials />
       </div>
-      
-      <div id="students-institutions">
+
+      {/*<div id="students-institutions">
         <StudentsInstitutions />
-      </div>
-      
+      </div>*/}
+
       <div id="institutional-partners">
         <InstitutionalPartners />
       </div>
-      
+
       <div id="our-services">
         <OurServices />
       </div>

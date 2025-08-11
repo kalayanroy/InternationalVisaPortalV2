@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, User, Clock } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useState, useEffect } from "react";
+import { ChevronLeft, ChevronRight, User, Clock } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface Testimonial {
   name: string;
@@ -8,7 +8,7 @@ interface Testimonial {
   company: string;
   content: string;
   duration: string;
-  category: 'expert' | 'student' | 'partner';
+  category: "expert" | "student" | "partner";
 }
 
 const testimonials: Testimonial[] = [
@@ -17,25 +17,28 @@ const testimonials: Testimonial[] = [
     name: "Ananya Patel",
     position: "University Selection Expert",
     company: "Harvard University, USA",
-    content: "With 15 years of experience in international education, I'll guide you through the university selection process and help you find the perfect match for your academic goals.",
+    content:
+      "With 15 years of experience in international education, I'll guide you through the university selection process and help you find the perfect match for your academic goals.",
     duration: "3:45 min",
-    category: "expert"
+    category: "expert",
   },
   {
     name: "Dr. Sarah Johnson",
     position: "Visa Consultant",
     company: "Oxford University, UK",
-    content: "Our comprehensive visa guidance ensures 98% success rate. I specialize in helping students navigate complex visa requirements with confidence.",
+    content:
+      "Our comprehensive visa guidance ensures 98% success rate. I specialize in helping students navigate complex visa requirements with confidence.",
     duration: "4:20 min",
-    category: "expert"
+    category: "expert",
   },
   {
     name: "Michael Chen",
     position: "Migration Specialist",
     company: "University of Toronto, Canada",
-    content: "From student visas to permanent residency, I provide end-to-end migration solutions tailored to your unique circumstances.",
+    content:
+      "From student visas to permanent residency, I provide end-to-end migration solutions tailored to your unique circumstances.",
     duration: "5:10 min",
-    category: "expert"
+    category: "expert",
   },
 
   // Student Success Stories
@@ -43,25 +46,28 @@ const testimonials: Testimonial[] = [
     name: "Priya Sharma",
     position: "Computer Science Graduate",
     company: "MIT, USA",
-    content: "Thanks to their expert guidance, I secured admission to MIT with a full scholarship. The personalized support throughout the application process was invaluable.",
+    content:
+      "Thanks to their expert guidance, I secured admission to MIT with a full scholarship. The personalized support throughout the application process was invaluable.",
     duration: "2:30 min",
-    category: "student"
+    category: "student",
   },
   {
     name: "Ahmed Al-Rahman",
     position: "Medical Student",
     company: "University of Melbourne, Australia",
-    content: "Their team helped me fulfill my dream of studying medicine abroad. The visa process was seamless and stress-free with their professional assistance.",
+    content:
+      "Their team helped me fulfill my dream of studying medicine abroad. The visa process was seamless and stress-free with their professional assistance.",
     duration: "3:15 min",
-    category: "student"
+    category: "student",
   },
   {
     name: "Elena Rodriguez",
     position: "Business Administration",
     company: "London School of Economics, UK",
-    content: "From course selection to visa approval, they supported me every step of the way. I'm now pursuing my MBA at one of the world's top universities.",
+    content:
+      "From course selection to visa approval, they supported me every step of the way. I'm now pursuing my MBA at one of the world's top universities.",
     duration: "4:05 min",
-    category: "student"
+    category: "student",
   },
 
   // Partners
@@ -69,55 +75,62 @@ const testimonials: Testimonial[] = [
     name: "Prof. David Wilson",
     position: "International Relations Director",
     company: "Stanford University, USA",
-    content: "We've partnered with them for over 5 years. Their students are well-prepared and consistently demonstrate exceptional academic performance.",
+    content:
+      "We've partnered with them for over 5 years. Their students are well-prepared and consistently demonstrate exceptional academic performance.",
     duration: "3:55 min",
-    category: "partner"
+    category: "partner",
   },
   {
     name: "Dr. Emma Thompson",
     position: "Admissions Officer",
     company: "Cambridge University, UK",
-    content: "The quality of applications we receive through their services is outstanding. They truly understand what top universities are looking for.",
+    content:
+      "The quality of applications we receive through their services is outstanding. They truly understand what top universities are looking for.",
     duration: "4:30 min",
-    category: "partner"
+    category: "partner",
   },
   {
     name: "Prof. Lisa Zhang",
     position: "Dean of International Students",
     company: "University of Sydney, Australia",
-    content: "Their comprehensive preparation ensures students are ready for the challenges of international education. We highly value this partnership.",
+    content:
+      "Their comprehensive preparation ensures students are ready for the challenges of international education. We highly value this partnership.",
     duration: "3:40 min",
-    category: "partner"
-  }
+    category: "partner",
+  },
 ];
 
 const categories = [
-  { 
-    id: 'expert', 
-    name: 'Our Expert Team', 
-    color: 'bg-red-400',
-    textColor: 'text-white'
+  {
+    id: "expert",
+    name: "Our Expert Team",
+    color: "bg-teal-500",
+    textColor: "text-white",
   },
-  { 
-    id: 'student', 
-    name: 'Student Success Stories', 
-    color: 'bg-yellow-400',
-    textColor: 'text-white'
+  {
+    id: "student",
+    name: "Student Success Stories",
+    color: "bg-teal-500",
+    textColor: "text-white",
   },
-  { 
-    id: 'partner', 
-    name: 'Our partners', 
-    color: 'bg-green-400',
-    textColor: 'text-white'
-  }
+  {
+    id: "partner",
+    name: "Our partners",
+    color: "bg-teal-500",
+    textColor: "text-white",
+  },
 ];
 
 export default function PartnersTestimonials() {
-  const [activeCategory, setActiveCategory] = useState<'expert' | 'student' | 'partner'>('expert');
+  const [activeCategory, setActiveCategory] = useState<
+    "expert" | "student" | "partner"
+  >("expert");
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
-  const filteredTestimonials = testimonials.filter(t => t.category === activeCategory);
+  const filteredTestimonials = testimonials.filter(
+    (t) => t.category === activeCategory,
+  );
 
   // Auto-slide functionality
   useEffect(() => {
@@ -135,7 +148,7 @@ export default function PartnersTestimonials() {
     setCurrentSlide(0);
   }, [activeCategory]);
 
-  const handleCategoryChange = (category: 'expert' | 'student' | 'partner') => {
+  const handleCategoryChange = (category: "expert" | "student" | "partner") => {
     setActiveCategory(category);
     setIsAutoPlaying(false);
     setTimeout(() => setIsAutoPlaying(true), 5000);
@@ -148,7 +161,10 @@ export default function PartnersTestimonials() {
   };
 
   const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + filteredTestimonials.length) % filteredTestimonials.length);
+    setCurrentSlide(
+      (prev) =>
+        (prev - 1 + filteredTestimonials.length) % filteredTestimonials.length,
+    );
     setIsAutoPlaying(false);
     setTimeout(() => setIsAutoPlaying(true), 5000);
   };
@@ -160,7 +176,7 @@ export default function PartnersTestimonials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-white bg-black px-8 py-4 inline-block rounded-lg mb-8">
+          <h2 className="text-4xl font-bold text-white bg-teal-600 px-8 py-4 inline-block rounded-lg mb-8">
             Here is what our partners and universities say
           </h2>
         </div>
@@ -171,11 +187,15 @@ export default function PartnersTestimonials() {
             {categories.map((category) => (
               <button
                 key={category.id}
-                onClick={() => handleCategoryChange(category.id as 'expert' | 'student' | 'partner')}
+                onClick={() =>
+                  handleCategoryChange(
+                    category.id as "expert" | "student" | "partner",
+                  )
+                }
                 className={`px-8 py-4 font-semibold transition-all duration-300 ${
                   activeCategory === category.id
                     ? `${category.color} ${category.textColor} transform scale-105`
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                    : "bg-gray-200 text-gray-700 hover:bg-gray-300"
                 }`}
               >
                 {category.name}
@@ -208,16 +228,27 @@ export default function PartnersTestimonials() {
                 key={index}
                 className={`bg-white rounded-xl p-6 shadow-lg transition-all duration-500 ${
                   index === currentSlide
-                    ? 'transform scale-105 border-2 border-teal-400 shadow-2xl'
-                    : 'opacity-75'
+                    ? "transform scale-105 border-2 border-teal-400 shadow-2xl"
+                    : "opacity-75"
                 }`}
               >
                 {/* Video Icon Placeholder */}
                 <div className="flex justify-center mb-6">
                   <div className="w-24 h-24 bg-gray-100 rounded-lg flex items-center justify-center">
-                    <svg className="w-16 h-16 text-red-500" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z"/>
-                      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2"/>
+                    <svg
+                      className="w-16 h-16 text-teal-500"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      />
                     </svg>
                   </div>
                 </div>
@@ -228,8 +259,12 @@ export default function PartnersTestimonials() {
                     <User className="w-6 h-6 text-gray-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
-                    <p className="text-sm text-gray-600">{testimonial.company}</p>
+                    <h4 className="font-semibold text-gray-900">
+                      {testimonial.name}
+                    </h4>
+                    <p className="text-sm text-gray-600">
+                      {testimonial.company}
+                    </p>
                   </div>
                 </div>
 
@@ -260,7 +295,7 @@ export default function PartnersTestimonials() {
                 key={index}
                 onClick={() => setCurrentSlide(index)}
                 className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                  index === currentSlide ? 'bg-teal-500' : 'bg-gray-300'
+                  index === currentSlide ? "bg-teal-500" : "bg-gray-300"
                 }`}
               />
             ))}
