@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/header";
 import { useState } from "react";
+import heroImage from "@assets/Hero_page_3.jpg";
 
 export default function MigrationService() {
   const [isENSModalOpen, setIsENSModalOpen] = useState(false);
@@ -223,30 +224,85 @@ export default function MigrationService() {
       <Header />
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
-        <div className="bg-gradient-to-r from-teal-500 to-cyan-500 text-white py-20 mt-05">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Professional Migration & Legal Services
-            </h1>
-            <p className="text-xl mb-8 max-w-3xl mx-auto">
-              Expert guidance for your Australian immigration and legal needs
-            </p>
+        <div 
+          className="relative text-white py-24 mt-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.85), rgba(14, 165, 233, 0.85)), url(${heroImage})`
+          }}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              {/* Left Side Content */}
+              <div className="text-left">
+                <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                  Professional Migration & Legal Services
+                </h1>
+                <p className="text-xl mb-8 text-white/90 leading-relaxed max-w-lg">
+                  Expert guidance for your Australian immigration and legal needs. Navigate complex visa processes with confidence.
+                </p>
+                
+                <div className="flex flex-col sm:flex-row gap-4 mb-12">
+                  <Button size="lg" className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold">
+                    Book Consultation
+                  </Button>
+                  <Button 
+                    size="lg" 
+                    variant="outline" 
+                    className="border-white text-white hover:bg-white hover:text-teal-600 px-8 py-4 text-lg font-semibold"
+                  >
+                    View Services
+                  </Button>
+                </div>
 
-            {/* Expert Profile */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-8 max-w-md mx-auto">
-              <div className="w-24 h-24 bg-white rounded-full mx-auto mb-4 flex items-center justify-center">
-                <div className="w-20 h-20 bg-gradient-to-br from-teal-400 to-cyan-400 rounded-full flex items-center justify-center">
-                  <Scale className="h-10 w-10 text-white" />
+                {/* Quick Stats */}
+                <div className="grid grid-cols-3 gap-6 text-center">
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div className="text-2xl font-bold mb-1">500+</div>
+                    <div className="text-sm text-white/80">Successful Cases</div>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div className="text-2xl font-bold mb-1">15+</div>
+                    <div className="text-sm text-white/80">Years Experience</div>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div className="text-2xl font-bold mb-1">98%</div>
+                    <div className="text-sm text-white/80">Success Rate</div>
+                  </div>
                 </div>
               </div>
-              <h3 className="text-2xl font-bold mb-2">Ishraque Ahmad</h3>
-              <p className="text-lg mb-1">
-                Senior Immigration & Legal Consultant
-              </p>
-              <p className="text-sm mb-2">Licensed Australian Lawyer</p>
-              <p className="text-sm">
-                Registered Migration Agent - MARN 1234567
-              </p>
+
+              {/* Right Side - Expert Profile */}
+              <div className="flex justify-center lg:justify-end">
+                <div className="bg-white/15 backdrop-blur-md rounded-2xl p-8 max-w-md w-full border border-white/20">
+                  <div className="text-center">
+                    <div className="w-24 h-24 bg-white rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
+                      <div className="w-20 h-20 bg-gradient-to-br from-teal-400 to-cyan-400 rounded-full flex items-center justify-center">
+                        <Scale className="h-10 w-10 text-white" />
+                      </div>
+                    </div>
+                    <h3 className="text-2xl font-bold mb-2">Ishraque Ahmad</h3>
+                    <p className="text-lg mb-2 text-white/90">
+                      Senior Immigration & Legal Consultant
+                    </p>
+                    <p className="text-sm mb-2 text-white/80">Licensed Australian Lawyer</p>
+                    <p className="text-sm text-white/80">
+                      Registered Migration Agent - MARN 1234567
+                    </p>
+                    
+                    {/* Contact Buttons */}
+                    <div className="mt-6 space-y-3">
+                      <Button className="w-full bg-white/20 hover:bg-white/30 text-white border border-white/30">
+                        <Phone className="h-4 w-4 mr-2" />
+                        Call Now
+                      </Button>
+                      <Button className="w-full bg-white/20 hover:bg-white/30 text-white border border-white/30">
+                        <Mail className="h-4 w-4 mr-2" />
+                        Email Consultation
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -129,15 +129,27 @@ export default function Footer() {
             <div className="space-y-3 text-gray-300">
               <div className="flex items-center">
                 <span className="mr-3 text-primary">✉️</span>
-                <span>info@dtrconsultation.com</span>
+                <span>application@dtrconsultation.com</span>
               </div>
               <div className="flex items-center">
                 <span className="mr-3 text-primary">📞</span>
-                <span>+1 (555) 123-4567</span>
+                <span>1300 138 867</span>
+              </div>
+              <div className="flex items-center">
+                <span className="mr-3 text-primary">📞</span>
+                <span>+61 28553 0697</span>
+              </div>
+              <div className="flex items-center">
+                <span className="mr-3 text-primary">📞</span>
+                <span>+880 1814 226688</span>
               </div>
               <div className="flex items-start">
                 <span className="mr-3 text-primary mt-1">📍</span>
-                <span> 123 Education St, Learning City</span>
+                <span>
+                  {" "}
+                  Level 35, Tower One Barangaroo International Towers Sydney,
+                  100 Barangaroo Ave, Sydney NSW 2000
+                </span>
               </div>
             </div>
           </div>
