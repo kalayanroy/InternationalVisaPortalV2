@@ -195,11 +195,13 @@ export default function Hero() {
         )
       ))}
 
-      {/* Floating Book Consultation Button - Left Side */}
-      <div className="absolute left-6 top-1/3 transform -translate-y-1/2 z-30">
-        <Button className="bg-teal-600 hover:bg-teal-700 text-white px-6 py-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 animate-pulse hover:animate-none font-semibold text-lg border-2 border-white/20 backdrop-blur-sm">
-          Book Consultation
-        </Button>
+      {/* Floating Book Consultation Button - Left Side - Fixed Position for Always Visible */}
+      <div className="fixed left-4 top-1/2 transform -translate-y-1/2 z-50">
+        <div className="bg-teal-600 hover:bg-teal-700 text-white px-3 py-6 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 animate-pulse hover:animate-none font-semibold text-sm border-2 border-white/20 backdrop-blur-sm cursor-pointer group">
+          <div className="writing-mode-vertical-rl text-orientation-mixed transform">
+            <span className="whitespace-nowrap tracking-wider">Book Consultation</span>
+          </div>
+        </div>
       </div>
 
       {/* Navigation Arrows */}

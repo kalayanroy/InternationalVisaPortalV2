@@ -72,6 +72,16 @@
     padding-top: 96px; /* Account for new two-row header height: top bar (36px) + main nav (60px) */
   }
 
+  /* Vertical text writing modes for floating button */
+  .writing-mode-vertical-rl {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .text-orientation-mixed {
+    text-orientation: mixed;
+  }
+
   html {
     scroll-behavior: smooth;
   }
