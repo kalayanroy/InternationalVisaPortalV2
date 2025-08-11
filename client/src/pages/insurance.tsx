@@ -221,8 +221,9 @@ const TrustedUniversities = () => {
     { name: "ANU Canberra", icon: "🌟" },
   ];
 
-  return (
-    <section className="py-16 bg-gray-50">
+  {
+    /*return {
+     <section className="py-16 bg-gray-50">
       <div className="max-w-6xl mx-auto px-4 text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
           Trusted by Leading Universities
@@ -245,9 +246,341 @@ const TrustedUniversities = () => {
         </div>
       </div>
     </section>
+  };*/
+  }
+};
+// Calculate Insurance Cost Section
+const CalculateInsuranceCost = () => {
+  const [selectedProvider, setSelectedProvider] = useState("bupa");
+  const [coverageType, setCoverageType] = useState("couples");
+  const [duration, setDuration] = useState("12");
+  const [showComparison, setShowComparison] = useState(false);
+
+  const providers = [
+    {
+      id: "bupa",
+      name: "Bupa OSHC Coverage",
+      effective: "Effective 30 June 2025",
+    },
+    {
+      id: "allianz",
+      name: "Allianz Care Australia",
+      effective: "Effective 1 April 2025",
+    },
+  ];
+
+  const coverageTypes = [
+    { value: "singles", label: "Singles Cover" },
+    { value: "couples", label: "Couples/Dual Cover" },
+    { value: "single-parent", label: "Single Parent Cover" },
+    { value: "family", label: "Family/Multi Cover" },
+  ];
+
+  const getPricing = (provider: string, type: string, months: string) => {
+    const prices = {
+      bupa: {
+        singles: { 12: 699, 24: 1419, 36: 2129, 48: 3432 },
+        couples: { 12: 5026, 24: 10261, 36: 15391, 48: 26131 },
+        "single-parent": { 12: 5026, 24: 10261, 36: 15391, 48: 26131 },
+        family: { 12: 12447, 24: 28602, 36: 42903, 48: 69348 },
+      },
+      allianz: {
+        singles: { 12: 665, 24: 1350, 36: 2126, 48: 3202 },
+        couples: { 12: 5266, 24: 10307, 36: 15624, 48: 26585 },
+        "single-parent": { 12: 5266, 24: 10307, 36: 15624, 48: 26585 },
+        family: { 12: 9937, 24: 22667, 36: 35672, 48: 54022 },
+      },
+    };
+    return (
+      prices[provider as keyof typeof prices]?.[
+        type as keyof typeof prices.bupa
+      ]?.[parseInt(months) as keyof typeof prices.bupa.singles] || 0
+    );
+  };
+
+  const bupaPrice = getPricing("bupa", coverageType, duration);
+  const allianzPrice = getPricing("allianz", coverageType, duration);
+  const savings = Math.abs(bupaPrice - allianzPrice);
+  const cheaperProvider = bupaPrice < allianzPrice ? "bupa" : "allianz";
+
+  return (
+    <section className="py-16 bg-white">
+      <div className="max-w-4xl mx-auto px-4">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
+            Calculate Your Insurance Cost
+          </h2>
+        </div>
+
+        <div className="space-y-8">
+          {/* Provider Selection */}
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              Choose Insurance Provider
+            </h3>
+            <div className="grid md:grid-cols-2 gap-4">
+              {providers.map((provider) => (
+                <Card
+                  key={provider.id}
+                  className={`cursor-pointer border-2 transition-all duration-300 ${
+                    selectedProvider === provider.id
+                      ? "border-teal-500 bg-teal-50"
+                      : "border-gray-200 hover:border-gray-300"
+                  }`}
+                  onClick={() => setSelectedProvider(provider.id)}
+                >
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`w-4 h-4 rounded-full border-2 ${
+                          selectedProvider === provider.id
+                            ? "border-teal-500 bg-teal-500"
+                            : "border-gray-300"
+                        }`}
+                      >
+                        {selectedProvider === provider.id && (
+                          <div className="w-2 h-2 bg-white rounded-full mx-auto mt-0.5"></div>
+                        )}
+                      </div>
+                      <div>
+                        <div
+                          className={`font-semibold ${selectedProvider === provider.id ? "text-teal-700" : "text-gray-900"}`}
+                        >
+                          {provider.name}
+                        </div>
+                        <div className="text-sm text-gray-600">
+                          {provider.effective}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Coverage Options */}
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-lg font-semibold text-gray-900 mb-3">
+                Coverage Type
+              </label>
+              <Select value={coverageType} onValueChange={setCoverageType}>
+                <SelectTrigger className="h-12">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {coverageTypes.map((type) => (
+                    <SelectItem key={type.value} value={type.value}>
+                      {type.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <label className="block text-lg font-semibold text-gray-900 mb-3">
+                Coverage Duration (Months)
+              </label>
+              <Input
+                type="number"
+                value={duration}
+                onChange={(e) => setDuration(e.target.value)}
+                className="h-12"
+                min="1"
+                max="96"
+              />
+            </div>
+          </div>
+
+          {/* Compare Button */}
+          <div className="text-center">
+            <Button 
+              onClick={() => setShowComparison(true)}
+              className="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 text-lg"
+            >
+              <Zap className="w-5 h-5 mr-2" />
+              Compare Prices
+            </Button>
+          </div>
+
+          {/* Price Comparison Results */}
+          {showComparison && (
+            <>
+              {selectedProvider === "bupa" ? (
+                // Show only Bupa OSHC when selected
+                <div className="max-w-2xl mx-auto">
+                  <div className="text-center mb-8">
+                    <h3 className="text-2xl font-bold text-teal-700 mb-2">Bupa OSHC Coverage</h3>
+                    <p className="text-gray-600">Your personalized quote calculation</p>
+                  </div>
+                  
+                  <Card className="border-2 border-teal-500 shadow-lg">
+                    <CardContent className="p-8">
+                      <div className="text-center mb-6">
+                        <div className="inline-flex items-center justify-center w-16 h-16 bg-teal-100 rounded-full mb-4">
+                          <Shield className="w-8 h-8 text-teal-600" />
+                        </div>
+                        <h3 className="text-2xl font-bold text-teal-700 mb-2">
+                          Bupa OSHC
+                        </h3>
+                        <div className="text-4xl font-bold text-teal-600 mb-2">
+                          ${bupaPrice.toLocaleString()}
+                        </div>
+                        <div className="text-lg text-gray-600 mb-4">
+                          {coverageTypes.find(c => c.value === coverageType)?.label} for {duration} months
+                        </div>
+                      </div>
+
+                      {/* Coverage Details */}
+                      <div className="grid md:grid-cols-2 gap-6 mb-8">
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-gray-900 mb-3">Coverage Includes:</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <Check className="w-4 h-4 text-green-500" />
+                              <span className="text-sm text-gray-700">Hospital treatment</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Check className="w-4 h-4 text-green-500" />
+                              <span className="text-sm text-gray-700">GP consultations</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Check className="w-4 h-4 text-green-500" />
+                              <span className="text-sm text-gray-700">Emergency ambulance</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Check className="w-4 h-4 text-green-500" />
+                              <span className="text-sm text-gray-700">Pharmacy prescriptions</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Check className="w-4 h-4 text-green-500" />
+                              <span className="text-sm text-gray-700">Mental health support</span>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-gray-900 mb-3">Policy Details:</h4>
+                          <div className="space-y-2 text-sm text-gray-600">
+                            <div>• Effective: 30 June 2025</div>
+                            <div>• Prices include GST</div>
+                            <div>• No waiting periods for emergency</div>
+                            <div>• 24/7 customer support</div>
+                            <div>• Digital health cards</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Payment Breakdown */}
+                      <div className="bg-teal-50 rounded-lg p-6 mb-6">
+                        <h4 className="font-semibold text-teal-800 mb-4">Payment Options:</h4>
+                        <div className="grid grid-cols-2 gap-4 text-sm">
+                          <div className="bg-white rounded p-3">
+                            <div className="font-medium text-gray-900">Monthly Payment</div>
+                            <div className="text-teal-600 font-bold">${Math.round(bupaPrice / parseInt(duration)).toLocaleString()}/month</div>
+                          </div>
+                          <div className="bg-white rounded p-3">
+                            <div className="font-medium text-gray-900">Full Payment</div>
+                            <div className="text-teal-600 font-bold">${bupaPrice.toLocaleString()}</div>
+                            <div className="text-green-600 text-xs">Save 5% discount</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Action Buttons */}
+                      <div className="flex flex-col sm:flex-row gap-4">
+                        <Button className="flex-1 bg-teal-600 hover:bg-teal-700 text-white py-3">
+                          <CreditCard className="w-4 h-4 mr-2" />
+                          Purchase Now
+                        </Button>
+                        <Button variant="outline" className="flex-1 border-teal-600 text-teal-600 hover:bg-teal-50 py-3">
+                          <FileText className="w-4 h-4 mr-2" />
+                          Download Quote
+                        </Button>
+                      </div>
+
+                      {/* Recalculate Option */}
+                      <div className="text-center mt-6">
+                        <Button 
+                          variant="ghost" 
+                          onClick={() => setShowComparison(false)}
+                          className="text-teal-600 hover:text-teal-700"
+                        >
+                          ← Recalculate with different options
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              ) : (
+                // Show comparison for Allianz or both providers
+                <div className="grid md:grid-cols-2 gap-6">
+                  <Card className="border-2 border-teal-500">
+                    <CardContent className="p-6">
+                      <h3 className="text-xl font-bold text-teal-700 mb-2">
+                        Bupa OSHC
+                      </h3>
+                      <div className="text-3xl font-bold text-teal-600 mb-2">
+                        ${bupaPrice.toLocaleString()}
+                      </div>
+                      <div className="text-sm text-gray-600 mb-1">
+                        {coverageTypes.find(c => c.value === coverageType)?.label} for {duration} months
+                      </div>
+                      <div className="text-sm text-gray-500 mb-1">
+                        ✓ Effective 30 June 2025
+                      </div>
+                      <div className="text-sm text-gray-500 mb-4">
+                        ✓ Prices include GST
+                      </div>
+                      <Button className="w-full bg-teal-600 hover:bg-teal-700">
+                        Choose Bupa OSHC
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-2 border-gray-300">
+                    <CardContent className="p-6">
+                      <h3 className="text-xl font-bold text-gray-700 mb-2">
+                        Allianz Care Australia
+                      </h3>
+                      <div className="text-3xl font-bold text-gray-600 mb-2">
+                        ${allianzPrice.toLocaleString()}
+                      </div>
+                      <div className="text-sm text-gray-600 mb-1">
+                        {coverageTypes.find(c => c.value === coverageType)?.label} for {duration} months
+                      </div>
+                      <div className="text-sm text-gray-500 mb-1">
+                        ✓ Effective 1 April 2025
+                      </div>
+                      <div className="text-sm text-gray-500 mb-4">
+                        ✓ Authorised by Dept. of Health
+                      </div>
+                      <Button className="w-full bg-gray-700 hover:bg-gray-800">
+                        Choose Allianz Care
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              )}
+            </>
+          )}
+
+          {/* Savings Banner */}
+          {/*{savings > 0 && (
+            <div className="text-center">
+              <div className="inline-block bg-teal-100 text-teal-700 px-6 py-2 rounded-full font-semibold">
+                {cheaperProvider === "bupa" ? "Bupa OSHC" : "Allianz Care"} saves you ${savings.toLocaleString()}!
+              </div>
+            </div>
+          )}
+          */}
+        </div>
+      </div>
+    </section>
   );
 };
-
 // Coverage Options Section
 const CoverageOptions = () => {
   const coverageTypes = [
@@ -430,222 +763,6 @@ const StudentTestimonials = () => {
               </CardContent>
             </Card>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// Calculate Insurance Cost Section
-const CalculateInsuranceCost = () => {
-  const [selectedProvider, setSelectedProvider] = useState("bupa");
-  const [coverageType, setCoverageType] = useState("couples");
-  const [duration, setDuration] = useState("12");
-
-  const providers = [
-    {
-      id: "bupa",
-      name: "Bupa OSHC Coverage",
-      effective: "Effective 30 June 2025",
-    },
-    {
-      id: "allianz",
-      name: "Allianz Care Australia",
-      effective: "Effective 1 April 2025",
-    },
-  ];
-
-  const coverageTypes = [
-    { value: "singles", label: "Singles Cover" },
-    { value: "couples", label: "Couples/Dual Cover" },
-    { value: "single-parent", label: "Single Parent Cover" },
-    { value: "family", label: "Family/Multi Cover" },
-  ];
-
-  const getPricing = (provider: string, type: string, months: string) => {
-    const prices = {
-      bupa: {
-        singles: { 12: 699, 24: 1419, 36: 2129, 48: 3432 },
-        couples: { 12: 5026, 24: 10261, 36: 15391, 48: 26131 },
-        "single-parent": { 12: 5026, 24: 10261, 36: 15391, 48: 26131 },
-        family: { 12: 12447, 24: 28602, 36: 42903, 48: 69348 },
-      },
-      allianz: {
-        singles: { 12: 665, 24: 1350, 36: 2126, 48: 3202 },
-        couples: { 12: 5266, 24: 10307, 36: 15624, 48: 26585 },
-        "single-parent": { 12: 5266, 24: 10307, 36: 15624, 48: 26585 },
-        family: { 12: 9937, 24: 22667, 36: 35672, 48: 54022 },
-      },
-    };
-    return (
-      prices[provider as keyof typeof prices]?.[
-        type as keyof typeof prices.bupa
-      ]?.[parseInt(months) as keyof typeof prices.bupa.singles] || 0
-    );
-  };
-
-  const bupaPrice = getPricing("bupa", coverageType, duration);
-  const allianzPrice = getPricing("allianz", coverageType, duration);
-  const savings = Math.abs(bupaPrice - allianzPrice);
-  const cheaperProvider = bupaPrice < allianzPrice ? "bupa" : "allianz";
-
-  return (
-    <section className="py-16 bg-white">
-      <div className="max-w-4xl mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
-            Calculate Your Insurance Cost
-          </h2>
-        </div>
-
-        <div className="space-y-8">
-          {/* Provider Selection */}
-          <div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">
-              Choose Insurance Provider
-            </h3>
-            <div className="grid md:grid-cols-2 gap-4">
-              {providers.map((provider) => (
-                <Card
-                  key={provider.id}
-                  className={`cursor-pointer border-2 transition-all duration-300 ${
-                    selectedProvider === provider.id
-                      ? "border-teal-500 bg-teal-50"
-                      : "border-gray-200 hover:border-gray-300"
-                  }`}
-                  onClick={() => setSelectedProvider(provider.id)}
-                >
-                  <CardContent className="p-4">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`w-4 h-4 rounded-full border-2 ${
-                          selectedProvider === provider.id
-                            ? "border-teal-500 bg-teal-500"
-                            : "border-gray-300"
-                        }`}
-                      >
-                        {selectedProvider === provider.id && (
-                          <div className="w-2 h-2 bg-white rounded-full mx-auto mt-0.5"></div>
-                        )}
-                      </div>
-                      <div>
-                        <div
-                          className={`font-semibold ${selectedProvider === provider.id ? "text-teal-700" : "text-gray-900"}`}
-                        >
-                          {provider.name}
-                        </div>
-                        <div className="text-sm text-gray-600">
-                          {provider.effective}
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-
-          {/* Coverage Options */}
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-lg font-semibold text-gray-900 mb-3">
-                Coverage Type
-              </label>
-              <Select value={coverageType} onValueChange={setCoverageType}>
-                <SelectTrigger className="h-12">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {coverageTypes.map((type) => (
-                    <SelectItem key={type.value} value={type.value}>
-                      {type.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div>
-              <label className="block text-lg font-semibold text-gray-900 mb-3">
-                Coverage Duration (Months)
-              </label>
-              <Input
-                type="number"
-                value={duration}
-                onChange={(e) => setDuration(e.target.value)}
-                className="h-12"
-                min="1"
-                max="96"
-              />
-            </div>
-          </div>
-
-          {/* Compare Button */}
-          <div className="text-center">
-            <Button className="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 text-lg">
-              <Zap className="w-5 h-5 mr-2" />
-              Compare Prices
-            </Button>
-          </div>
-
-          {/* Price Comparison */}
-          <div className="grid md:grid-cols-2 gap-6">
-            <Card className="border-2 border-teal-500">
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-teal-700 mb-2">
-                  Bupa OSHC
-                </h3>
-                <div className="text-3xl font-bold text-teal-600 mb-2">
-                  ${bupaPrice.toLocaleString()}
-                </div>
-                <div className="text-sm text-gray-600 mb-1">
-                  Couples/Dual Cover for {duration} months
-                </div>
-                <div className="text-sm text-gray-500 mb-1">
-                  ✓ Effective 30 June 2025
-                </div>
-                <div className="text-sm text-gray-500 mb-4">
-                  ✓ Prices include GST
-                </div>
-                <Button className="w-full bg-teal-600 hover:bg-teal-700">
-                  Choose Bupa OSHC
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 border-gray-300">
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-gray-700 mb-2">
-                  Allianz Care Australia
-                </h3>
-                <div className="text-3xl font-bold text-gray-600 mb-2">
-                  ${allianzPrice.toLocaleString()}
-                </div>
-                <div className="text-sm text-gray-600 mb-1">
-                  Couples/Dual Cover for {duration} months
-                </div>
-                <div className="text-sm text-gray-500 mb-1">
-                  ✓ Effective 1 April 2025
-                </div>
-                <div className="text-sm text-gray-500 mb-4">
-                  ✓ Authorised by Dept. of Health
-                </div>
-                <Button className="w-full bg-gray-700 hover:bg-gray-800">
-                  Choose Allianz Care
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Savings Banner */}
-          {/*{savings > 0 && (
-            <div className="text-center">
-              <div className="inline-block bg-teal-100 text-teal-700 px-6 py-2 rounded-full font-semibold">
-                {cheaperProvider === "bupa" ? "Bupa OSHC" : "Allianz Care"} saves you ${savings.toLocaleString()}!
-              </div>
-            </div>
-          )}
-          */}
         </div>
       </div>
     </section>
@@ -1441,9 +1558,9 @@ export default function Insurance() {
     <div className="min-h-screen">
       <Header />
       <InsuranceHero />
-      <TrustedUniversities />
-      <CoverageOptions />
       <CalculateInsuranceCost />
+      <CoverageOptions />
+
       <WhyChooseDTA />
       <CompareProviderBenefits />
       <PricingTables />

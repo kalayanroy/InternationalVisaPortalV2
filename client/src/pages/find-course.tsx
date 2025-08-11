@@ -508,6 +508,15 @@ export default function FindCourse() {
     setSelectedCourse(null);
   };
 
+  const [, setLocation] = useLocation();
+
+  const handleClick = () => {
+    setLocation("/consultation");
+  };
+  const handleApplicationClick = () => {
+    setLocation("/student-application");
+  };
+
   return (
     <div className="min-h-screen bg-gray-100">
       <Header />
@@ -785,14 +794,14 @@ export default function FindCourse() {
                 </div>
 
                 <div className="flex space-x-4">
-                  <Button className="bg-teal-600 hover:bg-teal-700 text-white">
+                  <Button
+                    onClick={handleApplicationClick}
+                    className="bg-teal-600 hover:bg-teal-700 text-white"
+                  >
                     <FileText className="h-4 w-4 mr-2" />
                     Apply Now
                   </Button>
-                  <Button variant="outline">
-                    <Download className="h-4 w-4 mr-2" />
-                    Download Brochure
-                  </Button>
+
                   <Button variant="outline">
                     <MessageCircle className="h-4 w-4 mr-2" />
                     Contact Advisor

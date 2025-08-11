@@ -206,7 +206,7 @@ const countries = [
       "Affordable education with excellent quality",
     ],
     backgroundImage:
-      "https://images.unsplash.com/photo-1502602898536-47ad22581b52?w=500&h=300&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1701939802524-0043a927a3bf?q=80&w=687&auto=format&fit=crop",
     detailedInfo: {
       description:
         "France offers world-renowned education with rich cultural heritage, excellent cuisine, and affordable tuition fees at public universities.",
@@ -497,7 +497,7 @@ const countries = [
       "World-class facilities and infrastructure",
     ],
     backgroundImage:
-      "https://images.unsplash.com/photo-1539650116574-75c0c6d8da96?w=500&h=300&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1537345532964-7c8f0749f8b8?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     detailedInfo: {
       description:
         "Qatar provides world-class education with state-of-the-art facilities, tax-free lifestyle, and excellent career opportunities in the Middle East.",
@@ -596,7 +596,7 @@ const countries = [
       "Rich academic and cultural heritage",
     ],
     backgroundImage:
-      "https://images.unsplash.com/photo-1520637736862-4d197d17c90a?w=500&h=300&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1486299267070-83823f5448dd?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     detailedInfo: {
       description:
         "The UK is home to some of the world's most prestigious universities with centuries of academic excellence and rich cultural heritage.",
@@ -657,7 +657,7 @@ const relatedArticles = [
     description:
       "Leading UK universities have announced comprehensive scholarship programs targeting international students from developing countries, covering tuition fees and living expenses.",
     image:
-      "https://images.unsplash.com/photo-1520637736862-4d197d17c90a?w=400&h=250&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1486299267070-83823f5448dd?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     readTime: "5 min read",
     timeAgo: "19 months ago",
     isLive: false,
@@ -1442,12 +1442,12 @@ export default function StudyDestinations() {
 
               {/* Image Section */}
               <div className="relative bg-gradient-to-br from-orange-400 to-orange-600 lg:min-h-full">
-                <div className="absolute inset-0 bg-gradient-to-br from-orange-400/90 to-orange-600/90"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-teal-400/90 to-teal-600/90"></div>
                 <div className="relative h-full flex items-center justify-center p-8">
                   <img
-                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=500&fit=crop&auto=format"
+                    src="https://plus.unsplash.com/premium_photo-1691962725005-15134a5c4259?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                     alt="DTR Consultant"
-                    className="w-full max-w-sm h-auto rounded-lg shadow-lg object-cover"
+                    className="w-full max-w-lg h-auto rounded-lg shadow-lg object-cover"
                   />
                   {/* Floating Elements */}
                   <div className="absolute top-4 right-4 w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center text-white font-bold">

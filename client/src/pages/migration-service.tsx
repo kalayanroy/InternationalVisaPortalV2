@@ -256,13 +256,13 @@ export default function MigrationService() {
                   >
                     Book Consultation
                   </Button>
-                  <Button
+                  {/*<Button
                     size="lg"
                     variant="outline"
                     className="border-white text-teal-600 hover:bg-white hover:text-teal-600 px-8 py-4 text-lg font-semibold"
                   >
                     View Services
-                  </Button>
+                  </Button>*/}
                 </div>
 
                 {/* Quick Stats */}

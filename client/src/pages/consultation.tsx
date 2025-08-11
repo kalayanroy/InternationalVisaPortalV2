@@ -1,4 +1,5 @@
 import Header from "@/components/header";
+import Footer from "@/components/footer";
 import { useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -90,16 +91,6 @@ const timeSlots = [
 ];
 
 const consultants = [
-  {
-    name: "Dr. Sarah Johnson",
-    title: "Senior Education Consultant",
-    specialization: "USA & Canada Universities",
-    experience: "15+ years",
-    image:
-      "https://images.unsplash.com/photo-1494790108755-2616b612b6c5?w=100&h=100&fit=crop&crop=face&auto=format",
-    rating: 4.9,
-    sessions: "2000+",
-  },
   {
     name: "Michael Chen",
     title: "Visa & Immigration Expert",
@@ -590,18 +581,19 @@ export default function Consultation() {
               className="border-white text-black hover:bg-white hover:text-navy px-6 py-3"
             >
               <Phone className="h-4 w-4 mr-2" />
-              Call Us: +1 (555) 123-4567
+              Call Us: +1300 138 867 | +61 28553 0697 | +880 1814 226688
             </Button>
-            <Button
+            {/*<Button
               variant="outline"
               className="border-white text-black hover:bg-white hover:text-navy px-6 py-3"
             >
               <MessageCircle className="h-4 w-4 mr-2" />
               Live Chat Support
-            </Button>
+            </Button>*/}
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

@@ -28,7 +28,7 @@ const studyDestinations = [
     bgColor: "bg-gradient-to-br from-red-500 to-red-600",
     bgImage:
       "https://images.unsplash.com/photo-1517935706615-2717063c2225?w=500&h=300&auto=format&fit=crop&w=1000&q=80",
-    route: "/canada-universities",
+    route: "/canada-university",
   },
   {
     code: "GB",
@@ -41,7 +41,7 @@ const studyDestinations = [
     bgColor: "bg-gradient-to-br from-indigo-500 to-purple-600",
     bgImage:
       "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
-    route: "/uk-universities",
+    route: "/uk-university",
   },
   {
     code: "US",
@@ -54,7 +54,7 @@ const studyDestinations = [
     bgColor: "bg-gradient-to-br from-purple-600 to-purple-700",
     bgImage:
       "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
-    route: "/usa-universities",
+    route: "/usa-university",
   },
   {
     code: "DE",
@@ -67,7 +67,7 @@ const studyDestinations = [
     bgColor: "bg-gradient-to-br from-gray-700 to-gray-800",
     bgImage:
       "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
-    route: "/germany-universities",
+    route: "/study-destinations",
   },
   {
     code: "FR",
@@ -79,8 +79,8 @@ const studyDestinations = [
     tuition: "€2k-15k/year",
     bgColor: "bg-gradient-to-br from-blue-600 to-indigo-700",
     bgImage:
-      "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    route: "/universities",
+      "https://images.unsplash.com/photo-1701939802524-0043a927a3bf?q=80&w=687&auto=format&fit=crop",
+    route: "/study-destinations",
   },
   {
     code: "NZ",
@@ -93,7 +93,7 @@ const studyDestinations = [
     bgColor: "bg-gradient-to-br from-green-500 to-green-600",
     bgImage:
       "https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
-    route: "/universities",
+    route: "/study-destinations",
   },
   {
     code: "JP",
@@ -106,7 +106,7 @@ const studyDestinations = [
     bgColor: "bg-gradient-to-br from-red-500 to-pink-600",
     bgImage:
       "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
-    route: "/universities",
+    route: "/study-destinations",
   },
   {
     code: "KR",
@@ -119,7 +119,7 @@ const studyDestinations = [
     bgColor: "bg-gradient-to-br from-blue-600 to-purple-700",
     bgImage:
       "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
-    route: "/universities",
+    route: "/study-destinations",
   },
 ];
 
@@ -141,7 +141,7 @@ export default function StudyDestinations() {
 
         {/* View All Countries Button */}
         <div className="text-center mb-8">
-          <Link href="/all-countries">
+          <Link href="/study-destinations">
             <Button className="bg-teal-600 hover:bg-blue-700 text-white px-8 py-3 text-lg">
               View All Countries
             </Button>
