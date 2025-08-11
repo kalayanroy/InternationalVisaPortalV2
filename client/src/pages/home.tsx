@@ -17,6 +17,7 @@ import StudentsInstitutions from "@/components/students-institutions";
 import InstitutionalPartners from "@/components/institutional-partners";
 import OurServices from "@/components/our-services";
 import FindPerfectMatch from "@/components/find-perfect-match";
+import PartnersTestimonials from "@/components/partners-testimonials";
 
 export default function Home() {
   return (
@@ -44,6 +45,10 @@ export default function Home() {
       
       <div id="student-testimonials">
         <StudentTestimonials />
+      </div>
+      
+      <div id="partners-testimonials">
+        <PartnersTestimonials />
       </div>
       
       <div id="students-institutions">

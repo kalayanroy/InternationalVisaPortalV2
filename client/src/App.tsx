@@ -99,12 +99,12 @@ function FloatingButton() {
   const [, setLocation] = useLocation();
 
   const handleClick = () => {
-    setLocation('/student-application');
+    setLocation("/consultation");
   };
 
   return (
     <div className="fixed left-4 top-1/2 transform -translate-y-1/2 z-50">
-      <div 
+      <div
         onClick={handleClick}
         className="bg-teal-600 hover:bg-teal-700 text-white px-3 py-6 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 font-semibold text-sm border-2 border-white/20 backdrop-blur-sm cursor-pointer group"
       >
