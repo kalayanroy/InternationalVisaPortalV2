@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import Footer from "@/components/footer";
 import {
   BookOpen,
   Laptop,
@@ -23,67 +24,67 @@ import {
   Camera,
   TrendingUp,
 } from "lucide-react";
-import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
-import Footer from "@/components/footer";
-import heroImage from "@assets/book-engoish.jpg";
+import { Switch, Route, useLocation } from "wouter";
+import heroImage from "@assets/Australia.png";
+
 export default function UKUniversity() {
   const popularCourses = [
     {
-      title: "Business Management",
+      title: "Bachelor of Business Administration",
       duration: "3 Years",
       tuition: "$28,000 AUD/year",
       ielts: "6.0 Overall (5.5 minimum)",
-      icon: <BookOpen className="h-8 w-8" />,
+      icon: BookOpen,
     },
     {
-      title: "Computer Science & IT",
+      title: "Master of Information Technology",
       duration: "2 Years",
       tuition: "$32,000 AUD/year",
       ielts: "6.5 Overall",
-      icon: <Laptop className="h-8 w-8" />,
+      icon: Laptop,
     },
     {
-      title: "Engineering",
+      title: "Bachelor of Nursing",
       duration: "3 Years",
       tuition: "$33,000 AUD/year",
       ielts: "7.0 Overall (7.0 minimum)",
-      icon: <Heart className="h-8 w-8" />,
+      icon: Heart,
     },
     {
-      title: "Healthcare & Nursing",
+      title: "Diploma of Hospitality Management",
       duration: "1-2 Years",
       tuition: "$18,000 AUD/year",
       ielts: "5.5 Overall",
-      icon: <Plane className="h-8 w-8" />,
+      icon: Plane,
     },
     {
       title: "Law",
       duration: "1-2 Years",
       tuition: "$18,000 AUD/year",
       ielts: "5.5 Overall",
-      icon: <Plane className="h-8 w-8" />,
+      icon: Clock,
     },
     {
       title: "Data Science",
       duration: "1-2 Years",
       tuition: "$18,000 AUD/year",
       ielts: "5.5 Overall",
-      icon: <Plane className="h-8 w-8" />,
+      icon: Globe,
     },
     {
       title: "Media & Communication",
       duration: "1-2 Years",
       tuition: "$18,000 AUD/year",
       ielts: "5.5 Overall",
-      icon: <Plane className="h-8 w-8" />,
+      icon: TrendingUp,
     },
     {
       title: "Accounting & Finance",
       duration: "1-2 Years",
       tuition: "$18,000 AUD/year",
       ielts: "5.5 Overall",
-      icon: <Plane className="h-8 w-8" />,
+      icon: DollarSign,
     },
   ];
 
@@ -385,6 +386,7 @@ export default function UKUniversity() {
     "Beautiful beaches, national parks, and outdoor activities",
     "Modern cities with excellent public transport and healthcare",
   ];
+
   const [, setLocation] = useLocation();
 
   const handleClick = () => {
@@ -393,6 +395,7 @@ export default function UKUniversity() {
   const handleApplicationClick = () => {
     setLocation("/student-application");
   };
+
   return (
     <>
       <Header />
@@ -409,17 +412,18 @@ export default function UKUniversity() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <h1 className="text-4xl md:text-5xl font-bold mb-6">
+                <h1 className="text-4xl text-black md:text-5xl font-bold mb-6">
                   Study in UK with
                   <br />
                   DTR Consultancy
                 </h1>
-                <p className="text-xl mb-8 opacity-90">
+                <p className="text-xl text-black mb-8 opacity-90">
                   Your trusted partner for international education and migration
                   services in United Kingdom. Turn your dreams into reality with
                   world-class education.
                 </p>
                 <Button
+                  onClick={handleClick}
                   size="lg"
                   className="bg-black hover:bg-gray-800 text-white px-8 py-3 text-lg font-semibold rounded-full"
                 >
@@ -442,40 +446,37 @@ export default function UKUniversity() {
                 students
               </p>
             </div>
-
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {popularCourses.map((course, index) => (
-                <Card
-                  key={index}
-                  className="border-gray-200 hover:shadow-lg transition-shadow"
-                >
-                  <CardHeader className="pb-4">
-                    <div className="w-16 h-16 bg-cyan-100 rounded-lg flex items-center justify-center mb-4 text-cyan-600">
-                      {course.icon}
-                    </div>
-                    <CardTitle className="text-lg text-gray-900">
-                      {course.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2">
-                    <div className="flex items-center text-sm text-gray-600">
-                      <Clock className="h-4 w-4 mr-2" />
-                      Duration: {course.duration}
-                    </div>
-                    <div className="flex items-center text-sm text-gray-600">
-                      <DollarSign className="h-4 w-4 mr-2" />
-                      Tuition: {course.tuition}
-                    </div>
-                    <div className="flex items-center text-sm text-gray-600">
-                      <BookOpen className="h-4 w-4 mr-2" />
-                      IELTS: {course.ielts}
-                    </div>
-                    <Button className="w-full bg-cyan-500 hover:bg-cyan-600 text-white mt-4">
-                      Learn More
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
+              {popularCourses.map((course, index) => {
+                const IconComponent = course.icon;
+                return (
+                  <Card
+                    key={index}
+                    className="hover:shadow-lg transition-shadow duration-300"
+                  >
+                    <CardHeader className="text-center pb-4">
+                      <div className="mx-auto mb-4 p-4 bg-teal-100 rounded-full w-fit">
+                        <IconComponent className="h-8 w-8 text-teal-600" />
+                      </div>
+                      <CardTitle className="text-lg">{course.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-center">
+                      <div className="space-y-2 text-sm text-gray-600">
+                        <div className="flex items-center justify-center gap-2">
+                          <Clock className="h-4 w-4" />
+                          <span>{course.duration}</span>
+                        </div>
+                        <div className="font-semibold text-teal-600">
+                          {course.tuition}
+                        </div>
+                        <div className="text-xs bg-gray-100 px-2 py-1 rounded">
+                          IELTS: {course.ielts}
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -584,7 +585,7 @@ export default function UKUniversity() {
           </div>
         </div>
 
-        {/* Why Choose United Kingdom Section */}
+        {/* Why Choose United Kingdom(UK) Section */}
         <div className="bg-white py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
@@ -778,8 +779,8 @@ export default function UKUniversity() {
                 </div>
 
                 <p className="text-gray-700 mb-6 leading-relaxed">
-                  Experience United Kingdom's unique blend of stunning natural
-                  beauty, vibrant cities, and multicultural society that
+                  Experience United Kingdom(UK)'s unique blend of stunning
+                  natural beauty, vibrant cities, and multicultural society that
                   welcomes students from around the world.
                 </p>
 
@@ -871,9 +872,9 @@ export default function UKUniversity() {
             </h2>
             <p className="text-xl mb-8 opacity-90 max-w-4xl mx-auto">
               Join the thousands of successful graduates who started their
-              journey in United Kingdom. With world-class education, work
-              opportunities, and an incredible lifestyle, United Kingdom is your
-              gateway to a bright future.
+              journey in United Kingdom(UK). With world-class education, work
+              opportunities, and an incredible lifestyle, United Kingdom(UK) is
+              your gateway to a bright future.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">

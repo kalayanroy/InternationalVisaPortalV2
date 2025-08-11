@@ -43,6 +43,7 @@ import StudyDestinations from "@/pages/study-destinations";
 import StudentInformation from "@/pages/student-information";
 import Insurance from "@/pages/insurance";
 import ETicketing from "@/pages/e-ticketing";
+import CoursesUniversity from "@/pages/courses-university";
 
 function Router() {
   return (
@@ -90,6 +91,7 @@ function Router() {
       <Route path="/student-information" component={StudentInformation} />
       <Route path="/insurance" component={Insurance} />
       <Route path="/e-ticketing" component={ETicketing} />
+      <Route path="/courses/university/:university" component={CoursesUniversity} />
       <Route path="/country/:country" component={CountryUniversities} />
       <Route path="/china-universities" component={() => <CountryUniversities />} />
       <Route path="/demonavigation" component={DemoNavigation} />

@@ -55,45 +55,6 @@ const allCountries = [
     route: "/canada-university",
   },
   {
-    code: "CN",
-    name: "China",
-    universities: "15+ Universities",
-    description: "China offers affordable education with rapid economic growth",
-    route: "/universities",
-  },
-  {
-    code: "DK",
-    name: "Denmark",
-    universities: "15+ Universities",
-    description:
-      "Denmark offers high-quality education with focus on innovation",
-    route: "/universities",
-  },
-  {
-    code: "AE",
-    name: "Dubai",
-    universities: "15+ Universities",
-    description:
-      "Dubai offers modern education in a tax-free environment with excellent business opportunities",
-    route: "/universities",
-  },
-  {
-    code: "HU",
-    name: "Hungary",
-    universities: "15+ Universities",
-    description:
-      "Hungary offers affordable European education with strong programs in medicine and engineering",
-    route: "/universities",
-  },
-  {
-    code: "IN",
-    name: "India",
-    universities: "15+ Universities",
-    description:
-      "India offers affordable education with strong technical programs and rich cultural experiences",
-    route: "/universities",
-  },
-  {
     code: "UK",
     name: "United Kingdom",
     universities: "22 Universities",
@@ -105,42 +66,82 @@ const allCountries = [
     name: "United States",
     universities: "100+ Universities",
     description: "Leading innovation and research opportunities",
-    route: "/usa-universities",
+    route: "/usa-university",
   },
+  {
+    code: "CN",
+    name: "China",
+    universities: "15+ Universities",
+    description: "China offers affordable education with rapid economic growth",
+    route: "/study-destinations",
+  },
+  {
+    code: "DK",
+    name: "Denmark",
+    universities: "15+ Universities",
+    description:
+      "Denmark offers high-quality education with focus on innovation",
+    route: "/study-destinations",
+  },
+  {
+    code: "AE",
+    name: "Dubai",
+    universities: "15+ Universities",
+    description:
+      "Dubai offers modern education in a tax-free environment with excellent business opportunities",
+    route: "/study-destinations",
+  },
+  {
+    code: "HU",
+    name: "Hungary",
+    universities: "15+ Universities",
+    description:
+      "Hungary offers affordable European education with strong programs in medicine and engineering",
+    route: "/study-destinations",
+  },
+  {
+    code: "IN",
+    name: "India",
+    universities: "15+ Universities",
+    description:
+      "India offers affordable education with strong technical programs and rich cultural experiences",
+    route: "/study-destinations",
+  },
+
   {
     code: "DE",
     name: "Germany",
     universities: "18+ Universities",
     description: "World-class engineering and research programs",
-    route: "/germany-universities",
+    route: "/study-destinations",
   },
   {
     code: "FR",
     name: "France",
     universities: "12+ Universities",
     description: "Excellence in business and luxury management",
-    route: "/universities",
+    route: "/study-destinations",
   },
   {
     code: "NZ",
     name: "New Zealand",
     universities: "8+ Universities",
     description: "Beautiful landscapes with quality education",
-    route: "/universities",
+    route: "/study-destinations",
   },
   {
     code: "JP",
     name: "Japan",
     universities: "10+ Universities",
     description: "Technology innovation and cultural diversity",
-    route: "/universities",
+    route: "/study-destinations",
   },
   {
     code: "KR",
     name: "South Korea",
     universities: "8+ Universities",
     description: "Advanced technology and competitive programs",
-    route: "/universities",
+    route: "/study-destinations",
   },
   {
     code: "MY",
@@ -148,6 +149,7 @@ const allCountries = [
     universities: "8+ Universities",
     description:
       "Malaysia offers affordable, quality education in English with a multicultural environment and tropical lifestyle",
+    route: "/study-destinations",
   },
   {
     code: "NO",
@@ -155,6 +157,7 @@ const allCountries = [
     universities: "8+ Universities",
     description:
       "Norway offers free, high-quality education with excellent living standards and natural beauty",
+    route: "/study-destinations",
   },
   {
     code: "PO",
@@ -162,6 +165,7 @@ const allCountries = [
     universities: "8+ Universities",
     description:
       "Poland offers affordable European education with rich history and growing economic opportunities.",
+    route: "/study-destinations",
   },
   {
     code: "QA",
@@ -169,6 +173,7 @@ const allCountries = [
     universities: "8+ Universities",
     description:
       "Qatar offers modern education with world-class facilities in a tax-free environment with excellent infrastructure",
+    route: "/study-destinations",
   },
   {
     code: "SE",
@@ -176,6 +181,7 @@ const allCountries = [
     universities: "8+ Universities",
     description:
       "Sweden offers high-quality education with focus on innovation, sustainability, and excellent quality of life.",
+    route: "/study-destinations",
   },
 ];
 
@@ -186,6 +192,7 @@ const allUniversities = [
     ranking: "#33 Globally",
     type: "Public",
     tuition: "$45,000/year",
+    route: "/study-destinations",
   },
   {
     name: "University of Sydney",
@@ -405,6 +412,12 @@ export default function FindPerfectMatch() {
     }
   };
 
+  const handleUniversityClick = (universityName: string) => {
+    // Redirect to courses page with university name as parameter
+    const encodedName = encodeURIComponent(universityName);
+    setLocation(`/courses/university/${encodedName}`);
+  };
+
   const resetSearch = () => {
     setSearchQuery("");
     setShowResults(false);
@@ -550,6 +563,8 @@ export default function FindPerfectMatch() {
                     onClick={() => {
                       if (activeCategory === "countries") {
                         handleCountryClick(item.name);
+                      } else if (activeCategory === "universities") {
+                        handleUniversityClick(item.name);
                       }
                     }}
                   >
