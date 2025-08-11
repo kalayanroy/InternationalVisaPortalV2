@@ -418,6 +418,12 @@ export default function FindPerfectMatch() {
     setLocation(`/courses/university/${encodedName}`);
   };
 
+  const handleCourseClick = (courseName: string) => {
+    // Redirect to course details page with course name as parameter
+    const encodedName = encodeURIComponent(courseName);
+    setLocation(`/courses/details/${encodedName}`);
+  };
+
   const resetSearch = () => {
     setSearchQuery("");
     setShowResults(false);
@@ -565,6 +571,8 @@ export default function FindPerfectMatch() {
                         handleCountryClick(item.name);
                       } else if (activeCategory === "universities") {
                         handleUniversityClick(item.name);
+                      } else if (activeCategory === "courses") {
+                        handleCourseClick(item.name);
                       }
                     }}
                   >
@@ -573,17 +581,17 @@ export default function FindPerfectMatch() {
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-4">
                             <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
-                              {item.code}
+                              {(item as any).code}
                             </div>
                             <div>
                               <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
                                 {item.name}
                               </h4>
                               <p className="text-sm text-blue-600 font-medium">
-                                {item.universities}
+                                {(item as any).universities}
                               </p>
                               <p className="text-sm text-gray-600 mt-1">
-                                {item.description}
+                                {(item as any).description}
                               </p>
                             </div>
                           </div>
@@ -602,10 +610,10 @@ export default function FindPerfectMatch() {
                                 {item.name}
                               </h4>
                               <p className="text-sm text-blue-600 font-medium">
-                                {item.ranking} • {item.country}
+                                {(item as any).ranking} • {(item as any).country}
                               </p>
                               <p className="text-sm text-gray-600 mt-1">
-                                {item.type} • {item.tuition}
+                                {(item as any).type} • {(item as any).tuition}
                               </p>
                             </div>
                           </div>
@@ -617,17 +625,17 @@ export default function FindPerfectMatch() {
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-4">
                             <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">
-                              {item.field.charAt(0)}
+                              {(item as any).field.charAt(0)}
                             </div>
                             <div>
                               <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
                                 {item.name}
                               </h4>
                               <p className="text-sm text-blue-600 font-medium">
-                                {item.level} • {item.duration}
+                                {(item as any).level} • {(item as any).duration}
                               </p>
                               <p className="text-sm text-gray-600 mt-1">
-                                {item.field} • Popularity: {item.popularity}
+                                {(item as any).field} • Popularity: {(item as any).popularity}
                               </p>
                             </div>
                           </div>
