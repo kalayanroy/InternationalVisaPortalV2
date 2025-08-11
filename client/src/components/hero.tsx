@@ -82,30 +82,33 @@ export default function Hero() {
   const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set());
 
   // Preload images for faster loading with optimizations
-  const preloadImage = useCallback((src: string, index: number) => {
-    return new Promise<void>((resolve) => {
-      const img = new Image();
-      img.onload = () => {
-        setLoadedImages(prev => new Set(Array.from(prev).concat(index)));
-        resolve();
-      };
-      img.onerror = () => resolve(); // Still resolve to avoid blocking
-      
-      // Set loading hints for better performance
-      img.decoding = 'async';
-      img.fetchPriority = index === currentSlide ? 'high' : 'low';
-      img.src = src;
-    });
-  }, [currentSlide]);
+  const preloadImage = useCallback(
+    (src: string, index: number) => {
+      return new Promise<void>((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          setLoadedImages((prev) => new Set(Array.from(prev).concat(index)));
+          resolve();
+        };
+        img.onerror = () => resolve(); // Still resolve to avoid blocking
+
+        // Set loading hints for better performance
+        img.decoding = "async";
+        img.fetchPriority = index === currentSlide ? "high" : "low";
+        img.src = src;
+      });
+    },
+    [currentSlide],
+  );
 
   // Preload current and next images
   useEffect(() => {
     const currentIndex = currentSlide;
     const nextIndex = (currentSlide + 1) % slides.length;
-    
+
     // Preload current image immediately
     preloadImage(slides[currentIndex].backgroundImage, currentIndex);
-    
+
     // Preload next image with slight delay
     setTimeout(() => {
       preloadImage(slides[nextIndex].backgroundImage, nextIndex);
@@ -156,7 +159,10 @@ export default function Hero() {
   //const IconComponent = currentSlideData.icon;
 
   return (
-    <section className="relative h-[70vh] overflow-hidden" style={{ contain: 'layout style paint' }}>
+    <section
+      className="relative h-[70vh] overflow-hidden"
+      style={{ contain: "layout style paint" }}
+    >
       {/* Background Image without blur */}
       {/* Loading placeholder for better perceived performance */}
       {!loadedImages.has(currentSlide) && (
@@ -166,43 +172,37 @@ export default function Hero() {
       {/* Background Image with gradient overlay and loading optimization */}
       <div
         className={`absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat z-0 ${
-          loadedImages.has(currentSlide) 
-            ? 'transition-all duration-700 ease-out opacity-100' 
-            : 'transition-all duration-300 ease-in opacity-0'
+          loadedImages.has(currentSlide)
+            ? "transition-all duration-700 ease-out opacity-100"
+            : "transition-all duration-300 ease-in opacity-0"
         }`}
         aria-hidden="true"
         style={{
           backgroundImage: `linear-gradient(135deg, rgba(45, 212, 191, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%), url(${currentSlideData.backgroundImage})`,
           backgroundSize: "cover",
           backgroundPosition: "center center",
-          willChange: 'background-image, opacity', // Optimize for frequent changes
-          transform: 'translateZ(0)', // Force hardware acceleration
-          backfaceVisibility: 'hidden', // Optimize repainting
-          perspective: '1000px', // Improve 3D transform performance
-          imageRendering: 'crisp-edges' // Improve image rendering
+          willChange: "background-image, opacity", // Optimize for frequent changes
+          transform: "translateZ(0)", // Force hardware acceleration
+          backfaceVisibility: "hidden", // Optimize repainting
+          perspective: "1000px", // Improve 3D transform performance
+          imageRendering: "crisp-edges", // Improve image rendering
         }}
       />
 
       {/* Preload hidden images for next slides - optimized version */}
-      {slides.map((slide, index) => (
-        index !== currentSlide && (
-          <link
-            key={index}
-            rel="prefetch"
-            href={slide.backgroundImage}
-            as="image"
-          />
-        )
-      ))}
+      {slides.map(
+        (slide, index) =>
+          index !== currentSlide && (
+            <link
+              key={index}
+              rel="prefetch"
+              href={slide.backgroundImage}
+              as="image"
+            />
+          ),
+      )}
 
-      {/* Floating Book Consultation Button - Left Side - Fixed Position for Always Visible */}
-      <div className="fixed left-4 top-1/2 transform -translate-y-1/2 z-50">
-        <div className="bg-teal-600 hover:bg-teal-700 text-white px-3 py-6 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 animate-pulse hover:animate-none font-semibold text-sm border-2 border-white/20 backdrop-blur-sm cursor-pointer group">
-          <div className="writing-mode-vertical-rl text-orientation-mixed transform">
-            <span className="whitespace-nowrap tracking-wider">Book Consultation</span>
-          </div>
-        </div>
-      </div>
+
 
       {/* Navigation Arrows */}
       <button
