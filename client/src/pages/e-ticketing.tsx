@@ -2070,14 +2070,14 @@ const PremiumServices = () => {
   ];
 
   return (
-    <section className="py-16 bg-gray-900 text-white">
+    <section className="py-16">
       <div className="max-w-6xl mx-auto px-4">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
-            <Star className="w-8 h-8 text-yellow-400 mr-3" />
-            <h2 className="text-3xl md:text-4xl font-bold">Premium Services</h2>
+            <Star className="w-8 h-8 text-teal-600 mr-3" />
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Premium Services</h2>
           </div>
-          <p className="text-lg text-gray-300">
+          <p className="text-lg text-gray-600">
             Experience luxury travel with our comprehensive services
           </p>
         </div>
@@ -2088,34 +2088,30 @@ const PremiumServices = () => {
             return (
               <Card
                 key={index}
-                className="bg-gray-800 border-gray-700 hover:bg-gray-750 transition-colors"
+                className="bg-white border-2 border-teal-100 hover:border-teal-300 hover:shadow-lg transition-all duration-300"
               >
                 <CardContent className="p-8">
-                  <div
-                    className={`w-16 h-16 ${service.color} rounded-2xl flex items-center justify-center mx-auto mb-6`}
-                  >
+                  <div className="w-16 h-16 bg-gradient-to-br from-teal-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
                     <IconComponent className="w-8 h-8 text-white" />
                   </div>
 
-                  <h3 className="text-xl font-bold text-white text-center mb-4">
+                  <h3 className="text-xl font-bold text-gray-900 text-center mb-4">
                     {service.title}
                   </h3>
-                  <p className="text-gray-300 text-center mb-6 leading-relaxed">
+                  <p className="text-gray-600 text-center mb-6 leading-relaxed">
                     {service.description}
                   </p>
 
                   <div className="space-y-3 mb-8">
                     {service.features.map((feature, featureIndex) => (
                       <div key={featureIndex} className="flex items-center">
-                        <CheckCircle className="w-4 h-4 text-green-400 mr-3 flex-shrink-0" />
-                        <span className="text-gray-300 text-sm">{feature}</span>
+                        <CheckCircle className="w-4 h-4 text-teal-500 mr-3 flex-shrink-0" />
+                        <span className="text-gray-700 text-sm">{feature}</span>
                       </div>
                     ))}
                   </div>
 
-                  <Button
-                    className={`w-full ${service.buttonColor} font-semibold`}
-                  >
+                  <Button className="w-full bg-gradient-to-r from-teal-600 to-green-600 hover:from-teal-700 hover:to-green-700 text-white font-semibold shadow-md">
                     {service.buttonText}
                   </Button>
                 </CardContent>
