@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/header";
 import { useState } from "react";
-import heroImage from "@assets/Hero_page_3.jpg";
+import heroImage from "@assets/6.png";
 
 export default function MigrationService() {
   const [isENSModalOpen, setIsENSModalOpen] = useState(false);
@@ -224,10 +224,10 @@ export default function MigrationService() {
       <Header />
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
-        <div 
-          className="relative text-white py-24 mt-0 bg-cover bg-center bg-no-repeat"
+        <div
+          className="relative h-[70vh] overflow-hidden text-white py-24 mt-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.85), rgba(14, 165, 233, 0.85)), url(${heroImage})`
+            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
           }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -238,17 +238,21 @@ export default function MigrationService() {
                   Professional Migration & Legal Services
                 </h1>
                 <p className="text-xl mb-8 text-white/90 leading-relaxed max-w-lg">
-                  Expert guidance for your Australian immigration and legal needs. Navigate complex visa processes with confidence.
+                  Expert guidance for your Australian immigration and legal
+                  needs. Navigate complex visa processes with confidence.
                 </p>
-                
+
                 <div className="flex flex-col sm:flex-row gap-4 mb-12">
-                  <Button size="lg" className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold">
+                  <Button
+                    size="lg"
+                    className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+                  >
                     Book Consultation
                   </Button>
-                  <Button 
-                    size="lg" 
-                    variant="outline" 
-                    className="border-white text-white hover:bg-white hover:text-teal-600 px-8 py-4 text-lg font-semibold"
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-white text-teal-600 hover:bg-white hover:text-teal-600 px-8 py-4 text-lg font-semibold"
                   >
                     View Services
                   </Button>
@@ -258,11 +262,15 @@ export default function MigrationService() {
                 <div className="grid grid-cols-3 gap-6 text-center">
                   <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
                     <div className="text-2xl font-bold mb-1">500+</div>
-                    <div className="text-sm text-white/80">Successful Cases</div>
+                    <div className="text-sm text-white/80">
+                      Successful Cases
+                    </div>
                   </div>
                   <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
                     <div className="text-2xl font-bold mb-1">15+</div>
-                    <div className="text-sm text-white/80">Years Experience</div>
+                    <div className="text-sm text-white/80">
+                      Years Experience
+                    </div>
                   </div>
                   <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
                     <div className="text-2xl font-bold mb-1">98%</div>
@@ -272,7 +280,7 @@ export default function MigrationService() {
               </div>
 
               {/* Right Side - Expert Profile */}
-              <div className="flex justify-center lg:justify-end">
+              {/*<div className="flex justify-center lg:justify-end">
                 <div className="bg-white/15 backdrop-blur-md rounded-2xl p-8 max-w-md w-full border border-white/20">
                   <div className="text-center">
                     <div className="w-24 h-24 bg-white rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
@@ -284,12 +292,13 @@ export default function MigrationService() {
                     <p className="text-lg mb-2 text-white/90">
                       Senior Immigration & Legal Consultant
                     </p>
-                    <p className="text-sm mb-2 text-white/80">Licensed Australian Lawyer</p>
+                    <p className="text-sm mb-2 text-white/80">
+                      Licensed Australian Lawyer
+                    </p>
                     <p className="text-sm text-white/80">
                       Registered Migration Agent - MARN 1234567
                     </p>
-                    
-                    {/* Contact Buttons */}
+
                     <div className="mt-6 space-y-3">
                       <Button className="w-full bg-white/20 hover:bg-white/30 text-white border border-white/30">
                         <Phone className="h-4 w-4 mr-2" />
@@ -302,7 +311,7 @@ export default function MigrationService() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </div>*/}
             </div>
           </div>
         </div>

@@ -195,6 +195,13 @@ export default function Hero() {
         )
       ))}
 
+      {/* Floating Book Consultation Button - Left Side */}
+      <div className="absolute left-6 top-1/3 transform -translate-y-1/2 z-30">
+        <Button className="bg-teal-600 hover:bg-teal-700 text-white px-6 py-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 animate-pulse hover:animate-none font-semibold text-lg border-2 border-white/20 backdrop-blur-sm">
+          Book Consultation
+        </Button>
+      </div>
+
       {/* Navigation Arrows */}
       <button
         onClick={prevSlide}
