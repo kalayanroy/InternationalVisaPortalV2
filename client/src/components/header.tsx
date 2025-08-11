@@ -251,6 +251,13 @@ export default function Header() {
                       Book Consultation
                     </Link>
                     <Link
+                      href="/english-test-book"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      English Test
+                    </Link>
+                    <Link
                       href="/insurance"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                     >
@@ -261,6 +268,34 @@ export default function Header() {
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                     >
                       E-Ticketing
+                    </Link>
+                    <Link
+                      href="/migration-service"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      182 Visa
+                    </Link>
+                    <Link
+                      href="/migration-service"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      186 Visa
+                    </Link>
+                    <Link
+                      href="/migration-service"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Skilled Migration
+                    </Link>
+                    <Link
+                      href="/migration-service"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Family Migration
                     </Link>
                   </div>
                 </div>
@@ -308,14 +343,14 @@ export default function Header() {
                     </Link>
                     <Link
                       href="/resources"
-                      className="block px-3 py-2 text-navy hover:text-main text-sm"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                       onClick={() => setIsMenuOpen(false)}
                     >
                       Resources
                     </Link>
                     <Link
                       href="/events"
-                      className="block px-3 py-2 text-navy hover:text-main text-sm"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                       onClick={() => setIsMenuOpen(false)}
                     >
                       Events
