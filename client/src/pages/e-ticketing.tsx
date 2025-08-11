@@ -1228,26 +1228,39 @@ const LiveTravelInfo = () => {
 // Live Data Section (Weather, Currency, News) - Now with real API integration
 const LiveDataSection = () => {
   // Fetch live weather data
-  const { data: weatherData, isLoading: weatherLoading, refetch: refetchWeather } = useQuery({
+  const {
+    data: weatherData,
+    isLoading: weatherLoading,
+    refetch: refetchWeather,
+  } = useQuery({
     queryKey: ["/api/live/weather"],
     refetchInterval: 60000, // Refresh every minute
   });
 
-  // Fetch live currency data  
-  const { data: currencyData, isLoading: currencyLoading, refetch: refetchCurrency } = useQuery({
+  // Fetch live currency data
+  const {
+    data: currencyData,
+    isLoading: currencyLoading,
+    refetch: refetchCurrency,
+  } = useQuery({
     queryKey: ["/api/live/currency"],
     refetchInterval: 300000, // Refresh every 5 minutes
   });
 
   // Fetch live news data
-  const { data: newsData, isLoading: newsLoading, refetch: refetchNews } = useQuery({
-    queryKey: ["/api/live/news"], 
+  const {
+    data: newsData,
+    isLoading: newsLoading,
+    refetch: refetchNews,
+  } = useQuery({
+    queryKey: ["/api/live/news"],
     refetchInterval: 600000, // Refresh every 10 minutes
   });
 
   const getWeatherIcon = (condition: string) => {
     if (condition.includes("Clear") || condition.includes("Sunny")) return Sun;
-    if (condition.includes("Rain") || condition.includes("Overcast")) return CloudRain;
+    if (condition.includes("Rain") || condition.includes("Overcast"))
+      return CloudRain;
     return Cloud;
   };
 
@@ -1264,10 +1277,14 @@ const LiveDataSection = () => {
                     <Sun className="w-4 h-4 text-white" />
                   </div>
                   <h3 className="font-bold text-gray-900">Live Weather</h3>
-                  <span className="ml-2 text-xs bg-green-500 text-white px-2 py-1 rounded-full">LIVE</span>
+                  <span className="ml-2 text-xs bg-green-500 text-white px-2 py-1 rounded-full">
+                    LIVE
+                  </span>
                 </div>
                 <button onClick={() => refetchWeather()}>
-                  <RefreshCw className={`w-4 h-4 text-gray-400 hover:text-gray-600 ${weatherLoading ? 'animate-spin' : ''}`} />
+                  <RefreshCw
+                    className={`w-4 h-4 text-gray-400 hover:text-gray-600 ${weatherLoading ? "animate-spin" : ""}`}
+                  />
                 </button>
               </div>
 
@@ -1275,39 +1292,60 @@ const LiveDataSection = () => {
                 {weatherLoading ? (
                   <div className="text-center py-8">
                     <RefreshCw className="w-6 h-6 animate-spin text-gray-400 mx-auto" />
-                    <p className="text-sm text-gray-500 mt-2">Loading weather data...</p>
+                    <p className="text-sm text-gray-500 mt-2">
+                      Loading weather data...
+                    </p>
                   </div>
                 ) : weatherData?.cities ? (
                   weatherData.cities.map((city: any, index: number) => {
                     const WeatherIcon = getWeatherIcon(city.condition);
                     return (
-                      <div key={index} className="flex items-center justify-between">
+                      <div
+                        key={index}
+                        className="flex items-center justify-between"
+                      >
                         <div>
                           <div className="flex items-center">
-                            <span className="text-xs text-gray-500 mr-2">{city.code}</span>
+                            <span className="text-xs text-gray-500 mr-2">
+                              {city.code}
+                            </span>
                             <span className="font-medium">{city.city}</span>
                           </div>
-                          <div className="text-xs text-gray-500">{city.time}</div>
+                          <div className="text-xs text-gray-500">
+                            {city.time}
+                          </div>
                         </div>
                         <div className="text-right">
                           <div className="flex items-center">
                             <WeatherIcon className="w-5 h-5 text-yellow-500 mr-2" />
-                            <span className="text-2xl font-bold">{city.temp}</span>
+                            <span className="text-2xl font-bold">
+                              {city.temp}
+                            </span>
                           </div>
-                          <div className="text-xs text-gray-600">{city.condition}</div>
-                          <div className="text-xs text-gray-500">Feels {city.feels} • {city.humidity} humidity</div>
-                          {city.rain && <div className="text-xs text-blue-600">💧 Rain: {city.rain}</div>}
+                          <div className="text-xs text-gray-600">
+                            {city.condition}
+                          </div>
+                          <div className="text-xs text-gray-500">
+                            Feels {city.feels} • {city.humidity} humidity
+                          </div>
+                          {city.rain && (
+                            <div className="text-xs text-blue-600">
+                              💧 Rain: {city.rain}
+                            </div>
+                          )}
                         </div>
                       </div>
                     );
                   })
                 ) : (
-                  <div className="text-center py-4 text-gray-500">Weather data unavailable</div>
+                  <div className="text-center py-4 text-gray-500">
+                    Weather data unavailable
+                  </div>
                 )}
               </div>
 
               <div className="text-xs text-gray-500 text-center mt-4">
-                Updated {weatherData?.lastUpdated || 'Never'}
+                Updated {weatherData?.lastUpdated || "Never"}
               </div>
             </CardContent>
           </Card>
@@ -1320,61 +1358,107 @@ const LiveDataSection = () => {
                   <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-3">
                     <DollarSign className="w-4 h-4 text-white" />
                   </div>
-                  <h3 className="font-bold text-gray-900">Live Currency Rates</h3>
-                  <span className="ml-2 text-xs bg-green-500 text-white px-2 py-1 rounded-full">LIVE</span>
+                  <h3 className="font-bold text-gray-900">
+                    Live Currency Rates
+                  </h3>
+                  <span className="ml-2 text-xs bg-green-500 text-white px-2 py-1 rounded-full">
+                    LIVE
+                  </span>
                 </div>
                 <button onClick={() => refetchCurrency()}>
-                  <RefreshCw className={`w-4 h-4 text-gray-400 hover:text-gray-600 ${currencyLoading ? 'animate-spin' : ''}`} />
+                  <RefreshCw
+                    className={`w-4 h-4 text-gray-400 hover:text-gray-600 ${currencyLoading ? "animate-spin" : ""}`}
+                  />
                 </button>
               </div>
 
               <div className="bg-green-50 rounded-lg p-3 mb-4 text-center">
-                <div className="text-sm text-green-700 font-medium">Base Currency</div>
-                <div className="text-2xl font-bold text-green-800">1 {currencyData?.base || 'AUD'} =</div>
+                <div className="text-sm text-green-700 font-medium">
+                  Base Currency
+                </div>
+                <div className="text-2xl font-bold text-green-800">
+                  1 {currencyData?.base || "AUD"} =
+                </div>
               </div>
 
               <div className="space-y-3">
                 {currencyLoading ? (
                   <div className="text-center py-8">
                     <RefreshCw className="w-6 h-6 animate-spin text-gray-400 mx-auto" />
-                    <p className="text-sm text-gray-500 mt-2">Loading rates...</p>
+                    <p className="text-sm text-gray-500 mt-2">
+                      Loading rates...
+                    </p>
                   </div>
                 ) : currencyData?.rates ? (
-                  Object.entries(currencyData.rates).map(([code, rate]: [string, any]) => {
-                    const currencies = {
-                      AUD: { name: "Australian Dollar", flag: "AU", color: "blue" },
-                      BDT: { name: "Bangladeshi Taka", flag: "BD", color: "green" },
-                      USD: { name: "US Dollar", flag: "US", color: "blue" },
-                      AED: { name: "UAE Dirham", flag: "AE", color: "orange" },
-                      SGD: { name: "Singapore Dollar", flag: "SG", color: "red" }
-                    };
-                    const currency = currencies[code as keyof typeof currencies];
-                    
-                    return (
-                      <div key={code} className="flex items-center justify-between">
-                        <div className="flex items-center">
-                          <span className={`text-xs bg-${currency?.color || 'gray'}-100 text-${currency?.color || 'gray'}-700 px-2 py-1 rounded mr-2`}>
-                            {currency?.flag || code}
-                          </span>
-                          <div>
-                            <div className="font-medium text-sm">{code}</div>
-                            <div className="text-xs text-gray-500">{currency?.name || code}</div>
+                  Object.entries(currencyData.rates).map(
+                    ([code, rate]: [string, any]) => {
+                      const currencies = {
+                        AUD: {
+                          name: "Australian Dollar",
+                          flag: "AU",
+                          color: "blue",
+                        },
+                        BDT: {
+                          name: "Bangladeshi Taka",
+                          flag: "BD",
+                          color: "green",
+                        },
+                        USD: { name: "US Dollar", flag: "US", color: "blue" },
+                        AED: {
+                          name: "UAE Dirham",
+                          flag: "AE",
+                          color: "orange",
+                        },
+                        SGD: {
+                          name: "Singapore Dollar",
+                          flag: "SG",
+                          color: "red",
+                        },
+                      };
+                      const currency =
+                        currencies[code as keyof typeof currencies];
+
+                      return (
+                        <div
+                          key={code}
+                          className="flex items-center justify-between"
+                        >
+                          <div className="flex items-center">
+                            <span
+                              className={`text-xs bg-${currency?.color || "gray"}-100 text-${currency?.color || "gray"}-700 px-2 py-1 rounded mr-2`}
+                            >
+                              {currency?.flag || code}
+                            </span>
+                            <div>
+                              <div className="font-medium text-sm">{code}</div>
+                              <div className="text-xs text-gray-500">
+                                {currency?.name || code}
+                              </div>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">
+                              {typeof rate === "number"
+                                ? rate.toFixed(rate < 1 ? 4 : 2)
+                                : rate}
+                            </div>
+                            <div className="text-xs text-gray-500">
+                              {code === currencyData.base ? "Base" : "—"}
+                            </div>
                           </div>
                         </div>
-                        <div className="text-right">
-                          <div className="font-bold">{typeof rate === 'number' ? rate.toFixed(rate < 1 ? 4 : 2) : rate}</div>
-                          <div className="text-xs text-gray-500">{code === currencyData.base ? 'Base' : '—'}</div>
-                        </div>
-                      </div>
-                    );
-                  })
+                      );
+                    },
+                  )
                 ) : (
-                  <div className="text-center py-4 text-gray-500">Currency data unavailable</div>
+                  <div className="text-center py-4 text-gray-500">
+                    Currency data unavailable
+                  </div>
                 )}
               </div>
 
               <div className="text-xs text-gray-500 text-center mt-4">
-                Updated {currencyData?.lastUpdated || 'Never'}
+                Updated {currencyData?.lastUpdated || "Never"}
               </div>
             </CardContent>
           </Card>
@@ -1388,10 +1472,14 @@ const LiveDataSection = () => {
                     <FileText className="w-4 h-4 text-white" />
                   </div>
                   <h3 className="font-bold text-gray-900">Live Travel News</h3>
-                  <span className="ml-2 text-xs bg-green-500 text-white px-2 py-1 rounded-full">LIVE</span>
+                  <span className="ml-2 text-xs bg-green-500 text-white px-2 py-1 rounded-full">
+                    LIVE
+                  </span>
                 </div>
                 <button onClick={() => refetchNews()}>
-                  <RefreshCw className={`w-4 h-4 text-gray-400 hover:text-gray-600 ${newsLoading ? 'animate-spin' : ''}`} />
+                  <RefreshCw
+                    className={`w-4 h-4 text-gray-400 hover:text-gray-600 ${newsLoading ? "animate-spin" : ""}`}
+                  />
                 </button>
               </div>
 
@@ -1399,14 +1487,23 @@ const LiveDataSection = () => {
                 {newsLoading ? (
                   <div className="text-center py-8">
                     <RefreshCw className="w-6 h-6 animate-spin text-gray-400 mx-auto" />
-                    <p className="text-sm text-gray-500 mt-2">Loading news...</p>
+                    <p className="text-sm text-gray-500 mt-2">
+                      Loading news...
+                    </p>
                   </div>
                 ) : newsData?.articles?.length ? (
                   newsData.articles.map((article: any, index: number) => (
-                    <div key={index} className="border-l-4 border-blue-500 pl-3">
+                    <div
+                      key={index}
+                      className="border-l-4 border-blue-500 pl-3"
+                    >
                       <div className="flex items-center mb-1">
-                        <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded mr-2">{article.code}</span>
-                        <span className="text-sm font-medium">{article.category}</span>
+                        <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded mr-2">
+                          {article.code}
+                        </span>
+                        <span className="text-sm font-medium">
+                          {article.category}
+                        </span>
                       </div>
                       <h4 className="text-sm font-semibold text-gray-900 mb-1">
                         {article.title}
@@ -1415,18 +1512,24 @@ const LiveDataSection = () => {
                         {article.description}
                       </p>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs text-blue-600">{article.time}</span>
-                        <span className="text-xs text-gray-500">{article.source}</span>
+                        <span className="text-xs text-blue-600">
+                          {article.time}
+                        </span>
+                        <span className="text-xs text-gray-500">
+                          {article.source}
+                        </span>
                       </div>
                     </div>
                   ))
                 ) : (
-                  <div className="text-center py-4 text-gray-500">No news available</div>
+                  <div className="text-center py-4 text-gray-500">
+                    No news available
+                  </div>
                 )}
               </div>
 
               <div className="text-xs text-gray-500 text-center mt-4">
-                Updated {newsData?.lastUpdated || 'Never'}
+                Updated {newsData?.lastUpdated || "Never"}
               </div>
             </CardContent>
           </Card>
@@ -2075,7 +2178,9 @@ const PremiumServices = () => {
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
             <Star className="w-8 h-8 text-teal-600 mr-3" />
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Premium Services</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+              Premium Services
+            </h2>
           </div>
           <p className="text-lg text-gray-600">
             Experience luxury travel with our comprehensive services
@@ -2156,10 +2261,10 @@ const GetInTouch = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-gray-900">Phone</h4>
-                  <p className="text-teal-600 font-semibold">
-                    +880 1700-000000
+                  <p className="text-teal-600 font-semibold">+1300 138 867</p>
+                  <p className="text-sm text-gray-600">
+                    Mon-Fri: 9:00 AM - 6:00 PM AEST
                   </p>
-                  <p className="text-sm text-gray-600">Available 24/7</p>
                 </div>
               </div>
 
@@ -2171,7 +2276,7 @@ const GetInTouch = () => {
                 <div>
                   <h4 className="font-bold text-gray-900">Email</h4>
                   <p className="text-teal-600 font-semibold">
-                    info@dtreticket.com
+                    eticket@dtrconsultation.com
                   </p>
                   <p className="text-sm text-gray-600">
                     Response within 2 hours
@@ -2186,8 +2291,13 @@ const GetInTouch = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-gray-900">Office</h4>
-                  <p className="text-gray-700">Gulshan- 2, Dhaka, Bangladesh</p>
-                  <p className="text-sm text-gray-600">Mon-Sat: 9AM-8PM</p>
+                  <p className="text-gray-700">
+                    {" "}
+                    Level 35, 100 Barangaroo Avenue, Sydney, NSW 2000
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    Mon-Fri: 9:00 AM - 5:00 PM
+                  </p>
                 </div>
               </div>
 
@@ -2199,7 +2309,6 @@ const GetInTouch = () => {
                 <div>
                   <h4 className="font-bold text-gray-900">Live Chat</h4>
                   <p className="text-gray-700">Instant support available</p>
-                  <p className="text-sm text-gray-600">Click the chat icon</p>
                 </div>
               </div>
             </div>
@@ -2209,16 +2318,33 @@ const GetInTouch = () => {
               <h4 className="font-bold text-gray-900 mb-4">Follow Us</h4>
               <div className="flex space-x-3">
                 <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors cursor-pointer">
-                  <SiFacebook className="w-5 h-5 text-white" />
+                  <a
+                    href="https://www.facebook.com/profile.php?id=61569619870100"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {" "}
+                    <SiFacebook className="w-5 h-5 text-white" />
+                  </a>
                 </div>
-                <div className="w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors cursor-pointer">
-                  <SiX className="w-5 h-5 text-white" />
-                </div>
+
                 <div className="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center hover:bg-pink-700 transition-colors cursor-pointer">
-                  <SiInstagram className="w-5 h-5 text-white" />
+                  <a
+                    href="https://www.instagram.com/dtr.consultation/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <SiInstagram className="w-5 h-5 text-white" />
+                  </a>
                 </div>
                 <div className="w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center hover:bg-blue-900 transition-colors cursor-pointer">
-                  <SiLinkedin className="w-5 h-5 text-white" />
+                  <a
+                    href="https://www.linkedin.com/company/dtrconsultation/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <SiLinkedin className="w-5 h-5 text-white" />
+                  </a>
                 </div>
               </div>
             </div>

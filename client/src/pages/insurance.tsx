@@ -2420,7 +2420,7 @@ const ReadyToGetCovered = () => {
             <p className="text-sm text-gray-600">
               Mon-Fri: 9:00 AM - 6:00 PM AEST
             </p>
-            <p className="text-sm font-medium text-teal-600">1300 138 867</p>
+            <p className="text-sm font-medium text-teal-600">+1300 138 867</p>
           </div>
 
           <div>
