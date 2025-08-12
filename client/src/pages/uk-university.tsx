@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/header";
 import { Switch, Route, useLocation } from "wouter";
-import heroImage from "@assets/Australia.png";
+import heroImage from "@assets/ukHero.png";
 
 export default function UKUniversity() {
   const popularCourses = [
@@ -402,7 +402,7 @@ export default function UKUniversity() {
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
         <div
-          className="relative text-white py-20 mt-05 bg-cover bg-center bg-no-repeat"
+          className="relative h-[70vh] overflow-hidden text-white py-20 mt-05 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${heroImage})`,
             backgroundSize: "cover",

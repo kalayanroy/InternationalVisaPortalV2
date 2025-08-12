@@ -53,22 +53,30 @@ export default function EnglishTestBook() {
       description:
         "Complete practice tests, writing samples, and speaking tips for all modules",
       icon: <FileText className="h-8 w-8" />,
+      sourceLink:
+        "https://educasia.org/wp-content/uploads/Other%20Stuff%20page/IELTS/General_IELTS_stuff/Prepare_for_IELTS-InsearchEnglish/Prepare_For_IELTS-Practice_tests_for_module_C_and_Gen_Training.pdf",
     },
     {
       title: "PTE Study Guide",
       description: "Comprehensive guide with mock tests and proven strategies",
       icon: <Star className="h-8 w-8" />,
+      sourceLink:
+        "https://www.pteacademy.in/wp-content/uploads/2021/05/PTE-Practice-material.pdf",
     },
     {
       title: "TOEFL Essentials",
       description:
         "Essential vocabulary lists and practice questions for all sections",
       icon: <BookOpen className="h-8 w-8" />,
+      sourceLink:
+        "https://bayanebartar.org/file-dl/library/TOFEL1/Essential-Words-for-the-TOEFL-7th/Essential-Words-For-The-TOEFL-th.pdf",
     },
     {
       title: "Duolingo Prep",
       description: "Quick preparation guide and sample tests for fast results",
       icon: <CheckCircle className="h-8 w-8" />,
+      sourceLink:
+        "https://cdn.ymaws.com/www.englishusa.org/resource/resmgr/resources/testing_resources_2021/duolingo_download1.pdf",
     },
   ];
 
@@ -145,24 +153,25 @@ export default function EnglishTestBook() {
           className="relative h-[70vh] overflow-hidden text-white py-24 mt-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-            imageRendering: 'auto',
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+            imageRendering: "auto",
           }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center h-full">
               {/* Left Side Content */}
               <div className="text-left">
-                <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                <h1 className="text-4xl text-black md:text-6xl font-bold mb-6 leading-tight">
                   Master Your English Test
                 </h1>
-                <h2 className="text-3xl md:text-4xl font-bold text-cyan-300 mb-6">
+                <h2 className="text-3xl md:text-4xl font-bold text-black-300 mb-6">
                   Achieve Your Dream Score
                 </h2>
-                <p className="text-xl mb-8 text-white/90 leading-relaxed max-w-lg">
-                  Comprehensive preparation resources and expert guidance for IELTS, TOEFL, PTE, and Duolingo English Test.
+                <p className="text-xl mb-8 text-black/90 leading-relaxed max-w-lg">
+                  Comprehensive preparation resources and expert guidance for
+                  IELTS, TOEFL, PTE, and Duolingo English Test.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-12">
@@ -173,9 +182,10 @@ export default function EnglishTestBook() {
                     Book Test Now
                   </Button>
                   <Button
+                    onClick={handleResourceClick}
                     size="lg"
                     variant="outline"
-                    className="border-white text-white hover:bg-white hover:text-teal-600 px-8 py-4 text-lg font-semibold"
+                    className="border-white text-teal-600 hover:bg-white hover:text-teal-600 px-8 py-4 text-lg font-semibold"
                   >
                     Free Resources
                   </Button>
@@ -191,9 +201,7 @@ export default function EnglishTestBook() {
                   </div>
                   <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
                     <div className="text-2xl font-bold mb-1">95%</div>
-                    <div className="text-sm text-white/80">
-                      Pass Rate
-                    </div>
+                    <div className="text-sm text-white/80">Pass Rate</div>
                   </div>
                   <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
                     <div className="text-2xl font-bold mb-1">4.9</div>
@@ -306,9 +314,16 @@ export default function EnglishTestBook() {
                     <p className="text-sm text-gray-600 mb-6">
                       {resource.description}
                     </p>
-                    <Button className="w-full bg-cyan-500 hover:bg-cyan-600 text-white">
-                      Download
-                    </Button>
+                    <a
+                      href={resource.sourceLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block"
+                    >
+                      <Button className="w-full bg-cyan-500 hover:bg-cyan-600 text-white">
+                        Download
+                      </Button>
+                    </a>
                   </CardContent>
                 </Card>
               ))}
