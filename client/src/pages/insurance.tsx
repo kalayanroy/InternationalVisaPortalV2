@@ -204,6 +204,7 @@ const CalculateInsuranceCost = () => {
   const [selectedProvider, setSelectedProvider] = useState("bupa");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+  const [endDateOptions, setEndDateOptions] = useState<{ value: string; label: string; months: number }[]>([]);
   const [numberOfAdults, setNumberOfAdults] = useState("1");
   const [numberOfChildren, setNumberOfChildren] = useState("0");
   const [showComparison, setShowComparison] = useState(false);
@@ -222,9 +223,57 @@ const CalculateInsuranceCost = () => {
     return selectedDate >= today;
   };
 
-  // Calculate months between two dates
+  // Generate month-wise end date options from start date
+  const generateEndDateOptions = (startDateStr: string) => {
+    if (!startDateStr) return [];
+    
+    const startDate = new Date(startDateStr);
+    const options = [];
+    
+    for (let i = 1; i <= 24; i++) { // Up to 24 months
+      const endDate = new Date(startDate);
+      endDate.setMonth(endDate.getMonth() + i);
+      
+      const optionValue = endDate.toISOString().split('T')[0];
+      const monthLabel = endDate.toLocaleDateString('en-US', { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+      });
+      
+      options.push({
+        value: optionValue,
+        label: `${i} Month${i > 1 ? 's' : ''} (${monthLabel})`,
+        months: i
+      });
+    }
+    
+    return options;
+  };
+
+  // Handle start date change and generate end date options
+  const handleStartDateChange = (dateStr: string) => {
+    setStartDate(dateStr);
+    setEndDate(''); // Reset end date
+    if (dateStr && isValidDate(dateStr)) {
+      const options = generateEndDateOptions(dateStr);
+      setEndDateOptions(options);
+    } else {
+      setEndDateOptions([]);
+    }
+  };
+
+  // Calculate months between two dates or get from selected option
   const calculateMonths = (start: string, end: string): number => {
     if (!start || !end) return 0;
+    
+    // Find the selected end date option to get exact month count
+    const selectedOption = endDateOptions.find(option => option.value === end);
+    if (selectedOption) {
+      return selectedOption.months;
+    }
+    
+    // Fallback calculation
     const startDate = new Date(start);
     const endDate = new Date(end);
     const months = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24 * 30));
@@ -322,7 +371,9 @@ const CalculateInsuranceCost = () => {
                     onClick={() => setSelectedProvider('bupa')}
                   >
                     <CardContent className="p-3 text-center">
-                      <Shield className="w-6 h-6 text-red-500 mx-auto mb-1" />
+                      <div className="w-12 h-12 mx-auto mb-1 bg-red-600 rounded-lg flex items-center justify-center">
+                        <span className="text-white font-bold text-lg">B</span>
+                      </div>
                       <h4 className="font-bold text-md">Bupa OSHC</h4>
                       <p className="text-xs text-gray-600">Premium coverage</p>
                     </CardContent>
@@ -336,7 +387,9 @@ const CalculateInsuranceCost = () => {
                     onClick={() => setSelectedProvider('allianz')}
                   >
                     <CardContent className="p-3 text-center">
-                      <Shield className="w-6 h-6 text-blue-500 mx-auto mb-1" />
+                      <div className="w-12 h-12 mx-auto mb-1 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <span className="text-white font-bold text-lg">A</span>
+                      </div>
                       <h4 className="font-bold text-md">Allianz Care</h4>
                       <p className="text-xs text-gray-600">Comprehensive care</p>
                     </CardContent>
@@ -361,7 +414,7 @@ const CalculateInsuranceCost = () => {
                         id="startDate"
                         type="date"
                         value={startDate}
-                        onChange={(e) => setStartDate(e.target.value)}
+                        onChange={(e) => handleStartDateChange(e.target.value)}
                         min={getCurrentDate()}
                         className="border-gray-300 focus:border-teal-500 focus:ring-teal-500"
                         required
@@ -371,17 +424,24 @@ const CalculateInsuranceCost = () => {
                       <Label htmlFor="endDate" className="text-sm font-medium text-gray-700 mb-1 block">
                         End Date <span className="text-red-500">*</span>
                       </Label>
-                      <Input
-                        id="endDate"
-                        type="date"
-                        value={endDate}
-                        onChange={(e) => setEndDate(e.target.value)}
-                        min={startDate || getCurrentDate()}
-                        className="border-gray-300 focus:border-teal-500 focus:ring-teal-500"
-                        required
-                      />
+                      <Select 
+                        value={endDate} 
+                        onValueChange={setEndDate}
+                        disabled={!startDate || !isValidDate(startDate)}
+                      >
+                        <SelectTrigger className="border-gray-300 focus:border-teal-500 focus:ring-teal-500">
+                          <SelectValue placeholder={startDate && isValidDate(startDate) ? "Select duration" : "Select start date first"} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {endDateOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              {option.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </div>
-                    {startDate && endDate && isValidDate(startDate) && isValidDate(endDate) && (
+                    {startDate && endDate && isValidDate(startDate) && (
                       <div className="text-sm text-teal-600 font-medium">
                         Duration: {calculateMonths(startDate, endDate)} months
                       </div>
@@ -435,7 +495,7 @@ const CalculateInsuranceCost = () => {
               <div className="text-center">
                 <Button
                   onClick={handleCompareClick}
-                  disabled={!startDate || !endDate || !isValidDate(startDate) || !isValidDate(endDate)}
+                  disabled={!startDate || !endDate || !isValidDate(startDate)}
                   className="bg-gradient-to-r from-teal-500 to-blue-500 hover:from-teal-600 hover:to-blue-600 text-white px-8 py-3 text-lg font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
                 >
                   <Calculator className="w-5 h-5 mr-2" />
@@ -449,7 +509,9 @@ const CalculateInsuranceCost = () => {
                   <div className="bg-gradient-to-br from-teal-50 to-blue-50 rounded-lg p-4 border-2 border-teal-200">
                     {/* Header */}
                     <div className="flex items-center justify-center gap-2 mb-4">
-                      <Shield className={`w-6 h-6 ${selectedProvider === 'bupa' ? 'text-red-500' : 'text-blue-500'}`} />
+                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${selectedProvider === 'bupa' ? 'bg-red-600' : 'bg-blue-600'}`}>
+                        <span className="text-white font-bold text-md">{selectedProvider === 'bupa' ? 'B' : 'A'}</span>
+                      </div>
                       <h4 className="font-bold text-lg">{calculatedResults.providerName} Quote</h4>
                     </div>
                     
