@@ -25,7 +25,7 @@ import {
 import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import { useState } from "react";
-import heroImage from "@assets/6.png";
+import heroImage from "@assets/Migration.png";
 
 export default function MigrationService() {
   const [isENSModalOpen, setIsENSModalOpen] = useState(false);
@@ -234,21 +234,28 @@ export default function MigrationService() {
           className="relative h-[70vh] overflow-hidden text-white py-24 mt-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            imageRendering: 'auto',
           }}
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              {/* Left Side Content */}
-              <div className="text-left">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center h-full">
+              {/* Left Side - Empty space for image */}
+              <div className="hidden lg:block"></div>
+              
+              {/* Right Side Content */}
+              <div className="text-left lg:text-right">
                 <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
                   Professional Migration & Legal Services
                 </h1>
-                <p className="text-xl mb-8 text-white/90 leading-relaxed max-w-lg">
+                <p className="text-xl mb-8 text-white/90 leading-relaxed max-w-lg lg:ml-auto">
                   Expert guidance for your Australian immigration and legal
                   needs. Navigate complex visa processes with confidence.
                 </p>
 
-                <div className="flex flex-col sm:flex-row gap-4 mb-12">
+                <div className="flex flex-col sm:flex-row gap-4 mb-12 lg:justify-end">
                   <Button
                     onClick={handleClick}
                     size="lg"
@@ -266,7 +273,7 @@ export default function MigrationService() {
                 </div>
 
                 {/* Quick Stats */}
-                <div className="grid grid-cols-3 gap-6 text-center">
+                <div className="grid grid-cols-3 gap-6 text-center lg:text-right">
                   <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
                     <div className="text-2xl font-bold mb-1">500+</div>
                     <div className="text-sm text-white/80">
