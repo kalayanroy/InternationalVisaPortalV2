@@ -1463,54 +1463,51 @@ const LiveDataSection = () => {
             </CardContent>
           </Card>
 
-          {/* Live Travel News */}
+          {/* Live Travel News - Compressed */}
           <Card className="bg-white shadow-sm hover:shadow-md transition-shadow">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-4">
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center">
-                  <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mr-3">
-                    <FileText className="w-4 h-4 text-white" />
+                  <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center mr-2">
+                    <FileText className="w-3 h-3 text-white" />
                   </div>
-                  <h3 className="font-bold text-gray-900">Live Travel News</h3>
-                  <span className="ml-2 text-xs bg-green-500 text-white px-2 py-1 rounded-full">
+                  <h3 className="font-bold text-gray-900 text-sm">Live Travel News</h3>
+                  <span className="ml-2 text-xs bg-green-500 text-white px-1.5 py-0.5 rounded-full">
                     LIVE
                   </span>
                 </div>
                 <button onClick={() => refetchNews()}>
                   <RefreshCw
-                    className={`w-4 h-4 text-gray-400 hover:text-gray-600 ${newsLoading ? "animate-spin" : ""}`}
+                    className={`w-3 h-3 text-gray-400 hover:text-gray-600 ${newsLoading ? "animate-spin" : ""}`}
                   />
                 </button>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-2">
                 {newsLoading ? (
-                  <div className="text-center py-8">
-                    <RefreshCw className="w-6 h-6 animate-spin text-gray-400 mx-auto" />
-                    <p className="text-sm text-gray-500 mt-2">
-                      Loading travel news...
+                  <div className="text-center py-4">
+                    <RefreshCw className="w-4 h-4 animate-spin text-gray-400 mx-auto" />
+                    <p className="text-xs text-gray-500 mt-1">
+                      Loading...
                     </p>
                   </div>
                 ) : newsData?.articles?.length ? (
                   newsData.articles.map((article: any, index: number) => (
                     <div
                       key={article.id || index}
-                      className="border-l-4 border-purple-500 pl-3"
+                      className="border-l-2 border-purple-500 pl-2 py-1"
                     >
                       <div className="flex items-center mb-1">
-                        <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded mr-2">
+                        <span className="text-xs bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded mr-2">
                           {article.keyword?.toUpperCase() || 'TRAVEL'}
                         </span>
-                        <span className="text-sm font-medium">
+                        <span className="text-xs font-medium text-gray-600">
                           {article.source}
                         </span>
                       </div>
-                      <h4 className="text-sm font-semibold text-gray-900 mb-1">
+                      <h4 className="text-xs font-semibold text-gray-900 mb-1 line-clamp-2">
                         {article.title}
                       </h4>
-                      <p className="text-xs text-gray-600 mb-2">
-                        {article.description}
-                      </p>
                       <div className="flex items-center justify-between">
                         <span className="text-xs text-purple-600">
                           {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString() : 'Today'}
@@ -1522,20 +1519,20 @@ const LiveDataSection = () => {
                             rel="noopener noreferrer"
                             className="text-xs text-blue-500 hover:text-blue-700"
                           >
-                            Read More →
+                            Read →
                           </a>
                         )}
                       </div>
                     </div>
                   ))
                 ) : (
-                  <div className="text-center py-4 text-gray-500">
+                  <div className="text-center py-2 text-gray-500 text-xs">
                     No travel news available
                   </div>
                 )}
               </div>
 
-              <div className="text-xs text-gray-500 text-center mt-4">
+              <div className="text-xs text-gray-500 text-center mt-2">
                 Updated {newsData?.lastUpdated || "Never"}
               </div>
             </CardContent>
