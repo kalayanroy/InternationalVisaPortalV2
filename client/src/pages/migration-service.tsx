@@ -25,7 +25,7 @@ import {
 import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import { useState } from "react";
-import heroImage from "@assets/Migration.png";
+import heroImage from "@assets/6.png";
 
 export default function MigrationService() {
   const [isENSModalOpen, setIsENSModalOpen] = useState(false);
@@ -242,11 +242,11 @@ export default function MigrationService() {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center h-full">
-              {/* Left Side - Empty space for image */}
+              {/* Left Side - Empty space for background image */}
               <div className="hidden lg:block"></div>
               
               {/* Right Side Content */}
-              <div className="text-left lg:text-right">
+              <div className="text-left lg:text-right lg:ml-auto">
                 <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
                   Professional Migration & Legal Services
                 </h1>
