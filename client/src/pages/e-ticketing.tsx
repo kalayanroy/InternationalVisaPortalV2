@@ -1488,21 +1488,21 @@ const LiveDataSection = () => {
                   <div className="text-center py-8">
                     <RefreshCw className="w-6 h-6 animate-spin text-gray-400 mx-auto" />
                     <p className="text-sm text-gray-500 mt-2">
-                      Loading news...
+                      Loading travel news...
                     </p>
                   </div>
                 ) : newsData?.articles?.length ? (
                   newsData.articles.map((article: any, index: number) => (
                     <div
-                      key={index}
-                      className="border-l-4 border-blue-500 pl-3"
+                      key={article.id || index}
+                      className="border-l-4 border-purple-500 pl-3"
                     >
                       <div className="flex items-center mb-1">
-                        <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded mr-2">
-                          {article.code}
+                        <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded mr-2">
+                          {article.keyword?.toUpperCase() || 'TRAVEL'}
                         </span>
                         <span className="text-sm font-medium">
-                          {article.category}
+                          {article.source}
                         </span>
                       </div>
                       <h4 className="text-sm font-semibold text-gray-900 mb-1">
@@ -1512,18 +1512,25 @@ const LiveDataSection = () => {
                         {article.description}
                       </p>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs text-blue-600">
-                          {article.time}
+                        <span className="text-xs text-purple-600">
+                          {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString() : 'Today'}
                         </span>
-                        <span className="text-xs text-gray-500">
-                          {article.source}
-                        </span>
+                        {article.url && article.url !== '#' && (
+                          <a 
+                            href={article.url} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="text-xs text-blue-500 hover:text-blue-700"
+                          >
+                            Read More →
+                          </a>
+                        )}
                       </div>
                     </div>
                   ))
                 ) : (
                   <div className="text-center py-4 text-gray-500">
-                    No news available
+                    No travel news available
                   </div>
                 )}
               </div>
