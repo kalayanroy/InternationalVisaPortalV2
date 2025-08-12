@@ -120,7 +120,7 @@ const InsuranceHero = () => {
         </div>
 
         {/* Popular Coverage Pricing Section */}
-        <div className="mt-12">
+        {/*<div className="mt-12">
           <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
             <h3 className="text-2xl font-bold text-center mb-6">
               Popular Coverage Pricing
@@ -130,7 +130,7 @@ const InsuranceHero = () => {
             </p>
 
             <div className="grid md:grid-cols-2 gap-6">
-              {/* Bupa OSHC */}
+             
               <div className="bg-white/15 rounded-xl p-6 border border-white/30">
                 <div className="flex items-center gap-2 mb-4">
                   <Shield className="w-5 h-5 text-red-400" />
@@ -158,7 +158,7 @@ const InsuranceHero = () => {
                 </div>
               </div>
 
-              {/* Allianz Care */}
+             
               <div className="bg-white/15 rounded-xl p-6 border border-white/30">
                 <div className="flex items-center gap-2 mb-4">
                   <Shield className="w-5 h-5 text-blue-400" />
@@ -193,7 +193,7 @@ const InsuranceHero = () => {
               </p>
             </div>
           </div>
-        </div>
+        </div>*/}
       </div>
     </section>
   );
@@ -204,7 +204,9 @@ const CalculateInsuranceCost = () => {
   const [selectedProvider, setSelectedProvider] = useState("bupa");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
-  const [endDateOptions, setEndDateOptions] = useState<{ value: string; label: string; months: number }[]>([]);
+  const [endDateOptions, setEndDateOptions] = useState<
+    { value: string; label: string; months: number }[]
+  >([]);
   const [numberOfAdults, setNumberOfAdults] = useState("1");
   const [numberOfChildren, setNumberOfChildren] = useState("0");
   const [showComparison, setShowComparison] = useState(false);
@@ -212,7 +214,7 @@ const CalculateInsuranceCost = () => {
 
   // Get current date in YYYY-MM-DD format
   const getCurrentDate = () => {
-    return new Date().toISOString().split('T')[0];
+    return new Date().toISOString().split("T")[0];
   };
 
   // Validate date is not in the past
@@ -226,35 +228,36 @@ const CalculateInsuranceCost = () => {
   // Generate month-wise end date options from start date
   const generateEndDateOptions = (startDateStr: string) => {
     if (!startDateStr) return [];
-    
+
     const startDate = new Date(startDateStr);
     const options = [];
-    
-    for (let i = 1; i <= 24; i++) { // Up to 24 months
+
+    for (let i = 1; i <= 24; i++) {
+      // Up to 24 months
       const endDate = new Date(startDate);
       endDate.setMonth(endDate.getMonth() + i);
-      
-      const optionValue = endDate.toISOString().split('T')[0];
-      const monthLabel = endDate.toLocaleDateString('en-US', { 
-        year: 'numeric', 
-        month: 'long', 
-        day: 'numeric' 
+
+      const optionValue = endDate.toISOString().split("T")[0];
+      const monthLabel = endDate.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
       });
-      
+
       options.push({
         value: optionValue,
-        label: `${i} Month${i > 1 ? 's' : ''} (${monthLabel})`,
-        months: i
+        label: `${i} Month${i > 1 ? "s" : ""} (${monthLabel})`,
+        months: i,
       });
     }
-    
+
     return options;
   };
 
   // Handle start date change and generate end date options
   const handleStartDateChange = (dateStr: string) => {
     setStartDate(dateStr);
-    setEndDate(''); // Reset end date
+    setEndDate(""); // Reset end date
     if (dateStr && isValidDate(dateStr)) {
       const options = generateEndDateOptions(dateStr);
       setEndDateOptions(options);
@@ -266,17 +269,21 @@ const CalculateInsuranceCost = () => {
   // Calculate months between two dates or get from selected option
   const calculateMonths = (start: string, end: string): number => {
     if (!start || !end) return 0;
-    
+
     // Find the selected end date option to get exact month count
-    const selectedOption = endDateOptions.find(option => option.value === end);
+    const selectedOption = endDateOptions.find(
+      (option) => option.value === end,
+    );
     if (selectedOption) {
       return selectedOption.months;
     }
-    
+
     // Fallback calculation
     const startDate = new Date(start);
     const endDate = new Date(end);
-    const months = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24 * 30));
+    const months = Math.ceil(
+      (endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24 * 30),
+    );
     return Math.max(1, months);
   };
 
@@ -284,7 +291,7 @@ const CalculateInsuranceCost = () => {
   const getCoverageType = (): string => {
     const adults = parseInt(numberOfAdults) || 1;
     const children = parseInt(numberOfChildren) || 0;
-    
+
     if (adults === 1 && children === 0) return "singles";
     if (adults === 2 && children === 0) return "couples";
     if (adults === 1 && children > 0) return "single-parent";
@@ -293,41 +300,48 @@ const CalculateInsuranceCost = () => {
 
   // Calculate insurance prices for selected provider only
   const calculatePrices = () => {
-    if (!startDate || !endDate || !isValidDate(startDate) || !isValidDate(endDate)) return null;
-    
+    if (
+      !startDate ||
+      !endDate ||
+      !isValidDate(startDate) ||
+      !isValidDate(endDate)
+    )
+      return null;
+
     const months = calculateMonths(startDate, endDate);
     const coverageType = getCoverageType();
     const adults = parseInt(numberOfAdults) || 1;
     const children = parseInt(numberOfChildren) || 0;
-    
+
     // Base monthly rates (simplified authentic pricing structure)
     const monthlyRates = {
       singles: { bupa: 59, allianz: 56 },
       couples: { bupa: 419, allianz: 398 },
       "single-parent": { bupa: 279, allianz: 265 },
-      family: { bupa: 699, allianz: 669 }
+      family: { bupa: 699, allianz: 669 },
     };
-    
+
     const baseRates = monthlyRates[coverageType as keyof typeof monthlyRates];
-    
+
     // Calculate total costs with quantity multipliers
     const totalPeople = adults + children;
-    const multiplier = coverageType === "family" ? Math.max(1, totalPeople / 4) : 1;
-    
+    const multiplier =
+      coverageType === "family" ? Math.max(1, totalPeople / 4) : 1;
+
     // Get rate for selected provider
     const selectedRate = baseRates[selectedProvider as keyof typeof baseRates];
     const totalCost = Math.round(selectedRate * months * multiplier);
-    
+
     return {
       months,
       coverageType,
       totalPeople,
       provider: selectedProvider,
-      providerName: selectedProvider === 'bupa' ? 'Bupa OSHC' : 'Allianz Care',
+      providerName: selectedProvider === "bupa" ? "Bupa OSHC" : "Allianz Care",
       monthly: selectedRate,
       total: totalCost,
       adults,
-      children
+      children,
     };
   };
 
@@ -362,36 +376,48 @@ const CalculateInsuranceCost = () => {
                   Select Insurance Provider
                 </h3>
                 <div className="grid md:grid-cols-2 gap-3">
-                  <Card 
+                  <Card
                     className={`cursor-pointer border-2 transition-all duration-300 ${
-                      selectedProvider === 'bupa' 
-                        ? 'border-red-500 bg-red-50' 
-                        : 'border-gray-200 hover:border-gray-300'
+                      selectedProvider === "bupa"
+                        ? "border-teal-500 bg-teal-50"
+                        : "border-gray-200 hover:border-gray-300"
                     }`}
-                    onClick={() => setSelectedProvider('bupa')}
+                    onClick={() => setSelectedProvider("bupa")}
                   >
                     <CardContent className="p-3 text-center">
-                      <div className="w-12 h-12 mx-auto mb-1 bg-red-600 rounded-lg flex items-center justify-center">
-                        <span className="text-white font-bold text-lg">B</span>
+                      <div className="w-20 h-20 mx-auto mb-1 rounded-full overflow-hidden flex items-center justify-center bg-[#009de0]">
+                        <img
+                          src="https://oshcaustralia.com.au/assets/Bupa-logo-08944f6685980bc8b5aaf6032465133e28cedddadede278c852c0a4500d7dd44.jpg"
+                          alt="Bupa OSHC Logo"
+                          className="w-18 h-18 object-cover"
+                        />
                       </div>
+
                       <h4 className="font-bold text-md">Bupa OSHC</h4>
                       <p className="text-xs text-gray-600">Premium coverage</p>
                     </CardContent>
                   </Card>
-                  <Card 
+                  <Card
                     className={`cursor-pointer border-2 transition-all duration-300 ${
-                      selectedProvider === 'allianz' 
-                        ? 'border-blue-500 bg-blue-50' 
-                        : 'border-gray-200 hover:border-gray-300'
+                      selectedProvider === "allianz"
+                        ? "border-teal-500 bg-teal-50"
+                        : "border-gray-200 hover:border-gray-300"
                     }`}
-                    onClick={() => setSelectedProvider('allianz')}
+                    onClick={() => setSelectedProvider("allianz")}
                   >
                     <CardContent className="p-3 text-center">
-                      <div className="w-12 h-12 mx-auto mb-1 bg-blue-600 rounded-lg flex items-center justify-center">
-                        <span className="text-white font-bold text-lg">A</span>
+                      <div className="w-20 h-20 mx-auto mb-1 rounded-full overflow-hidden flex items-center justify-center bg-[#00529b]">
+                        <img
+                          src="https://mediterraneohospital.gr/en3/wp-content/uploads/2015/02/Allianz-Worldwide-Care-logo.jpg"
+                          alt="Allianz Care"
+                          className="w-19 h-19 object-cover"
+                        />
                       </div>
+
                       <h4 className="font-bold text-md">Allianz Care</h4>
-                      <p className="text-xs text-gray-600">Comprehensive care</p>
+                      <p className="text-xs text-gray-600">
+                        Comprehensive care
+                      </p>
                     </CardContent>
                   </Card>
                 </div>
@@ -407,7 +433,10 @@ const CalculateInsuranceCost = () => {
                   </h3>
                   <div className="space-y-3">
                     <div>
-                      <Label htmlFor="startDate" className="text-sm font-medium text-gray-700 mb-1 block">
+                      <Label
+                        htmlFor="startDate"
+                        className="text-sm font-medium text-gray-700 mb-1 block"
+                      >
                         Start Date <span className="text-red-500">*</span>
                       </Label>
                       <Input
@@ -421,16 +450,25 @@ const CalculateInsuranceCost = () => {
                       />
                     </div>
                     <div>
-                      <Label htmlFor="endDate" className="text-sm font-medium text-gray-700 mb-1 block">
+                      <Label
+                        htmlFor="endDate"
+                        className="text-sm font-medium text-gray-700 mb-1 block"
+                      >
                         End Date <span className="text-red-500">*</span>
                       </Label>
-                      <Select 
-                        value={endDate} 
+                      <Select
+                        value={endDate}
                         onValueChange={setEndDate}
                         disabled={!startDate || !isValidDate(startDate)}
                       >
                         <SelectTrigger className="border-gray-300 focus:border-teal-500 focus:ring-teal-500">
-                          <SelectValue placeholder={startDate && isValidDate(startDate) ? "Select duration" : "Select start date first"} />
+                          <SelectValue
+                            placeholder={
+                              startDate && isValidDate(startDate)
+                                ? "Select duration"
+                                : "Select start date first"
+                            }
+                          />
                         </SelectTrigger>
                         <SelectContent>
                           {endDateOptions.map((option) => (
@@ -457,7 +495,10 @@ const CalculateInsuranceCost = () => {
                   </h3>
                   <div className="space-y-3">
                     <div>
-                      <Label htmlFor="adults" className="text-sm font-medium text-gray-700 mb-1 block">
+                      <Label
+                        htmlFor="adults"
+                        className="text-sm font-medium text-gray-700 mb-1 block"
+                      >
                         Number of Adults
                       </Label>
                       <Input
@@ -471,7 +512,10 @@ const CalculateInsuranceCost = () => {
                       />
                     </div>
                     <div>
-                      <Label htmlFor="children" className="text-sm font-medium text-gray-700 mb-1 block">
+                      <Label
+                        htmlFor="children"
+                        className="text-sm font-medium text-gray-700 mb-1 block"
+                      >
                         Number of Children
                       </Label>
                       <Input
@@ -485,7 +529,10 @@ const CalculateInsuranceCost = () => {
                       />
                     </div>
                     <div className="text-sm text-gray-600">
-                      Type: <strong className="text-teal-600 capitalize">{getCoverageType().replace('-', ' ')}</strong>
+                      Type:{" "}
+                      <strong className="text-teal-600 capitalize">
+                        {getCoverageType().replace("-", " ")}
+                      </strong>
                     </div>
                   </div>
                 </div>
@@ -509,12 +556,18 @@ const CalculateInsuranceCost = () => {
                   <div className="bg-gradient-to-br from-teal-50 to-blue-50 rounded-lg p-4 border-2 border-teal-200">
                     {/* Header */}
                     <div className="flex items-center justify-center gap-2 mb-4">
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${selectedProvider === 'bupa' ? 'bg-red-600' : 'bg-blue-600'}`}>
-                        <span className="text-white font-bold text-md">{selectedProvider === 'bupa' ? 'B' : 'A'}</span>
+                      <div
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center ${selectedProvider === "bupa" ? "bg-red-600" : "bg-blue-600"}`}
+                      >
+                        <span className="text-white font-bold text-md">
+                          {selectedProvider === "bupa" ? "B" : "A"}
+                        </span>
                       </div>
-                      <h4 className="font-bold text-lg">{calculatedResults.providerName} Quote</h4>
+                      <h4 className="font-bold text-lg">
+                        {calculatedResults.providerName} Quote
+                      </h4>
                     </div>
-                    
+
                     {/* Main Info Grid */}
                     <div className="grid md:grid-cols-2 gap-4 mb-4">
                       {/* Left: Cost Info */}
@@ -523,43 +576,51 @@ const CalculateInsuranceCost = () => {
                           ${calculatedResults.total}
                         </div>
                         <div className="text-sm text-gray-600">
-                          ${calculatedResults.monthly}/month × {calculatedResults.months} months
+                          ${calculatedResults.monthly}/month ×{" "}
+                          {calculatedResults.months} months
                         </div>
                       </div>
-                      
+
                       {/* Right: Coverage Info */}
                       <div className="text-sm space-y-1">
                         <div className="flex justify-between">
                           <span>Coverage:</span>
-                          <span className="font-semibold capitalize">{calculatedResults.coverageType.replace('-', ' ')}</span>
+                          <span className="font-semibold capitalize">
+                            {calculatedResults.coverageType.replace("-", " ")}
+                          </span>
                         </div>
                         <div className="flex justify-between">
                           <span>People:</span>
                           <span className="font-semibold">
-                            {calculatedResults.adults}A{calculatedResults.children > 0 && `, ${calculatedResults.children}C`}
+                            {calculatedResults.adults}A
+                            {calculatedResults.children > 0 &&
+                              `, ${calculatedResults.children}C`}
                           </span>
                         </div>
                         <div className="flex justify-between">
                           <span>Benefits:</span>
-                          <span className="font-semibold text-green-600">Hospital + GP + Emergency</span>
+                          <span className="font-semibold text-green-600">
+                            Hospital + GP + Emergency
+                          </span>
                         </div>
                       </div>
                     </div>
 
                     {/* Action Button */}
-                    <Button 
+                    <Button
                       className={`w-full ${
-                        selectedProvider === 'bupa' 
-                          ? 'bg-red-500 hover:bg-red-600' 
-                          : 'bg-blue-500 hover:bg-blue-600'
+                        selectedProvider === "bupa"
+                          ? "bg-red-500 hover:bg-red-600"
+                          : "bg-blue-500 hover:bg-blue-600"
                       } text-white`}
                     >
                       Apply for {calculatedResults.providerName}
                     </Button>
-                    
+
                     {/* Footer Note */}
                     <div className="mt-3 text-center text-xs text-gray-600">
-                      Quote valid for 30 days • Coverage starts from selected date
+                      Quote valid for 30 days • Coverage starts from selected
+                      date
                     </div>
                   </div>
                 </div>
