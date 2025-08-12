@@ -201,12 +201,26 @@ const InsuranceHero = () => {
 
 // Enhanced Calculate Insurance Cost Section
 const CalculateInsuranceCost = () => {
+  const [selectedProvider, setSelectedProvider] = useState("bupa");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
-  const [numberOfAdults, setNumberOfAdults] = useState(1);
-  const [numberOfChildren, setNumberOfChildren] = useState(0);
+  const [numberOfAdults, setNumberOfAdults] = useState("1");
+  const [numberOfChildren, setNumberOfChildren] = useState("0");
   const [showComparison, setShowComparison] = useState(false);
   const [calculatedResults, setCalculatedResults] = useState<any>(null);
+
+  // Get current date in YYYY-MM-DD format
+  const getCurrentDate = () => {
+    return new Date().toISOString().split('T')[0];
+  };
+
+  // Validate date is not in the past
+  const isValidDate = (dateString: string) => {
+    const selectedDate = new Date(dateString);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return selectedDate >= today;
+  };
 
   // Calculate months between two dates
   const calculateMonths = (start: string, end: string): number => {
@@ -219,18 +233,23 @@ const CalculateInsuranceCost = () => {
 
   // Determine coverage type based on adults and children
   const getCoverageType = (): string => {
-    if (numberOfAdults === 1 && numberOfChildren === 0) return "singles";
-    if (numberOfAdults === 2 && numberOfChildren === 0) return "couples";
-    if (numberOfAdults === 1 && numberOfChildren > 0) return "single-parent";
+    const adults = parseInt(numberOfAdults) || 1;
+    const children = parseInt(numberOfChildren) || 0;
+    
+    if (adults === 1 && children === 0) return "singles";
+    if (adults === 2 && children === 0) return "couples";
+    if (adults === 1 && children > 0) return "single-parent";
     return "family";
   };
 
-  // Calculate insurance prices
+  // Calculate insurance prices for selected provider only
   const calculatePrices = () => {
-    if (!startDate || !endDate) return null;
+    if (!startDate || !endDate || !isValidDate(startDate) || !isValidDate(endDate)) return null;
     
     const months = calculateMonths(startDate, endDate);
     const coverageType = getCoverageType();
+    const adults = parseInt(numberOfAdults) || 1;
+    const children = parseInt(numberOfChildren) || 0;
     
     // Base monthly rates (simplified authentic pricing structure)
     const monthlyRates = {
@@ -243,20 +262,23 @@ const CalculateInsuranceCost = () => {
     const baseRates = monthlyRates[coverageType as keyof typeof monthlyRates];
     
     // Calculate total costs with quantity multipliers
-    const totalAdultsAndChildren = numberOfAdults + numberOfChildren;
-    const multiplier = coverageType === "family" ? Math.max(1, totalAdultsAndChildren / 4) : 1;
+    const totalPeople = adults + children;
+    const multiplier = coverageType === "family" ? Math.max(1, totalPeople / 4) : 1;
     
-    const bupaTotal = Math.round(baseRates.bupa * months * multiplier);
-    const allianzTotal = Math.round(baseRates.allianz * months * multiplier);
+    // Get rate for selected provider
+    const selectedRate = baseRates[selectedProvider as keyof typeof baseRates];
+    const totalCost = Math.round(selectedRate * months * multiplier);
     
     return {
       months,
       coverageType,
-      totalPeople: totalAdultsAndChildren,
-      bupa: { monthly: baseRates.bupa, total: bupaTotal },
-      allianz: { monthly: baseRates.allianz, total: allianzTotal },
-      savings: Math.abs(bupaTotal - allianzTotal),
-      cheapest: bupaTotal < allianzTotal ? "bupa" : "allianz"
+      totalPeople,
+      provider: selectedProvider,
+      providerName: selectedProvider === 'bupa' ? 'Bupa OSHC' : 'Allianz Care',
+      monthly: selectedRate,
+      total: totalCost,
+      adults,
+      children
     };
   };
 
@@ -284,6 +306,44 @@ const CalculateInsuranceCost = () => {
         <Card className="shadow-lg border-0">
           <CardContent className="p-8">
             <div className="space-y-8">
+              {/* Insurance Provider Selection */}
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                  <Shield className="w-5 h-5 mr-2 text-teal-600" />
+                  Select Insurance Provider
+                </h3>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <Card 
+                    className={`cursor-pointer border-2 transition-all duration-300 ${
+                      selectedProvider === 'bupa' 
+                        ? 'border-red-500 bg-red-50' 
+                        : 'border-gray-200 hover:border-gray-300'
+                    }`}
+                    onClick={() => setSelectedProvider('bupa')}
+                  >
+                    <CardContent className="p-4 text-center">
+                      <Shield className="w-8 h-8 text-red-500 mx-auto mb-2" />
+                      <h4 className="font-bold text-lg">Bupa OSHC</h4>
+                      <p className="text-sm text-gray-600">Premium coverage</p>
+                    </CardContent>
+                  </Card>
+                  <Card 
+                    className={`cursor-pointer border-2 transition-all duration-300 ${
+                      selectedProvider === 'allianz' 
+                        ? 'border-blue-500 bg-blue-50' 
+                        : 'border-gray-200 hover:border-gray-300'
+                    }`}
+                    onClick={() => setSelectedProvider('allianz')}
+                  >
+                    <CardContent className="p-4 text-center">
+                      <Shield className="w-8 h-8 text-blue-500 mx-auto mb-2" />
+                      <h4 className="font-bold text-lg">Allianz Care</h4>
+                      <p className="text-sm text-gray-600">Comprehensive care</p>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+
               {/* Date Selection */}
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
@@ -300,9 +360,13 @@ const CalculateInsuranceCost = () => {
                       type="date"
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
+                      min={getCurrentDate()}
                       className="border-gray-300 focus:border-teal-500 focus:ring-teal-500"
                       required
                     />
+                    {startDate && !isValidDate(startDate) && (
+                      <p className="text-red-500 text-sm mt-1">Please select a current or future date</p>
+                    )}
                   </div>
                   <div>
                     <Label htmlFor="endDate" className="text-sm font-medium text-gray-700 mb-2 block">
@@ -313,12 +377,16 @@ const CalculateInsuranceCost = () => {
                       type="date"
                       value={endDate}
                       onChange={(e) => setEndDate(e.target.value)}
+                      min={startDate || getCurrentDate()}
                       className="border-gray-300 focus:border-teal-500 focus:ring-teal-500"
                       required
                     />
+                    {endDate && !isValidDate(endDate) && (
+                      <p className="text-red-500 text-sm mt-1">Please select a current or future date</p>
+                    )}
                   </div>
                 </div>
-                {startDate && endDate && (
+                {startDate && endDate && isValidDate(startDate) && isValidDate(endDate) && (
                   <div className="mt-2 text-sm text-teal-600 font-medium">
                     Coverage Duration: {calculateMonths(startDate, endDate)} months
                   </div>
@@ -336,35 +404,29 @@ const CalculateInsuranceCost = () => {
                     <Label htmlFor="adults" className="text-sm font-medium text-gray-700 mb-2 block">
                       Number of Adults
                     </Label>
-                    <Select value={numberOfAdults.toString()} onValueChange={(value) => setNumberOfAdults(parseInt(value))}>
-                      <SelectTrigger className="border-gray-300 focus:border-teal-500 focus:ring-teal-500">
-                        <SelectValue placeholder="Select adults" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {[1, 2, 3, 4, 5].map((num) => (
-                          <SelectItem key={num} value={num.toString()}>
-                            {num} Adult{num > 1 ? 's' : ''}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <Input
+                      id="adults"
+                      type="number"
+                      value={numberOfAdults}
+                      onChange={(e) => setNumberOfAdults(e.target.value)}
+                      min="1"
+                      max="10"
+                      className="border-gray-300 focus:border-teal-500 focus:ring-teal-500"
+                    />
                   </div>
                   <div>
                     <Label htmlFor="children" className="text-sm font-medium text-gray-700 mb-2 block">
                       Number of Children
                     </Label>
-                    <Select value={numberOfChildren.toString()} onValueChange={(value) => setNumberOfChildren(parseInt(value))}>
-                      <SelectTrigger className="border-gray-300 focus:border-teal-500 focus:ring-teal-500">
-                        <SelectValue placeholder="Select children" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {[0, 1, 2, 3, 4, 5].map((num) => (
-                          <SelectItem key={num} value={num.toString()}>
-                            {num} {num === 1 ? 'Child' : 'Children'}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <Input
+                      id="children"
+                      type="number"
+                      value={numberOfChildren}
+                      onChange={(e) => setNumberOfChildren(e.target.value)}
+                      min="0"
+                      max="10"
+                      className="border-gray-300 focus:border-teal-500 focus:ring-teal-500"
+                    />
                   </div>
                 </div>
                 <div className="mt-2 text-sm text-gray-600">
@@ -372,113 +434,114 @@ const CalculateInsuranceCost = () => {
                 </div>
               </div>
 
-              {/* Compare Button */}
+              {/* Calculate Button */}
               <div className="text-center">
                 <Button
                   onClick={handleCompareClick}
-                  disabled={!startDate || !endDate}
+                  disabled={!startDate || !endDate || !isValidDate(startDate) || !isValidDate(endDate)}
                   className="bg-gradient-to-r from-teal-500 to-blue-500 hover:from-teal-600 hover:to-blue-600 text-white px-8 py-3 text-lg font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
                 >
-                  <CreditCard className="w-5 h-5 mr-2" />
-                  Compare Prices
+                  <Calculator className="w-5 h-5 mr-2" />
+                  Calculate Cost
                 </Button>
               </div>
 
-              {/* Results Section */}
+              {/* Results Section - Single Provider */}
               {showComparison && calculatedResults && (
                 <div className="mt-8 border-t pt-8">
                   <h3 className="text-xl font-bold text-gray-900 mb-6 text-center">
-                    Your Insurance Quote Comparison
+                    Your {calculatedResults.providerName} Quote
                   </h3>
                   
-                  <div className="grid md:grid-cols-2 gap-6">
-                    {/* Bupa Card */}
-                    <Card className={`relative border-2 transition-all duration-300 ${
-                      calculatedResults.cheapest === 'bupa' 
-                        ? 'border-green-500 bg-green-50' 
-                        : 'border-gray-200'
-                    }`}>
-                      {calculatedResults.cheapest === 'bupa' && (
-                        <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                          <div className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center">
-                            <Award className="w-3 h-3 mr-1" />
-                            BEST VALUE
-                          </div>
-                        </div>
-                      )}
-                      <CardContent className="p-6">
+                  {/* Single Provider Result Card */}
+                  <div className="max-w-md mx-auto">
+                    <Card className="border-2 border-teal-500 bg-gradient-to-br from-teal-50 to-blue-50">
+                      <CardContent className="p-8">
                         <div className="text-center">
-                          <div className="flex items-center justify-center gap-2 mb-4">
-                            <Shield className="w-6 h-6 text-red-500" />
-                            <h4 className="font-bold text-lg">Bupa OSHC</h4>
+                          <div className="flex items-center justify-center gap-2 mb-6">
+                            <Shield className={`w-8 h-8 ${selectedProvider === 'bupa' ? 'text-red-500' : 'text-blue-500'}`} />
+                            <h4 className="font-bold text-xl">{calculatedResults.providerName}</h4>
                           </div>
-                          <div className="text-3xl font-bold text-gray-900 mb-2">
-                            ${calculatedResults.bupa.total}
+                          
+                          {/* Total Cost */}
+                          <div className="mb-6">
+                            <div className="text-4xl font-bold text-gray-900 mb-2">
+                              ${calculatedResults.total}
+                            </div>
+                            <div className="text-lg text-gray-600">
+                              Total Cost
+                            </div>
                           </div>
-                          <div className="text-sm text-gray-600 mb-4">
-                            ${calculatedResults.bupa.monthly}/month • {calculatedResults.months} months
-                          </div>
-                          <div className="text-sm text-gray-600">
-                            {calculatedResults.totalPeople} {calculatedResults.totalPeople === 1 ? 'person' : 'people'} • {calculatedResults.coverageType.replace('-', ' ')} cover
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
 
-                    {/* Allianz Card */}
-                    <Card className={`relative border-2 transition-all duration-300 ${
-                      calculatedResults.cheapest === 'allianz' 
-                        ? 'border-green-500 bg-green-50' 
-                        : 'border-gray-200'
-                    }`}>
-                      {calculatedResults.cheapest === 'allianz' && (
-                        <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                          <div className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center">
-                            <Award className="w-3 h-3 mr-1" />
-                            BEST VALUE
+                          {/* Breakdown */}
+                          <div className="space-y-3 text-sm text-gray-700 mb-6">
+                            <div className="flex justify-between items-center">
+                              <span>Monthly Rate:</span>
+                              <span className="font-semibold">${calculatedResults.monthly}</span>
+                            </div>
+                            <div className="flex justify-between items-center">
+                              <span>Duration:</span>
+                              <span className="font-semibold">{calculatedResults.months} months</span>
+                            </div>
+                            <div className="flex justify-between items-center">
+                              <span>Coverage:</span>
+                              <span className="font-semibold capitalize">{calculatedResults.coverageType.replace('-', ' ')}</span>
+                            </div>
+                            <div className="flex justify-between items-center">
+                              <span>People Covered:</span>
+                              <span className="font-semibold">
+                                {calculatedResults.adults} Adult{calculatedResults.adults > 1 ? 's' : ''}
+                                {calculatedResults.children > 0 && `, ${calculatedResults.children} Child${calculatedResults.children > 1 ? 'ren' : ''}`}
+                              </span>
+                            </div>
                           </div>
-                        </div>
-                      )}
-                      <CardContent className="p-6">
-                        <div className="text-center">
-                          <div className="flex items-center justify-center gap-2 mb-4">
-                            <Shield className="w-6 h-6 text-blue-500" />
-                            <h4 className="font-bold text-lg">Allianz Care</h4>
+
+                          {/* Features */}
+                          <div className="text-left space-y-2 mb-6">
+                            <div className="text-sm font-semibold text-gray-900 mb-2">Included Benefits:</div>
+                            <div className="flex items-center gap-2 text-sm text-gray-700">
+                              <Check className="w-4 h-4 text-green-500" />
+                              <span>Hospital Cover</span>
+                            </div>
+                            <div className="flex items-center gap-2 text-sm text-gray-700">
+                              <Check className="w-4 h-4 text-green-500" />
+                              <span>GP Visits</span>
+                            </div>
+                            <div className="flex items-center gap-2 text-sm text-gray-700">
+                              <Check className="w-4 h-4 text-green-500" />
+                              <span>Emergency Care</span>
+                            </div>
+                            <div className="flex items-center gap-2 text-sm text-gray-700">
+                              <Check className="w-4 h-4 text-green-500" />
+                              <span>Mental Health Support</span>
+                            </div>
                           </div>
-                          <div className="text-3xl font-bold text-gray-900 mb-2">
-                            ${calculatedResults.allianz.total}
-                          </div>
-                          <div className="text-sm text-gray-600 mb-4">
-                            ${calculatedResults.allianz.monthly}/month • {calculatedResults.months} months
-                          </div>
-                          <div className="text-sm text-gray-600">
-                            {calculatedResults.totalPeople} {calculatedResults.totalPeople === 1 ? 'person' : 'people'} • {calculatedResults.coverageType.replace('-', ' ')} cover
-                          </div>
+
+                          {/* Action Button */}
+                          <Button 
+                            className={`w-full ${
+                              selectedProvider === 'bupa' 
+                                ? 'bg-red-500 hover:bg-red-600' 
+                                : 'bg-blue-500 hover:bg-blue-600'
+                            } text-white`}
+                          >
+                            Apply for {calculatedResults.providerName}
+                          </Button>
                         </div>
                       </CardContent>
                     </Card>
                   </div>
 
-                  {/* Savings Information */}
+                  {/* Additional Information */}
                   <div className="mt-6 text-center">
-                    <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 inline-block">
-                      <div className="flex items-center gap-2 text-green-700">
-                        <TrendingDown className="w-5 h-5" />
-                        <span className="font-semibold">
-                          Save ${calculatedResults.savings} by choosing {calculatedResults.cheapest === 'bupa' ? 'Bupa OSHC' : 'Allianz Care'}
+                    <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 inline-block">
+                      <div className="flex items-center gap-2 text-orange-700 text-sm">
+                        <Shield className="w-4 h-4" />
+                        <span>
+                          This quote is valid for 30 days. Coverage starts from your selected start date.
                         </span>
                       </div>
                     </div>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="grid md:grid-cols-2 gap-4 mt-6">
-                    <Button className="bg-red-500 hover:bg-red-600 text-white">
-                      Apply for Bupa OSHC
-                    </Button>
-                    <Button className="bg-blue-500 hover:bg-blue-600 text-white">
-                      Apply for Allianz Care
-                    </Button>
                   </div>
                 </div>
               )}
