@@ -645,13 +645,14 @@ export default function StudyDestinations() {
   const { data: educationNews, isLoading: newsLoading } = useQuery({
     queryKey: ["/api/education/news", activeNewsTab],
     queryFn: async () => {
-      const url = activeNewsTab === "all" 
-        ? "/api/education/news"
-        : `/api/education/news?country=${activeNewsTab}`;
+      const url =
+        activeNewsTab === "all"
+          ? "/api/education/news"
+          : `/api/education/news?country=${activeNewsTab}`;
       const response = await fetch(url);
       if (!response.ok) throw new Error("Failed to fetch education news");
       return response.json();
-    }
+    },
   });
 
   // Modal component for country details
@@ -1071,11 +1072,6 @@ export default function StudyDestinations() {
                   className="group overflow-hidden hover:shadow-lg transition-all duration-300 border-0 shadow-md"
                 >
                   <div className="relative">
-                    <img
-                      src={article.imageUrl}
-                      alt={article.title}
-                      className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
                     <div className="absolute top-3 left-3 flex gap-2">
                       <Badge className="bg-teal-500/90 text-white text-xs px-2 py-1 backdrop-blur-sm">
                         {article.country}
@@ -1108,7 +1104,7 @@ export default function StudyDestinations() {
                     </div>
                     <Dialog>
                       <DialogTrigger asChild>
-                        <Button 
+                        <Button
                           className="w-full bg-gradient-to-r from-teal-500 to-blue-500 text-white hover:from-teal-600 hover:to-blue-600 transition-all duration-300"
                           onClick={() => setSelectedArticle(article)}
                         >
@@ -1119,11 +1115,6 @@ export default function StudyDestinations() {
                       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
                         <DialogHeader>
                           <div className="flex items-start gap-4">
-                            <img
-                              src={article.imageUrl}
-                              alt={article.title}
-                              className="w-24 h-16 object-cover rounded-lg flex-shrink-0"
-                            />
                             <div className="flex-1">
                               <DialogTitle className="text-2xl font-bold text-gray-900 mb-2 leading-tight">
                                 {article.title}
@@ -1131,10 +1122,12 @@ export default function StudyDestinations() {
                               <div className="flex items-center gap-4 text-sm text-gray-600">
                                 <span className="flex items-center gap-1">
                                   <Calendar className="w-4 h-4" />
-                                  {new Date(article.publishedAt).toLocaleDateString('en-US', {
-                                    year: 'numeric',
-                                    month: 'long',
-                                    day: 'numeric'
+                                  {new Date(
+                                    article.publishedAt,
+                                  ).toLocaleDateString("en-US", {
+                                    year: "numeric",
+                                    month: "long",
+                                    day: "numeric",
                                   })}
                                 </span>
                                 <span className="flex items-center gap-1">
@@ -1148,7 +1141,7 @@ export default function StudyDestinations() {
                             </div>
                           </div>
                         </DialogHeader>
-                        
+
                         <div className="mt-6">
                           <div className="prose max-w-none">
                             <div className="bg-gradient-to-r from-blue-50 to-teal-50 p-6 rounded-lg mb-6">
@@ -1156,15 +1149,17 @@ export default function StudyDestinations() {
                                 {article.description}
                               </p>
                             </div>
-                            
+
                             <div className="text-gray-700 leading-relaxed space-y-4">
-                              {article.fullArticle.split('\n\n').map((paragraph: string, index: number) => (
-                                <p key={index} className="text-base">
-                                  {paragraph}
-                                </p>
-                              ))}
+                              {article.fullArticle
+                                .split("\n\n")
+                                .map((paragraph: string, index: number) => (
+                                  <p key={index} className="text-base">
+                                    {paragraph}
+                                  </p>
+                                ))}
                             </div>
-                            
+
                             <div className="mt-8 pt-6 border-t border-gray-200">
                               <div className="flex items-center justify-between">
                                 <div className="text-sm text-gray-500">
@@ -1193,7 +1188,8 @@ export default function StudyDestinations() {
                 No articles found
               </h3>
               <p className="text-gray-500">
-                There are no education news articles available for the selected country.
+                There are no education news articles available for the selected
+                country.
               </p>
             </div>
           )}
@@ -1204,7 +1200,10 @@ export default function StudyDestinations() {
               <div className="bg-white rounded-lg p-6 shadow-md inline-block">
                 <div className="flex items-center gap-4 text-sm text-gray-600">
                   <span>
-                    <strong className="text-teal-600">{educationNews.totalCount}</strong> articles available
+                    <strong className="text-teal-600">
+                      {educationNews.totalCount}
+                    </strong>{" "}
+                    articles available
                   </span>
                   <span>•</span>
                   <span>

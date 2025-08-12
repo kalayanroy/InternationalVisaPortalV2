@@ -2261,7 +2261,7 @@ const GetInTouch = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-gray-900">Phone</h4>
-                  <p className="text-teal-600 font-semibold">+1300 138 867</p>
+                  <p className="text-teal-600 font-semibold">+61 28553 0697</p>
                   <p className="text-sm text-gray-600">
                     Mon-Fri: 9:00 AM - 6:00 PM AEST
                   </p>

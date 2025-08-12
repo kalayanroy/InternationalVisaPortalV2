@@ -735,7 +735,6 @@ export default function MigrationService() {
                 <h3 className="text-xl font-semibold mb-2">
                   Phone Consultation
                 </h3>
-                <p className="text-white/90">+1300 138 867</p>
                 <p className="text-white/90">+61 28553 0697</p>
                 <p className="text-white/90">+880 1814 26688</p>
               </div>
@@ -4365,8 +4364,7 @@ export default function MigrationService() {
                           <div className="ml-4">• Australian citizen</div>
                           <div className="ml-4">• Permanent resident</div>
                           <div className="ml-4">• Eligible NZ citizen</div>
-                          <div className="ml-4">
-�� Australian organisation</div>
+                          <div className="ml-4">�� Australian organisation</div>
                         </div>
                       </td>
                     </tr>

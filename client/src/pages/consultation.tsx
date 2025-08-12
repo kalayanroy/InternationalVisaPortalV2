@@ -581,7 +581,7 @@ export default function Consultation() {
               className="border-white text-black hover:bg-white hover:text-navy px-6 py-3"
             >
               <Phone className="h-4 w-4 mr-2" />
-              Call Us: +1300 138 867 | +61 28553 0697 | +880 1814 226688
+              Call Us: +61 28553 0697 | +880 1814 226688
             </Button>
             {/*<Button
               variant="outline"
