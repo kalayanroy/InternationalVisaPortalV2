@@ -484,11 +484,13 @@ export default function USAUniversity() {
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
         <div
-          className="relative h-[70vh] overflow-hidden text-white py-20 mt-05 bg-cover bg-center bg-no-repeat"
+          className="relative h-[70vh] overflow-hidden text-white py-24 mt-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${heroImage})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center center",
+            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            imageRendering: 'auto',
           }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
@@ -498,7 +500,7 @@ export default function USAUniversity() {
               
               {/* Right Side Content */}
               <div className="text-left lg:text-right lg:ml-auto">
-                <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
                   Study in USA with
                   <br />
                   DTR Consultancy
@@ -508,6 +510,7 @@ export default function USAUniversity() {
                   services in United States. Turn your dreams into reality with
                   world-class education.
                 </p>
+
                 <div className="flex flex-col sm:flex-row gap-4 mb-12 lg:justify-end">
                   <Button
                     onClick={handleClick}
@@ -516,6 +519,26 @@ export default function USAUniversity() {
                   >
                     Get Free Consultation
                   </Button>
+                </div>
+
+                {/* Quick Stats */}
+                <div className="grid grid-cols-3 gap-6 text-center lg:text-right">
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div className="text-2xl font-bold mb-1">50+</div>
+                    <div className="text-sm text-white/80">
+                      Universities
+                    </div>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div className="text-2xl font-bold mb-1">95%</div>
+                    <div className="text-sm text-white/80">
+                      Success Rate
+                    </div>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div className="text-2xl font-bold mb-1">10k+</div>
+                    <div className="text-sm text-white/80">Students Placed</div>
+                  </div>
                 </div>
               </div>
             </div>
