@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/header";
 import { Switch, Route, useLocation } from "wouter";
+import heroImage from "@assets/EnglishBook.png";
 export default function EnglishTestBook() {
   const availableTests = [
     {
@@ -140,24 +141,70 @@ export default function EnglishTestBook() {
       <Header />
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
-        <div className="bg-gradient-to-r from-gray-100 to-gray-200 py-20 mt-05">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Book Your English Test &
-            </h1>
-            <h2 className="text-4xl md:text-5xl font-bold text-cyan-500 mb-6">
-              Prepare with Confidence
-            </h2>
-            <p className="text-lg text-gray-600 mb-8 max-w-3xl mx-auto">
-              Choose your test, access free and premium preparation resources,
-              and get ready to succeed.
-            </p>
-            <Button
-              size="lg"
-              className="bg-cyan-500 hover:bg-cyan-600 text-white px-8 py-3 text-lg font-semibold"
-            >
-              Book a Test Now
-            </Button>
+        <div
+          className="relative h-[70vh] overflow-hidden text-white py-24 mt-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            imageRendering: 'auto',
+          }}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center h-full">
+              {/* Left Side Content */}
+              <div className="text-left">
+                <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                  Master Your English Test
+                </h1>
+                <h2 className="text-3xl md:text-4xl font-bold text-cyan-300 mb-6">
+                  Achieve Your Dream Score
+                </h2>
+                <p className="text-xl mb-8 text-white/90 leading-relaxed max-w-lg">
+                  Comprehensive preparation resources and expert guidance for IELTS, TOEFL, PTE, and Duolingo English Test.
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-4 mb-12">
+                  <Button
+                    size="lg"
+                    className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+                  >
+                    Book Test Now
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-white text-white hover:bg-white hover:text-teal-600 px-8 py-4 text-lg font-semibold"
+                  >
+                    Free Resources
+                  </Button>
+                </div>
+
+                {/* Quick Stats */}
+                <div className="grid grid-cols-3 gap-6 text-center lg:text-left">
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div className="text-2xl font-bold mb-1">1000+</div>
+                    <div className="text-sm text-white/80">
+                      Students Succeeded
+                    </div>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div className="text-2xl font-bold mb-1">95%</div>
+                    <div className="text-sm text-white/80">
+                      Pass Rate
+                    </div>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div className="text-2xl font-bold mb-1">4.9</div>
+                    <div className="text-sm text-white/80">Average Rating</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Side - Empty space for background image */}
+              <div className="hidden lg:block"></div>
+            </div>
           </div>
         </div>
 
