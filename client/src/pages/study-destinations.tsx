@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -30,10 +30,14 @@ import {
   MapPin,
   Clock,
   Award,
+  ExternalLink,
+  Calendar,
+  Eye,
 } from "lucide-react";
 import { Link } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import { useQuery } from "@tanstack/react-query";
 
 // Country data based on the provided images
 const countries = [
@@ -621,82 +625,34 @@ const countries = [
   },
 ];
 
-// Related articles data
-const relatedArticles = [
-  {
-    id: 1,
-    category: "VISA UPDATES",
-    title:
-      "Australia Announces New Post-Study Work Visa Extensions for International Students",
-    description:
-      "The Australian government has extended post-study work visa durations for graduates in key sectors including healthcare, engineering, and education, providing more opportunities for international students.",
-    image:
-      "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=400&h=250&fit=crop&auto=format",
-    readTime: "3 min read",
-    timeAgo: "19 months ago",
-    isLive: true,
-    country: "Australia",
-  },
-  {
-    id: 2,
-    category: "POLICY CHANGES",
-    title: "Canada Increases International Student Intake Limits for 2024",
-    description:
-      "Immigration, Refugees and Citizenship Canada (IRCC) has announced increased intake limits for international students, with priority given to French-speaking applicants and those in healthcare programs.",
-    image:
-      "https://images.unsplash.com/photo-1517935706615-2717063c2225?w=400&h=250&fit=crop&auto=format",
-    readTime: "4 min read",
-    timeAgo: "19 months ago",
-    isLive: true,
-    country: "Canada",
-  },
-  {
-    id: 3,
-    category: "SCHOLARSHIPS",
-    title: "UK Universities Launch New Scholarship Programs Worth £50 Million",
-    description:
-      "Leading UK universities have announced comprehensive scholarship programs targeting international students from developing countries, covering tuition fees and living expenses.",
-    image:
-      "https://images.unsplash.com/photo-1486299267070-83823f5448dd?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    readTime: "5 min read",
-    timeAgo: "19 months ago",
-    isLive: false,
-    country: "UK",
-  },
-  {
-    id: 4,
-    category: "EDUCATION TRENDS",
-    title:
-      "Australian Universities Partner with Tech Giants for AI Research Programs",
-    description:
-      "Major Australian universities announce partnerships with leading tech companies to offer specialized AI and machine learning programs with guaranteed internships.",
-    image:
-      "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=400&h=250&fit=crop&auto=format",
-    readTime: "5 min read",
-    timeAgo: "19 months ago",
-    isLive: false,
-    country: "Australia",
-  },
-];
-
+// Country tabs for education news filtering
 const countryTabs = [
-  "All Countries",
-  "Australia",
-  "Canada",
-  "UK",
-  "US",
-  "Germany",
-  "France",
+  { name: "All News", code: "all" },
+  { name: "USA", code: "US" },
+  { name: "Canada", code: "CA" },
+  { name: "UK", code: "GB" },
+  { name: "Australia", code: "AU" },
+  { name: "Germany", code: "DE" },
+  { name: "Singapore", code: "SG" },
 ];
 
 export default function StudyDestinations() {
-  const [activeTab, setActiveTab] = useState("All Countries");
+  const [activeNewsTab, setActiveNewsTab] = useState("all");
   const [selectedCountry, setSelectedCountry] = useState<any>(null);
+  const [selectedArticle, setSelectedArticle] = useState<any>(null);
 
-  const filteredArticles =
-    activeTab === "All Countries"
-      ? relatedArticles
-      : relatedArticles.filter((article) => article.country === activeTab);
+  // Education news API query with country filtering
+  const { data: educationNews, isLoading: newsLoading } = useQuery({
+    queryKey: ["/api/education/news", activeNewsTab],
+    queryFn: async () => {
+      const url = activeNewsTab === "all" 
+        ? "/api/education/news"
+        : `/api/education/news?country=${activeNewsTab}`;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Failed to fetch education news");
+      return response.json();
+    }
+  });
 
   // Modal component for country details
   const CountryModal = ({ country }: { country: any }) => (
@@ -1050,14 +1006,14 @@ export default function StudyDestinations() {
         </div>
       </section>
 
-      {/* Related Articles Section */}
+      {/* Latest Education News Section */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <div className="flex items-center justify-center mb-4">
-              <FileText className="w-8 h-8 text-gray-600 mr-3" />
+              <FileText className="w-8 h-8 text-teal-600 mr-3" />
               <h2 className="text-3xl font-bold text-gray-900">
-                Related Articles
+                Latest Education News
               </h2>
             </div>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -1068,84 +1024,196 @@ export default function StudyDestinations() {
             </p>
           </div>
 
-          {/* Article Tabs */}
+          {/* News Country Tabs */}
           <div className="flex flex-wrap justify-center gap-2 mb-8">
             {countryTabs.map((tab) => (
               <Button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                variant={activeTab === tab ? "default" : "outline"}
-                className={`px-4 py-2 rounded-full text-sm ${
-                  activeTab === tab
-                    ? "bg-teal-500 text-white hover:bg-teal-600"
+                key={tab.code}
+                onClick={() => setActiveNewsTab(tab.code)}
+                variant={activeNewsTab === tab.code ? "default" : "outline"}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                  activeNewsTab === tab.code
+                    ? "bg-teal-500 text-white hover:bg-teal-600 shadow-md"
                     : "border-gray-300 text-gray-600 hover:bg-gray-100"
                 }`}
               >
-                {tab}
+                {tab.name}
               </Button>
             ))}
           </div>
 
-          {/* Articles Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredArticles.map((article) => (
-              <Card
-                key={article.id}
-                className="group overflow-hidden hover:shadow-lg transition-shadow duration-300"
-              >
-                <div className="relative">
-                  <img
-                    src={article.image}
-                    alt={article.title}
-                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute top-3 left-3 flex gap-2">
-                    {article.isLive && (
-                      <Badge className="bg-red-500 text-white text-xs px-2 py-1">
-                        🔴 LIVE • {article.country}
-                      </Badge>
-                    )}
-                    {!article.isLive && (
-                      <Badge className="bg-teal-500 text-white text-xs px-2 py-1">
+          {/* Loading State */}
+          {newsLoading && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(6)].map((_, i) => (
+                <Card key={i} className="animate-pulse">
+                  <div className="h-48 bg-gray-300"></div>
+                  <CardContent className="p-6 space-y-4">
+                    <div className="h-4 bg-gray-300 rounded w-1/3"></div>
+                    <div className="h-6 bg-gray-300 rounded"></div>
+                    <div className="space-y-2">
+                      <div className="h-4 bg-gray-300 rounded"></div>
+                      <div className="h-4 bg-gray-300 rounded w-5/6"></div>
+                    </div>
+                    <div className="h-8 bg-gray-300 rounded"></div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+
+          {/* Education News Articles Grid */}
+          {!newsLoading && educationNews?.articles && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {educationNews.articles.map((article: any) => (
+                <Card
+                  key={article.id}
+                  className="group overflow-hidden hover:shadow-lg transition-all duration-300 border-0 shadow-md"
+                >
+                  <div className="relative">
+                    <img
+                      src={article.imageUrl}
+                      alt={article.title}
+                      className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute top-3 left-3 flex gap-2">
+                      <Badge className="bg-teal-500/90 text-white text-xs px-2 py-1 backdrop-blur-sm">
                         {article.country}
                       </Badge>
-                    )}
+                    </div>
+                    <div className="absolute top-3 right-3">
+                      <div className="bg-white/90 backdrop-blur-sm rounded-full p-2 text-gray-600">
+                        <Calendar className="w-4 h-4" />
+                      </div>
+                    </div>
                   </div>
-                  <div className="absolute top-3 right-3">
-                    <Badge
-                      variant="secondary"
-                      className="bg-white/90 text-gray-700 text-xs"
-                    >
-                      {article.readTime}
+                  <CardContent className="p-6">
+                    <Badge className="mb-3 text-xs px-3 py-1 bg-blue-50 text-blue-700 border border-blue-200">
+                      {article.category}
                     </Badge>
-                  </div>
-                </div>
+                    <h3 className="font-bold text-lg mb-3 text-gray-900 line-clamp-2 group-hover:text-teal-600 transition-colors">
+                      {article.title}
+                    </h3>
+                    <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed">
+                      {article.description}
+                    </p>
+                    <div className="flex justify-between items-center text-xs text-gray-500 mb-4">
+                      <span className="flex items-center gap-1">
+                        <Eye className="w-3 h-3" />
+                        {article.source}
+                      </span>
+                      <span>
+                        {new Date(article.publishedAt).toLocaleDateString()}
+                      </span>
+                    </div>
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button 
+                          className="w-full bg-gradient-to-r from-teal-500 to-blue-500 text-white hover:from-teal-600 hover:to-blue-600 transition-all duration-300"
+                          onClick={() => setSelectedArticle(article)}
+                        >
+                          <ExternalLink className="w-4 h-4 mr-2" />
+                          Read Full Article
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+                        <DialogHeader>
+                          <div className="flex items-start gap-4">
+                            <img
+                              src={article.imageUrl}
+                              alt={article.title}
+                              className="w-24 h-16 object-cover rounded-lg flex-shrink-0"
+                            />
+                            <div className="flex-1">
+                              <DialogTitle className="text-2xl font-bold text-gray-900 mb-2 leading-tight">
+                                {article.title}
+                              </DialogTitle>
+                              <div className="flex items-center gap-4 text-sm text-gray-600">
+                                <span className="flex items-center gap-1">
+                                  <Calendar className="w-4 h-4" />
+                                  {new Date(article.publishedAt).toLocaleDateString('en-US', {
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric'
+                                  })}
+                                </span>
+                                <span className="flex items-center gap-1">
+                                  <Globe className="w-4 h-4" />
+                                  {article.source}
+                                </span>
+                                <Badge className="bg-teal-100 text-teal-700">
+                                  {article.country}
+                                </Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </DialogHeader>
+                        
+                        <div className="mt-6">
+                          <div className="prose max-w-none">
+                            <div className="bg-gradient-to-r from-blue-50 to-teal-50 p-6 rounded-lg mb-6">
+                              <p className="text-lg text-gray-700 font-medium leading-relaxed">
+                                {article.description}
+                              </p>
+                            </div>
+                            
+                            <div className="text-gray-700 leading-relaxed space-y-4">
+                              {article.fullArticle.split('\n\n').map((paragraph: string, index: number) => (
+                                <p key={index} className="text-base">
+                                  {paragraph}
+                                </p>
+                              ))}
+                            </div>
+                            
+                            <div className="mt-8 pt-6 border-t border-gray-200">
+                              <div className="flex items-center justify-between">
+                                <div className="text-sm text-gray-500">
+                                  Published by <strong>{article.source}</strong>
+                                </div>
+                                <Badge className="bg-green-100 text-green-700">
+                                  Latest Update
+                                </Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
 
-                <CardContent className="p-6">
-                  <Badge className="bg-gray-100 text-gray-700 text-xs mb-3">
-                    {article.category}
-                  </Badge>
-                  <p className="text-sm text-gray-500 mb-2">
-                    {article.timeAgo}
-                  </p>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3 line-clamp-2">
-                    {article.title}
-                  </h3>
-                  <p className="text-sm text-gray-600 mb-4 line-clamp-3">
-                    {article.description}
-                  </p>
-                  <Link href="/events">
-                    <Button
-                      variant="outline"
-                      className="text-teal-600 border-teal-600 hover:bg-teal-50 text-sm"
-                    >
-                      Read full article →
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          {/* No Articles Message */}
+          {!newsLoading && educationNews?.articles?.length === 0 && (
+            <div className="text-center py-12">
+              <FileText className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+              <h3 className="text-xl font-semibold text-gray-600 mb-2">
+                No articles found
+              </h3>
+              <p className="text-gray-500">
+                There are no education news articles available for the selected country.
+              </p>
+            </div>
+          )}
+
+          {/* News Summary Footer */}
+          {!newsLoading && educationNews && (
+            <div className="mt-12 text-center">
+              <div className="bg-white rounded-lg p-6 shadow-md inline-block">
+                <div className="flex items-center gap-4 text-sm text-gray-600">
+                  <span>
+                    <strong className="text-teal-600">{educationNews.totalCount}</strong> articles available
+                  </span>
+                  <span>•</span>
+                  <span>
+                    Last updated: <strong>{educationNews.lastUpdated}</strong>
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
