@@ -356,9 +356,9 @@ export default function Consultation() {
                       <SelectTrigger className="w-full">
                         <SelectValue placeholder="Select your current education level" />
                       </SelectTrigger>
-                      <SelectContent 
-                        position="popper" 
-                        side="bottom" 
+                      <SelectContent
+                        position="popper"
+                        side="bottom"
                         align="start"
                         className="z-50 min-w-[var(--radix-select-trigger-width)] max-h-[200px] overflow-auto"
                       >
@@ -386,9 +386,9 @@ export default function Consultation() {
                       <SelectTrigger className="w-full">
                         <SelectValue placeholder="Select your preferred program" />
                       </SelectTrigger>
-                      <SelectContent 
-                        position="popper" 
-                        side="bottom" 
+                      <SelectContent
+                        position="popper"
+                        side="bottom"
                         align="start"
                         className="z-50 min-w-[var(--radix-select-trigger-width)] max-h-[200px] overflow-auto"
                       >
@@ -516,9 +516,9 @@ export default function Consultation() {
                         <SelectTrigger className="w-full">
                           <SelectValue placeholder="Select time" />
                         </SelectTrigger>
-                        <SelectContent 
-                          position="popper" 
-                          side="bottom" 
+                        <SelectContent
+                          position="popper"
+                          side="bottom"
                           align="start"
                           className="z-50 min-w-[var(--radix-select-trigger-width)] max-h-[200px] overflow-auto"
                         >
@@ -597,7 +597,7 @@ export default function Consultation() {
               className="border-white text-black hover:bg-white hover:text-navy px-6 py-3"
             >
               <Phone className="h-4 w-4 mr-2" />
-              Call Us: +61 28553 0697 | +880 1814 226688
+              Call Us: + 1300 138 867 | +61 28553 0697
             </Button>
             {/*<Button
               variant="outline"

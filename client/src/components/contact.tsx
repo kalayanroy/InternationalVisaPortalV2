@@ -120,8 +120,9 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-lg mb-1">Call Us</h4>
+                    <p className="text-teal-100">+ 1300 138 867</p>
                     <p className="text-teal-100">+61 28553 0697</p>
-                    <p className="text-teal-100">+880 1814 226688</p>
+
                     <p className="text-teal-200 text-sm">
                       Mon-Fri: 9AM-6PM AEST
                     </p>
