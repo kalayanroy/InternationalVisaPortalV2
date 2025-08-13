@@ -185,7 +185,7 @@ export default function Consultation() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="consultation-grid grid grid-cols-1 lg:grid-cols-3 gap-12 items-start consultation-form-container">
           {/* Consultation Types */}
           <div className="lg:col-span-1">
             <h2 className="text-2xl font-bold text-navy mb-6">
@@ -283,14 +283,14 @@ export default function Consultation() {
           </div>
 
           {/* Booking Form */}
-          <div className="lg:col-span-2">
-            <Card>
+          <div className="lg:col-span-2 relative">
+            <Card className="sticky-form-container">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-navy mb-6">
                   Book Your Session
                 </h2>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-6 stable-form">
                   {/* Personal Information */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
@@ -344,7 +344,7 @@ export default function Consultation() {
                   </div>
 
                   {/* Academic Information */}
-                  <div>
+                  <div className="stable-select-container">
                     <Label htmlFor="currentEducation">
                       Current Education Level *
                     </Label>
@@ -353,10 +353,15 @@ export default function Consultation() {
                         handleInputChange("currentEducation", value)
                       }
                     >
-                      <SelectTrigger>
+                      <SelectTrigger className="w-full">
                         <SelectValue placeholder="Select your current education level" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent 
+                        position="popper" 
+                        side="bottom" 
+                        align="start"
+                        className="z-50 min-w-[var(--radix-select-trigger-width)] max-h-[200px] overflow-auto"
+                      >
                         <SelectItem value="high-school">High School</SelectItem>
                         <SelectItem value="bachelor">
                           Bachelor's Degree
@@ -369,7 +374,7 @@ export default function Consultation() {
                     </Select>
                   </div>
 
-                  <div>
+                  <div className="stable-select-container">
                     <Label htmlFor="preferredProgram">
                       Preferred Program *
                     </Label>
@@ -378,10 +383,15 @@ export default function Consultation() {
                         handleInputChange("preferredProgram", value)
                       }
                     >
-                      <SelectTrigger>
+                      <SelectTrigger className="w-full">
                         <SelectValue placeholder="Select your preferred program" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent 
+                        position="popper" 
+                        side="bottom" 
+                        align="start"
+                        className="z-50 min-w-[var(--radix-select-trigger-width)] max-h-[200px] overflow-auto"
+                      >
                         <SelectItem value="bachelor">
                           Bachelor's Degree
                         </SelectItem>
@@ -496,17 +506,22 @@ export default function Consultation() {
                         required
                       />
                     </div>
-                    <div>
+                    <div className="stable-select-container">
                       <Label htmlFor="preferredTime">Preferred Time *</Label>
                       <Select
                         onValueChange={(value) =>
                           handleInputChange("preferredTime", value)
                         }
                       >
-                        <SelectTrigger>
+                        <SelectTrigger className="w-full">
                           <SelectValue placeholder="Select time" />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent 
+                          position="popper" 
+                          side="bottom" 
+                          align="start"
+                          className="z-50 min-w-[var(--radix-select-trigger-width)] max-h-[200px] overflow-auto"
+                        >
                           {timeSlots.map((time) => (
                             <SelectItem key={time} value={time}>
                               {time}

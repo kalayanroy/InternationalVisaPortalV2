@@ -226,19 +226,19 @@ export default function OurTeams() {
                   <CardContent className="p-0">
                     {/* Header with Gradient Background */}
                     <div
-                      className={`bg-gradient-to-br ${member.gradientColor} h-32 relative`}
+                      className={`bg-gradient-to-br ${member.gradientColor} h-20 relative`}
                     >
-                      <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2">
+                      <div className="absolute -bottom-10 left-1/2 transform -translate-x-1/2">
                         <img
                           src={member.image}
                           alt={member.name}
-                          className="w-32 h-32 rounded-full border-6 border-white object-cover shadow-xl group-hover:scale-105 transition-transform duration-300"
+                          className="w-20 h-20 rounded-full border-4 border-white object-cover shadow-lg group-hover:scale-110 transition-transform duration-300"
                         />
                       </div>
                     </div>
 
                     {/* Content */}
-                    <div className="pt-20 p-6 text-center">
+                    <div className="pt-12 p-6 text-center">
                       {/* Name & Position */}
                       <h3 className="text-xl font-bold text-gray-900 mb-1">
                         {member.name}
@@ -346,7 +346,7 @@ export default function OurTeams() {
                             {member.email}
                           </a>
                         </div>
-                        <div className="flex items-center justify-center text-xs text-gray-600">
+                        {/*<div className="flex items-center justify-center text-xs text-gray-600">
                           <Phone className="w-3 h-3 mr-2 text-teal-500" />
                           <a
                             href={`tel:${member.phone}`}
@@ -354,7 +354,7 @@ export default function OurTeams() {
                           >
                             {member.phone}
                           </a>
-                        </div>
+                        </div>*/}
                       </div>
                     </div>
                   </CardContent>

@@ -124,6 +124,62 @@
     background-color: hsl(var(--main));
   }
 
+  /* Consultation form layout stabilization */
+  .sticky-form-container {
+    position: relative;
+    will-change: auto;
+  }
+
+  .stable-form {
+    position: relative;
+    contain: layout;
+  }
+
+  .stable-select-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Prevent layout shift from Select dropdowns */
+  [data-radix-select-content] {
+    position: fixed !important;
+    z-index: 50 !important;
+  }
+
+  /* Ensure Select trigger maintains stable width */
+  [data-radix-select-trigger] {
+    width: 100% !important;
+    min-height: 40px;
+  }
+
+  /* Prevent body scroll jump when modals open */
+  .RadixSelectContent {
+    position: fixed !important;
+    z-index: 50 !important;
+    will-change: transform, opacity;
+  }
+
+  /* Stabilize grid layout on consultation page */
+  .consultation-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .consultation-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 3rem;
+    }
+  }
+
+  /* Fix layout shift when dropdown opens */
+  .consultation-form-container {
+    position: relative;
+    contain: layout style;
+    transform: translateZ(0);
+  }
+
   .hover\:text-main:hover {
     color: hsl(var(--main));
   }
