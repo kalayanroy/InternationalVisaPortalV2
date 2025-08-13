@@ -267,7 +267,7 @@ export default function SuccessStories() {
                         <div className="flex items-center gap-2 mb-1">
                           <Trophy className="h-4 w-4 text-green-600" />
                           <span className="font-semibold text-green-800">
-                            Key Achievement
+                            Achievement
                           </span>
                         </div>
                         <p className="text-sm text-green-700">

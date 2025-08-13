@@ -51,41 +51,44 @@ export default function Footer() {
             <h4 className="text-lg font-semibold mb-6">Quick Links</h4>
             <ul className="space-y-3 text-gray-300">
               <li>
-                <a href="/" className="hover:text-white transition-colors">
-                  Home
+                <a
+                  href="/study-destinations"
+                  className="hover:text-white transition-colors"
+                >
+                  Study Destinations
                 </a>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection("services")}
+                <a
+                  href="/migration-service"
                   className="hover:text-white transition-colors"
                 >
-                  Services
-                </button>
+                  Our Services
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection("about")}
+                <a
+                  href="/english-test-book"
                   className="hover:text-white transition-colors"
                 >
-                  About Us
-                </button>
+                  English Test
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection("testimonials")}
+                <a
+                  href="/success-stories"
                   className="hover:text-white transition-colors"
                 >
                   Success Stories
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection("contact")}
+                <a
+                  href="/contact-fixed"
                   className="hover:text-white transition-colors"
                 >
                   Contact
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -114,12 +117,9 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <Link
-                  href="/student-application"
-                  className="hover:text-white transition-colors text-gold font-semibold"
-                >
-                  Apply Now
-                </Link>
+                <a href="#" className="hover:text-white transition-colors">
+                  E-Ticketing
+                </a>
               </li>
             </ul>
           </div>
@@ -133,16 +133,15 @@ export default function Footer() {
               </div>
               <div className="flex items-center">
                 <span className="mr-3 text-primary">📞</span>
-                <span>+61 28553 0697</span>
+                <span>+ 1300 138 867</span>
               </div>
               <div className="flex items-center">
                 <span className="mr-3 text-primary">📞</span>
-                <span>+880 1814 226688</span>
+                <span>+61 28553 0697</span>
               </div>
               <div className="flex items-start">
                 <span className="mr-3 text-primary mt-1">📍</span>
                 <span>
-                  {" "}
                   Level 35, Tower One Barangaroo International Towers Sydney,
                   100 Barangaroo Ave, Sydney NSW 2000
                 </span>
@@ -154,7 +153,7 @@ export default function Footer() {
         <div className="border-t border-gray-800 mt-12 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-400">
-              &copy; 2024 DTR Consultation. All rights reserved.
+              &copy; 2019 DTR Consultation. All rights reserved.
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <a
