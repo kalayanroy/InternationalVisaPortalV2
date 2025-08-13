@@ -167,7 +167,7 @@ export default function Consultation() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-white consultation-page-wrapper">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-white">
       <Header />
 
       {/* Hero Section */}
@@ -184,8 +184,8 @@ export default function Consultation() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 consultation-content">
-        <div className="consultation-grid consultation-form-container">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="consultation-grid grid grid-cols-1 lg:grid-cols-3 gap-12 items-start consultation-form-container">
           {/* Consultation Types */}
           <div className="lg:col-span-1">
             <h2 className="text-2xl font-bold text-navy mb-6">
@@ -344,7 +344,7 @@ export default function Consultation() {
                   </div>
 
                   {/* Academic Information */}
-                  <div className="stable-select-container space-y-2">
+                  <div className="stable-select-container">
                     <Label htmlFor="currentEducation">
                       Current Education Level *
                     </Label>
@@ -353,26 +353,28 @@ export default function Consultation() {
                         handleInputChange("currentEducation", value)
                       }
                     >
-                      <SelectTrigger className="w-full h-10 border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                      <SelectTrigger className="w-full">
                         <SelectValue placeholder="Select your current education level" />
                       </SelectTrigger>
                       <SelectContent 
-                        className="fixed z-[9999] w-full max-h-60 overflow-auto bg-white border border-gray-200 rounded-md shadow-lg"
-                        sideOffset={5}
+                        position="popper" 
+                        side="bottom" 
+                        align="start"
+                        className="z-50 min-w-[var(--radix-select-trigger-width)] max-h-[200px] overflow-auto"
                       >
-                        <SelectItem value="high-school" className="px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer">High School</SelectItem>
-                        <SelectItem value="bachelor" className="px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer">
+                        <SelectItem value="high-school">High School</SelectItem>
+                        <SelectItem value="bachelor">
                           Bachelor's Degree
                         </SelectItem>
-                        <SelectItem value="master" className="px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer">Master's Degree</SelectItem>
-                        <SelectItem value="professional" className="px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer">
+                        <SelectItem value="master">Master's Degree</SelectItem>
+                        <SelectItem value="professional">
                           Professional Degree
                         </SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
-                  <div className="stable-select-container space-y-2">
+                  <div className="stable-select-container">
                     <Label htmlFor="preferredProgram">
                       Preferred Program *
                     </Label>
@@ -381,22 +383,24 @@ export default function Consultation() {
                         handleInputChange("preferredProgram", value)
                       }
                     >
-                      <SelectTrigger className="w-full h-10 border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                      <SelectTrigger className="w-full">
                         <SelectValue placeholder="Select your preferred program" />
                       </SelectTrigger>
                       <SelectContent 
-                        className="fixed z-[9999] w-full max-h-60 overflow-auto bg-white border border-gray-200 rounded-md shadow-lg"
-                        sideOffset={5}
+                        position="popper" 
+                        side="bottom" 
+                        align="start"
+                        className="z-50 min-w-[var(--radix-select-trigger-width)] max-h-[200px] overflow-auto"
                       >
-                        <SelectItem value="bachelor" className="px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer">
+                        <SelectItem value="bachelor">
                           Bachelor's Degree
                         </SelectItem>
-                        <SelectItem value="master" className="px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer">Master's Degree</SelectItem>
-                        <SelectItem value="phd" className="px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer">PhD Program</SelectItem>
-                        <SelectItem value="diploma" className="px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer">
+                        <SelectItem value="master">Master's Degree</SelectItem>
+                        <SelectItem value="phd">PhD Program</SelectItem>
+                        <SelectItem value="diploma">
                           Diploma/Certificate
                         </SelectItem>
-                        <SelectItem value="foundation" className="px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer">
+                        <SelectItem value="foundation">
                           Foundation Program
                         </SelectItem>
                       </SelectContent>
@@ -502,22 +506,24 @@ export default function Consultation() {
                         required
                       />
                     </div>
-                    <div className="stable-select-container space-y-2">
+                    <div className="stable-select-container">
                       <Label htmlFor="preferredTime">Preferred Time *</Label>
                       <Select
                         onValueChange={(value) =>
                           handleInputChange("preferredTime", value)
                         }
                       >
-                        <SelectTrigger className="w-full h-10 border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                        <SelectTrigger className="w-full">
                           <SelectValue placeholder="Select time" />
                         </SelectTrigger>
                         <SelectContent 
-                          className="fixed z-[9999] w-full max-h-60 overflow-auto bg-white border border-gray-200 rounded-md shadow-lg"
-                          sideOffset={5}
+                          position="popper" 
+                          side="bottom" 
+                          align="start"
+                          className="z-50 min-w-[var(--radix-select-trigger-width)] max-h-[200px] overflow-auto"
                         >
                           {timeSlots.map((time) => (
-                            <SelectItem key={time} value={time} className="px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer">
+                            <SelectItem key={time} value={time}>
                               {time}
                             </SelectItem>
                           ))}
