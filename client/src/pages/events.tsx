@@ -1,11 +1,15 @@
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Clock, MapPin, Users } from "lucide-react";
 
 export default function Events() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const newsItems = [
     {
       category: "Breaking News",

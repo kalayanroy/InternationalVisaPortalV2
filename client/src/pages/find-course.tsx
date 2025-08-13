@@ -440,6 +440,9 @@ const fields = [
 ];
 
 export default function FindCourse() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const [location] = useLocation();
   const [filteredCourses, setFilteredCourses] =
     useState<Course[]>(sampleCourses);
@@ -802,7 +805,7 @@ export default function FindCourse() {
                     Apply Now
                   </Button>
 
-                  <Button variant="outline">
+                  <Button onClick={handleClick} variant="outline">
                     <MessageCircle className="h-4 w-4 mr-2" />
                     Contact Advisor
                   </Button>

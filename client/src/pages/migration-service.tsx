@@ -22,12 +22,17 @@ import {
   MapPin,
   X,
 } from "lucide-react";
+import { useEffect } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import { useState } from "react";
 import heroImage from "@assets/Migration.png";
 
 export default function MigrationService() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
+
   const [isENSModalOpen, setIsENSModalOpen] = useState(false);
   const [isNIVModalOpen, setIsNIVModalOpen] = useState(false);
   const [isLabourAgreementModalOpen, setIsLabourAgreementModalOpen] =

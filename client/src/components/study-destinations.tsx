@@ -79,7 +79,7 @@ const studyDestinations = [
     tuition: "€2k-15k/year",
     bgColor: "bg-gradient-to-br from-blue-600 to-indigo-700",
     bgImage:
-      "https://images.unsplash.com/photo-1701939802524-0043a927a3bf?q=80&w=687&auto=format&fit=crop",
+      "https://plus.unsplash.com/premium_photo-1661963064037-cfcf2e10db2d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     route: "/study-destinations",
   },
   {

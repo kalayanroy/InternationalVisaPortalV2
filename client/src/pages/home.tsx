@@ -18,8 +18,12 @@ import InstitutionalPartners from "@/components/institutional-partners";
 import OurServices from "@/components/our-services";
 import FindPerfectMatch from "@/components/find-perfect-match";
 import PartnersTestimonials from "@/components/partners-testimonials";
+import { useEffect } from "react";
 
 export default function Home() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   return (
     <div className="min-h-screen">
       <Header />

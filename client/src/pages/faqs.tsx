@@ -1,6 +1,7 @@
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
+import { useEffect } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -9,6 +10,10 @@ import {
 } from "@/components/ui/accordion";
 
 export default function FAQs() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
+
   const faqData = [
     {
       id: "item-1",

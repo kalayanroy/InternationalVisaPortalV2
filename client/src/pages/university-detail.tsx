@@ -461,6 +461,9 @@ const countryData = {
 };
 
 export default function UniversityDetail() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const [location] = useLocation();
 
   // Extract university and country from URL path

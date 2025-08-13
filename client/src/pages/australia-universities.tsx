@@ -27,8 +27,13 @@ import {
 import Header from "@/components/header";
 import { Switch, Route, useLocation } from "wouter";
 import heroImage from "@assets/australia.png";
+import { useEffect } from "react";
 
 export default function AustraliaUniversities() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
+
   const popularCourses = [
     {
       title: "Bachelor of Business Administration",

@@ -1,4 +1,5 @@
 import { useRoute } from "wouter";
+import { useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -156,6 +157,9 @@ const getUniversityInfo = (universityName: string) => {
 };
 
 export default function CoursesUniversity() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const [, setLocation] = useLocation();
 
   const handleClick = () => {

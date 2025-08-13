@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -213,7 +214,9 @@ const CalculateInsuranceCost = () => {
     if (!start || !end) return 0;
     const startDate = new Date(start);
     const endDate = new Date(end);
-    const months = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24 * 30));
+    const months = Math.ceil(
+      (endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24 * 30),
+    );
     return Math.max(1, months);
   };
 
@@ -228,27 +231,28 @@ const CalculateInsuranceCost = () => {
   // Calculate insurance prices
   const calculatePrices = () => {
     if (!startDate || !endDate) return null;
-    
+
     const months = calculateMonths(startDate, endDate);
     const coverageType = getCoverageType();
-    
+
     // Base monthly rates (simplified authentic pricing structure)
     const monthlyRates = {
       singles: { bupa: 59, allianz: 56 },
       couples: { bupa: 419, allianz: 398 },
       "single-parent": { bupa: 279, allianz: 265 },
-      family: { bupa: 699, allianz: 669 }
+      family: { bupa: 699, allianz: 669 },
     };
-    
+
     const baseRates = monthlyRates[coverageType as keyof typeof monthlyRates];
-    
+
     // Calculate total costs with quantity multipliers
     const totalAdultsAndChildren = numberOfAdults + numberOfChildren;
-    const multiplier = coverageType === "family" ? Math.max(1, totalAdultsAndChildren / 4) : 1;
-    
+    const multiplier =
+      coverageType === "family" ? Math.max(1, totalAdultsAndChildren / 4) : 1;
+
     const bupaTotal = Math.round(baseRates.bupa * months * multiplier);
     const allianzTotal = Math.round(baseRates.allianz * months * multiplier);
-    
+
     return {
       months,
       coverageType,
@@ -256,7 +260,7 @@ const CalculateInsuranceCost = () => {
       bupa: { monthly: baseRates.bupa, total: bupaTotal },
       allianz: { monthly: baseRates.allianz, total: allianzTotal },
       savings: Math.abs(bupaTotal - allianzTotal),
-      cheapest: bupaTotal < allianzTotal ? "bupa" : "allianz"
+      cheapest: bupaTotal < allianzTotal ? "bupa" : "allianz",
     };
   };
 
@@ -277,7 +281,8 @@ const CalculateInsuranceCost = () => {
             </h2>
           </div>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Get instant quotes by selecting your coverage dates and family details
+            Get instant quotes by selecting your coverage dates and family
+            details
           </p>
         </div>
 
@@ -292,7 +297,10 @@ const CalculateInsuranceCost = () => {
                 </h3>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="startDate" className="text-sm font-medium text-gray-700 mb-2 block">
+                    <Label
+                      htmlFor="startDate"
+                      className="text-sm font-medium text-gray-700 mb-2 block"
+                    >
                       Start Date <span className="text-red-500">*</span>
                     </Label>
                     <Input
@@ -305,7 +313,10 @@ const CalculateInsuranceCost = () => {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="endDate" className="text-sm font-medium text-gray-700 mb-2 block">
+                    <Label
+                      htmlFor="endDate"
+                      className="text-sm font-medium text-gray-700 mb-2 block"
+                    >
                       End Date <span className="text-red-500">*</span>
                     </Label>
                     <Input
@@ -320,7 +331,8 @@ const CalculateInsuranceCost = () => {
                 </div>
                 {startDate && endDate && (
                   <div className="mt-2 text-sm text-teal-600 font-medium">
-                    Coverage Duration: {calculateMonths(startDate, endDate)} months
+                    Coverage Duration: {calculateMonths(startDate, endDate)}{" "}
+                    months
                   </div>
                 )}
               </div>
@@ -333,34 +345,50 @@ const CalculateInsuranceCost = () => {
                 </h3>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="adults" className="text-sm font-medium text-gray-700 mb-2 block">
+                    <Label
+                      htmlFor="adults"
+                      className="text-sm font-medium text-gray-700 mb-2 block"
+                    >
                       Number of Adults
                     </Label>
-                    <Select value={numberOfAdults.toString()} onValueChange={(value) => setNumberOfAdults(parseInt(value))}>
+                    <Select
+                      value={numberOfAdults.toString()}
+                      onValueChange={(value) =>
+                        setNumberOfAdults(parseInt(value))
+                      }
+                    >
                       <SelectTrigger className="border-gray-300 focus:border-teal-500 focus:ring-teal-500">
                         <SelectValue placeholder="Select adults" />
                       </SelectTrigger>
                       <SelectContent>
                         {[1, 2, 3, 4, 5].map((num) => (
                           <SelectItem key={num} value={num.toString()}>
-                            {num} Adult{num > 1 ? 's' : ''}
+                            {num} Adult{num > 1 ? "s" : ""}
                           </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
                   </div>
                   <div>
-                    <Label htmlFor="children" className="text-sm font-medium text-gray-700 mb-2 block">
+                    <Label
+                      htmlFor="children"
+                      className="text-sm font-medium text-gray-700 mb-2 block"
+                    >
                       Number of Children
                     </Label>
-                    <Select value={numberOfChildren.toString()} onValueChange={(value) => setNumberOfChildren(parseInt(value))}>
+                    <Select
+                      value={numberOfChildren.toString()}
+                      onValueChange={(value) =>
+                        setNumberOfChildren(parseInt(value))
+                      }
+                    >
                       <SelectTrigger className="border-gray-300 focus:border-teal-500 focus:ring-teal-500">
                         <SelectValue placeholder="Select children" />
                       </SelectTrigger>
                       <SelectContent>
                         {[0, 1, 2, 3, 4, 5].map((num) => (
                           <SelectItem key={num} value={num.toString()}>
-                            {num} {num === 1 ? 'Child' : 'Children'}
+                            {num} {num === 1 ? "Child" : "Children"}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -368,7 +396,10 @@ const CalculateInsuranceCost = () => {
                   </div>
                 </div>
                 <div className="mt-2 text-sm text-gray-600">
-                  Coverage Type: <strong className="text-teal-600 capitalize">{getCoverageType().replace('-', ' ')}</strong>
+                  Coverage Type:{" "}
+                  <strong className="text-teal-600 capitalize">
+                    {getCoverageType().replace("-", " ")}
+                  </strong>
                 </div>
               </div>
 
@@ -390,15 +421,17 @@ const CalculateInsuranceCost = () => {
                   <h3 className="text-xl font-bold text-gray-900 mb-6 text-center">
                     Your Insurance Quote Comparison
                   </h3>
-                  
+
                   <div className="grid md:grid-cols-2 gap-6">
                     {/* Bupa Card */}
-                    <Card className={`relative border-2 transition-all duration-300 ${
-                      calculatedResults.cheapest === 'bupa' 
-                        ? 'border-green-500 bg-green-50' 
-                        : 'border-gray-200'
-                    }`}>
-                      {calculatedResults.cheapest === 'bupa' && (
+                    <Card
+                      className={`relative border-2 transition-all duration-300 ${
+                        calculatedResults.cheapest === "bupa"
+                          ? "border-green-500 bg-green-50"
+                          : "border-gray-200"
+                      }`}
+                    >
+                      {calculatedResults.cheapest === "bupa" && (
                         <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
                           <div className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center">
                             <Award className="w-3 h-3 mr-1" />
@@ -416,22 +449,30 @@ const CalculateInsuranceCost = () => {
                             ${calculatedResults.bupa.total}
                           </div>
                           <div className="text-sm text-gray-600 mb-4">
-                            ${calculatedResults.bupa.monthly}/month • {calculatedResults.months} months
+                            ${calculatedResults.bupa.monthly}/month •{" "}
+                            {calculatedResults.months} months
                           </div>
                           <div className="text-sm text-gray-600">
-                            {calculatedResults.totalPeople} {calculatedResults.totalPeople === 1 ? 'person' : 'people'} • {calculatedResults.coverageType.replace('-', ' ')} cover
+                            {calculatedResults.totalPeople}{" "}
+                            {calculatedResults.totalPeople === 1
+                              ? "person"
+                              : "people"}{" "}
+                            • {calculatedResults.coverageType.replace("-", " ")}{" "}
+                            cover
                           </div>
                         </div>
                       </CardContent>
                     </Card>
 
                     {/* Allianz Card */}
-                    <Card className={`relative border-2 transition-all duration-300 ${
-                      calculatedResults.cheapest === 'allianz' 
-                        ? 'border-green-500 bg-green-50' 
-                        : 'border-gray-200'
-                    }`}>
-                      {calculatedResults.cheapest === 'allianz' && (
+                    <Card
+                      className={`relative border-2 transition-all duration-300 ${
+                        calculatedResults.cheapest === "allianz"
+                          ? "border-green-500 bg-green-50"
+                          : "border-gray-200"
+                      }`}
+                    >
+                      {calculatedResults.cheapest === "allianz" && (
                         <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
                           <div className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center">
                             <Award className="w-3 h-3 mr-1" />
@@ -449,10 +490,16 @@ const CalculateInsuranceCost = () => {
                             ${calculatedResults.allianz.total}
                           </div>
                           <div className="text-sm text-gray-600 mb-4">
-                            ${calculatedResults.allianz.monthly}/month • {calculatedResults.months} months
+                            ${calculatedResults.allianz.monthly}/month •{" "}
+                            {calculatedResults.months} months
                           </div>
                           <div className="text-sm text-gray-600">
-                            {calculatedResults.totalPeople} {calculatedResults.totalPeople === 1 ? 'person' : 'people'} • {calculatedResults.coverageType.replace('-', ' ')} cover
+                            {calculatedResults.totalPeople}{" "}
+                            {calculatedResults.totalPeople === 1
+                              ? "person"
+                              : "people"}{" "}
+                            • {calculatedResults.coverageType.replace("-", " ")}{" "}
+                            cover
                           </div>
                         </div>
                       </CardContent>
@@ -465,7 +512,10 @@ const CalculateInsuranceCost = () => {
                       <div className="flex items-center gap-2 text-green-700">
                         <TrendingDown className="w-5 h-5" />
                         <span className="font-semibold">
-                          Save ${calculatedResults.savings} by choosing {calculatedResults.cheapest === 'bupa' ? 'Bupa OSHC' : 'Allianz Care'}
+                          Save ${calculatedResults.savings} by choosing{" "}
+                          {calculatedResults.cheapest === "bupa"
+                            ? "Bupa OSHC"
+                            : "Allianz Care"}
                         </span>
                       </div>
                     </div>
@@ -492,6 +542,10 @@ const CalculateInsuranceCost = () => {
 
 // Main Insurance Component
 export default function Insurance() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
+
   return (
     <div className="min-h-screen bg-white">
       <Header />

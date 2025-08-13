@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Footer from "@/components/footer";
@@ -29,6 +30,9 @@ import { Switch, Route, useLocation } from "wouter";
 import heroImage from "@assets/ukHero.png";
 
 export default function UKUniversity() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const popularCourses = [
     {
       title: "Bachelor of Business Administration",

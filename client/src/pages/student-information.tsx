@@ -1,15 +1,35 @@
 import { useState } from "react";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Link } from "wouter";
-import { ArrowLeft, User, Mail, Phone, MapPin, GraduationCap, FileText, Calendar, Globe } from "lucide-react";
+import {
+  ArrowLeft,
+  User,
+  Mail,
+  Phone,
+  MapPin,
+  GraduationCap,
+  FileText,
+  Calendar,
+  Globe,
+} from "lucide-react";
 
 export default function StudentInformation() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const [formData, setFormData] = useState({
     personalInfo: {
       firstName: "",
@@ -18,14 +38,14 @@ export default function StudentInformation() {
       phone: "",
       dateOfBirth: "",
       nationality: "",
-      passportNumber: ""
+      passportNumber: "",
     },
     addressInfo: {
       currentAddress: "",
       city: "",
       state: "",
       country: "",
-      postalCode: ""
+      postalCode: "",
     },
     educationInfo: {
       highestQualification: "",
@@ -33,25 +53,25 @@ export default function StudentInformation() {
       graduationYear: "",
       gpa: "",
       englishTest: "",
-      englishScore: ""
+      englishScore: "",
     },
     preferredStudy: {
       preferredCountry: "",
       preferredProgram: "",
       intakeYear: "",
-      budgetRange: ""
+      budgetRange: "",
     },
     documents: {
       hasPassport: false,
       hasTranscripts: false,
       hasEnglishTest: false,
-      hasRecommendations: false
+      hasRecommendations: false,
     },
     additionalInfo: {
       workExperience: "",
       specialRequirements: "",
-      heardAboutUs: ""
-    }
+      heardAboutUs: "",
+    },
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -61,12 +81,12 @@ export default function StudentInformation() {
   };
 
   const updateFormData = (section: string, field: string, value: any) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [section]: {
         ...prev[section as keyof typeof prev],
-        [field]: value
-      }
+        [field]: value,
+      },
     }));
   };
 
@@ -77,7 +97,11 @@ export default function StudentInformation() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center gap-4">
             <Link href="/all-countries">
-              <Button variant="ghost" size="sm" className="flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="flex items-center gap-2"
+              >
                 <ArrowLeft className="w-4 h-4" />
                 Back to Countries
               </Button>
@@ -94,7 +118,8 @@ export default function StudentInformation() {
             Student Information Form
           </h1>
           <p className="text-lg text-gray-600">
-            Please provide your details to begin your study abroad application process
+            Please provide your details to begin your study abroad application
+            process
           </p>
         </div>
 
@@ -114,7 +139,13 @@ export default function StudentInformation() {
                   <Input
                     id="firstName"
                     value={formData.personalInfo.firstName}
-                    onChange={(e) => updateFormData('personalInfo', 'firstName', e.target.value)}
+                    onChange={(e) =>
+                      updateFormData(
+                        "personalInfo",
+                        "firstName",
+                        e.target.value,
+                      )
+                    }
                     required
                   />
                 </div>
@@ -123,12 +154,14 @@ export default function StudentInformation() {
                   <Input
                     id="lastName"
                     value={formData.personalInfo.lastName}
-                    onChange={(e) => updateFormData('personalInfo', 'lastName', e.target.value)}
+                    onChange={(e) =>
+                      updateFormData("personalInfo", "lastName", e.target.value)
+                    }
                     required
                   />
                 </div>
               </div>
-              
+
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="email">Email Address *</Label>
@@ -136,7 +169,9 @@ export default function StudentInformation() {
                     id="email"
                     type="email"
                     value={formData.personalInfo.email}
-                    onChange={(e) => updateFormData('personalInfo', 'email', e.target.value)}
+                    onChange={(e) =>
+                      updateFormData("personalInfo", "email", e.target.value)
+                    }
                     required
                   />
                 </div>
@@ -145,7 +180,9 @@ export default function StudentInformation() {
                   <Input
                     id="phone"
                     value={formData.personalInfo.phone}
-                    onChange={(e) => updateFormData('personalInfo', 'phone', e.target.value)}
+                    onChange={(e) =>
+                      updateFormData("personalInfo", "phone", e.target.value)
+                    }
                     required
                   />
                 </div>
@@ -158,13 +195,23 @@ export default function StudentInformation() {
                     id="dateOfBirth"
                     type="date"
                     value={formData.personalInfo.dateOfBirth}
-                    onChange={(e) => updateFormData('personalInfo', 'dateOfBirth', e.target.value)}
+                    onChange={(e) =>
+                      updateFormData(
+                        "personalInfo",
+                        "dateOfBirth",
+                        e.target.value,
+                      )
+                    }
                     required
                   />
                 </div>
                 <div>
                   <Label htmlFor="nationality">Nationality *</Label>
-                  <Select onValueChange={(value) => updateFormData('personalInfo', 'nationality', value)}>
+                  <Select
+                    onValueChange={(value) =>
+                      updateFormData("personalInfo", "nationality", value)
+                    }
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select nationality" />
                     </SelectTrigger>
@@ -182,7 +229,13 @@ export default function StudentInformation() {
                   <Input
                     id="passportNumber"
                     value={formData.personalInfo.passportNumber}
-                    onChange={(e) => updateFormData('personalInfo', 'passportNumber', e.target.value)}
+                    onChange={(e) =>
+                      updateFormData(
+                        "personalInfo",
+                        "passportNumber",
+                        e.target.value,
+                      )
+                    }
                   />
                 </div>
               </div>
@@ -203,18 +256,26 @@ export default function StudentInformation() {
                 <Textarea
                   id="currentAddress"
                   value={formData.addressInfo.currentAddress}
-                  onChange={(e) => updateFormData('addressInfo', 'currentAddress', e.target.value)}
+                  onChange={(e) =>
+                    updateFormData(
+                      "addressInfo",
+                      "currentAddress",
+                      e.target.value,
+                    )
+                  }
                   required
                 />
               </div>
-              
+
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="city">City *</Label>
                   <Input
                     id="city"
                     value={formData.addressInfo.city}
-                    onChange={(e) => updateFormData('addressInfo', 'city', e.target.value)}
+                    onChange={(e) =>
+                      updateFormData("addressInfo", "city", e.target.value)
+                    }
                     required
                   />
                 </div>
@@ -223,7 +284,9 @@ export default function StudentInformation() {
                   <Input
                     id="state"
                     value={formData.addressInfo.state}
-                    onChange={(e) => updateFormData('addressInfo', 'state', e.target.value)}
+                    onChange={(e) =>
+                      updateFormData("addressInfo", "state", e.target.value)
+                    }
                     required
                   />
                 </div>
@@ -232,7 +295,11 @@ export default function StudentInformation() {
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="country">Country *</Label>
-                  <Select onValueChange={(value) => updateFormData('addressInfo', 'country', value)}>
+                  <Select
+                    onValueChange={(value) =>
+                      updateFormData("addressInfo", "country", value)
+                    }
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select country" />
                     </SelectTrigger>
@@ -250,7 +317,13 @@ export default function StudentInformation() {
                   <Input
                     id="postalCode"
                     value={formData.addressInfo.postalCode}
-                    onChange={(e) => updateFormData('addressInfo', 'postalCode', e.target.value)}
+                    onChange={(e) =>
+                      updateFormData(
+                        "addressInfo",
+                        "postalCode",
+                        e.target.value,
+                      )
+                    }
                     required
                   />
                 </div>
@@ -269,15 +342,27 @@ export default function StudentInformation() {
             <CardContent className="space-y-4">
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="highestQualification">Highest Qualification *</Label>
-                  <Select onValueChange={(value) => updateFormData('educationInfo', 'highestQualification', value)}>
+                  <Label htmlFor="highestQualification">
+                    Highest Qualification *
+                  </Label>
+                  <Select
+                    onValueChange={(value) =>
+                      updateFormData(
+                        "educationInfo",
+                        "highestQualification",
+                        value,
+                      )
+                    }
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select qualification" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="high-school">High School</SelectItem>
                       <SelectItem value="diploma">Diploma</SelectItem>
-                      <SelectItem value="bachelors">Bachelor's Degree</SelectItem>
+                      <SelectItem value="bachelors">
+                        Bachelor's Degree
+                      </SelectItem>
                       <SelectItem value="masters">Master's Degree</SelectItem>
                       <SelectItem value="phd">PhD</SelectItem>
                     </SelectContent>
@@ -288,7 +373,13 @@ export default function StudentInformation() {
                   <Input
                     id="institutionName"
                     value={formData.educationInfo.institutionName}
-                    onChange={(e) => updateFormData('educationInfo', 'institutionName', e.target.value)}
+                    onChange={(e) =>
+                      updateFormData(
+                        "educationInfo",
+                        "institutionName",
+                        e.target.value,
+                      )
+                    }
                     required
                   />
                 </div>
@@ -303,7 +394,13 @@ export default function StudentInformation() {
                     min="1990"
                     max="2030"
                     value={formData.educationInfo.graduationYear}
-                    onChange={(e) => updateFormData('educationInfo', 'graduationYear', e.target.value)}
+                    onChange={(e) =>
+                      updateFormData(
+                        "educationInfo",
+                        "graduationYear",
+                        e.target.value,
+                      )
+                    }
                     required
                   />
                 </div>
@@ -312,7 +409,9 @@ export default function StudentInformation() {
                   <Input
                     id="gpa"
                     value={formData.educationInfo.gpa}
-                    onChange={(e) => updateFormData('educationInfo', 'gpa', e.target.value)}
+                    onChange={(e) =>
+                      updateFormData("educationInfo", "gpa", e.target.value)
+                    }
                     required
                   />
                 </div>
@@ -321,7 +420,11 @@ export default function StudentInformation() {
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="englishTest">English Proficiency Test</Label>
-                  <Select onValueChange={(value) => updateFormData('educationInfo', 'englishTest', value)}>
+                  <Select
+                    onValueChange={(value) =>
+                      updateFormData("educationInfo", "englishTest", value)
+                    }
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select test" />
                     </SelectTrigger>
@@ -339,7 +442,13 @@ export default function StudentInformation() {
                   <Input
                     id="englishScore"
                     value={formData.educationInfo.englishScore}
-                    onChange={(e) => updateFormData('educationInfo', 'englishScore', e.target.value)}
+                    onChange={(e) =>
+                      updateFormData(
+                        "educationInfo",
+                        "englishScore",
+                        e.target.value,
+                      )
+                    }
                     placeholder="e.g., 7.0 (IELTS), 100 (TOEFL)"
                   />
                 </div>
@@ -359,7 +468,15 @@ export default function StudentInformation() {
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="preferredCountry">Preferred Country *</Label>
-                  <Select onValueChange={(value) => updateFormData('preferredStudy', 'preferredCountry', value)}>
+                  <Select
+                    onValueChange={(value) =>
+                      updateFormData(
+                        "preferredStudy",
+                        "preferredCountry",
+                        value,
+                      )
+                    }
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select country" />
                     </SelectTrigger>
@@ -376,14 +493,24 @@ export default function StudentInformation() {
                 </div>
                 <div>
                   <Label htmlFor="preferredProgram">Preferred Program *</Label>
-                  <Select onValueChange={(value) => updateFormData('preferredStudy', 'preferredProgram', value)}>
+                  <Select
+                    onValueChange={(value) =>
+                      updateFormData(
+                        "preferredStudy",
+                        "preferredProgram",
+                        value,
+                      )
+                    }
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select program" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="engineering">Engineering</SelectItem>
                       <SelectItem value="business">Business</SelectItem>
-                      <SelectItem value="computer-science">Computer Science</SelectItem>
+                      <SelectItem value="computer-science">
+                        Computer Science
+                      </SelectItem>
                       <SelectItem value="medicine">Medicine</SelectItem>
                       <SelectItem value="arts">Arts & Humanities</SelectItem>
                       <SelectItem value="other">Other</SelectItem>
@@ -395,7 +522,11 @@ export default function StudentInformation() {
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="intakeYear">Preferred Intake *</Label>
-                  <Select onValueChange={(value) => updateFormData('preferredStudy', 'intakeYear', value)}>
+                  <Select
+                    onValueChange={(value) =>
+                      updateFormData("preferredStudy", "intakeYear", value)
+                    }
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select intake" />
                     </SelectTrigger>
@@ -408,7 +539,11 @@ export default function StudentInformation() {
                 </div>
                 <div>
                   <Label htmlFor="budgetRange">Budget Range (Annual) *</Label>
-                  <Select onValueChange={(value) => updateFormData('preferredStudy', 'budgetRange', value)}>
+                  <Select
+                    onValueChange={(value) =>
+                      updateFormData("preferredStudy", "budgetRange", value)
+                    }
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select budget range" />
                     </SelectTrigger>
@@ -436,42 +571,52 @@ export default function StudentInformation() {
               <p className="text-sm text-gray-600 mb-4">
                 Please check the documents you currently have available:
               </p>
-              
+
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="flex items-center space-x-2">
-                  <Checkbox 
+                  <Checkbox
                     id="hasPassport"
                     checked={formData.documents.hasPassport}
-                    onCheckedChange={(checked) => updateFormData('documents', 'hasPassport', checked)}
+                    onCheckedChange={(checked) =>
+                      updateFormData("documents", "hasPassport", checked)
+                    }
                   />
                   <Label htmlFor="hasPassport">Valid Passport</Label>
                 </div>
-                
+
                 <div className="flex items-center space-x-2">
-                  <Checkbox 
+                  <Checkbox
                     id="hasTranscripts"
                     checked={formData.documents.hasTranscripts}
-                    onCheckedChange={(checked) => updateFormData('documents', 'hasTranscripts', checked)}
+                    onCheckedChange={(checked) =>
+                      updateFormData("documents", "hasTranscripts", checked)
+                    }
                   />
                   <Label htmlFor="hasTranscripts">Academic Transcripts</Label>
                 </div>
-                
+
                 <div className="flex items-center space-x-2">
-                  <Checkbox 
+                  <Checkbox
                     id="hasEnglishTest"
                     checked={formData.documents.hasEnglishTest}
-                    onCheckedChange={(checked) => updateFormData('documents', 'hasEnglishTest', checked)}
+                    onCheckedChange={(checked) =>
+                      updateFormData("documents", "hasEnglishTest", checked)
+                    }
                   />
                   <Label htmlFor="hasEnglishTest">English Test Results</Label>
                 </div>
-                
+
                 <div className="flex items-center space-x-2">
-                  <Checkbox 
+                  <Checkbox
                     id="hasRecommendations"
                     checked={formData.documents.hasRecommendations}
-                    onCheckedChange={(checked) => updateFormData('documents', 'hasRecommendations', checked)}
+                    onCheckedChange={(checked) =>
+                      updateFormData("documents", "hasRecommendations", checked)
+                    }
                   />
-                  <Label htmlFor="hasRecommendations">Recommendation Letters</Label>
+                  <Label htmlFor="hasRecommendations">
+                    Recommendation Letters
+                  </Label>
                 </div>
               </div>
             </CardContent>
@@ -488,24 +633,42 @@ export default function StudentInformation() {
                 <Textarea
                   id="workExperience"
                   value={formData.additionalInfo.workExperience}
-                  onChange={(e) => updateFormData('additionalInfo', 'workExperience', e.target.value)}
+                  onChange={(e) =>
+                    updateFormData(
+                      "additionalInfo",
+                      "workExperience",
+                      e.target.value,
+                    )
+                  }
                   placeholder="Describe your work experience..."
                 />
               </div>
 
               <div>
-                <Label htmlFor="specialRequirements">Special Requirements or Comments</Label>
+                <Label htmlFor="specialRequirements">
+                  Special Requirements or Comments
+                </Label>
                 <Textarea
                   id="specialRequirements"
                   value={formData.additionalInfo.specialRequirements}
-                  onChange={(e) => updateFormData('additionalInfo', 'specialRequirements', e.target.value)}
+                  onChange={(e) =>
+                    updateFormData(
+                      "additionalInfo",
+                      "specialRequirements",
+                      e.target.value,
+                    )
+                  }
                   placeholder="Any special requirements or additional information..."
                 />
               </div>
 
               <div>
                 <Label htmlFor="heardAboutUs">How did you hear about us?</Label>
-                <Select onValueChange={(value) => updateFormData('additionalInfo', 'heardAboutUs', value)}>
+                <Select
+                  onValueChange={(value) =>
+                    updateFormData("additionalInfo", "heardAboutUs", value)
+                  }
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select option" />
                   </SelectTrigger>
@@ -524,11 +687,15 @@ export default function StudentInformation() {
 
           {/* Submit Button */}
           <div className="text-center pt-8">
-            <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white px-12 py-3 text-lg">
+            <Button
+              type="submit"
+              className="bg-blue-600 hover:bg-blue-700 text-white px-12 py-3 text-lg"
+            >
               Submit Application
             </Button>
             <p className="text-sm text-gray-600 mt-4">
-              By submitting this form, you agree to our terms and conditions and privacy policy.
+              By submitting this form, you agree to our terms and conditions and
+              privacy policy.
             </p>
           </div>
         </form>

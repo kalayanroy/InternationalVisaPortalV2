@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useEffect } from "react";
 import {
   BookOpen,
   Laptop,
@@ -28,62 +29,65 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import heroImage from "@assets/usaHero.png";
 export default function USAUniversity() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const popularCourses = [
     {
       title: "Business Administration",
-      duration: "",
-      tuition: "",
-      ielts: "6.5+",
-      icon: <BookOpen className="h-8 w-8" />,
+      duration: "1.5–2 years",
+      tuition: "$40,000–$70,000/year",
+      ielts: "IELTS 6.5+",
+      icon: BookOpen,
     },
     {
       title: "Computer Science & IT",
-      duration: "",
-      tuition: "",
-      ielts: "90+",
-      icon: <Laptop className="h-8 w-8" />,
+      duration: "1.5–2 years",
+      tuition: "$28,000–$55,000/year",
+      ielts: "TOEFL iBT 90+",
+      icon: Laptop,
     },
     {
       title: "Data Science & AI",
-      duration: "",
-      tuition: "",
-      ielts: "320+",
-      icon: <Heart className="h-8 w-8" />,
+      duration: "1–2 years",
+      tuition: "$30,000–$60,000/year",
+      ielts: "GRE 320+ (TOEFL iBT 90+ / IELTS 6.5+)",
+      icon: Globe,
     },
     {
       title: "Engineering",
-      duration: "",
-      tuition: "",
-      ielts: "85+",
-      icon: <Plane className="h-8 w-8" />,
+      duration: "1–2 years",
+      tuition: "$30,000–$60,000/year",
+      ielts: "TOEFL iBT 85+ / IELTS 6.5+",
+      icon: Plane,
     },
     {
       title: "Public Health",
-      duration: "",
-      tuition: "",
-      ielts: "7.0+",
-      icon: <Plane className="h-8 w-8" />,
+      duration: "1–2 years",
+      tuition: "$25,000–$50,000/year",
+      ielts: "IELTS 7.0+ / TOEFL iBT 100+",
+      icon: Heart,
     },
     {
       title: "Finance & Accounting",
-      duration: "",
-      tuition: "",
-      ielts: "650+",
-      icon: <Plane className="h-8 w-8" />,
+      duration: "1.5–2 years",
+      tuition: "$35,000–$65,000/year",
+      ielts: "GMAT 650+ (IELTS 6.5+ / TOEFL iBT 90+)",
+      icon: DollarSign,
     },
     {
       title: "Law",
-      duration: "",
-      tuition: "",
-      ielts: "160+",
-      icon: <Plane className="h-8 w-8" />,
+      duration: "3 years (JD) / 1 year (LLM)",
+      tuition: "$45,000–$70,000/year",
+      ielts: "LSAT 160+ (IELTS 7.0+ / TOEFL iBT 100+)",
+      icon: Clock,
     },
     {
       title: "Film & Media Studies",
-      duration: "",
-      tuition: "",
-      ielts: "Portfolio Required",
-      icon: <Plane className="h-8 w-8" />,
+      duration: "1–2 years",
+      tuition: "$25,000–$50,000/year",
+      ielts: "Portfolio Required (IELTS 6.5+)",
+      icon: Camera,
     },
   ];
 
@@ -486,26 +490,26 @@ export default function USAUniversity() {
         <div
           className="relative h-[70vh] overflow-hidden text-white py-24 mt-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-            imageRendering: 'auto',
+            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.1), rgba(14, 165, 233, 0.1)), url(${heroImage})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+            imageRendering: "auto",
           }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center h-full">
               {/* Left Side - Empty space for background image */}
               <div className="hidden lg:block"></div>
-              
+
               {/* Right Side Content */}
               <div className="text-left lg:text-right lg:ml-auto">
-                <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                <h1 className="text-4xl text-black md:text-6xl font-bold mb-6 leading-tight">
                   Study in USA with
                   <br />
                   DTR Consultancy
                 </h1>
-                <p className="text-xl mb-8 text-white/90 leading-relaxed max-w-lg lg:ml-auto">
+                <p className="text-xl mb-8 text-black/90 leading-relaxed max-w-lg lg:ml-auto">
                   Your trusted partner for international education and migration
                   services in United States. Turn your dreams into reality with
                   world-class education.
@@ -515,30 +519,10 @@ export default function USAUniversity() {
                   <Button
                     onClick={handleClick}
                     size="lg"
-                    className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+                    className="bg-teal-600 text-white hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
                   >
                     Get Free Consultation
                   </Button>
-                </div>
-
-                {/* Quick Stats */}
-                <div className="grid grid-cols-3 gap-6 text-center lg:text-right">
-                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                    <div className="text-2xl font-bold mb-1">50+</div>
-                    <div className="text-sm text-white/80">
-                      Universities
-                    </div>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                    <div className="text-2xl font-bold mb-1">95%</div>
-                    <div className="text-sm text-white/80">
-                      Success Rate
-                    </div>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                    <div className="text-2xl font-bold mb-1">10k+</div>
-                    <div className="text-sm text-white/80">Students Placed</div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -559,38 +543,36 @@ export default function USAUniversity() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {popularCourses.map((course, index) => (
-                <Card
-                  key={index}
-                  className="border-gray-200 hover:shadow-lg transition-shadow"
-                >
-                  <CardHeader className="pb-4">
-                    <div className="w-16 h-16 bg-cyan-100 rounded-lg flex items-center justify-center mb-4 text-cyan-600">
-                      {course.icon}
-                    </div>
-                    <CardTitle className="text-lg text-gray-900">
-                      {course.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2">
-                    <div className="flex items-center text-sm text-gray-600">
-                      <Clock className="h-4 w-4 mr-2" />
-                      Duration: {course.duration}
-                    </div>
-                    <div className="flex items-center text-sm text-gray-600">
-                      <DollarSign className="h-4 w-4 mr-2" />
-                      Tuition: {course.tuition}
-                    </div>
-                    <div className="flex items-center text-sm text-gray-600">
-                      <BookOpen className="h-4 w-4 mr-2" />
-                      IELTS: {course.ielts}
-                    </div>
-                    <Button className="w-full bg-cyan-500 hover:bg-cyan-600 text-white mt-4">
-                      Learn More
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
+              {popularCourses.map((course, index) => {
+                const IconComponent = course.icon;
+                return (
+                  <Card
+                    key={index}
+                    className="hover:shadow-lg transition-shadow duration-300"
+                  >
+                    <CardHeader className="text-center pb-4">
+                      <div className="mx-auto mb-4 p-4 bg-teal-100 rounded-full w-fit">
+                        <IconComponent className="h-8 w-8 text-teal-600" />
+                      </div>
+                      <CardTitle className="text-lg">{course.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-center">
+                      <div className="space-y-2 text-sm text-gray-600">
+                        <div className="flex items-center justify-center gap-2">
+                          <Clock className="h-4 w-4" />
+                          <span>{course.duration}</span>
+                        </div>
+                        <div className="font-semibold text-teal-600">
+                          {course.tuition}
+                        </div>
+                        <div className="text-xs bg-gray-100 px-2 py-1 rounded">
+                          IELTS: {course.ielts}
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
             </div>
           </div>
         </div>

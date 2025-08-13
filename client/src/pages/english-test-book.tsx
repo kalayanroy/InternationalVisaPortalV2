@@ -12,10 +12,14 @@ import {
   Award,
   Clock,
 } from "lucide-react";
+import { useEffect } from "react";
 import Header from "@/components/header";
 import { Switch, Route, useLocation } from "wouter";
 import heroImage from "@assets/EnglishBook.png";
 export default function EnglishTestBook() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const availableTests = [
     {
       name: "IELTS",
@@ -177,7 +181,7 @@ export default function EnglishTestBook() {
                 <div className="flex flex-col sm:flex-row gap-4 mb-12">
                   <Button
                     size="lg"
-                    className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+                    className="bg-white text-black hover:bg-white-100 hover:text-teal-600 px-8 py-4 text-lg font-semibold"
                   >
                     Book Test Now
                   </Button>
@@ -185,7 +189,7 @@ export default function EnglishTestBook() {
                     onClick={handleResourceClick}
                     size="lg"
                     variant="outline"
-                    className="border-white text-teal-600 hover:bg-white hover:text-teal-600 px-8 py-4 text-lg font-semibold"
+                    className="border-white text-black hover:bg-white hover:text-teal-600 px-8 py-4 text-lg font-semibold"
                   >
                     Free Resources
                   </Button>
@@ -439,7 +443,6 @@ export default function EnglishTestBook() {
               <Button
                 onClick={handleResourceClick}
                 size="lg"
-                variant="outline"
                 className="bg-white text-cyan-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold"
               >
                 View Free Resources

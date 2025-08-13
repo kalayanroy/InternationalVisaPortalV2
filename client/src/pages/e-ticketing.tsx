@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -1471,7 +1472,9 @@ const LiveDataSection = () => {
                   <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center mr-2">
                     <FileText className="w-3 h-3 text-white" />
                   </div>
-                  <h3 className="font-bold text-gray-900 text-sm">Live Travel News</h3>
+                  <h3 className="font-bold text-gray-900 text-sm">
+                    Live Travel News
+                  </h3>
                   <span className="ml-2 text-xs bg-green-500 text-white px-1.5 py-0.5 rounded-full">
                     LIVE
                   </span>
@@ -1487,9 +1490,7 @@ const LiveDataSection = () => {
                 {newsLoading ? (
                   <div className="text-center py-4">
                     <RefreshCw className="w-4 h-4 animate-spin text-gray-400 mx-auto" />
-                    <p className="text-xs text-gray-500 mt-1">
-                      Loading...
-                    </p>
+                    <p className="text-xs text-gray-500 mt-1">Loading...</p>
                   </div>
                 ) : newsData?.articles?.length ? (
                   newsData.articles.map((article: any, index: number) => (
@@ -1499,7 +1500,7 @@ const LiveDataSection = () => {
                     >
                       <div className="flex items-center mb-1">
                         <span className="text-xs bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded mr-2">
-                          {article.keyword?.toUpperCase() || 'TRAVEL'}
+                          {article.keyword?.toUpperCase() || "TRAVEL"}
                         </span>
                         <span className="text-xs font-medium text-gray-600">
                           {article.source}
@@ -1510,12 +1511,14 @@ const LiveDataSection = () => {
                       </h4>
                       <div className="flex items-center justify-between">
                         <span className="text-xs text-purple-600">
-                          {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString() : 'Today'}
+                          {article.publishedAt
+                            ? new Date(article.publishedAt).toLocaleDateString()
+                            : "Today"}
                         </span>
-                        {article.url && article.url !== '#' && (
-                          <a 
-                            href={article.url} 
-                            target="_blank" 
+                        {article.url && article.url !== "#" && (
+                          <a
+                            href={article.url}
+                            target="_blank"
                             rel="noopener noreferrer"
                             className="text-xs text-blue-500 hover:text-blue-700"
                           >
@@ -2428,6 +2431,9 @@ const GetInTouch = () => {
 
 // Main E-Ticketing Page Component
 export default function ETicketing() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   return (
     <div className="min-h-screen">
       <Header />

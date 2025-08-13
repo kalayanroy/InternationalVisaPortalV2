@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -2718,6 +2719,9 @@ const ReadyToGetCovered = () => {
 
 // Main Insurance Page Component
 export default function Insurance() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   return (
     <div className="min-h-screen">
       <Header />

@@ -3,6 +3,7 @@ import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
+import { useEffect } from "react";
 import {
   BookOpen,
   FileText,
@@ -13,6 +14,9 @@ import {
 } from "lucide-react";
 
 export default function Resources() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const englishTestResources = [
     {
       icon: BookOpen,

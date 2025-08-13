@@ -77,6 +77,10 @@ interface ServiceSelection {
 }
 
 export default function StudentApplication() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
+
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
@@ -194,9 +198,9 @@ export default function StudentApplication() {
   const handleFileUpload = (fileType: string, files: FileList | null) => {
     if (files && files.length > 0) {
       const fileArray = Array.from(files);
-      setUploadedFiles(prev => ({
+      setUploadedFiles((prev) => ({
         ...prev,
-        [fileType]: fileArray
+        [fileType]: fileArray,
       }));
     }
   };
@@ -228,9 +232,9 @@ export default function StudentApplication() {
       const formData = new FormData();
 
       // Add all text fields to FormData
-      Object.keys(data).forEach(key => {
-        if (key !== 'files' && data[key] !== null && data[key] !== undefined) {
-          if (typeof data[key] === 'object') {
+      Object.keys(data).forEach((key) => {
+        if (key !== "files" && data[key] !== null && data[key] !== undefined) {
+          if (typeof data[key] === "object") {
             formData.append(key, JSON.stringify(data[key]));
           } else {
             formData.append(key, data[key].toString());
@@ -239,10 +243,10 @@ export default function StudentApplication() {
       });
 
       // Add files to FormData
-      Object.keys(uploadedFiles).forEach(fileType => {
+      Object.keys(uploadedFiles).forEach((fileType) => {
         const files = uploadedFiles[fileType as keyof typeof uploadedFiles];
         if (files && files.length > 0) {
-          files.forEach(file => {
+          files.forEach((file) => {
             formData.append(fileType, file);
           });
         }
@@ -251,20 +255,23 @@ export default function StudentApplication() {
       // Add additional documents files to FormData
       additionalDocuments.forEach((doc, index) => {
         if (doc.file && doc.file.length > 0) {
-          doc.file.forEach(file => {
-            formData.append('additionalDocuments', file);
+          doc.file.forEach((file) => {
+            formData.append("additionalDocuments", file);
           });
         }
       });
 
       // Add additional documents metadata to FormData
-      formData.append('additionalDocumentsMetadata', JSON.stringify(
-        additionalDocuments.map(doc => ({
-          name: doc.name,
-          notes: doc.notes,
-          fileCount: doc.file ? doc.file.length : 0
-        }))
-      ));
+      formData.append(
+        "additionalDocumentsMetadata",
+        JSON.stringify(
+          additionalDocuments.map((doc) => ({
+            name: doc.name,
+            notes: doc.notes,
+            fileCount: doc.file ? doc.file.length : 0,
+          })),
+        ),
+      );
 
       const response = await fetch("/api/student-applications", {
         method: "POST",
@@ -1579,7 +1586,9 @@ export default function StudentApplication() {
                         accept=".pdf,.jpg,.jpeg,.png"
                         className="hidden"
                         id="passport-upload"
-                        onChange={(e) => handleFileUpload('passport', e.target.files)}
+                        onChange={(e) =>
+                          handleFileUpload("passport", e.target.files)
+                        }
                       />
                       <label
                         htmlFor="passport-upload"
@@ -1587,7 +1596,9 @@ export default function StudentApplication() {
                       >
                         <div className="w-full min-h-16 flex flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 hover:border-teal-500 transition-colors p-2">
                           <Upload className="h-5 w-5 text-gray-400 mb-1" />
-                          <span className="text-xs text-gray-600 text-center">{getFileNames('passport')}</span>
+                          <span className="text-xs text-gray-600 text-center">
+                            {getFileNames("passport")}
+                          </span>
                         </div>
                       </label>
                     </div>
@@ -1612,7 +1623,9 @@ export default function StudentApplication() {
                         multiple
                         className="hidden"
                         id="academic-upload"
-                        onChange={(e) => handleFileUpload('transcript', e.target.files)}
+                        onChange={(e) =>
+                          handleFileUpload("transcript", e.target.files)
+                        }
                       />
                       <label
                         htmlFor="academic-upload"
@@ -1620,7 +1633,9 @@ export default function StudentApplication() {
                       >
                         <div className="w-full min-h-16 flex flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 hover:border-orange-500 transition-colors p-2">
                           <Upload className="h-5 w-5 text-gray-400 mb-1" />
-                          <span className="text-xs text-gray-600 text-center">{getFileNames('transcript')}</span>
+                          <span className="text-xs text-gray-600 text-center">
+                            {getFileNames("transcript")}
+                          </span>
                         </div>
                       </label>
                     </div>
@@ -1644,12 +1659,16 @@ export default function StudentApplication() {
                         accept=".pdf,.jpg,.jpeg,.png"
                         className="hidden"
                         id="test-upload"
-                        onChange={(e) => handleFileUpload('testScore', e.target.files)}
+                        onChange={(e) =>
+                          handleFileUpload("testScore", e.target.files)
+                        }
                       />
                       <label htmlFor="test-upload" className="cursor-pointer">
                         <div className="w-full min-h-16 flex flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 hover:border-blue-500 transition-colors p-2">
                           <Upload className="h-5 w-5 text-gray-400 mb-1" />
-                          <span className="text-xs text-gray-600 text-center">{getFileNames('testScore')}</span>
+                          <span className="text-xs text-gray-600 text-center">
+                            {getFileNames("testScore")}
+                          </span>
                         </div>
                       </label>
                     </div>
@@ -1673,12 +1692,14 @@ export default function StudentApplication() {
                         accept=".pdf,.doc,.docx"
                         className="hidden"
                         id="cv-upload"
-                        onChange={(e) => handleFileUpload('cv', e.target.files)}
+                        onChange={(e) => handleFileUpload("cv", e.target.files)}
                       />
                       <label htmlFor="cv-upload" className="cursor-pointer">
                         <div className="w-full min-h-16 flex flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 hover:border-green-500 transition-colors p-2">
                           <Upload className="h-5 w-5 text-gray-400 mb-1" />
-                          <span className="text-xs text-gray-600 text-center">{getFileNames('cv')}</span>
+                          <span className="text-xs text-gray-600 text-center">
+                            {getFileNames("cv")}
+                          </span>
                         </div>
                       </label>
                     </div>
@@ -1702,12 +1723,16 @@ export default function StudentApplication() {
                         accept=".pdf,.doc,.docx"
                         className="hidden"
                         id="sop-upload"
-                        onChange={(e) => handleFileUpload('sop', e.target.files)}
+                        onChange={(e) =>
+                          handleFileUpload("sop", e.target.files)
+                        }
                       />
                       <label htmlFor="sop-upload" className="cursor-pointer">
                         <div className="w-full min-h-16 flex flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 hover:border-purple-500 transition-colors p-2">
                           <Upload className="h-5 w-5 text-gray-400 mb-1" />
-                          <span className="text-xs text-gray-600 text-center">{getFileNames('sop')}</span>
+                          <span className="text-xs text-gray-600 text-center">
+                            {getFileNames("sop")}
+                          </span>
                         </div>
                       </label>
                     </div>
@@ -1732,7 +1757,9 @@ export default function StudentApplication() {
                         multiple
                         className="hidden"
                         id="experience-upload"
-                        onChange={(e) => handleFileUpload('experience', e.target.files)}
+                        onChange={(e) =>
+                          handleFileUpload("experience", e.target.files)
+                        }
                       />
                       <label
                         htmlFor="experience-upload"
@@ -1740,7 +1767,9 @@ export default function StudentApplication() {
                       >
                         <div className="w-full min-h-16 flex flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 hover:border-indigo-500 transition-colors p-2">
                           <Upload className="h-5 w-5 text-gray-400 mb-1" />
-                          <span className="text-xs text-gray-600 text-center">{getFileNames('experience')}</span>
+                          <span className="text-xs text-gray-600 text-center">
+                            {getFileNames("experience")}
+                          </span>
                         </div>
                       </label>
                     </div>
@@ -1764,12 +1793,16 @@ export default function StudentApplication() {
                         accept=".pdf,.jpg,.jpeg,.png"
                         className="hidden"
                         id="id-upload"
-                        onChange={(e) => handleFileUpload('nationalId', e.target.files)}
+                        onChange={(e) =>
+                          handleFileUpload("nationalId", e.target.files)
+                        }
                       />
                       <label htmlFor="id-upload" className="cursor-pointer">
                         <div className="w-full min-h-16 flex flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 hover:border-pink-500 transition-colors p-2">
                           <Upload className="h-5 w-5 text-gray-400 mb-1" />
-                          <span className="text-xs text-gray-600 text-center">{getFileNames('nationalId')}</span>
+                          <span className="text-xs text-gray-600 text-center">
+                            {getFileNames("nationalId")}
+                          </span>
                         </div>
                       </label>
                     </div>
@@ -1793,12 +1826,16 @@ export default function StudentApplication() {
                         accept=".jpg,.jpeg,.png"
                         className="hidden"
                         id="photo-upload"
-                        onChange={(e) => handleFileUpload('photo', e.target.files)}
+                        onChange={(e) =>
+                          handleFileUpload("photo", e.target.files)
+                        }
                       />
                       <label htmlFor="photo-upload" className="cursor-pointer">
                         <div className="w-full min-h-16 flex flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 hover:border-red-500 transition-colors p-2">
                           <Upload className="h-5 w-5 text-gray-400 mb-1" />
-                          <span className="text-xs text-gray-600 text-center">{getFileNames('photo')}</span>
+                          <span className="text-xs text-gray-600 text-center">
+                            {getFileNames("photo")}
+                          </span>
                         </div>
                       </label>
                     </div>
@@ -1822,12 +1859,16 @@ export default function StudentApplication() {
                         accept=".pdf,.jpg,.jpeg,.png"
                         className="hidden"
                         id="birth-upload"
-                        onChange={(e) => handleFileUpload('birth', e.target.files)}
+                        onChange={(e) =>
+                          handleFileUpload("birth", e.target.files)
+                        }
                       />
                       <label htmlFor="birth-upload" className="cursor-pointer">
                         <div className="w-full min-h-16 flex flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 hover:border-yellow-500 transition-colors p-2">
                           <Upload className="h-5 w-5 text-gray-400 mb-1" />
-                          <span className="text-xs text-gray-600 text-center">{getFileNames('birth')}</span>
+                          <span className="text-xs text-gray-600 text-center">
+                            {getFileNames("birth")}
+                          </span>
                         </div>
                       </label>
                     </div>
@@ -1852,7 +1893,9 @@ export default function StudentApplication() {
                         multiple
                         className="hidden"
                         id="financial-upload"
-                        onChange={(e) => handleFileUpload('financial', e.target.files)}
+                        onChange={(e) =>
+                          handleFileUpload("financial", e.target.files)
+                        }
                       />
                       <label
                         htmlFor="financial-upload"
@@ -1860,7 +1903,9 @@ export default function StudentApplication() {
                       >
                         <div className="w-full min-h-16 flex flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 hover:border-emerald-500 transition-colors p-2">
                           <Upload className="h-5 w-5 text-gray-400 mb-1" />
-                          <span className="text-xs text-gray-600 text-center">{getFileNames('financial')}</span>
+                          <span className="text-xs text-gray-600 text-center">
+                            {getFileNames("financial")}
+                          </span>
                         </div>
                       </label>
                     </div>
@@ -1966,9 +2011,9 @@ export default function StudentApplication() {
                           >
                             <div className="text-center">
                               <span className="text-sm text-gray-600">
-                                {doc.file && doc.file.length > 0 
-                                  ? doc.file.length === 1 
-                                    ? doc.file[0].name 
+                                {doc.file && doc.file.length > 0
+                                  ? doc.file.length === 1
+                                    ? doc.file[0].name
                                     : `${doc.file.length} files selected`
                                   : "No files selected"}
                               </span>

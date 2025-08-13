@@ -24,6 +24,7 @@ import {
   Linkedin,
   Instagram,
   AlertTriangle,
+  Send,
 } from "lucide-react";
 import type { InsertContactInquiry } from "@shared/schema";
 
@@ -408,7 +409,7 @@ export default function Contact() {
                   disabled={contactMutation.isPending}
                   className="w-full bg-teal-500 hover:bg-teal-600 text-white py-3 text-lg font-semibold"
                 >
-                  <AlertTriangle className="h-5 w-5 mr-2" />
+                  <Send className="h-5 w-5 mr-2" />
                   {contactMutation.isPending ? "Sending..." : "Send Message"}
                 </Button>
 

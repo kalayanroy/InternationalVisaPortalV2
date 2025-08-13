@@ -102,7 +102,7 @@ export default function Header() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-gray-600 hover:text-[#0891b2]"
+                  className="text-gray-600 bg-gray-50 hover:text-black hover:bg-gray-50"
                   asChild
                 >
                   <Link href="/login">Login</Link>

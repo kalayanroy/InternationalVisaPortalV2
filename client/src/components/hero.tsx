@@ -10,7 +10,7 @@ import {
   Plane,
   Target,
 } from "lucide-react";
-
+import { Link } from "wouter";
 // Import your background images
 import successStoriesImage from "@assets/1.png";
 import visaServicesImage from "@assets/2.png";
@@ -29,6 +29,8 @@ const slides = [
     primaryButton: "Read Stories",
     secondaryButton: "Share Your Story",
     badge: "Success Stories",
+    primaryButtonLink: "/success-stories",
+    secondaryButtonLink: "/success-stories",
   },
   {
     id: 2,
@@ -40,6 +42,8 @@ const slides = [
     primaryButton: "Apply for Visa",
     secondaryButton: "Check Requirements",
     badge: "Visa Services",
+    primaryButtonLink: "/migration-service",
+    secondaryButtonLink: "/migration-service",
   },
   {
     id: 3,
@@ -51,6 +55,8 @@ const slides = [
     primaryButton: "Start Your Journey",
     secondaryButton: "View Universities",
     badge: "Study Abroad",
+    primaryButtonLink: "/study-destinations",
+    secondaryButtonLink: "/study-destinations",
   },
   {
     id: 4,
@@ -62,6 +68,8 @@ const slides = [
     primaryButton: "Start Migration",
     secondaryButton: "Eligibility Check",
     badge: "Migration Services",
+    primaryButtonLink: "/migration-service",
+    secondaryButtonLink: "/migration-service",
   },
   {
     id: 5,
@@ -73,6 +81,8 @@ const slides = [
     primaryButton: "Book Consultation",
     secondaryButton: "Career Assessment",
     badge: "Career Counseling",
+    primaryButtonLink: "/consultation",
+    secondaryButtonLink: "/contact-fixed",
   },
 ];
 
@@ -214,12 +224,12 @@ export default function Hero() {
       </div>*/}
 
       {/* Navigation Arrows */}
-      <button
+      {/*<button
         onClick={prevSlide}
-        className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-300 group"
+        className="absolute left-10 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-300 group"
       >
         <ChevronLeft className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
-      </button>
+      </button>*/}
 
       <button
         onClick={nextSlide}
@@ -252,16 +262,21 @@ export default function Hero() {
 
               {/* Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <Button className="bg-white text-black-600 px-8 py-4 text-lg font-semibold hover:bg-white/90 transition-all transform hover:scale-105 shadow-lg group">
-                  {currentSlideData.primaryButton}
-                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
-                <Button
-                  variant="outline"
-                  className="bg-transparent border-2 border-white text-black px-8 py-4 text-lg font-semibold hover:bg-white hover:text-teal-600 transition-all duration-300"
-                >
-                  {currentSlideData.secondaryButton}
-                </Button>
+                <Link href={currentSlideData.primaryButtonLink}>
+                  <Button className="bg-white text-black-600 px-8 py-4 text-lg font-semibold hover:bg-white/90 transition-all transform hover:scale-105 shadow-lg group">
+                    {currentSlideData.primaryButton}
+                    <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
+
+                <Link href={currentSlideData.secondaryButtonLink}>
+                  <Button
+                    variant="outline"
+                    className="bg-transparent border-2 border-white text-black px-8 py-4 text-lg font-semibold hover:bg-white hover:text-teal-600 transition-all duration-300"
+                  >
+                    {currentSlideData.secondaryButton}
+                  </Button>
+                </Link>
               </div>
             </div>
 

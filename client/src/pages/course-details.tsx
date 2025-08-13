@@ -1,4 +1,5 @@
 import { useRoute } from "wouter";
+import { useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -136,6 +137,9 @@ const getCourseInfo = (courseName: string) => {
 };
 
 export default function CourseDetails() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const [, params] = useRoute("/courses/details/:course");
   const courseName = params?.course ? decodeURIComponent(params.course) : "";
 

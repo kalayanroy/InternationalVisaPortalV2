@@ -51,7 +51,7 @@ const countries = [
       "High quality of life and safety",
     ],
     backgroundImage:
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=300&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?q=80&w=2130&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     detailedInfo: {
       description:
         "Australia offers world-class education in a vibrant multicultural environment with excellent weather and lifestyle opportunities.",
@@ -177,7 +177,7 @@ const countries = [
       "Gateway between East and West",
     ],
     backgroundImage:
-      "https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=500&h=300&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1518684079-3c830dcef090?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     detailedInfo: {
       description:
         "Dubai offers a unique blend of modern education and cultural diversity in a tax-free environment, serving as a global business hub.",
@@ -243,7 +243,7 @@ const countries = [
       "Europe's strongest economy",
     ],
     backgroundImage:
-      "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=500&h=300&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1618259278412-2819cbdea4dc?q=80&w=1121&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     detailedInfo: {
       description:
         "Germany provides free education at public universities and is renowned for its engineering, research excellence, and strong economy.",
@@ -276,7 +276,7 @@ const countries = [
       "Gateway to European Union",
     ],
     backgroundImage:
-      "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&h=300&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1616432902940-b7a1acbc60b3?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     detailedInfo: {
       description:
         "Hungary offers affordable European education with EU membership benefits and rich cultural heritage in the heart of Europe.",
@@ -408,7 +408,7 @@ const countries = [
       "High quality of life and safety",
     ],
     backgroundImage:
-      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&h=300&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     detailedInfo: {
       description:
         "New Zealand offers world-class education in one of the world's most beautiful and safe countries with excellent work opportunities.",
@@ -441,7 +441,7 @@ const countries = [
       "World's highest living standards",
     ],
     backgroundImage:
-      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&h=300&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1544085311-11a028465b03?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     detailedInfo: {
       description:
         "Norway provides completely free education with the world's highest living standards, stunning natural beauty, and excellent research opportunities.",
@@ -474,7 +474,7 @@ const countries = [
       "Rich history and cultural heritage",
     ],
     backgroundImage:
-      "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&h=300&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1519197924294-4ba991a11128?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     detailedInfo: {
       description:
         "Poland offers affordable European education with rich cultural heritage, growing economy, and excellent value for money in the heart of Europe.",
@@ -637,6 +637,9 @@ const countryTabs = [
 ];
 
 export default function StudyDestinations() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const [activeNewsTab, setActiveNewsTab] = useState("all");
   const [selectedCountry, setSelectedCountry] = useState<any>(null);
   const [selectedArticle, setSelectedArticle] = useState<any>(null);
@@ -1072,7 +1075,7 @@ export default function StudyDestinations() {
                   className="group overflow-hidden hover:shadow-lg transition-all duration-300 border-0 shadow-md"
                 >
                   <div className="relative">
-                    <div className="absolute top-3 left-3 flex gap-2">
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 flex">
                       <Badge className="bg-teal-500/90 text-white text-xs px-2 py-1 backdrop-blur-sm">
                         {article.country}
                       </Badge>
@@ -1291,10 +1294,15 @@ export default function StudyDestinations() {
                       </Label>
                       <div className="flex mt-1">
                         <select className="border border-gray-300 rounded-l-md px-3 py-2 bg-gray-50 text-sm">
-                          <option>+880</option>
-                          <option>+1</option>
-                          <option>+44</option>
-                          <option>+61</option>
+                          <option value="+61">+61</option>
+                          <option value="+1">+1</option>
+                          <option value="+44">+44</option>
+                          <option value="+91">+91</option>
+                          <option value="+86">+86</option>
+                          <option value="+880">+880</option>
+                          <option value="+49">+49</option>
+                          <option value="+55">+55</option>
+                          <option value="+93">+93</option>
                         </select>
                         <Input
                           id="mobile"

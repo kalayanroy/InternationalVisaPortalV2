@@ -1,10 +1,11 @@
 import Header from "@/components/header";
+import Footer from "@/components/footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Quote, Star, MapPin, GraduationCap, Trophy } from "lucide-react";
-
+import { useEffect } from "react";
 const successStories = [
   {
     id: 1,
@@ -15,7 +16,7 @@ const successStories = [
     program: "Master's in Computer Science",
     year: "2023",
     image:
-      "https://images.unsplash.com/photo-1494790108755-2616b612b6c5?w=400&h=400&fit=crop&crop=face&auto=format",
+      "https://images.unsplash.com/photo-1677005142678-d141a1eabbe9?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     story:
       "Coming from a middle-class family, I never thought I could afford Stanford. StudyBridge not only helped me with the application process but also secured a 75% scholarship. Their visa guidance was exceptional, and I got approved on my first attempt.",
     achievement: "75% Scholarship + First Attempt Visa Approval",
@@ -140,6 +141,9 @@ const statistics = [
 ];
 
 export default function SuccessStories() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-white">
       <Header />
@@ -356,7 +360,7 @@ export default function SuccessStories() {
       </div>
 
       {/* CTA Section */}
-      <div className="py-16 bg-navy">
+      {/*<div className="py-16 bg-navy">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-white mb-6">
             Your Success Story Starts Here
@@ -379,7 +383,8 @@ export default function SuccessStories() {
             </Button>
           </div>
         </div>
-      </div>
+      </div>*/}
+      <Footer />
     </div>
   );
 }

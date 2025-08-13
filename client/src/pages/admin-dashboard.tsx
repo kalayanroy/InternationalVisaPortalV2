@@ -3,39 +3,94 @@ import { useAuthState } from "@/hooks/useAuth";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/header";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { Users, FileText, Calendar, GraduationCap, Eye, Download, MessageSquare, CheckCircle, XCircle, Clock, AlertCircle, Send, FolderOpen, User, Mail } from "lucide-react";
+import {
+  Users,
+  FileText,
+  Calendar,
+  GraduationCap,
+  Eye,
+  Download,
+  MessageSquare,
+  CheckCircle,
+  XCircle,
+  Clock,
+  AlertCircle,
+  Send,
+  FolderOpen,
+  User,
+  Mail,
+} from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
-import type { StudentApplication, User as UserType, Notification, DocumentMessage } from "@shared/schema";
+import type {
+  StudentApplication,
+  User as UserType,
+  Notification,
+  DocumentMessage,
+} from "@shared/schema";
 
 export default function AdminDashboard() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
+
   const { user, isAuthenticated, isAdmin, isLoading } = useAuthState();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  
-  const [selectedApplication, setSelectedApplication] = useState<StudentApplication | null>(null);
-  const [statusUpdateData, setStatusUpdateData] = useState({ status: "", message: "" });
+
+  const [selectedApplication, setSelectedApplication] =
+    useState<StudentApplication | null>(null);
+  const [statusUpdateData, setStatusUpdateData] = useState({
+    status: "",
+    message: "",
+  });
   const [selectedUser, setSelectedUser] = useState<UserType | null>(null);
   const [documentRequestData, setDocumentRequestData] = useState({
     subject: "",
     message: "",
-    requestedDocuments: [] as string[]
+    requestedDocuments: [] as string[],
   });
   const [userDocuments, setUserDocuments] = useState<any>(null);
-  
+
   // User Management States
   const [userSearchTerm, setUserSearchTerm] = useState("");
   const [selectedUserRole, setSelectedUserRole] = useState("all");
@@ -43,42 +98,57 @@ export default function AdminDashboard() {
   const [isEditUserOpen, setIsEditUserOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<UserType | null>(null);
   const [isPasswordResetOpen, setIsPasswordResetOpen] = useState(false);
-  const [passwordResetUser, setPasswordResetUser] = useState<UserType | null>(null);
+  const [passwordResetUser, setPasswordResetUser] = useState<UserType | null>(
+    null,
+  );
   const [newUserData, setNewUserData] = useState({
     username: "",
     email: "",
     password: "",
     firstName: "",
     lastName: "",
-    role: "user"
+    role: "user",
   });
   const [editUserData, setEditUserData] = useState({
     firstName: "",
     lastName: "",
     email: "",
-    role: ""
+    role: "",
   });
   const [passwordResetData, setPasswordResetData] = useState({
     newPassword: "",
-    confirmPassword: ""
+    confirmPassword: "",
   });
 
   // Notification History States
   const [notificationSearchTerm, setNotificationSearchTerm] = useState("");
-  const [selectedNotificationType, setSelectedNotificationType] = useState("all");
-  const [selectedNotificationStatus, setSelectedNotificationStatus] = useState("all");
+  const [selectedNotificationType, setSelectedNotificationType] =
+    useState("all");
+  const [selectedNotificationStatus, setSelectedNotificationStatus] =
+    useState("all");
   const [selectedDateRange, setSelectedDateRange] = useState("all");
-  const [selectedNotification, setSelectedNotification] = useState<Notification | null>(null);
-  const [isNotificationDetailsOpen, setIsNotificationDetailsOpen] = useState(false);
+  const [selectedNotification, setSelectedNotification] =
+    useState<Notification | null>(null);
+  const [isNotificationDetailsOpen, setIsNotificationDetailsOpen] =
+    useState(false);
 
   // Fetch all student applications
-  const { data: applications = [], isLoading: applicationsLoading } = useQuery<StudentApplication[]>({
+  const { data: applications = [], isLoading: applicationsLoading } = useQuery<
+    StudentApplication[]
+  >({
     queryKey: ["/api/admin/applications"],
     enabled: isAuthenticated && isAdmin,
   });
 
-  // Fetch dashboard statistics  
-  const { data: stats = { users: 0, applications: 0, pendingApplications: 0, notifications: 0 } } = useQuery<{
+  // Fetch dashboard statistics
+  const {
+    data: stats = {
+      users: 0,
+      applications: 0,
+      pendingApplications: 0,
+      notifications: 0,
+    },
+  } = useQuery<{
     users: number;
     applications: number;
     pendingApplications: number;
@@ -107,7 +177,9 @@ export default function AdminDashboard() {
   });
 
   // Fetch all general inquiries for admin management
-  const { data: generalInquiries = [], isLoading: inquiriesLoading } = useQuery<any[]>({
+  const { data: generalInquiries = [], isLoading: inquiriesLoading } = useQuery<
+    any[]
+  >({
     queryKey: ["/api/general-inquiries"],
     enabled: isAuthenticated && isAdmin,
   });
@@ -128,29 +200,40 @@ export default function AdminDashboard() {
   const [consultationUpdate, setConsultationUpdate] = useState({
     status: "",
     meetingLink: "",
-    meetingNotes: ""
+    meetingNotes: "",
   });
 
   // Notice board state
   const [newNotice, setNewNotice] = useState({
     title: "",
     message: "",
-    type: "info"
+    type: "info",
   });
   const [editingNotice, setEditingNotice] = useState<any>(null);
 
   // Update application status mutation
   const updateStatusMutation = useMutation({
-    mutationFn: async ({ applicationId, status, message }: { applicationId: number; status: string; message: string }) => {
+    mutationFn: async ({
+      applicationId,
+      status,
+      message,
+    }: {
+      applicationId: number;
+      status: string;
+      message: string;
+    }) => {
       const token = localStorage.getItem("token");
-      const response = await fetch(`/api/admin/applications/${applicationId}/status`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        `/api/admin/applications/${applicationId}/status`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ status, message }),
         },
-        body: JSON.stringify({ status, message }),
-      });
+      );
 
       if (!response.ok) {
         const errorData = await response.json();
@@ -162,7 +245,8 @@ export default function AdminDashboard() {
     onSuccess: () => {
       toast({
         title: "Status Updated",
-        description: "Application status updated and user notified successfully.",
+        description:
+          "Application status updated and user notified successfully.",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/admin/applications"] });
       setSelectedApplication(null);
@@ -179,7 +263,13 @@ export default function AdminDashboard() {
 
   // Send document request mutation
   const sendDocumentRequestMutation = useMutation({
-    mutationFn: async ({ userId, applicationId, subject, message, requestedDocuments }: {
+    mutationFn: async ({
+      userId,
+      applicationId,
+      subject,
+      message,
+      requestedDocuments,
+    }: {
       userId: number;
       applicationId?: number;
       subject: string;
@@ -199,7 +289,7 @@ export default function AdminDashboard() {
           subject,
           message,
           requestedDocuments,
-          messageType: "document_request"
+          messageType: "document_request",
         }),
       });
 
@@ -215,9 +305,15 @@ export default function AdminDashboard() {
         title: "Document Request Sent",
         description: "Document request sent successfully and user notified.",
       });
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/document-messages"] });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/admin/document-messages"],
+      });
       setSelectedUser(null);
-      setDocumentRequestData({ subject: "", message: "", requestedDocuments: [] });
+      setDocumentRequestData({
+        subject: "",
+        message: "",
+        requestedDocuments: [],
+      });
     },
     onError: (error: Error) => {
       toast({
@@ -260,16 +356,25 @@ export default function AdminDashboard() {
 
   // Update document message status mutation
   const updateMessageStatusMutation = useMutation({
-    mutationFn: async ({ messageId, status }: { messageId: number; status: string }) => {
+    mutationFn: async ({
+      messageId,
+      status,
+    }: {
+      messageId: number;
+      status: string;
+    }) => {
       const token = localStorage.getItem("token");
-      const response = await fetch(`/api/admin/document-messages/${messageId}/status`, {
-        method: "PATCH",
-        headers: { 
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        `/api/admin/document-messages/${messageId}/status`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ status }),
         },
-        body: JSON.stringify({ status }),
-      });
+      );
 
       if (!response.ok) {
         throw new Error("Failed to update message status");
@@ -282,7 +387,9 @@ export default function AdminDashboard() {
         title: "Status Updated",
         description: "Document message status updated successfully.",
       });
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/document-messages"] });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/admin/document-messages"],
+      });
     },
     onError: (error: Error) => {
       toast({
@@ -295,25 +402,33 @@ export default function AdminDashboard() {
 
   // Update consultation mutation
   const updateConsultationMutation = useMutation({
-    mutationFn: async ({ consultationId, status, meetingLink, meetingNotes }: {
+    mutationFn: async ({
+      consultationId,
+      status,
+      meetingLink,
+      meetingNotes,
+    }: {
       consultationId: number;
       status: string;
       meetingLink: string;
       meetingNotes: string;
     }) => {
       const token = localStorage.getItem("token");
-      const response = await fetch(`/api/admin/consultations/${consultationId}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`,
+      const response = await fetch(
+        `/api/admin/consultations/${consultationId}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            status,
+            meetingLink,
+            meetingNotes,
+          }),
         },
-        body: JSON.stringify({
-          status,
-          meetingLink,
-          meetingNotes,
-        }),
-      });
+      );
 
       if (!response.ok) {
         const errorData = await response.json();
@@ -348,7 +463,7 @@ export default function AdminDashboard() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`,
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(userData),
       });
@@ -374,7 +489,7 @@ export default function AdminDashboard() {
         password: "",
         firstName: "",
         lastName: "",
-        role: "user"
+        role: "user",
       });
     },
     onError: (error: Error) => {
@@ -387,13 +502,19 @@ export default function AdminDashboard() {
   });
 
   const updateUserMutation = useMutation({
-    mutationFn: async ({ userId, userData }: { userId: number; userData: any }) => {
+    mutationFn: async ({
+      userId,
+      userData,
+    }: {
+      userId: number;
+      userData: any;
+    }) => {
       const token = localStorage.getItem("token");
       const response = await fetch(`/api/admin/users/${userId}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`,
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(userData),
       });
@@ -429,7 +550,7 @@ export default function AdminDashboard() {
       const response = await fetch(`/api/admin/users/${userId}`, {
         method: "DELETE",
         headers: {
-          "Authorization": `Bearer ${token}`,
+          Authorization: `Bearer ${token}`,
         },
       });
 
@@ -458,16 +579,25 @@ export default function AdminDashboard() {
   });
 
   const resetPasswordMutation = useMutation({
-    mutationFn: async ({ userId, password }: { userId: number; password: string }) => {
+    mutationFn: async ({
+      userId,
+      password,
+    }: {
+      userId: number;
+      password: string;
+    }) => {
       const token = localStorage.getItem("token");
-      const response = await fetch(`/api/admin/users/${userId}/reset-password`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`,
+      const response = await fetch(
+        `/api/admin/users/${userId}/reset-password`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ password }),
         },
-        body: JSON.stringify({ password }),
-      });
+      );
 
       if (!response.ok) {
         const errorData = await response.json();
@@ -498,16 +628,21 @@ export default function AdminDashboard() {
   const markNotificationReadMutation = useMutation({
     mutationFn: async (notificationId: number) => {
       const token = localStorage.getItem("token");
-      const response = await fetch(`/api/admin/notifications/${notificationId}/read`, {
-        method: "PATCH",
-        headers: {
-          "Authorization": `Bearer ${token}`,
+      const response = await fetch(
+        `/api/admin/notifications/${notificationId}/read`,
+        {
+          method: "PATCH",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to mark notification as read");
+        throw new Error(
+          errorData.message || "Failed to mark notification as read",
+        );
       }
 
       return response.json();
@@ -532,12 +667,15 @@ export default function AdminDashboard() {
   const deleteNotificationMutation = useMutation({
     mutationFn: async (notificationId: number) => {
       const token = localStorage.getItem("token");
-      const response = await fetch(`/api/admin/notifications/${notificationId}`, {
-        method: "DELETE",
-        headers: {
-          "Authorization": `Bearer ${token}`,
+      const response = await fetch(
+        `/api/admin/notifications/${notificationId}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       if (!response.ok) {
         const errorData = await response.json();
@@ -564,13 +702,17 @@ export default function AdminDashboard() {
 
   // Create notice mutation
   const createNoticeMutation = useMutation({
-    mutationFn: async (noticeData: { title: string; message: string; type: string }) => {
+    mutationFn: async (noticeData: {
+      title: string;
+      message: string;
+      type: string;
+    }) => {
       const token = localStorage.getItem("token");
       const response = await fetch("/api/admin/notices", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`,
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(noticeData),
       });
@@ -601,13 +743,19 @@ export default function AdminDashboard() {
 
   // Update notice mutation
   const updateNoticeMutation = useMutation({
-    mutationFn: async ({ noticeId, updates }: { noticeId: number; updates: any }) => {
+    mutationFn: async ({
+      noticeId,
+      updates,
+    }: {
+      noticeId: number;
+      updates: any;
+    }) => {
       const token = localStorage.getItem("token");
       const response = await fetch(`/api/admin/notices/${noticeId}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`,
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(updates),
       });
@@ -643,7 +791,7 @@ export default function AdminDashboard() {
       const response = await fetch(`/api/admin/notices/${noticeId}`, {
         method: "DELETE",
         headers: {
-          "Authorization": `Bearer ${token}`,
+          Authorization: `Bearer ${token}`,
         },
       });
 
@@ -673,24 +821,36 @@ export default function AdminDashboard() {
   // Helper function to get status badge variant
   const getStatusVariant = (status: string) => {
     switch (status) {
-      case "approved": return "default";
-      case "pending": return "secondary";
-      case "under_review": return "outline";
-      case "rejected": return "destructive";
-      case "documents_required": return "secondary";
-      default: return "secondary";
+      case "approved":
+        return "default";
+      case "pending":
+        return "secondary";
+      case "under_review":
+        return "outline";
+      case "rejected":
+        return "destructive";
+      case "documents_required":
+        return "secondary";
+      default:
+        return "secondary";
     }
   };
 
   // Helper function to get status icon
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case "approved": return <CheckCircle className="h-4 w-4" />;
-      case "pending": return <Clock className="h-4 w-4" />;
-      case "under_review": return <AlertCircle className="h-4 w-4" />;
-      case "rejected": return <XCircle className="h-4 w-4" />;
-      case "documents_required": return <FileText className="h-4 w-4" />;
-      default: return <Clock className="h-4 w-4" />;
+      case "approved":
+        return <CheckCircle className="h-4 w-4" />;
+      case "pending":
+        return <Clock className="h-4 w-4" />;
+      case "under_review":
+        return <AlertCircle className="h-4 w-4" />;
+      case "rejected":
+        return <XCircle className="h-4 w-4" />;
+      case "documents_required":
+        return <FileText className="h-4 w-4" />;
+      default:
+        return <Clock className="h-4 w-4" />;
     }
   };
 
@@ -717,15 +877,17 @@ export default function AdminDashboard() {
   }
 
   // User management helper functions
-  const filteredUsers = allUsers.filter(user => {
-    const matchesSearch = userSearchTerm === "" || 
+  const filteredUsers = allUsers.filter((user) => {
+    const matchesSearch =
+      userSearchTerm === "" ||
       user.firstName?.toLowerCase().includes(userSearchTerm.toLowerCase()) ||
       user.lastName?.toLowerCase().includes(userSearchTerm.toLowerCase()) ||
       user.email.toLowerCase().includes(userSearchTerm.toLowerCase()) ||
       user.username.toLowerCase().includes(userSearchTerm.toLowerCase());
-    
-    const matchesRole = selectedUserRole === "all" || user.role === selectedUserRole;
-    
+
+    const matchesRole =
+      selectedUserRole === "all" || user.role === selectedUserRole;
+
     return matchesSearch && matchesRole;
   });
 
@@ -735,7 +897,7 @@ export default function AdminDashboard() {
       firstName: user.firstName || "",
       lastName: user.lastName || "",
       email: user.email,
-      role: user.role
+      role: user.role,
     });
     setIsEditUserOpen(true);
   };
@@ -754,8 +916,12 @@ export default function AdminDashboard() {
       });
       return;
     }
-    
-    if (window.confirm(`Are you sure you want to delete user ${user.firstName} ${user.lastName}? This action cannot be undone.`)) {
+
+    if (
+      window.confirm(
+        `Are you sure you want to delete user ${user.firstName} ${user.lastName}? This action cannot be undone.`,
+      )
+    ) {
       deleteUserMutation.mutate(user.id);
     }
   };
@@ -793,24 +959,35 @@ export default function AdminDashboard() {
     return read ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800";
   };
 
-  const filterNotificationsByDateRange = (notifications: Notification[], range: string) => {
+  const filterNotificationsByDateRange = (
+    notifications: Notification[],
+    range: string,
+  ) => {
     const now = new Date();
-    const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    
+    const startOfDay = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate(),
+    );
+
     switch (range) {
       case "today":
-        return notifications.filter(notification => 
-          new Date(notification.createdAt) >= startOfDay
+        return notifications.filter(
+          (notification) => new Date(notification.createdAt) >= startOfDay,
         );
       case "week":
-        const weekAgo = new Date(startOfDay.getTime() - 7 * 24 * 60 * 60 * 1000);
-        return notifications.filter(notification => 
-          new Date(notification.createdAt) >= weekAgo
+        const weekAgo = new Date(
+          startOfDay.getTime() - 7 * 24 * 60 * 60 * 1000,
+        );
+        return notifications.filter(
+          (notification) => new Date(notification.createdAt) >= weekAgo,
         );
       case "month":
-        const monthAgo = new Date(startOfDay.getTime() - 30 * 24 * 60 * 60 * 1000);
-        return notifications.filter(notification => 
-          new Date(notification.createdAt) >= monthAgo
+        const monthAgo = new Date(
+          startOfDay.getTime() - 30 * 24 * 60 * 60 * 1000,
+        );
+        return notifications.filter(
+          (notification) => new Date(notification.createdAt) >= monthAgo,
         );
       case "all":
       default:
@@ -818,26 +995,34 @@ export default function AdminDashboard() {
     }
   };
 
-  const filteredNotifications = filterNotificationsByDateRange(notificationHistory, selectedDateRange)
-    .filter(notification => {
-      const matchesSearch = notificationSearchTerm === "" || 
-        notification.title.toLowerCase().includes(notificationSearchTerm.toLowerCase()) ||
-        notification.message.toLowerCase().includes(notificationSearchTerm.toLowerCase());
-      
-      const matchesType = selectedNotificationType === "all" || notification.type === selectedNotificationType;
-      const matchesStatus = selectedNotificationStatus === "all" || 
-        (selectedNotificationStatus === "read" && notification.read) ||
-        (selectedNotificationStatus === "unread" && !notification.read);
-      
-      return matchesSearch && matchesType && matchesStatus;
-    });
+  const filteredNotifications = filterNotificationsByDateRange(
+    notificationHistory,
+    selectedDateRange,
+  ).filter((notification) => {
+    const matchesSearch =
+      notificationSearchTerm === "" ||
+      notification.title
+        .toLowerCase()
+        .includes(notificationSearchTerm.toLowerCase()) ||
+      notification.message
+        .toLowerCase()
+        .includes(notificationSearchTerm.toLowerCase());
+
+    const matchesType =
+      selectedNotificationType === "all" ||
+      notification.type === selectedNotificationType;
+    const matchesStatus =
+      selectedNotificationStatus === "all" ||
+      (selectedNotificationStatus === "read" && notification.read) ||
+      (selectedNotificationStatus === "unread" && !notification.read);
+
+    return matchesSearch && matchesType && matchesStatus;
+  });
 
   const handleViewNotificationDetails = (notification: Notification) => {
     setSelectedNotification(notification);
     setIsNotificationDetailsOpen(true);
   };
-
-
 
   // Don't render anything if not authenticated or not admin
   if (!isAuthenticated || !isAdmin) {
@@ -847,66 +1032,91 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
+
       <main className="pt-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="py-8">
             <div className="mb-8">
-              <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
+              <h1 className="text-3xl font-bold text-gray-900">
+                Admin Dashboard
+              </h1>
               <p className="mt-2 text-gray-600">
-                Welcome back, {user?.username}! Manage applications and user notifications.
+                Welcome back, {user?.username}! Manage applications and user
+                notifications.
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-8">
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Total Users</CardTitle>
+                  <CardTitle className="text-sm font-medium">
+                    Total Users
+                  </CardTitle>
                   <Users className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">{stats.users}</div>
-                  <p className="text-xs text-muted-foreground">Registered users</p>
+                  <p className="text-xs text-muted-foreground">
+                    Registered users
+                  </p>
                 </CardContent>
               </Card>
 
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Total Applications</CardTitle>
+                  <CardTitle className="text-sm font-medium">
+                    Total Applications
+                  </CardTitle>
                   <FileText className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">{stats.applications}</div>
-                  <p className="text-xs text-muted-foreground">All submitted applications</p>
+                  <p className="text-xs text-muted-foreground">
+                    All submitted applications
+                  </p>
                 </CardContent>
               </Card>
 
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Pending Review</CardTitle>
+                  <CardTitle className="text-sm font-medium">
+                    Pending Review
+                  </CardTitle>
                   <Clock className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">{stats.pendingApplications}</div>
-                  <p className="text-xs text-muted-foreground">Awaiting review</p>
+                  <div className="text-2xl font-bold">
+                    {stats.pendingApplications}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Awaiting review
+                  </p>
                 </CardContent>
               </Card>
 
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Notifications Sent</CardTitle>
+                  <CardTitle className="text-sm font-medium">
+                    Notifications Sent
+                  </CardTitle>
                   <MessageSquare className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">{stats.notifications || 0}</div>
-                  <p className="text-xs text-muted-foreground">User notifications</p>
+                  <div className="text-2xl font-bold">
+                    {stats.notifications || 0}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    User notifications
+                  </p>
                 </CardContent>
               </Card>
             </div>
 
             <Tabs defaultValue="applications" className="space-y-6">
               <TabsList>
-                <TabsTrigger value="applications">Student Applications</TabsTrigger>
+                <TabsTrigger value="applications">
+                  Student Applications
+                </TabsTrigger>
                 <TabsTrigger value="inquiries">General Inquiries</TabsTrigger>
                 <TabsTrigger value="consultations">Consultations</TabsTrigger>
                 <TabsTrigger value="documents">Document Management</TabsTrigger>
@@ -920,7 +1130,8 @@ export default function AdminDashboard() {
                   <CardHeader>
                     <CardTitle>Student Applications</CardTitle>
                     <CardDescription>
-                      Manage and review all student applications with uploaded documents
+                      Manage and review all student applications with uploaded
+                      documents
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -931,7 +1142,9 @@ export default function AdminDashboard() {
                     ) : applications.length === 0 ? (
                       <div className="text-center py-8">
                         <FileText className="mx-auto h-12 w-12 text-gray-400" />
-                        <h3 className="mt-2 text-sm font-medium text-gray-900">No applications</h3>
+                        <h3 className="mt-2 text-sm font-medium text-gray-900">
+                          No applications
+                        </h3>
                         <p className="mt-1 text-sm text-gray-500">
                           No student applications have been submitted yet.
                         </p>
@@ -951,123 +1164,203 @@ export default function AdminDashboard() {
                             </TableRow>
                           </TableHeader>
                           <TableBody>
-                            {applications.map((application: StudentApplication) => (
-                              <TableRow key={application.id}>
-                                <TableCell className="font-medium">
-                                  {application.fullName}
-                                </TableCell>
-                                <TableCell>{application.email}</TableCell>
-                                <TableCell>{application.preferredCourse}</TableCell>
-                                <TableCell>{application.preferredCountries}</TableCell>
-                                <TableCell>
-                                  <Badge variant={getStatusVariant(application.status)}>
-                                    <div className="flex items-center gap-1">
-                                      {getStatusIcon(application.status)}
-                                      {application.status?.replace('_', ' ').toUpperCase()}
-                                    </div>
-                                  </Badge>
-                                </TableCell>
-                                <TableCell>
-                                  {application.createdAt ? format(new Date(application.createdAt), "MMM dd, yyyy") : "N/A"}
-                                </TableCell>
-                                <TableCell>
-                                  <div className="flex items-center gap-2">
-                                    <Dialog>
-                                      <DialogTrigger asChild>
-                                        <Button 
-                                          variant="outline" 
-                                          size="sm"
-                                          onClick={() => setSelectedApplication(application)}
-                                        >
-                                          <Eye className="h-4 w-4" />
-                                          View
-                                        </Button>
-                                      </DialogTrigger>
-                                      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
-                                        <DialogHeader>
-                                          <DialogTitle>Application Details - {application.fullName}</DialogTitle>
-                                          <DialogDescription>
-                                            Complete application information and uploaded documents
-                                          </DialogDescription>
-                                        </DialogHeader>
-                                        {selectedApplication && (
-                                          <ApplicationDetailsView application={selectedApplication} />
-                                        )}
-                                      </DialogContent>
-                                    </Dialog>
-                                    
-                                    <Dialog>
-                                      <DialogTrigger asChild>
-                                        <Button 
-                                          variant="default" 
-                                          size="sm"
-                                          onClick={() => {
-                                            setSelectedApplication(application);
-                                            setStatusUpdateData({ status: application.status || "", message: "" });
-                                          }}
-                                        >
-                                          <MessageSquare className="h-4 w-4" />
-                                          Update
-                                        </Button>
-                                      </DialogTrigger>
-                                      <DialogContent>
-                                        <DialogHeader>
-                                          <DialogTitle>Update Application Status</DialogTitle>
-                                          <DialogDescription>
-                                            Update the status and send a notification to {application.fullName}
-                                          </DialogDescription>
-                                        </DialogHeader>
-                                        <div className="space-y-4">
-                                          <div>
-                                            <Label htmlFor="status">Status</Label>
-                                            <Select 
-                                              value={statusUpdateData.status} 
-                                              onValueChange={(value) => setStatusUpdateData(prev => ({ ...prev, status: value }))}
-                                            >
-                                              <SelectTrigger>
-                                                <SelectValue placeholder="Select status" />
-                                              </SelectTrigger>
-                                              <SelectContent>
-                                                <SelectItem value="pending">Pending</SelectItem>
-                                                <SelectItem value="under_review">Under Review</SelectItem>
-                                                <SelectItem value="documents_required">Documents Required</SelectItem>
-                                                <SelectItem value="approved">Approved</SelectItem>
-                                                <SelectItem value="rejected">Rejected</SelectItem>
-                                              </SelectContent>
-                                            </Select>
-                                          </div>
-                                          <div>
-                                            <Label htmlFor="message">Notification Message</Label>
-                                            <Textarea
-                                              id="message"
-                                              placeholder="Enter a message to send to the student..."
-                                              value={statusUpdateData.message}
-                                              onChange={(e) => setStatusUpdateData(prev => ({ ...prev, message: e.target.value }))}
-                                              rows={4}
+                            {applications.map(
+                              (application: StudentApplication) => (
+                                <TableRow key={application.id}>
+                                  <TableCell className="font-medium">
+                                    {application.fullName}
+                                  </TableCell>
+                                  <TableCell>{application.email}</TableCell>
+                                  <TableCell>
+                                    {application.preferredCourse}
+                                  </TableCell>
+                                  <TableCell>
+                                    {application.preferredCountries}
+                                  </TableCell>
+                                  <TableCell>
+                                    <Badge
+                                      variant={getStatusVariant(
+                                        application.status,
+                                      )}
+                                    >
+                                      <div className="flex items-center gap-1">
+                                        {getStatusIcon(application.status)}
+                                        {application.status
+                                          ?.replace("_", " ")
+                                          .toUpperCase()}
+                                      </div>
+                                    </Badge>
+                                  </TableCell>
+                                  <TableCell>
+                                    {application.createdAt
+                                      ? format(
+                                          new Date(application.createdAt),
+                                          "MMM dd, yyyy",
+                                        )
+                                      : "N/A"}
+                                  </TableCell>
+                                  <TableCell>
+                                    <div className="flex items-center gap-2">
+                                      <Dialog>
+                                        <DialogTrigger asChild>
+                                          <Button
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={() =>
+                                              setSelectedApplication(
+                                                application,
+                                              )
+                                            }
+                                          >
+                                            <Eye className="h-4 w-4" />
+                                            View
+                                          </Button>
+                                        </DialogTrigger>
+                                        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+                                          <DialogHeader>
+                                            <DialogTitle>
+                                              Application Details -{" "}
+                                              {application.fullName}
+                                            </DialogTitle>
+                                            <DialogDescription>
+                                              Complete application information
+                                              and uploaded documents
+                                            </DialogDescription>
+                                          </DialogHeader>
+                                          {selectedApplication && (
+                                            <ApplicationDetailsView
+                                              application={selectedApplication}
                                             />
+                                          )}
+                                        </DialogContent>
+                                      </Dialog>
+
+                                      <Dialog>
+                                        <DialogTrigger asChild>
+                                          <Button
+                                            variant="default"
+                                            size="sm"
+                                            onClick={() => {
+                                              setSelectedApplication(
+                                                application,
+                                              );
+                                              setStatusUpdateData({
+                                                status:
+                                                  application.status || "",
+                                                message: "",
+                                              });
+                                            }}
+                                          >
+                                            <MessageSquare className="h-4 w-4" />
+                                            Update
+                                          </Button>
+                                        </DialogTrigger>
+                                        <DialogContent>
+                                          <DialogHeader>
+                                            <DialogTitle>
+                                              Update Application Status
+                                            </DialogTitle>
+                                            <DialogDescription>
+                                              Update the status and send a
+                                              notification to{" "}
+                                              {application.fullName}
+                                            </DialogDescription>
+                                          </DialogHeader>
+                                          <div className="space-y-4">
+                                            <div>
+                                              <Label htmlFor="status">
+                                                Status
+                                              </Label>
+                                              <Select
+                                                value={statusUpdateData.status}
+                                                onValueChange={(value) =>
+                                                  setStatusUpdateData(
+                                                    (prev) => ({
+                                                      ...prev,
+                                                      status: value,
+                                                    }),
+                                                  )
+                                                }
+                                              >
+                                                <SelectTrigger>
+                                                  <SelectValue placeholder="Select status" />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                  <SelectItem value="pending">
+                                                    Pending
+                                                  </SelectItem>
+                                                  <SelectItem value="under_review">
+                                                    Under Review
+                                                  </SelectItem>
+                                                  <SelectItem value="documents_required">
+                                                    Documents Required
+                                                  </SelectItem>
+                                                  <SelectItem value="approved">
+                                                    Approved
+                                                  </SelectItem>
+                                                  <SelectItem value="rejected">
+                                                    Rejected
+                                                  </SelectItem>
+                                                </SelectContent>
+                                              </Select>
+                                            </div>
+                                            <div>
+                                              <Label htmlFor="message">
+                                                Notification Message
+                                              </Label>
+                                              <Textarea
+                                                id="message"
+                                                placeholder="Enter a message to send to the student..."
+                                                value={statusUpdateData.message}
+                                                onChange={(e) =>
+                                                  setStatusUpdateData(
+                                                    (prev) => ({
+                                                      ...prev,
+                                                      message: e.target.value,
+                                                    }),
+                                                  )
+                                                }
+                                                rows={4}
+                                              />
+                                            </div>
+                                            <div className="flex justify-end gap-2">
+                                              <Button
+                                                variant="outline"
+                                                onClick={() =>
+                                                  setSelectedApplication(null)
+                                                }
+                                              >
+                                                Cancel
+                                              </Button>
+                                              <Button
+                                                onClick={() =>
+                                                  updateStatusMutation.mutate({
+                                                    applicationId:
+                                                      application.id,
+                                                    status:
+                                                      statusUpdateData.status,
+                                                    message:
+                                                      statusUpdateData.message,
+                                                  })
+                                                }
+                                                disabled={
+                                                  updateStatusMutation.isPending ||
+                                                  !statusUpdateData.status
+                                                }
+                                              >
+                                                {updateStatusMutation.isPending
+                                                  ? "Updating..."
+                                                  : "Update & Notify"}
+                                              </Button>
+                                            </div>
                                           </div>
-                                          <div className="flex justify-end gap-2">
-                                            <Button variant="outline" onClick={() => setSelectedApplication(null)}>
-                                              Cancel
-                                            </Button>
-                                            <Button 
-                                              onClick={() => updateStatusMutation.mutate({
-                                                applicationId: application.id,
-                                                status: statusUpdateData.status,
-                                                message: statusUpdateData.message
-                                              })}
-                                              disabled={updateStatusMutation.isPending || !statusUpdateData.status}
-                                            >
-                                              {updateStatusMutation.isPending ? "Updating..." : "Update & Notify"}
-                                            </Button>
-                                          </div>
-                                        </div>
-                                      </DialogContent>
-                                    </Dialog>
-                                  </div>
-                                </TableCell>
-                              </TableRow>
-                            ))}
+                                        </DialogContent>
+                                      </Dialog>
+                                    </div>
+                                  </TableCell>
+                                </TableRow>
+                              ),
+                            )}
                           </TableBody>
                         </Table>
                       </div>
@@ -1081,7 +1374,8 @@ export default function AdminDashboard() {
                   <CardHeader>
                     <CardTitle>General Inquiries</CardTitle>
                     <CardDescription>
-                      Manage incoming inquiries from the "Send Inquiry" form with auto-generated credentials
+                      Manage incoming inquiries from the "Send Inquiry" form
+                      with auto-generated credentials
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -1092,7 +1386,9 @@ export default function AdminDashboard() {
                     ) : generalInquiries.length === 0 ? (
                       <div className="text-center py-8">
                         <MessageSquare className="mx-auto h-12 w-12 text-gray-400" />
-                        <h3 className="mt-2 text-sm font-medium text-gray-900">No inquiries</h3>
+                        <h3 className="mt-2 text-sm font-medium text-gray-900">
+                          No inquiries
+                        </h3>
                         <p className="mt-1 text-sm text-gray-500">
                           No general inquiries have been submitted yet.
                         </p>
@@ -1116,35 +1412,54 @@ export default function AdminDashboard() {
                             {generalInquiries.map((inquiry: any) => (
                               <TableRow key={inquiry.id}>
                                 <TableCell>
-                                  <div className="font-medium">{inquiry.fullName}</div>
+                                  <div className="font-medium">
+                                    {inquiry.fullName}
+                                  </div>
                                 </TableCell>
                                 <TableCell>
                                   <div className="text-sm">{inquiry.email}</div>
                                 </TableCell>
                                 <TableCell>
-                                  <div className="text-sm">{inquiry.mobile}</div>
-                                </TableCell>
-                                <TableCell>
-                                  <div className="text-sm">{inquiry.countryOfInterest}</div>
-                                </TableCell>
-                                <TableCell>
-                                  <div className="text-xs">
-                                    <div className="font-mono text-blue-600">{inquiry.generatedUsername}</div>
-                                    <div className="font-mono text-gray-500">••••••••</div>
+                                  <div className="text-sm">
+                                    {inquiry.mobile}
                                   </div>
                                 </TableCell>
                                 <TableCell>
-                                  <Badge variant={
-                                    inquiry.status === "new" ? "default" :
-                                    inquiry.status === "contacted" ? "secondary" :
-                                    inquiry.status === "in_progress" ? "outline" : "destructive"
-                                  }>
+                                  <div className="text-sm">
+                                    {inquiry.countryOfInterest}
+                                  </div>
+                                </TableCell>
+                                <TableCell>
+                                  <div className="text-xs">
+                                    <div className="font-mono text-blue-600">
+                                      {inquiry.generatedUsername}
+                                    </div>
+                                    <div className="font-mono text-gray-500">
+                                      ••••••••
+                                    </div>
+                                  </div>
+                                </TableCell>
+                                <TableCell>
+                                  <Badge
+                                    variant={
+                                      inquiry.status === "new"
+                                        ? "default"
+                                        : inquiry.status === "contacted"
+                                          ? "secondary"
+                                          : inquiry.status === "in_progress"
+                                            ? "outline"
+                                            : "destructive"
+                                    }
+                                  >
                                     {inquiry.status}
                                   </Badge>
                                 </TableCell>
                                 <TableCell>
                                   <div className="text-sm">
-                                    {format(new Date(inquiry.createdAt), "MMM dd, yyyy")}
+                                    {format(
+                                      new Date(inquiry.createdAt),
+                                      "MMM dd, yyyy",
+                                    )}
                                   </div>
                                 </TableCell>
                                 <TableCell>
@@ -1158,7 +1473,9 @@ export default function AdminDashboard() {
                                       </DialogTrigger>
                                       <DialogContent className="max-w-2xl">
                                         <DialogHeader>
-                                          <DialogTitle>Inquiry Details</DialogTitle>
+                                          <DialogTitle>
+                                            Inquiry Details
+                                          </DialogTitle>
                                           <DialogDescription>
                                             View and manage this general inquiry
                                           </DialogDescription>
@@ -1166,78 +1483,134 @@ export default function AdminDashboard() {
                                         <div className="space-y-4">
                                           <div className="grid grid-cols-2 gap-4">
                                             <div>
-                                              <Label className="text-sm font-medium text-gray-700">Full Name</Label>
-                                              <p className="text-sm text-gray-900">{inquiry.fullName}</p>
+                                              <Label className="text-sm font-medium text-gray-700">
+                                                Full Name
+                                              </Label>
+                                              <p className="text-sm text-gray-900">
+                                                {inquiry.fullName}
+                                              </p>
                                             </div>
                                             <div>
-                                              <Label className="text-sm font-medium text-gray-700">Email</Label>
-                                              <p className="text-sm text-gray-900">{inquiry.email}</p>
+                                              <Label className="text-sm font-medium text-gray-700">
+                                                Email
+                                              </Label>
+                                              <p className="text-sm text-gray-900">
+                                                {inquiry.email}
+                                              </p>
                                             </div>
                                             <div>
-                                              <Label className="text-sm font-medium text-gray-700">Mobile</Label>
-                                              <p className="text-sm text-gray-900">{inquiry.mobile}</p>
+                                              <Label className="text-sm font-medium text-gray-700">
+                                                Mobile
+                                              </Label>
+                                              <p className="text-sm text-gray-900">
+                                                {inquiry.mobile}
+                                              </p>
                                             </div>
                                             <div>
-                                              <Label className="text-sm font-medium text-gray-700">Country of Interest</Label>
-                                              <p className="text-sm text-gray-900">{inquiry.countryOfInterest}</p>
+                                              <Label className="text-sm font-medium text-gray-700">
+                                                Country of Interest
+                                              </Label>
+                                              <p className="text-sm text-gray-900">
+                                                {inquiry.countryOfInterest}
+                                              </p>
                                             </div>
                                           </div>
-                                          
+
                                           {inquiry.message && (
                                             <div>
-                                              <Label className="text-sm font-medium text-gray-700">Message</Label>
-                                              <p className="text-sm text-gray-900 bg-gray-50 p-3 rounded-lg">{inquiry.message}</p>
+                                              <Label className="text-sm font-medium text-gray-700">
+                                                Message
+                                              </Label>
+                                              <p className="text-sm text-gray-900 bg-gray-50 p-3 rounded-lg">
+                                                {inquiry.message}
+                                              </p>
                                             </div>
                                           )}
 
                                           <div className="bg-blue-50 p-4 rounded-lg">
-                                            <Label className="text-sm font-medium text-blue-800">Auto-generated Credentials</Label>
+                                            <Label className="text-sm font-medium text-blue-800">
+                                              Auto-generated Credentials
+                                            </Label>
                                             <div className="mt-2 space-y-2">
                                               <div>
-                                                <span className="text-xs text-blue-600">Username:</span>
-                                                <p className="font-mono text-sm text-blue-800">{inquiry.generatedUsername}</p>
+                                                <span className="text-xs text-blue-600">
+                                                  Username:
+                                                </span>
+                                                <p className="font-mono text-sm text-blue-800">
+                                                  {inquiry.generatedUsername}
+                                                </p>
                                               </div>
                                               <div>
-                                                <span className="text-xs text-blue-600">Password:</span>
-                                                <p className="font-mono text-sm text-blue-800">{inquiry.generatedPassword}</p>
+                                                <span className="text-xs text-blue-600">
+                                                  Password:
+                                                </span>
+                                                <p className="font-mono text-sm text-blue-800">
+                                                  {inquiry.generatedPassword}
+                                                </p>
                                               </div>
                                             </div>
                                           </div>
 
                                           <div className="grid grid-cols-2 gap-4">
                                             <div>
-                                              <Label className="text-sm font-medium text-gray-700">Current Status</Label>
-                                              <p className="text-sm text-gray-900 capitalize">{inquiry.status}</p>
+                                              <Label className="text-sm font-medium text-gray-700">
+                                                Current Status
+                                              </Label>
+                                              <p className="text-sm text-gray-900 capitalize">
+                                                {inquiry.status}
+                                              </p>
                                             </div>
                                             <div>
-                                              <Label className="text-sm font-medium text-gray-700">Submitted</Label>
+                                              <Label className="text-sm font-medium text-gray-700">
+                                                Submitted
+                                              </Label>
                                               <p className="text-sm text-gray-900">
-                                                {format(new Date(inquiry.createdAt), "MMMM dd, yyyy 'at' h:mm a")}
+                                                {format(
+                                                  new Date(inquiry.createdAt),
+                                                  "MMMM dd, yyyy 'at' h:mm a",
+                                                )}
                                               </p>
                                             </div>
                                           </div>
 
                                           {inquiry.notes && (
                                             <div>
-                                              <Label className="text-sm font-medium text-gray-700">Internal Notes</Label>
-                                              <p className="text-sm text-gray-900 bg-yellow-50 p-3 rounded-lg">{inquiry.notes}</p>
+                                              <Label className="text-sm font-medium text-gray-700">
+                                                Internal Notes
+                                              </Label>
+                                              <p className="text-sm text-gray-900 bg-yellow-50 p-3 rounded-lg">
+                                                {inquiry.notes}
+                                              </p>
                                             </div>
                                           )}
-                                          
+
                                           <div className="flex justify-end gap-2 pt-4 border-t">
-                                            <Button variant="outline" className="text-blue-600 border-blue-600 hover:bg-blue-50">
+                                            <Button
+                                              variant="outline"
+                                              className="text-blue-600 border-blue-600 hover:bg-blue-50"
+                                            >
                                               <Mail className="h-4 w-4 mr-1" />
                                               Contact Student
                                             </Button>
-                                            <Select defaultValue={inquiry.status}>
+                                            <Select
+                                              defaultValue={inquiry.status}
+                                            >
                                               <SelectTrigger className="w-40">
                                                 <SelectValue />
                                               </SelectTrigger>
                                               <SelectContent>
-                                                <SelectItem value="new">New</SelectItem>
-                                                <SelectItem value="contacted">Contacted</SelectItem>
-                                                <SelectItem value="in_progress">In Progress</SelectItem>
-                                                <SelectItem value="completed">Completed</SelectItem>
+                                                <SelectItem value="new">
+                                                  New
+                                                </SelectItem>
+                                                <SelectItem value="contacted">
+                                                  Contacted
+                                                </SelectItem>
+                                                <SelectItem value="in_progress">
+                                                  In Progress
+                                                </SelectItem>
+                                                <SelectItem value="completed">
+                                                  Completed
+                                                </SelectItem>
                                               </SelectContent>
                                             </Select>
                                           </div>
@@ -1261,14 +1634,17 @@ export default function AdminDashboard() {
                   <CardHeader>
                     <CardTitle>Consultation Management</CardTitle>
                     <CardDescription>
-                      Manage student consultations, add meeting links, and update status
+                      Manage student consultations, add meeting links, and
+                      update status
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
                     {consultations.length === 0 ? (
                       <div className="text-center py-8">
                         <Calendar className="mx-auto h-12 w-12 text-gray-400" />
-                        <h3 className="mt-2 text-sm font-medium text-gray-900">No consultations</h3>
+                        <h3 className="mt-2 text-sm font-medium text-gray-900">
+                          No consultations
+                        </h3>
                         <p className="mt-1 text-sm text-gray-500">
                           No consultation bookings have been made yet.
                         </p>
@@ -1291,52 +1667,76 @@ export default function AdminDashboard() {
                               <TableRow key={consultation.id}>
                                 <TableCell>
                                   <div>
-                                    <p className="font-medium">{consultation.user?.firstName} {consultation.user?.lastName}</p>
-                                    <p className="text-sm text-gray-500">{consultation.user?.email}</p>
+                                    <p className="font-medium">
+                                      {consultation.user?.firstName}{" "}
+                                      {consultation.user?.lastName}
+                                    </p>
+                                    <p className="text-sm text-gray-500">
+                                      {consultation.user?.email}
+                                    </p>
                                   </div>
                                 </TableCell>
-                                <TableCell className="capitalize">{consultation.consultationType}</TableCell>
+                                <TableCell className="capitalize">
+                                  {consultation.consultationType}
+                                </TableCell>
                                 <TableCell>
                                   <div>
-                                    <p className="font-medium">{consultation.preferredDate}</p>
-                                    <p className="text-sm text-gray-500">{consultation.preferredTime}</p>
+                                    <p className="font-medium">
+                                      {consultation.preferredDate}
+                                    </p>
+                                    <p className="text-sm text-gray-500">
+                                      {consultation.preferredTime}
+                                    </p>
                                   </div>
                                 </TableCell>
                                 <TableCell>
-                                  <Badge variant={
-                                    consultation.status === 'confirmed' ? 'default' :
-                                    consultation.status === 'completed' ? 'secondary' :
-                                    consultation.status === 'cancelled' ? 'destructive' : 'outline'
-                                  }>
-                                    {consultation.status.charAt(0).toUpperCase() + consultation.status.slice(1)}
+                                  <Badge
+                                    variant={
+                                      consultation.status === "confirmed"
+                                        ? "default"
+                                        : consultation.status === "completed"
+                                          ? "secondary"
+                                          : consultation.status === "cancelled"
+                                            ? "destructive"
+                                            : "outline"
+                                    }
+                                  >
+                                    {consultation.status
+                                      .charAt(0)
+                                      .toUpperCase() +
+                                      consultation.status.slice(1)}
                                   </Badge>
                                 </TableCell>
                                 <TableCell>
                                   {consultation.meetingLink ? (
-                                    <a 
-                                      href={consultation.meetingLink} 
-                                      target="_blank" 
+                                    <a
+                                      href={consultation.meetingLink}
+                                      target="_blank"
                                       rel="noopener noreferrer"
                                       className="text-blue-600 hover:text-blue-800 text-sm"
                                     >
                                       Meeting Link
                                     </a>
                                   ) : (
-                                    <span className="text-gray-400 text-sm">No link</span>
+                                    <span className="text-gray-400 text-sm">
+                                      No link
+                                    </span>
                                   )}
                                 </TableCell>
                                 <TableCell>
                                   <Dialog>
                                     <DialogTrigger asChild>
-                                      <Button 
-                                        variant="outline" 
+                                      <Button
+                                        variant="outline"
                                         size="sm"
                                         onClick={() => {
                                           setSelectedConsultation(consultation);
                                           setConsultationUpdate({
                                             status: consultation.status,
-                                            meetingLink: consultation.meetingLink || "",
-                                            meetingNotes: consultation.meetingNotes || ""
+                                            meetingLink:
+                                              consultation.meetingLink || "",
+                                            meetingNotes:
+                                              consultation.meetingNotes || "",
                                           });
                                         }}
                                       >
@@ -1346,68 +1746,119 @@ export default function AdminDashboard() {
                                     </DialogTrigger>
                                     <DialogContent>
                                       <DialogHeader>
-                                        <DialogTitle>Manage Consultation</DialogTitle>
+                                        <DialogTitle>
+                                          Manage Consultation
+                                        </DialogTitle>
                                         <DialogDescription>
-                                          Update consultation status and provide meeting details
+                                          Update consultation status and provide
+                                          meeting details
                                         </DialogDescription>
                                       </DialogHeader>
                                       <div className="space-y-4">
                                         <div>
                                           <Label htmlFor="status">Status</Label>
-                                          <Select 
-                                            value={consultationUpdate.status} 
-                                            onValueChange={(value) => setConsultationUpdate(prev => ({ ...prev, status: value }))}
+                                          <Select
+                                            value={consultationUpdate.status}
+                                            onValueChange={(value) =>
+                                              setConsultationUpdate((prev) => ({
+                                                ...prev,
+                                                status: value,
+                                              }))
+                                            }
                                           >
                                             <SelectTrigger>
                                               <SelectValue placeholder="Select status" />
                                             </SelectTrigger>
                                             <SelectContent>
-                                              <SelectItem value="pending">Pending</SelectItem>
-                                              <SelectItem value="confirmed">Confirmed</SelectItem>
-                                              <SelectItem value="completed">Completed</SelectItem>
-                                              <SelectItem value="cancelled">Cancelled</SelectItem>
+                                              <SelectItem value="pending">
+                                                Pending
+                                              </SelectItem>
+                                              <SelectItem value="confirmed">
+                                                Confirmed
+                                              </SelectItem>
+                                              <SelectItem value="completed">
+                                                Completed
+                                              </SelectItem>
+                                              <SelectItem value="cancelled">
+                                                Cancelled
+                                              </SelectItem>
                                             </SelectContent>
                                           </Select>
                                         </div>
                                         <div>
-                                          <Label htmlFor="meetingLink">Meeting Link</Label>
+                                          <Label htmlFor="meetingLink">
+                                            Meeting Link
+                                          </Label>
                                           <Input
                                             id="meetingLink"
                                             placeholder="https://zoom.us/j/... or https://meet.google.com/..."
-                                            value={consultationUpdate.meetingLink}
-                                            onChange={(e) => setConsultationUpdate(prev => ({ ...prev, meetingLink: e.target.value }))}
+                                            value={
+                                              consultationUpdate.meetingLink
+                                            }
+                                            onChange={(e) =>
+                                              setConsultationUpdate((prev) => ({
+                                                ...prev,
+                                                meetingLink: e.target.value,
+                                              }))
+                                            }
                                           />
                                         </div>
                                         <div>
-                                          <Label htmlFor="meetingNotes">Meeting Notes</Label>
+                                          <Label htmlFor="meetingNotes">
+                                            Meeting Notes
+                                          </Label>
                                           <Textarea
                                             id="meetingNotes"
                                             placeholder="Add any notes or instructions for the student..."
-                                            value={consultationUpdate.meetingNotes}
-                                            onChange={(e) => setConsultationUpdate(prev => ({ ...prev, meetingNotes: e.target.value }))}
+                                            value={
+                                              consultationUpdate.meetingNotes
+                                            }
+                                            onChange={(e) =>
+                                              setConsultationUpdate((prev) => ({
+                                                ...prev,
+                                                meetingNotes: e.target.value,
+                                              }))
+                                            }
                                             rows={4}
                                           />
                                         </div>
                                         <div className="flex justify-end gap-2">
-                                          <Button 
-                                            variant="outline" 
+                                          <Button
+                                            variant="outline"
                                             onClick={() => {
                                               setSelectedConsultation(null);
-                                              setConsultationUpdate({ status: "", meetingLink: "", meetingNotes: "" });
+                                              setConsultationUpdate({
+                                                status: "",
+                                                meetingLink: "",
+                                                meetingNotes: "",
+                                              });
                                             }}
                                           >
                                             Cancel
                                           </Button>
-                                          <Button 
-                                            onClick={() => updateConsultationMutation.mutate({
-                                              consultationId: consultation.id,
-                                              status: consultationUpdate.status,
-                                              meetingLink: consultationUpdate.meetingLink,
-                                              meetingNotes: consultationUpdate.meetingNotes
-                                            })}
-                                            disabled={updateConsultationMutation.isPending || !consultationUpdate.status}
+                                          <Button
+                                            onClick={() =>
+                                              updateConsultationMutation.mutate(
+                                                {
+                                                  consultationId:
+                                                    consultation.id,
+                                                  status:
+                                                    consultationUpdate.status,
+                                                  meetingLink:
+                                                    consultationUpdate.meetingLink,
+                                                  meetingNotes:
+                                                    consultationUpdate.meetingNotes,
+                                                },
+                                              )
+                                            }
+                                            disabled={
+                                              updateConsultationMutation.isPending ||
+                                              !consultationUpdate.status
+                                            }
                                           >
-                                            {updateConsultationMutation.isPending ? "Updating..." : "Update Consultation"}
+                                            {updateConsultationMutation.isPending
+                                              ? "Updating..."
+                                              : "Update Consultation"}
                                           </Button>
                                         </div>
                                       </div>
@@ -1429,7 +1880,8 @@ export default function AdminDashboard() {
                   <CardHeader>
                     <CardTitle>Document Management</CardTitle>
                     <CardDescription>
-                      View all user documents and send document requests to students
+                      View all user documents and send document requests to
+                      students
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -1442,31 +1894,47 @@ export default function AdminDashboard() {
                         </h3>
                         <div className="space-y-3">
                           {allUsers
-                            .filter(user => user.role === 'user')
+                            .filter((user) => user.role === "user")
                             .map((user) => (
-                              <div key={user.id} className="border rounded-lg p-4 space-y-3">
+                              <div
+                                key={user.id}
+                                className="border rounded-lg p-4 space-y-3"
+                              >
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center gap-3">
                                     <User className="h-5 w-5 text-gray-500" />
                                     <div>
-                                      <p className="font-medium">{user.firstName} {user.lastName}</p>
-                                      <p className="text-sm text-gray-500">{user.email}</p>
+                                      <p className="font-medium">
+                                        {user.firstName} {user.lastName}
+                                      </p>
+                                      <p className="text-sm text-gray-500">
+                                        {user.email}
+                                      </p>
                                     </div>
                                   </div>
                                   <Button
                                     variant="outline"
                                     size="sm"
-                                    onClick={() => fetchUserDocumentsMutation.mutate(user.id)}
-                                    disabled={fetchUserDocumentsMutation.isPending}
+                                    onClick={() =>
+                                      fetchUserDocumentsMutation.mutate(user.id)
+                                    }
+                                    disabled={
+                                      fetchUserDocumentsMutation.isPending
+                                    }
                                   >
                                     <Eye className="h-4 w-4 mr-1" />
                                     View Documents
                                   </Button>
                                 </div>
-                                
+
                                 <div className="flex items-center justify-between">
                                   <div className="text-sm text-gray-600">
-                                    {applications.filter(app => app.userId === user.id).length} application(s)
+                                    {
+                                      applications.filter(
+                                        (app) => app.userId === user.id,
+                                      ).length
+                                    }{" "}
+                                    application(s)
                                   </div>
                                   <Dialog>
                                     <DialogTrigger asChild>
@@ -1481,32 +1949,50 @@ export default function AdminDashboard() {
                                     </DialogTrigger>
                                     <DialogContent className="max-w-md">
                                       <DialogHeader>
-                                        <DialogTitle>Request Documents from {user.firstName}</DialogTitle>
+                                        <DialogTitle>
+                                          Request Documents from{" "}
+                                          {user.firstName}
+                                        </DialogTitle>
                                         <DialogDescription>
-                                          Send a document request to the user with specific requirements
+                                          Send a document request to the user
+                                          with specific requirements
                                         </DialogDescription>
                                       </DialogHeader>
                                       <div className="space-y-4">
                                         <div>
-                                          <Label htmlFor="subject">Subject</Label>
+                                          <Label htmlFor="subject">
+                                            Subject
+                                          </Label>
                                           <Input
                                             id="subject"
                                             placeholder="Document Request Subject"
                                             value={documentRequestData.subject}
-                                            onChange={(e) => setDocumentRequestData(prev => ({
-                                              ...prev, subject: e.target.value
-                                            }))}
+                                            onChange={(e) =>
+                                              setDocumentRequestData(
+                                                (prev) => ({
+                                                  ...prev,
+                                                  subject: e.target.value,
+                                                }),
+                                              )
+                                            }
                                           />
                                         </div>
                                         <div>
-                                          <Label htmlFor="message">Message</Label>
+                                          <Label htmlFor="message">
+                                            Message
+                                          </Label>
                                           <Textarea
                                             id="message"
                                             placeholder="Please describe what documents are needed..."
                                             value={documentRequestData.message}
-                                            onChange={(e) => setDocumentRequestData(prev => ({
-                                              ...prev, message: e.target.value
-                                            }))}
+                                            onChange={(e) =>
+                                              setDocumentRequestData(
+                                                (prev) => ({
+                                                  ...prev,
+                                                  message: e.target.value,
+                                                }),
+                                              )
+                                            }
                                             rows={4}
                                           />
                                         </div>
@@ -1514,33 +2000,50 @@ export default function AdminDashboard() {
                                           <Label>Requested Documents</Label>
                                           <div className="grid grid-cols-1 gap-2 mt-2">
                                             {[
-                                              'Passport Document',
-                                              'Academic Transcripts',
-                                              'English Test Score',
-                                              'CV/Resume',
-                                              'Statement of Purpose',
-                                              'Financial Documents',
-                                              'Other'
+                                              "Passport Document",
+                                              "Academic Transcripts",
+                                              "English Test Score",
+                                              "CV/Resume",
+                                              "Statement of Purpose",
+                                              "Financial Documents",
+                                              "Other",
                                             ].map((doc) => (
-                                              <label key={doc} className="flex items-center space-x-2">
+                                              <label
+                                                key={doc}
+                                                className="flex items-center space-x-2"
+                                              >
                                                 <input
                                                   type="checkbox"
-                                                  checked={documentRequestData.requestedDocuments.includes(doc)}
+                                                  checked={documentRequestData.requestedDocuments.includes(
+                                                    doc,
+                                                  )}
                                                   onChange={(e) => {
                                                     if (e.target.checked) {
-                                                      setDocumentRequestData(prev => ({
-                                                        ...prev,
-                                                        requestedDocuments: [...prev.requestedDocuments, doc]
-                                                      }));
+                                                      setDocumentRequestData(
+                                                        (prev) => ({
+                                                          ...prev,
+                                                          requestedDocuments: [
+                                                            ...prev.requestedDocuments,
+                                                            doc,
+                                                          ],
+                                                        }),
+                                                      );
                                                     } else {
-                                                      setDocumentRequestData(prev => ({
-                                                        ...prev,
-                                                        requestedDocuments: prev.requestedDocuments.filter(d => d !== doc)
-                                                      }));
+                                                      setDocumentRequestData(
+                                                        (prev) => ({
+                                                          ...prev,
+                                                          requestedDocuments:
+                                                            prev.requestedDocuments.filter(
+                                                              (d) => d !== doc,
+                                                            ),
+                                                        }),
+                                                      );
                                                     }
                                                   }}
                                                 />
-                                                <span className="text-sm">{doc}</span>
+                                                <span className="text-sm">
+                                                  {doc}
+                                                </span>
                                               </label>
                                             ))}
                                           </div>
@@ -1550,21 +2053,38 @@ export default function AdminDashboard() {
                                             variant="outline"
                                             onClick={() => {
                                               setSelectedUser(null);
-                                              setDocumentRequestData({ subject: "", message: "", requestedDocuments: [] });
+                                              setDocumentRequestData({
+                                                subject: "",
+                                                message: "",
+                                                requestedDocuments: [],
+                                              });
                                             }}
                                           >
                                             Cancel
                                           </Button>
                                           <Button
-                                            onClick={() => sendDocumentRequestMutation.mutate({
-                                              userId: user.id,
-                                              subject: documentRequestData.subject,
-                                              message: documentRequestData.message,
-                                              requestedDocuments: documentRequestData.requestedDocuments
-                                            })}
-                                            disabled={sendDocumentRequestMutation.isPending || !documentRequestData.subject || !documentRequestData.message}
+                                            onClick={() =>
+                                              sendDocumentRequestMutation.mutate(
+                                                {
+                                                  userId: user.id,
+                                                  subject:
+                                                    documentRequestData.subject,
+                                                  message:
+                                                    documentRequestData.message,
+                                                  requestedDocuments:
+                                                    documentRequestData.requestedDocuments,
+                                                },
+                                              )
+                                            }
+                                            disabled={
+                                              sendDocumentRequestMutation.isPending ||
+                                              !documentRequestData.subject ||
+                                              !documentRequestData.message
+                                            }
                                           >
-                                            {sendDocumentRequestMutation.isPending ? "Sending..." : "Send Request"}
+                                            {sendDocumentRequestMutation.isPending
+                                              ? "Sending..."
+                                              : "Send Request"}
                                           </Button>
                                         </div>
                                       </div>
@@ -1582,63 +2102,114 @@ export default function AdminDashboard() {
                           <FileText className="h-5 w-5" />
                           Document Details
                         </h3>
-                        
+
                         {userDocuments ? (
                           <div className="border rounded-lg p-4 space-y-4">
                             <div className="flex items-center gap-3">
                               <User className="h-6 w-6 text-gray-500" />
                               <div>
-                                <p className="font-medium">{userDocuments.user?.firstName} {userDocuments.user?.lastName}</p>
-                                <p className="text-sm text-gray-500">{userDocuments.user?.email}</p>
+                                <p className="font-medium">
+                                  {userDocuments.user?.firstName}{" "}
+                                  {userDocuments.user?.lastName}
+                                </p>
+                                <p className="text-sm text-gray-500">
+                                  {userDocuments.user?.email}
+                                </p>
                               </div>
                             </div>
-                            
+
                             <div className="flex items-center justify-between">
                               <div className="text-sm text-gray-600">
-                                <p>{userDocuments.applications.length} application(s)</p>
-                                <p>{userDocuments.totalDocuments} documents uploaded</p>
+                                <p>
+                                  {userDocuments.applications.length}{" "}
+                                  application(s)
+                                </p>
+                                <p>
+                                  {userDocuments.totalDocuments} documents
+                                  uploaded
+                                </p>
                               </div>
-                              
+
                               <Button
                                 variant="outline"
                                 size="sm"
                                 onClick={() => {
                                   // Collect all missing documents
                                   const missingDocs: string[] = [];
-                                  userDocuments.applications.forEach((app: StudentApplication) => {
-                                    [
-                                      { key: 'passportDocument', label: 'Passport Document' },
-                                      { key: 'academicDocuments', label: 'Academic Documents' },
-                                      { key: 'cvResume', label: 'CV/Resume' },
-                                      { key: 'statementOfPurpose', label: 'Statement of Purpose' },
-                                      { key: 'experienceLetters', label: 'Experience Letters' },
-                                      { key: 'englishTestScore', label: 'English Test Score' },
-                                      { key: 'nationalIdDoc', label: 'National ID Document' },
-                                      { key: 'passportPhoto', label: 'Passport Photo' },
-                                      { key: 'birthCertificate', label: 'Birth Certificate' },
-                                      { key: 'financialDocuments', label: 'Financial Documents' },
-                                      { key: 'additionalDocuments', label: 'Additional Documents' },
-                                    ].forEach((field) => {
-                                      const hasDocument = app[field.key as keyof StudentApplication];
-                                      if (!hasDocument && !missingDocs.includes(field.label)) {
-                                        missingDocs.push(field.label);
-                                      }
-                                    });
-                                  });
-                                  
+                                  userDocuments.applications.forEach(
+                                    (app: StudentApplication) => {
+                                      [
+                                        {
+                                          key: "passportDocument",
+                                          label: "Passport Document",
+                                        },
+                                        {
+                                          key: "academicDocuments",
+                                          label: "Academic Documents",
+                                        },
+                                        { key: "cvResume", label: "CV/Resume" },
+                                        {
+                                          key: "statementOfPurpose",
+                                          label: "Statement of Purpose",
+                                        },
+                                        {
+                                          key: "experienceLetters",
+                                          label: "Experience Letters",
+                                        },
+                                        {
+                                          key: "englishTestScore",
+                                          label: "English Test Score",
+                                        },
+                                        {
+                                          key: "nationalIdDoc",
+                                          label: "National ID Document",
+                                        },
+                                        {
+                                          key: "passportPhoto",
+                                          label: "Passport Photo",
+                                        },
+                                        {
+                                          key: "birthCertificate",
+                                          label: "Birth Certificate",
+                                        },
+                                        {
+                                          key: "financialDocuments",
+                                          label: "Financial Documents",
+                                        },
+                                        {
+                                          key: "additionalDocuments",
+                                          label: "Additional Documents",
+                                        },
+                                      ].forEach((field) => {
+                                        const hasDocument =
+                                          app[
+                                            field.key as keyof StudentApplication
+                                          ];
+                                        if (
+                                          !hasDocument &&
+                                          !missingDocs.includes(field.label)
+                                        ) {
+                                          missingDocs.push(field.label);
+                                        }
+                                      });
+                                    },
+                                  );
+
                                   if (missingDocs.length > 0) {
                                     // Send the document request immediately
                                     sendDocumentRequestMutation.mutate({
                                       userId: userDocuments.user.id,
-                                      applicationId: userDocuments.applications[0]?.id,
+                                      applicationId:
+                                        userDocuments.applications[0]?.id,
                                       subject: `Missing Documents Required - ${missingDocs.length} documents`,
-                                      message: `We have reviewed your application and found that the following documents are missing: ${missingDocs.join(', ')}. Please upload these documents to proceed with your application process.`,
-                                      requestedDocuments: missingDocs
+                                      message: `We have reviewed your application and found that the following documents are missing: ${missingDocs.join(", ")}. Please upload these documents to proceed with your application process.`,
+                                      requestedDocuments: missingDocs,
                                     });
                                   } else {
                                     toast({
                                       title: "All Documents Present",
-                                      description: "This user has uploaded all required documents.",
+                                      description:
+                                        "This user has uploaded all required documents.",
                                     });
                                   }
                                 }}
@@ -1646,89 +2217,163 @@ export default function AdminDashboard() {
                                 disabled={sendDocumentRequestMutation.isPending}
                               >
                                 <Send className="h-3 w-3" />
-                                {sendDocumentRequestMutation.isPending ? "Sending..." : "Request Missing Documents"}
+                                {sendDocumentRequestMutation.isPending
+                                  ? "Sending..."
+                                  : "Request Missing Documents"}
                               </Button>
                             </div>
 
                             <ScrollArea className="h-96">
                               <div className="space-y-4">
-                                {userDocuments.applications.map((app: StudentApplication) => (
-                                  <div key={app.id} className="border rounded-lg p-3 space-y-3">
-                                    <div className="flex items-center justify-between">
-                                      <h4 className="font-medium">{app.preferredCourse}</h4>
-                                      <Badge variant={getStatusVariant(app.status)}>
-                                        {app.status?.replace('_', ' ').toUpperCase()}
-                                      </Badge>
+                                {userDocuments.applications.map(
+                                  (app: StudentApplication) => (
+                                    <div
+                                      key={app.id}
+                                      className="border rounded-lg p-3 space-y-3"
+                                    >
+                                      <div className="flex items-center justify-between">
+                                        <h4 className="font-medium">
+                                          {app.preferredCourse}
+                                        </h4>
+                                        <Badge
+                                          variant={getStatusVariant(app.status)}
+                                        >
+                                          {app.status
+                                            ?.replace("_", " ")
+                                            .toUpperCase()}
+                                        </Badge>
+                                      </div>
+
+                                      <div className="grid grid-cols-1 gap-2">
+                                        {[
+                                          {
+                                            key: "passportDocument",
+                                            label: "Passport Document",
+                                          },
+                                          {
+                                            key: "academicDocuments",
+                                            label: "Academic Documents",
+                                          },
+                                          {
+                                            key: "cvResume",
+                                            label: "CV/Resume",
+                                          },
+                                          {
+                                            key: "statementOfPurpose",
+                                            label: "Statement of Purpose",
+                                          },
+                                          {
+                                            key: "experienceLetters",
+                                            label: "Experience Letters",
+                                          },
+                                          {
+                                            key: "englishTestScore",
+                                            label: "English Test Score",
+                                          },
+                                          {
+                                            key: "nationalIdDoc",
+                                            label: "National ID Document",
+                                          },
+                                          {
+                                            key: "passportPhoto",
+                                            label: "Passport Photo",
+                                          },
+                                          {
+                                            key: "birthCertificate",
+                                            label: "Birth Certificate",
+                                          },
+                                          {
+                                            key: "financialDocuments",
+                                            label: "Financial Documents",
+                                          },
+                                          {
+                                            key: "additionalDocuments",
+                                            label: "Additional Documents",
+                                          },
+                                        ].map((field) => {
+                                          const hasDocument =
+                                            app[
+                                              field.key as keyof StudentApplication
+                                            ];
+                                          return (
+                                            <div
+                                              key={field.key}
+                                              className="flex items-center justify-between text-sm"
+                                            >
+                                              <span>{field.label}</span>
+                                              {hasDocument ? (
+                                                <div className="flex items-center gap-2">
+                                                  <Badge
+                                                    variant="default"
+                                                    className="text-xs"
+                                                  >
+                                                    <CheckCircle className="h-3 w-3 mr-1" />
+                                                    Uploaded
+                                                  </Badge>
+                                                  <Button
+                                                    variant="outline"
+                                                    size="sm"
+                                                    onClick={() => {
+                                                      const token =
+                                                        localStorage.getItem(
+                                                          "token",
+                                                        );
+                                                      const fileUrl = `/api/files/applications/${app.userId}/${encodeURIComponent(String(hasDocument))}`;
+                                                      window.open(
+                                                        `${fileUrl}?token=${token}`,
+                                                        "_blank",
+                                                      );
+                                                    }}
+                                                  >
+                                                    <Download className="h-3 w-3" />
+                                                  </Button>
+                                                </div>
+                                              ) : (
+                                                <div className="flex items-center gap-2">
+                                                  <Badge
+                                                    variant="secondary"
+                                                    className="text-xs"
+                                                  >
+                                                    <XCircle className="h-3 w-3 mr-1" />
+                                                    Missing
+                                                  </Badge>
+                                                  <Button
+                                                    variant="outline"
+                                                    size="sm"
+                                                    className="text-xs h-6"
+                                                    onClick={() => {
+                                                      // Send individual document request immediately
+                                                      sendDocumentRequestMutation.mutate(
+                                                        {
+                                                          userId:
+                                                            userDocuments.user
+                                                              .id,
+                                                          applicationId: app.id,
+                                                          subject: `Missing Document Request: ${field.label}`,
+                                                          message: `We noticed that your ${field.label} is missing from your application. Please upload this document at your earliest convenience to proceed with your application.`,
+                                                          requestedDocuments: [
+                                                            field.label,
+                                                          ],
+                                                        },
+                                                      );
+                                                    }}
+                                                    disabled={
+                                                      sendDocumentRequestMutation.isPending
+                                                    }
+                                                  >
+                                                    {sendDocumentRequestMutation.isPending
+                                                      ? "..."
+                                                      : "Request"}
+                                                  </Button>
+                                                </div>
+                                              )}
+                                            </div>
+                                          );
+                                        })}
+                                      </div>
                                     </div>
-                                    
-                                    <div className="grid grid-cols-1 gap-2">
-                                      {[
-                                        { key: 'passportDocument', label: 'Passport Document' },
-                                        { key: 'academicDocuments', label: 'Academic Documents' },
-                                        { key: 'cvResume', label: 'CV/Resume' },
-                                        { key: 'statementOfPurpose', label: 'Statement of Purpose' },
-                                        { key: 'experienceLetters', label: 'Experience Letters' },
-                                        { key: 'englishTestScore', label: 'English Test Score' },
-                                        { key: 'nationalIdDoc', label: 'National ID Document' },
-                                        { key: 'passportPhoto', label: 'Passport Photo' },
-                                        { key: 'birthCertificate', label: 'Birth Certificate' },
-                                        { key: 'financialDocuments', label: 'Financial Documents' },
-                                        { key: 'additionalDocuments', label: 'Additional Documents' },
-                                      ].map((field) => {
-                                        const hasDocument = app[field.key as keyof StudentApplication];
-                                        return (
-                                          <div key={field.key} className="flex items-center justify-between text-sm">
-                                            <span>{field.label}</span>
-                                            {hasDocument ? (
-                                              <div className="flex items-center gap-2">
-                                                <Badge variant="default" className="text-xs">
-                                                  <CheckCircle className="h-3 w-3 mr-1" />
-                                                  Uploaded
-                                                </Badge>
-                                                <Button 
-                                                  variant="outline" 
-                                                  size="sm"
-                                                  onClick={() => {
-                                                    const token = localStorage.getItem("token");
-                                                    const fileUrl = `/api/files/applications/${app.userId}/${encodeURIComponent(String(hasDocument))}`;
-                                                    window.open(`${fileUrl}?token=${token}`, '_blank');
-                                                  }}
-                                                >
-                                                  <Download className="h-3 w-3" />
-                                                </Button>
-                                              </div>
-                                            ) : (
-                                              <div className="flex items-center gap-2">
-                                                <Badge variant="secondary" className="text-xs">
-                                                  <XCircle className="h-3 w-3 mr-1" />
-                                                  Missing
-                                                </Badge>
-                                                <Button
-                                                  variant="outline"
-                                                  size="sm"
-                                                  className="text-xs h-6"
-                                                  onClick={() => {
-                                                    // Send individual document request immediately
-                                                    sendDocumentRequestMutation.mutate({
-                                                      userId: userDocuments.user.id,
-                                                      applicationId: app.id,
-                                                      subject: `Missing Document Request: ${field.label}`,
-                                                      message: `We noticed that your ${field.label} is missing from your application. Please upload this document at your earliest convenience to proceed with your application.`,
-                                                      requestedDocuments: [field.label]
-                                                    });
-                                                  }}
-                                                  disabled={sendDocumentRequestMutation.isPending}
-                                                >
-                                                  {sendDocumentRequestMutation.isPending ? "..." : "Request"}
-                                                </Button>
-                                              </div>
-                                            )}
-                                          </div>
-                                        );
-                                      })}
-                                    </div>
-                                  </div>
-                                ))}
+                                  ),
+                                )}
                               </div>
                             </ScrollArea>
                           </div>
@@ -1740,14 +2385,14 @@ export default function AdminDashboard() {
                         )}
                       </div>
                     </div>
-                    
+
                     {/* Document Messages History */}
                     <div className="mt-8">
                       <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                         <MessageSquare className="h-5 w-5" />
                         Document Messages History
                       </h3>
-                      
+
                       {documentMessages.length === 0 ? (
                         <div className="text-center py-8 text-gray-500">
                           <MessageSquare className="h-12 w-12 mx-auto mb-4 text-gray-400" />
@@ -1763,30 +2408,57 @@ export default function AdminDashboard() {
                             </h4>
                             <div className="space-y-3 max-h-96 overflow-y-auto">
                               {documentMessages
-                                .filter(message => message.senderType === 'admin')
-                                .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+                                .filter(
+                                  (message) => message.senderType === "admin",
+                                )
+                                .sort(
+                                  (a, b) =>
+                                    new Date(b.createdAt).getTime() -
+                                    new Date(a.createdAt).getTime(),
+                                )
                                 .slice(0, 10)
                                 .map((message) => (
-                                <div key={message.id} className="border rounded-lg p-3 bg-gray-50">
-                                  <div className="flex items-center justify-between mb-2">
-                                    <h5 className="font-medium text-sm">{message.subject}</h5>
-                                    <div className="flex items-center gap-1">
-                                      <Badge variant={message.status === 'completed' ? 'default' : 'secondary'} className="text-xs">
-                                        {message.status}
-                                      </Badge>
-                                      <span className="text-xs text-gray-500">
-                                        {format(new Date(message.createdAt), "MMM dd")}
-                                      </span>
+                                  <div
+                                    key={message.id}
+                                    className="border rounded-lg p-3 bg-gray-50"
+                                  >
+                                    <div className="flex items-center justify-between mb-2">
+                                      <h5 className="font-medium text-sm">
+                                        {message.subject}
+                                      </h5>
+                                      <div className="flex items-center gap-1">
+                                        <Badge
+                                          variant={
+                                            message.status === "completed"
+                                              ? "default"
+                                              : "secondary"
+                                          }
+                                          className="text-xs"
+                                        >
+                                          {message.status}
+                                        </Badge>
+                                        <span className="text-xs text-gray-500">
+                                          {format(
+                                            new Date(message.createdAt),
+                                            "MMM dd",
+                                          )}
+                                        </span>
+                                      </div>
                                     </div>
+                                    <p className="text-xs text-gray-600 mb-2">
+                                      {message.message}
+                                    </p>
+                                    {message.requestedDocuments &&
+                                      message.requestedDocuments.length > 0 && (
+                                        <div className="text-xs text-gray-500">
+                                          <strong>Requested:</strong>{" "}
+                                          {message.requestedDocuments.join(
+                                            ", ",
+                                          )}
+                                        </div>
+                                      )}
                                   </div>
-                                  <p className="text-xs text-gray-600 mb-2">{message.message}</p>
-                                  {message.requestedDocuments && message.requestedDocuments.length > 0 && (
-                                    <div className="text-xs text-gray-500">
-                                      <strong>Requested:</strong> {message.requestedDocuments.join(', ')}
-                                    </div>
-                                  )}
-                                </div>
-                              ))}
+                                ))}
                             </div>
                           </div>
 
@@ -1798,84 +2470,124 @@ export default function AdminDashboard() {
                             </h4>
                             <div className="space-y-3 max-h-96 overflow-y-auto">
                               {documentMessages
-                                .filter(message => message.senderType === 'user')
-                                .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+                                .filter(
+                                  (message) => message.senderType === "user",
+                                )
+                                .sort(
+                                  (a, b) =>
+                                    new Date(b.createdAt).getTime() -
+                                    new Date(a.createdAt).getTime(),
+                                )
                                 .slice(0, 10)
                                 .map((message) => (
-                                <div key={message.id} className="border rounded-lg p-3 bg-blue-50 border-blue-200">
-                                  <div className="flex items-center justify-between mb-2">
-                                    <h5 className="font-medium text-sm">{message.subject}</h5>
-                                    <div className="flex items-center gap-1">
-                                      <Badge variant="outline" className="text-xs">
-                                        Response
-                                      </Badge>
-                                      <span className="text-xs text-gray-500">
-                                        {format(new Date(message.createdAt), "MMM dd")}
-                                      </span>
-                                    </div>
-                                  </div>
-                                  <p className="text-xs text-gray-700 mb-2">{message.message}</p>
-                                  
-                                  {/* Show uploaded files for user responses */}
-                                  {message.attachments && message.attachments.length > 0 && (
-                                    <div className="text-xs text-green-700 bg-green-50 p-2 rounded mt-2">
-                                      <strong>Uploaded Files ({message.attachments.length}):</strong>
-                                      <div className="mt-1 space-y-1">
-                                        {message.attachments.map((file, index) => (
-                                          <div key={index} className="flex items-center gap-2">
-                                            <FileText className="h-3 w-3" />
-                                            <span className="text-xs">{file}</span>
-                                            <Button 
-                                              variant="ghost" 
-                                              size="sm"
-                                              className="h-4 w-4 p-0"
-                                              onClick={() => {
-                                                const token = localStorage.getItem("token");
-                                                const fileUrl = `/api/files/applications/${message.userId}/${encodeURIComponent(file)}`;
-                                                window.open(`${fileUrl}?token=${token}`, '_blank');
-                                              }}
-                                            >
-                                              <Download className="h-3 w-3" />
-                                            </Button>
-                                          </div>
-                                        ))}
+                                  <div
+                                    key={message.id}
+                                    className="border rounded-lg p-3 bg-blue-50 border-blue-200"
+                                  >
+                                    <div className="flex items-center justify-between mb-2">
+                                      <h5 className="font-medium text-sm">
+                                        {message.subject}
+                                      </h5>
+                                      <div className="flex items-center gap-1">
+                                        <Badge
+                                          variant="outline"
+                                          className="text-xs"
+                                        >
+                                          Response
+                                        </Badge>
+                                        <span className="text-xs text-gray-500">
+                                          {format(
+                                            new Date(message.createdAt),
+                                            "MMM dd",
+                                          )}
+                                        </span>
                                       </div>
                                     </div>
-                                  )}
-                                  
-                                  {/* Action buttons for user responses */}
-                                  <div className="flex justify-end gap-2 mt-2">
-                                    {message.status !== 'completed' && (
-                                      <Button
-                                        variant="outline"
-                                        size="sm"
-                                        className="text-xs h-6"
-                                        onClick={() => updateMessageStatusMutation.mutate({ 
-                                          messageId: message.id, 
-                                          status: 'viewed' 
-                                        })}
-                                      >
-                                        <Eye className="h-3 w-3 mr-1" />
-                                        Mark as Viewed
-                                      </Button>
-                                    )}
-                                    {message.status === 'viewed' && (
-                                      <Button
-                                        variant="default"
-                                        size="sm"
-                                        className="text-xs h-6"
-                                        onClick={() => updateMessageStatusMutation.mutate({ 
-                                          messageId: message.id, 
-                                          status: 'completed' 
-                                        })}
-                                      >
-                                        <CheckCircle className="h-3 w-3 mr-1" />
-                                        Mark as Complete
-                                      </Button>
-                                    )}
+                                    <p className="text-xs text-gray-700 mb-2">
+                                      {message.message}
+                                    </p>
+
+                                    {/* Show uploaded files for user responses */}
+                                    {message.attachments &&
+                                      message.attachments.length > 0 && (
+                                        <div className="text-xs text-green-700 bg-green-50 p-2 rounded mt-2">
+                                          <strong>
+                                            Uploaded Files (
+                                            {message.attachments.length}):
+                                          </strong>
+                                          <div className="mt-1 space-y-1">
+                                            {message.attachments.map(
+                                              (file, index) => (
+                                                <div
+                                                  key={index}
+                                                  className="flex items-center gap-2"
+                                                >
+                                                  <FileText className="h-3 w-3" />
+                                                  <span className="text-xs">
+                                                    {file}
+                                                  </span>
+                                                  <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    className="h-4 w-4 p-0"
+                                                    onClick={() => {
+                                                      const token =
+                                                        localStorage.getItem(
+                                                          "token",
+                                                        );
+                                                      const fileUrl = `/api/files/applications/${message.userId}/${encodeURIComponent(file)}`;
+                                                      window.open(
+                                                        `${fileUrl}?token=${token}`,
+                                                        "_blank",
+                                                      );
+                                                    }}
+                                                  >
+                                                    <Download className="h-3 w-3" />
+                                                  </Button>
+                                                </div>
+                                              ),
+                                            )}
+                                          </div>
+                                        </div>
+                                      )}
+
+                                    {/* Action buttons for user responses */}
+                                    <div className="flex justify-end gap-2 mt-2">
+                                      {message.status !== "completed" && (
+                                        <Button
+                                          variant="outline"
+                                          size="sm"
+                                          className="text-xs h-6"
+                                          onClick={() =>
+                                            updateMessageStatusMutation.mutate({
+                                              messageId: message.id,
+                                              status: "viewed",
+                                            })
+                                          }
+                                        >
+                                          <Eye className="h-3 w-3 mr-1" />
+                                          Mark as Viewed
+                                        </Button>
+                                      )}
+                                      {message.status === "viewed" && (
+                                        <Button
+                                          variant="default"
+                                          size="sm"
+                                          className="text-xs h-6"
+                                          onClick={() =>
+                                            updateMessageStatusMutation.mutate({
+                                              messageId: message.id,
+                                              status: "completed",
+                                            })
+                                          }
+                                        >
+                                          <CheckCircle className="h-3 w-3 mr-1" />
+                                          Mark as Complete
+                                        </Button>
+                                      )}
+                                    </div>
                                   </div>
-                                </div>
-                              ))}
+                                ))}
                             </div>
                           </div>
                         </div>
@@ -1893,7 +2605,10 @@ export default function AdminDashboard() {
                         <Users className="h-5 w-5" />
                         User Management
                       </span>
-                      <Dialog open={isCreateUserOpen} onOpenChange={setIsCreateUserOpen}>
+                      <Dialog
+                        open={isCreateUserOpen}
+                        onOpenChange={setIsCreateUserOpen}
+                      >
                         <DialogTrigger asChild>
                           <Button>
                             <User className="h-4 w-4 mr-2" />
@@ -1904,7 +2619,8 @@ export default function AdminDashboard() {
                           <DialogHeader>
                             <DialogTitle>Create New User</DialogTitle>
                             <DialogDescription>
-                              Add a new user to the system with appropriate role and permissions.
+                              Add a new user to the system with appropriate role
+                              and permissions.
                             </DialogDescription>
                           </DialogHeader>
                           <div className="space-y-4">
@@ -1914,7 +2630,12 @@ export default function AdminDashboard() {
                                 <Input
                                   id="firstName"
                                   value={newUserData.firstName}
-                                  onChange={(e) => setNewUserData({ ...newUserData, firstName: e.target.value })}
+                                  onChange={(e) =>
+                                    setNewUserData({
+                                      ...newUserData,
+                                      firstName: e.target.value,
+                                    })
+                                  }
                                   placeholder="Enter first name"
                                 />
                               </div>
@@ -1923,7 +2644,12 @@ export default function AdminDashboard() {
                                 <Input
                                   id="lastName"
                                   value={newUserData.lastName}
-                                  onChange={(e) => setNewUserData({ ...newUserData, lastName: e.target.value })}
+                                  onChange={(e) =>
+                                    setNewUserData({
+                                      ...newUserData,
+                                      lastName: e.target.value,
+                                    })
+                                  }
                                   placeholder="Enter last name"
                                 />
                               </div>
@@ -1933,7 +2659,12 @@ export default function AdminDashboard() {
                               <Input
                                 id="username"
                                 value={newUserData.username}
-                                onChange={(e) => setNewUserData({ ...newUserData, username: e.target.value })}
+                                onChange={(e) =>
+                                  setNewUserData({
+                                    ...newUserData,
+                                    username: e.target.value,
+                                  })
+                                }
                                 placeholder="Enter username"
                               />
                             </div>
@@ -1943,7 +2674,12 @@ export default function AdminDashboard() {
                                 id="email"
                                 type="email"
                                 value={newUserData.email}
-                                onChange={(e) => setNewUserData({ ...newUserData, email: e.target.value })}
+                                onChange={(e) =>
+                                  setNewUserData({
+                                    ...newUserData,
+                                    email: e.target.value,
+                                  })
+                                }
                                 placeholder="Enter email address"
                               />
                             </div>
@@ -1953,13 +2689,26 @@ export default function AdminDashboard() {
                                 id="password"
                                 type="password"
                                 value={newUserData.password}
-                                onChange={(e) => setNewUserData({ ...newUserData, password: e.target.value })}
+                                onChange={(e) =>
+                                  setNewUserData({
+                                    ...newUserData,
+                                    password: e.target.value,
+                                  })
+                                }
                                 placeholder="Enter password"
                               />
                             </div>
                             <div>
                               <Label htmlFor="role">Role</Label>
-                              <Select value={newUserData.role} onValueChange={(value) => setNewUserData({ ...newUserData, role: value })}>
+                              <Select
+                                value={newUserData.role}
+                                onValueChange={(value) =>
+                                  setNewUserData({
+                                    ...newUserData,
+                                    role: value,
+                                  })
+                                }
+                              >
                                 <SelectTrigger>
                                   <SelectValue placeholder="Select role" />
                                 </SelectTrigger>
@@ -1970,14 +2719,21 @@ export default function AdminDashboard() {
                               </Select>
                             </div>
                             <div className="flex justify-end gap-2">
-                              <Button variant="outline" onClick={() => setIsCreateUserOpen(false)}>
+                              <Button
+                                variant="outline"
+                                onClick={() => setIsCreateUserOpen(false)}
+                              >
                                 Cancel
                               </Button>
                               <Button
-                                onClick={() => createUserMutation.mutate(newUserData)}
+                                onClick={() =>
+                                  createUserMutation.mutate(newUserData)
+                                }
                                 disabled={createUserMutation.isPending}
                               >
-                                {createUserMutation.isPending ? "Creating..." : "Create User"}
+                                {createUserMutation.isPending
+                                  ? "Creating..."
+                                  : "Create User"}
                               </Button>
                             </div>
                           </div>
@@ -2000,7 +2756,10 @@ export default function AdminDashboard() {
                         />
                       </div>
                       <div className="w-full sm:w-48">
-                        <Select value={selectedUserRole} onValueChange={setSelectedUserRole}>
+                        <Select
+                          value={selectedUserRole}
+                          onValueChange={setSelectedUserRole}
+                        >
                           <SelectTrigger>
                             <SelectValue placeholder="Filter by role" />
                           </SelectTrigger>
@@ -2024,7 +2783,9 @@ export default function AdminDashboard() {
                             <TableHead>Role</TableHead>
                             <TableHead>Status</TableHead>
                             <TableHead>Joined</TableHead>
-                            <TableHead className="text-right">Actions</TableHead>
+                            <TableHead className="text-right">
+                              Actions
+                            </TableHead>
                           </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -2041,12 +2802,23 @@ export default function AdminDashboard() {
                                 </Badge>
                               </TableCell>
                               <TableCell>
-                                <Badge className={user.isActive ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-800"}>
+                                <Badge
+                                  className={
+                                    user.isActive
+                                      ? "bg-green-100 text-green-800"
+                                      : "bg-gray-100 text-gray-800"
+                                  }
+                                >
                                   {user.isActive ? "Active" : "Inactive"}
                                 </Badge>
                               </TableCell>
                               <TableCell>
-                                {user.createdAt ? format(new Date(user.createdAt), "MMM dd, yyyy") : "Unknown"}
+                                {user.createdAt
+                                  ? format(
+                                      new Date(user.createdAt),
+                                      "MMM dd, yyyy",
+                                    )
+                                  : "Unknown"}
                               </TableCell>
                               <TableCell className="text-right">
                                 <div className="flex justify-end gap-2">
@@ -2084,10 +2856,9 @@ export default function AdminDashboard() {
                         <div className="text-center py-8">
                           <Users className="mx-auto h-12 w-12 text-gray-400" />
                           <p className="mt-2 text-sm text-gray-500">
-                            {userSearchTerm || selectedUserRole !== "all" 
-                              ? "No users match your search criteria" 
-                              : "No users found"
-                            }
+                            {userSearchTerm || selectedUserRole !== "all"
+                              ? "No users match your search criteria"
+                              : "No users found"}
                           </p>
                         </div>
                       )}
@@ -2112,7 +2883,12 @@ export default function AdminDashboard() {
                             <Input
                               id="editFirstName"
                               value={editUserData.firstName}
-                              onChange={(e) => setEditUserData({ ...editUserData, firstName: e.target.value })}
+                              onChange={(e) =>
+                                setEditUserData({
+                                  ...editUserData,
+                                  firstName: e.target.value,
+                                })
+                              }
                             />
                           </div>
                           <div>
@@ -2120,7 +2896,12 @@ export default function AdminDashboard() {
                             <Input
                               id="editLastName"
                               value={editUserData.lastName}
-                              onChange={(e) => setEditUserData({ ...editUserData, lastName: e.target.value })}
+                              onChange={(e) =>
+                                setEditUserData({
+                                  ...editUserData,
+                                  lastName: e.target.value,
+                                })
+                              }
                             />
                           </div>
                         </div>
@@ -2130,12 +2911,22 @@ export default function AdminDashboard() {
                             id="editEmail"
                             type="email"
                             value={editUserData.email}
-                            onChange={(e) => setEditUserData({ ...editUserData, email: e.target.value })}
+                            onChange={(e) =>
+                              setEditUserData({
+                                ...editUserData,
+                                email: e.target.value,
+                              })
+                            }
                           />
                         </div>
                         <div>
                           <Label htmlFor="editRole">Role</Label>
-                          <Select value={editUserData.role} onValueChange={(value) => setEditUserData({ ...editUserData, role: value })}>
+                          <Select
+                            value={editUserData.role}
+                            onValueChange={(value) =>
+                              setEditUserData({ ...editUserData, role: value })
+                            }
+                          >
                             <SelectTrigger>
                               <SelectValue />
                             </SelectTrigger>
@@ -2146,14 +2937,24 @@ export default function AdminDashboard() {
                           </Select>
                         </div>
                         <div className="flex justify-end gap-2">
-                          <Button variant="outline" onClick={() => setIsEditUserOpen(false)}>
+                          <Button
+                            variant="outline"
+                            onClick={() => setIsEditUserOpen(false)}
+                          >
                             Cancel
                           </Button>
                           <Button
-                            onClick={() => updateUserMutation.mutate({ userId: editingUser.id, userData: editUserData })}
+                            onClick={() =>
+                              updateUserMutation.mutate({
+                                userId: editingUser.id,
+                                userData: editUserData,
+                              })
+                            }
                             disabled={updateUserMutation.isPending}
                           >
-                            {updateUserMutation.isPending ? "Updating..." : "Update User"}
+                            {updateUserMutation.isPending
+                              ? "Updating..."
+                              : "Update User"}
                           </Button>
                         </div>
                       </div>
@@ -2162,12 +2963,16 @@ export default function AdminDashboard() {
                 </Dialog>
 
                 {/* Password Reset Dialog */}
-                <Dialog open={isPasswordResetOpen} onOpenChange={setIsPasswordResetOpen}>
+                <Dialog
+                  open={isPasswordResetOpen}
+                  onOpenChange={setIsPasswordResetOpen}
+                >
                   <DialogContent>
                     <DialogHeader>
                       <DialogTitle>Reset User Password</DialogTitle>
                       <DialogDescription>
-                        Set a new password for {passwordResetUser?.firstName} {passwordResetUser?.lastName}
+                        Set a new password for {passwordResetUser?.firstName}{" "}
+                        {passwordResetUser?.lastName}
                       </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
@@ -2177,27 +2982,45 @@ export default function AdminDashboard() {
                           id="newPassword"
                           type="password"
                           value={passwordResetData.newPassword}
-                          onChange={(e) => setPasswordResetData({ ...passwordResetData, newPassword: e.target.value })}
+                          onChange={(e) =>
+                            setPasswordResetData({
+                              ...passwordResetData,
+                              newPassword: e.target.value,
+                            })
+                          }
                           placeholder="Enter new password"
                         />
                       </div>
                       <div>
-                        <Label htmlFor="confirmPassword">Confirm Password</Label>
+                        <Label htmlFor="confirmPassword">
+                          Confirm Password
+                        </Label>
                         <Input
                           id="confirmPassword"
                           type="password"
                           value={passwordResetData.confirmPassword}
-                          onChange={(e) => setPasswordResetData({ ...passwordResetData, confirmPassword: e.target.value })}
+                          onChange={(e) =>
+                            setPasswordResetData({
+                              ...passwordResetData,
+                              confirmPassword: e.target.value,
+                            })
+                          }
                           placeholder="Confirm new password"
                         />
                       </div>
                       <div className="flex justify-end gap-2">
-                        <Button variant="outline" onClick={() => setIsPasswordResetOpen(false)}>
+                        <Button
+                          variant="outline"
+                          onClick={() => setIsPasswordResetOpen(false)}
+                        >
                           Cancel
                         </Button>
                         <Button
                           onClick={() => {
-                            if (passwordResetData.newPassword !== passwordResetData.confirmPassword) {
+                            if (
+                              passwordResetData.newPassword !==
+                              passwordResetData.confirmPassword
+                            ) {
                               toast({
                                 title: "Error",
                                 description: "Passwords do not match",
@@ -2206,15 +3029,21 @@ export default function AdminDashboard() {
                               return;
                             }
                             if (passwordResetUser) {
-                              resetPasswordMutation.mutate({ 
-                                userId: passwordResetUser.id, 
-                                password: passwordResetData.newPassword 
+                              resetPasswordMutation.mutate({
+                                userId: passwordResetUser.id,
+                                password: passwordResetData.newPassword,
                               });
                             }
                           }}
-                          disabled={resetPasswordMutation.isPending || !passwordResetData.newPassword || !passwordResetData.confirmPassword}
+                          disabled={
+                            resetPasswordMutation.isPending ||
+                            !passwordResetData.newPassword ||
+                            !passwordResetData.confirmPassword
+                          }
                         >
-                          {resetPasswordMutation.isPending ? "Resetting..." : "Reset Password"}
+                          {resetPasswordMutation.isPending
+                            ? "Resetting..."
+                            : "Reset Password"}
                         </Button>
                       </div>
                     </div>
@@ -2226,19 +3055,28 @@ export default function AdminDashboard() {
                 <Card>
                   <CardHeader>
                     <CardTitle>Notice Board Management</CardTitle>
-                    <CardDescription>Create and manage notices visible to all users</CardDescription>
+                    <CardDescription>
+                      Create and manage notices visible to all users
+                    </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-6">
                     {/* Create New Notice Form */}
                     <div className="border rounded-lg p-4">
-                      <h3 className="text-lg font-medium mb-4">Create New Notice</h3>
+                      <h3 className="text-lg font-medium mb-4">
+                        Create New Notice
+                      </h3>
                       <div className="space-y-4">
                         <div>
                           <Label htmlFor="notice-title">Title</Label>
                           <Input
                             id="notice-title"
                             value={newNotice.title}
-                            onChange={(e) => setNewNotice({ ...newNotice, title: e.target.value })}
+                            onChange={(e) =>
+                              setNewNotice({
+                                ...newNotice,
+                                title: e.target.value,
+                              })
+                            }
                             placeholder="Enter notice title"
                           />
                         </div>
@@ -2247,7 +3085,12 @@ export default function AdminDashboard() {
                           <Textarea
                             id="notice-message"
                             value={newNotice.message}
-                            onChange={(e) => setNewNotice({ ...newNotice, message: e.target.value })}
+                            onChange={(e) =>
+                              setNewNotice({
+                                ...newNotice,
+                                message: e.target.value,
+                              })
+                            }
                             placeholder="Enter notice message"
                             rows={4}
                           />
@@ -2256,7 +3099,9 @@ export default function AdminDashboard() {
                           <Label htmlFor="notice-type">Type</Label>
                           <Select
                             value={newNotice.type}
-                            onValueChange={(value) => setNewNotice({ ...newNotice, type: value })}
+                            onValueChange={(value) =>
+                              setNewNotice({ ...newNotice, type: value })
+                            }
                           >
                             <SelectTrigger>
                               <SelectValue placeholder="Select notice type" />
@@ -2271,21 +3116,31 @@ export default function AdminDashboard() {
                         </div>
                         <Button
                           onClick={() => createNoticeMutation.mutate(newNotice)}
-                          disabled={!newNotice.title || !newNotice.message || createNoticeMutation.isPending}
+                          disabled={
+                            !newNotice.title ||
+                            !newNotice.message ||
+                            createNoticeMutation.isPending
+                          }
                           className="w-full"
                         >
-                          {createNoticeMutation.isPending ? "Creating..." : "Create Notice"}
+                          {createNoticeMutation.isPending
+                            ? "Creating..."
+                            : "Create Notice"}
                         </Button>
                       </div>
                     </div>
 
                     {/* Existing Notices */}
                     <div>
-                      <h3 className="text-lg font-medium mb-4">Existing Notices</h3>
+                      <h3 className="text-lg font-medium mb-4">
+                        Existing Notices
+                      </h3>
                       {notices.length === 0 ? (
                         <div className="text-center py-8">
                           <MessageSquare className="mx-auto h-12 w-12 text-gray-400" />
-                          <p className="mt-1 text-sm text-gray-500">No notices created yet</p>
+                          <p className="mt-1 text-sm text-gray-500">
+                            No notices created yet
+                          </p>
                         </div>
                       ) : (
                         <div className="space-y-4">
@@ -2295,23 +3150,39 @@ export default function AdminDashboard() {
                                 <div className="flex items-start justify-between">
                                   <div className="flex-1">
                                     <div className="flex items-center space-x-2 mb-2">
-                                      <h4 className="font-semibold">{notice.title}</h4>
+                                      <h4 className="font-semibold">
+                                        {notice.title}
+                                      </h4>
                                       <Badge
                                         variant={
-                                          notice.type === "urgent" ? "destructive" :
-                                          notice.type === "warning" ? "secondary" :
-                                          notice.type === "success" ? "default" : "outline"
+                                          notice.type === "urgent"
+                                            ? "destructive"
+                                            : notice.type === "warning"
+                                              ? "secondary"
+                                              : notice.type === "success"
+                                                ? "default"
+                                                : "outline"
                                         }
                                       >
                                         {notice.type}
                                       </Badge>
                                       {notice.isActive && (
-                                        <Badge variant="outline" className="text-green-600">Active</Badge>
+                                        <Badge
+                                          variant="outline"
+                                          className="text-green-600"
+                                        >
+                                          Active
+                                        </Badge>
                                       )}
                                     </div>
-                                    <p className="text-gray-600 mb-2">{notice.message}</p>
+                                    <p className="text-gray-600 mb-2">
+                                      {notice.message}
+                                    </p>
                                     <p className="text-xs text-gray-500">
-                                      Created: {new Date(notice.createdAt).toLocaleDateString()}
+                                      Created:{" "}
+                                      {new Date(
+                                        notice.createdAt,
+                                      ).toLocaleDateString()}
                                     </p>
                                   </div>
                                   <div className="flex space-x-2">
@@ -2325,10 +3196,14 @@ export default function AdminDashboard() {
                                     <Button
                                       size="sm"
                                       variant="outline"
-                                      onClick={() => updateNoticeMutation.mutate({
-                                        noticeId: notice.id,
-                                        updates: { isActive: !notice.isActive }
-                                      })}
+                                      onClick={() =>
+                                        updateNoticeMutation.mutate({
+                                          noticeId: notice.id,
+                                          updates: {
+                                            isActive: !notice.isActive,
+                                          },
+                                        })
+                                      }
                                       disabled={updateNoticeMutation.isPending}
                                     >
                                       {notice.isActive ? "Hide" : "Show"}
@@ -2337,8 +3212,14 @@ export default function AdminDashboard() {
                                       size="sm"
                                       variant="destructive"
                                       onClick={() => {
-                                        if (confirm("Are you sure you want to delete this notice?")) {
-                                          deleteNoticeMutation.mutate(notice.id);
+                                        if (
+                                          confirm(
+                                            "Are you sure you want to delete this notice?",
+                                          )
+                                        ) {
+                                          deleteNoticeMutation.mutate(
+                                            notice.id,
+                                          );
                                         }
                                       }}
                                       disabled={deleteNoticeMutation.isPending}
@@ -2358,7 +3239,10 @@ export default function AdminDashboard() {
 
                 {/* Edit Notice Dialog */}
                 {editingNotice && (
-                  <Dialog open={!!editingNotice} onOpenChange={() => setEditingNotice(null)}>
+                  <Dialog
+                    open={!!editingNotice}
+                    onOpenChange={() => setEditingNotice(null)}
+                  >
                     <DialogContent>
                       <DialogHeader>
                         <DialogTitle>Edit Notice</DialogTitle>
@@ -2369,7 +3253,12 @@ export default function AdminDashboard() {
                           <Input
                             id="edit-title"
                             value={editingNotice.title}
-                            onChange={(e) => setEditingNotice({ ...editingNotice, title: e.target.value })}
+                            onChange={(e) =>
+                              setEditingNotice({
+                                ...editingNotice,
+                                title: e.target.value,
+                              })
+                            }
                           />
                         </div>
                         <div>
@@ -2377,7 +3266,12 @@ export default function AdminDashboard() {
                           <Textarea
                             id="edit-message"
                             value={editingNotice.message}
-                            onChange={(e) => setEditingNotice({ ...editingNotice, message: e.target.value })}
+                            onChange={(e) =>
+                              setEditingNotice({
+                                ...editingNotice,
+                                message: e.target.value,
+                              })
+                            }
                             rows={4}
                           />
                         </div>
@@ -2385,7 +3279,12 @@ export default function AdminDashboard() {
                           <Label htmlFor="edit-type">Type</Label>
                           <Select
                             value={editingNotice.type}
-                            onValueChange={(value) => setEditingNotice({ ...editingNotice, type: value })}
+                            onValueChange={(value) =>
+                              setEditingNotice({
+                                ...editingNotice,
+                                type: value,
+                              })
+                            }
                           >
                             <SelectTrigger>
                               <SelectValue />
@@ -2400,20 +3299,27 @@ export default function AdminDashboard() {
                         </div>
                         <div className="flex space-x-2">
                           <Button
-                            onClick={() => updateNoticeMutation.mutate({
-                              noticeId: editingNotice.id,
-                              updates: {
-                                title: editingNotice.title,
-                                message: editingNotice.message,
-                                type: editingNotice.type
-                              }
-                            })}
+                            onClick={() =>
+                              updateNoticeMutation.mutate({
+                                noticeId: editingNotice.id,
+                                updates: {
+                                  title: editingNotice.title,
+                                  message: editingNotice.message,
+                                  type: editingNotice.type,
+                                },
+                              })
+                            }
                             disabled={updateNoticeMutation.isPending}
                             className="flex-1"
                           >
-                            {updateNoticeMutation.isPending ? "Updating..." : "Update Notice"}
+                            {updateNoticeMutation.isPending
+                              ? "Updating..."
+                              : "Update Notice"}
                           </Button>
-                          <Button variant="outline" onClick={() => setEditingNotice(null)}>
+                          <Button
+                            variant="outline"
+                            onClick={() => setEditingNotice(null)}
+                          >
                             Cancel
                           </Button>
                         </div>
@@ -2431,7 +3337,8 @@ export default function AdminDashboard() {
                       Notification History
                     </CardTitle>
                     <CardDescription>
-                      View and manage all system notifications and user communications
+                      View and manage all system notifications and user
+                      communications
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -2441,27 +3348,41 @@ export default function AdminDashboard() {
                         <Input
                           placeholder="Search notifications..."
                           value={notificationSearchTerm}
-                          onChange={(e) => setNotificationSearchTerm(e.target.value)}
+                          onChange={(e) =>
+                            setNotificationSearchTerm(e.target.value)
+                          }
                           className="w-full"
                         />
                       </div>
                       <div>
-                        <Select value={selectedNotificationType} onValueChange={setSelectedNotificationType}>
+                        <Select
+                          value={selectedNotificationType}
+                          onValueChange={setSelectedNotificationType}
+                        >
                           <SelectTrigger>
                             <SelectValue placeholder="Filter by type" />
                           </SelectTrigger>
                           <SelectContent>
                             <SelectItem value="all">All Types</SelectItem>
-                            <SelectItem value="application_status">Application Status</SelectItem>
-                            <SelectItem value="appointment">Appointment</SelectItem>
-                            <SelectItem value="document_request">Document Request</SelectItem>
+                            <SelectItem value="application_status">
+                              Application Status
+                            </SelectItem>
+                            <SelectItem value="appointment">
+                              Appointment
+                            </SelectItem>
+                            <SelectItem value="document_request">
+                              Document Request
+                            </SelectItem>
                             <SelectItem value="general">General</SelectItem>
                             <SelectItem value="system">System</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
                       <div>
-                        <Select value={selectedNotificationStatus} onValueChange={setSelectedNotificationStatus}>
+                        <Select
+                          value={selectedNotificationStatus}
+                          onValueChange={setSelectedNotificationStatus}
+                        >
                           <SelectTrigger>
                             <SelectValue placeholder="Filter by status" />
                           </SelectTrigger>
@@ -2473,7 +3394,10 @@ export default function AdminDashboard() {
                         </Select>
                       </div>
                       <div>
-                        <Select value={selectedDateRange} onValueChange={setSelectedDateRange}>
+                        <Select
+                          value={selectedDateRange}
+                          onValueChange={setSelectedDateRange}
+                        >
                           <SelectTrigger>
                             <SelectValue placeholder="Date range" />
                           </SelectTrigger>
@@ -2492,8 +3416,12 @@ export default function AdminDashboard() {
                       <Card>
                         <CardContent className="p-4">
                           <div className="text-center">
-                            <div className="text-2xl font-bold text-blue-600">{notificationHistory.length}</div>
-                            <div className="text-sm text-gray-500">Total Notifications</div>
+                            <div className="text-2xl font-bold text-blue-600">
+                              {notificationHistory.length}
+                            </div>
+                            <div className="text-sm text-gray-500">
+                              Total Notifications
+                            </div>
                           </div>
                         </CardContent>
                       </Card>
@@ -2501,7 +3429,10 @@ export default function AdminDashboard() {
                         <CardContent className="p-4">
                           <div className="text-center">
                             <div className="text-2xl font-bold text-red-600">
-                              {notificationHistory.filter(n => !n.read).length}
+                              {
+                                notificationHistory.filter((n) => !n.read)
+                                  .length
+                              }
                             </div>
                             <div className="text-sm text-gray-500">Unread</div>
                           </div>
@@ -2511,7 +3442,7 @@ export default function AdminDashboard() {
                         <CardContent className="p-4">
                           <div className="text-center">
                             <div className="text-2xl font-bold text-green-600">
-                              {notificationHistory.filter(n => n.read).length}
+                              {notificationHistory.filter((n) => n.read).length}
                             </div>
                             <div className="text-sm text-gray-500">Read</div>
                           </div>
@@ -2521,9 +3452,15 @@ export default function AdminDashboard() {
                         <CardContent className="p-4">
                           <div className="text-center">
                             <div className="text-2xl font-bold text-orange-600">
-                              {notificationHistory.filter(n => n.type === "application_status").length}
+                              {
+                                notificationHistory.filter(
+                                  (n) => n.type === "application_status",
+                                ).length
+                              }
                             </div>
-                            <div className="text-sm text-gray-500">Application Updates</div>
+                            <div className="text-sm text-gray-500">
+                              Application Updates
+                            </div>
                           </div>
                         </CardContent>
                       </Card>
@@ -2539,44 +3476,77 @@ export default function AdminDashboard() {
                             <TableHead>User</TableHead>
                             <TableHead>Status</TableHead>
                             <TableHead>Date</TableHead>
-                            <TableHead className="text-right">Actions</TableHead>
+                            <TableHead className="text-right">
+                              Actions
+                            </TableHead>
                           </TableRow>
                         </TableHeader>
                         <TableBody>
                           {filteredNotifications.map((notification) => {
-                            const user = allUsers.find(u => u.id === notification.userId);
+                            const user = allUsers.find(
+                              (u) => u.id === notification.userId,
+                            );
                             return (
-                              <TableRow key={notification.id} className={!notification.read ? "bg-blue-50" : ""}>
+                              <TableRow
+                                key={notification.id}
+                                className={
+                                  !notification.read ? "bg-blue-50" : ""
+                                }
+                              >
                                 <TableCell className="font-medium">
-                                  <div className="max-w-xs truncate" title={notification.title}>
+                                  <div
+                                    className="max-w-xs truncate"
+                                    title={notification.title}
+                                  >
                                     {notification.title}
                                   </div>
                                   {!notification.read && (
-                                    <Badge className="bg-red-100 text-red-800 text-xs ml-2">New</Badge>
+                                    <Badge className="bg-red-100 text-red-800 text-xs ml-2">
+                                      New
+                                    </Badge>
                                   )}
                                 </TableCell>
                                 <TableCell>
-                                  <Badge className={getNotificationTypeColor(notification.type)}>
-                                    {notification.type.replace('_', ' ').toUpperCase()}
+                                  <Badge
+                                    className={getNotificationTypeColor(
+                                      notification.type,
+                                    )}
+                                  >
+                                    {notification.type
+                                      .replace("_", " ")
+                                      .toUpperCase()}
                                   </Badge>
                                 </TableCell>
                                 <TableCell>
-                                  {user ? `${user.firstName} ${user.lastName}` : `User ID: ${notification.userId}`}
+                                  {user
+                                    ? `${user.firstName} ${user.lastName}`
+                                    : `User ID: ${notification.userId}`}
                                 </TableCell>
                                 <TableCell>
-                                  <Badge className={getNotificationStatusColor(notification.read)}>
+                                  <Badge
+                                    className={getNotificationStatusColor(
+                                      notification.read,
+                                    )}
+                                  >
                                     {notification.read ? "Read" : "Unread"}
                                   </Badge>
                                 </TableCell>
                                 <TableCell>
-                                  {format(new Date(notification.createdAt), "MMM dd, yyyy HH:mm")}
+                                  {format(
+                                    new Date(notification.createdAt),
+                                    "MMM dd, yyyy HH:mm",
+                                  )}
                                 </TableCell>
                                 <TableCell className="text-right">
                                   <div className="flex justify-end gap-2">
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      onClick={() => handleViewNotificationDetails(notification)}
+                                      onClick={() =>
+                                        handleViewNotificationDetails(
+                                          notification,
+                                        )
+                                      }
                                     >
                                       View
                                     </Button>
@@ -2584,8 +3554,14 @@ export default function AdminDashboard() {
                                       <Button
                                         variant="outline"
                                         size="sm"
-                                        onClick={() => markNotificationReadMutation.mutate(notification.id)}
-                                        disabled={markNotificationReadMutation.isPending}
+                                        onClick={() =>
+                                          markNotificationReadMutation.mutate(
+                                            notification.id,
+                                          )
+                                        }
+                                        disabled={
+                                          markNotificationReadMutation.isPending
+                                        }
                                       >
                                         Mark Read
                                       </Button>
@@ -2594,11 +3570,19 @@ export default function AdminDashboard() {
                                       variant="destructive"
                                       size="sm"
                                       onClick={() => {
-                                        if (window.confirm("Are you sure you want to delete this notification?")) {
-                                          deleteNotificationMutation.mutate(notification.id);
+                                        if (
+                                          window.confirm(
+                                            "Are you sure you want to delete this notification?",
+                                          )
+                                        ) {
+                                          deleteNotificationMutation.mutate(
+                                            notification.id,
+                                          );
                                         }
                                       }}
-                                      disabled={deleteNotificationMutation.isPending}
+                                      disabled={
+                                        deleteNotificationMutation.isPending
+                                      }
                                     >
                                       Delete
                                     </Button>
@@ -2613,10 +3597,12 @@ export default function AdminDashboard() {
                         <div className="text-center py-8">
                           <MessageSquare className="mx-auto h-12 w-12 text-gray-400" />
                           <p className="mt-2 text-sm text-gray-500">
-                            {notificationSearchTerm || selectedNotificationType !== "all" || selectedNotificationStatus !== "all" || selectedDateRange !== "all"
+                            {notificationSearchTerm ||
+                            selectedNotificationType !== "all" ||
+                            selectedNotificationStatus !== "all" ||
+                            selectedDateRange !== "all"
                               ? "No notifications match your search criteria"
-                              : "No notifications found"
-                            }
+                              : "No notifications found"}
                           </p>
                         </div>
                       )}
@@ -2625,7 +3611,10 @@ export default function AdminDashboard() {
                 </Card>
 
                 {/* Notification Details Dialog */}
-                <Dialog open={isNotificationDetailsOpen} onOpenChange={setIsNotificationDetailsOpen}>
+                <Dialog
+                  open={isNotificationDetailsOpen}
+                  onOpenChange={setIsNotificationDetailsOpen}
+                >
                   <DialogContent className="max-w-2xl">
                     <DialogHeader>
                       <DialogTitle>Notification Details</DialogTitle>
@@ -2637,58 +3626,98 @@ export default function AdminDashboard() {
                       <div className="space-y-4">
                         <div className="grid grid-cols-2 gap-4">
                           <div>
-                            <Label className="text-sm font-medium text-gray-500">Type</Label>
+                            <Label className="text-sm font-medium text-gray-500">
+                              Type
+                            </Label>
                             <div className="mt-1">
-                              <Badge className={getNotificationTypeColor(selectedNotification.type)}>
-                                {selectedNotification.type.replace('_', ' ').toUpperCase()}
+                              <Badge
+                                className={getNotificationTypeColor(
+                                  selectedNotification.type,
+                                )}
+                              >
+                                {selectedNotification.type
+                                  .replace("_", " ")
+                                  .toUpperCase()}
                               </Badge>
                             </div>
                           </div>
                           <div>
-                            <Label className="text-sm font-medium text-gray-500">Status</Label>
+                            <Label className="text-sm font-medium text-gray-500">
+                              Status
+                            </Label>
                             <div className="mt-1">
-                              <Badge className={getNotificationStatusColor(selectedNotification.read)}>
+                              <Badge
+                                className={getNotificationStatusColor(
+                                  selectedNotification.read,
+                                )}
+                              >
                                 {selectedNotification.read ? "Read" : "Unread"}
                               </Badge>
                             </div>
                           </div>
                         </div>
-                        
+
                         <div>
-                          <Label className="text-sm font-medium text-gray-500">Recipient</Label>
+                          <Label className="text-sm font-medium text-gray-500">
+                            Recipient
+                          </Label>
                           <div className="mt-1 text-sm">
                             {(() => {
-                              const user = allUsers.find(u => u.id === selectedNotification.userId);
-                              return user ? `${user.firstName} ${user.lastName} (${user.email})` : `User ID: ${selectedNotification.userId}`;
+                              const user = allUsers.find(
+                                (u) => u.id === selectedNotification.userId,
+                              );
+                              return user
+                                ? `${user.firstName} ${user.lastName} (${user.email})`
+                                : `User ID: ${selectedNotification.userId}`;
                             })()}
                           </div>
                         </div>
 
                         <div>
-                          <Label className="text-sm font-medium text-gray-500">Title</Label>
-                          <div className="mt-1 text-sm font-medium">{selectedNotification.title}</div>
+                          <Label className="text-sm font-medium text-gray-500">
+                            Title
+                          </Label>
+                          <div className="mt-1 text-sm font-medium">
+                            {selectedNotification.title}
+                          </div>
                         </div>
 
                         <div>
-                          <Label className="text-sm font-medium text-gray-500">Message</Label>
+                          <Label className="text-sm font-medium text-gray-500">
+                            Message
+                          </Label>
                           <div className="mt-1 p-4 bg-gray-50 rounded-lg text-sm whitespace-pre-wrap">
                             {selectedNotification.message}
                           </div>
                         </div>
 
-                        {selectedNotification.relatedEntityId && selectedNotification.relatedEntityType && (
-                          <div>
-                            <Label className="text-sm font-medium text-gray-500">Related Entity</Label>
-                            <div className="mt-1 text-sm">
-                              {selectedNotification.relatedEntityType.charAt(0).toUpperCase() + selectedNotification.relatedEntityType.slice(1)} ID: {selectedNotification.relatedEntityId}
+                        {selectedNotification.relatedEntityId &&
+                          selectedNotification.relatedEntityType && (
+                            <div>
+                              <Label className="text-sm font-medium text-gray-500">
+                                Related Entity
+                              </Label>
+                              <div className="mt-1 text-sm">
+                                {selectedNotification.relatedEntityType
+                                  .charAt(0)
+                                  .toUpperCase() +
+                                  selectedNotification.relatedEntityType.slice(
+                                    1,
+                                  )}{" "}
+                                ID: {selectedNotification.relatedEntityId}
+                              </div>
                             </div>
-                          </div>
-                        )}
+                          )}
 
                         <div>
-                          <Label className="text-sm font-medium text-gray-500">Created</Label>
+                          <Label className="text-sm font-medium text-gray-500">
+                            Created
+                          </Label>
                           <div className="mt-1 text-sm">
-                            {format(new Date(selectedNotification.createdAt), "MMMM dd, yyyy 'at' HH:mm")}
+                            {format(
+                              new Date(selectedNotification.createdAt),
+                              "MMMM dd, yyyy 'at' HH:mm",
+                            )}
                           </div>
                         </div>
 
@@ -2697,7 +3726,9 @@ export default function AdminDashboard() {
                             <Button
                               variant="outline"
                               onClick={() => {
-                                markNotificationReadMutation.mutate(selectedNotification.id);
+                                markNotificationReadMutation.mutate(
+                                  selectedNotification.id,
+                                );
                                 setIsNotificationDetailsOpen(false);
                               }}
                               disabled={markNotificationReadMutation.isPending}
@@ -2708,8 +3739,14 @@ export default function AdminDashboard() {
                           <Button
                             variant="destructive"
                             onClick={() => {
-                              if (window.confirm("Are you sure you want to delete this notification?")) {
-                                deleteNotificationMutation.mutate(selectedNotification.id);
+                              if (
+                                window.confirm(
+                                  "Are you sure you want to delete this notification?",
+                                )
+                              ) {
+                                deleteNotificationMutation.mutate(
+                                  selectedNotification.id,
+                                );
                                 setIsNotificationDetailsOpen(false);
                               }
                             }}
@@ -2717,7 +3754,9 @@ export default function AdminDashboard() {
                           >
                             Delete Notification
                           </Button>
-                          <Button onClick={() => setIsNotificationDetailsOpen(false)}>
+                          <Button
+                            onClick={() => setIsNotificationDetailsOpen(false)}
+                          >
                             Close
                           </Button>
                         </div>
@@ -2735,19 +3774,23 @@ export default function AdminDashboard() {
 }
 
 // Component to display detailed application information
-function ApplicationDetailsView({ application }: { application: StudentApplication }) {
+function ApplicationDetailsView({
+  application,
+}: {
+  application: StudentApplication;
+}) {
   const documentFields = [
-    { key: 'passportDocument', label: 'Passport Document' },
-    { key: 'academicDocuments', label: 'Academic Documents' },
-    { key: 'cvResume', label: 'CV/Resume' },
-    { key: 'statementOfPurpose', label: 'Statement of Purpose' },
-    { key: 'experienceLetters', label: 'Experience Letters' },
-    { key: 'englishTestScore', label: 'English Test Score' },
-    { key: 'nationalIdDoc', label: 'National ID Document' },
-    { key: 'passportPhoto', label: 'Passport Photo' },
-    { key: 'birthCertificate', label: 'Birth Certificate' },
-    { key: 'financialDocuments', label: 'Financial Documents' },
-    { key: 'additionalDocuments', label: 'Additional Documents' },
+    { key: "passportDocument", label: "Passport Document" },
+    { key: "academicDocuments", label: "Academic Documents" },
+    { key: "cvResume", label: "CV/Resume" },
+    { key: "statementOfPurpose", label: "Statement of Purpose" },
+    { key: "experienceLetters", label: "Experience Letters" },
+    { key: "englishTestScore", label: "English Test Score" },
+    { key: "nationalIdDoc", label: "National ID Document" },
+    { key: "passportPhoto", label: "Passport Photo" },
+    { key: "birthCertificate", label: "Birth Certificate" },
+    { key: "financialDocuments", label: "Financial Documents" },
+    { key: "additionalDocuments", label: "Additional Documents" },
   ];
 
   return (
@@ -2756,24 +3799,49 @@ function ApplicationDetailsView({ application }: { application: StudentApplicati
         <div>
           <h3 className="font-semibold text-lg mb-3">Personal Information</h3>
           <div className="space-y-2 text-sm">
-            <div><strong>Full Name:</strong> {application.fullName}</div>
-            <div><strong>Email:</strong> {application.email}</div>
-            <div><strong>Phone:</strong> {application.contactNumber}</div>
-            <div><strong>Date of Birth:</strong> {application.dateOfBirth}</div>
-            <div><strong>Nationality:</strong> {application.nationality}</div>
-            <div><strong>Passport Number:</strong> {application.passportNumber}</div>
+            <div>
+              <strong>Full Name:</strong> {application.fullName}
+            </div>
+            <div>
+              <strong>Email:</strong> {application.email}
+            </div>
+            <div>
+              <strong>Phone:</strong> {application.contactNumber}
+            </div>
+            <div>
+              <strong>Date of Birth:</strong> {application.dateOfBirth}
+            </div>
+            <div>
+              <strong>Nationality:</strong> {application.nationality}
+            </div>
+            <div>
+              <strong>Passport Number:</strong> {application.passportNumber}
+            </div>
           </div>
         </div>
-        
+
         <div>
           <h3 className="font-semibold text-lg mb-3">Study Preferences</h3>
           <div className="space-y-2 text-sm">
-            <div><strong>Preferred Course:</strong> {application.preferredCourse}</div>
-            <div><strong>Countries:</strong> {application.preferredCountries}</div>
-            <div><strong>City:</strong> {application.preferredCity}</div>
-            <div><strong>Study Level:</strong> {application.studyLevel}</div>
-            <div><strong>Budget:</strong> {application.budget} {application.budgetCurrency}</div>
-            <div><strong>Intake:</strong> {application.preferredIntake}</div>
+            <div>
+              <strong>Preferred Course:</strong> {application.preferredCourse}
+            </div>
+            <div>
+              <strong>Countries:</strong> {application.preferredCountries}
+            </div>
+            <div>
+              <strong>City:</strong> {application.preferredCity}
+            </div>
+            <div>
+              <strong>Study Level:</strong> {application.studyLevel}
+            </div>
+            <div>
+              <strong>Budget:</strong> {application.budget}{" "}
+              {application.budgetCurrency}
+            </div>
+            <div>
+              <strong>Intake:</strong> {application.preferredIntake}
+            </div>
           </div>
         </div>
       </div>
@@ -2782,24 +3850,37 @@ function ApplicationDetailsView({ application }: { application: StudentApplicati
         <h3 className="font-semibold text-lg mb-3">Uploaded Documents</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {documentFields.map((field) => {
-            const hasDocument = application[field.key as keyof StudentApplication];
-            
+            const hasDocument =
+              application[field.key as keyof StudentApplication];
+
             // Special handling for additional documents
-            if (field.key === 'additionalDocuments') {
+            if (field.key === "additionalDocuments") {
               const metadata = application.additionalDocumentsMetadata;
-              
+
               return (
-                <div key={field.key} className="col-span-full border rounded-lg p-3">
+                <div
+                  key={field.key}
+                  className="col-span-full border rounded-lg p-3"
+                >
                   <div className="flex items-center gap-2 mb-3">
                     <FileText className="h-4 w-4" />
                     <span className="text-sm font-medium">{field.label}</span>
                   </div>
-                  {metadata && Array.isArray(metadata) && metadata.length > 0 ? (
+                  {metadata &&
+                  Array.isArray(metadata) &&
+                  metadata.length > 0 ? (
                     <div className="space-y-2">
                       {metadata.map((doc: any, index: number) => (
-                        <div key={index} className="bg-gray-50 p-2 rounded text-sm">
+                        <div
+                          key={index}
+                          className="bg-gray-50 p-2 rounded text-sm"
+                        >
                           <div className="font-medium">{doc.name}</div>
-                          {doc.notes && <div className="text-gray-600 text-xs mt-1">{doc.notes}</div>}
+                          {doc.notes && (
+                            <div className="text-gray-600 text-xs mt-1">
+                              {doc.notes}
+                            </div>
+                          )}
                           <div className="text-xs text-gray-500 mt-1">
                             {doc.files?.length || 0} file(s) uploaded
                           </div>
@@ -2807,16 +3888,23 @@ function ApplicationDetailsView({ application }: { application: StudentApplicati
                       ))}
                     </div>
                   ) : hasDocument ? (
-                    <div className="text-sm text-gray-600">Files uploaded but metadata unavailable</div>
+                    <div className="text-sm text-gray-600">
+                      Files uploaded but metadata unavailable
+                    </div>
                   ) : (
-                    <div className="text-sm text-gray-500">No additional documents</div>
+                    <div className="text-sm text-gray-500">
+                      No additional documents
+                    </div>
                   )}
                 </div>
               );
             }
-            
+
             return (
-              <div key={field.key} className="flex items-center justify-between p-3 border rounded-lg">
+              <div
+                key={field.key}
+                className="flex items-center justify-between p-3 border rounded-lg"
+              >
                 <div className="flex items-center gap-2">
                   <FileText className="h-4 w-4" />
                   <span className="text-sm">{field.label}</span>
@@ -2828,15 +3916,15 @@ function ApplicationDetailsView({ application }: { application: StudentApplicati
                         <CheckCircle className="h-3 w-3 mr-1" />
                         Uploaded
                       </Badge>
-                      <Button 
-                        variant="outline" 
+                      <Button
+                        variant="outline"
                         size="sm"
                         onClick={() => {
                           const token = localStorage.getItem("token");
                           // Handle comma-separated filenames for multiple files
-                          const filenames = hasDocument.toString().split(',');
+                          const filenames = hasDocument.toString().split(",");
                           const fileUrl = `/api/files/applications/${application.userId}/${encodeURIComponent(filenames[0])}`;
-                          window.open(`${fileUrl}?token=${token}`, '_blank');
+                          window.open(`${fileUrl}?token=${token}`, "_blank");
                         }}
                       >
                         <Download className="h-3 w-3" />

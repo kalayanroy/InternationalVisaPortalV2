@@ -23,67 +23,71 @@ import {
   Camera,
   TrendingUp,
 } from "lucide-react";
+import { useEffect } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import heroImage from "@assets/canada.png";
 export default function CanadaUniversity() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const popularCourses = [
     {
       title: "Business Management",
-      duration: "3 Years",
-      tuition: "$28,000 AUD/year",
-      ielts: "6.0 Overall (5.5 minimum)",
-      icon: <BookOpen className="h-8 w-8" />,
+      duration: "2–3 Years",
+      tuition: "$25,000–$40,000 CAD/year",
+      ielts: "6.5 Overall (6.0 minimum)",
+      icon: BookOpen,
     },
     {
       title: "Computer Science & IT",
       duration: "2 Years",
-      tuition: "$32,000 AUD/year",
-      ielts: "6.5 Overall",
-      icon: <Laptop className="h-8 w-8" />,
+      tuition: "$30,000–$45,000 CAD/year",
+      ielts: "6.5 Overall (6.0 minimum)",
+      icon: Laptop,
     },
     {
       title: "Engineering",
-      duration: "3 Years",
-      tuition: "$33,000 AUD/year",
-      ielts: "7.0 Overall (7.0 minimum)",
-      icon: <Heart className="h-8 w-8" />,
+      duration: "4 Years (Bachelor) / 2 Years (Master)",
+      tuition: "$28,000–$50,000 CAD/year",
+      ielts: "6.5 Overall (6.0 minimum)",
+      icon: Plane,
     },
     {
       title: "Healthcare & Nursing",
-      duration: "1-2 Years",
-      tuition: "$18,000 AUD/year",
-      ielts: "5.5 Overall",
-      icon: <Plane className="h-8 w-8" />,
+      duration: "2–4 Years",
+      tuition: "$20,000–$35,000 CAD/year",
+      ielts: "7.0 Overall (6.5 minimum)",
+      icon: Heart,
     },
     {
       title: "Law",
-      duration: "1-2 Years",
-      tuition: "$18,000 AUD/year",
-      ielts: "5.5 Overall",
-      icon: <Plane className="h-8 w-8" />,
+      duration: "3 Years (JD) / 1 Year (LLM)",
+      tuition: "$30,000–$50,000 CAD/year",
+      ielts: "7.0 Overall (6.5 minimum)",
+      icon: Clock,
     },
     {
       title: "Data Science",
-      duration: "1-2 Years",
-      tuition: "$18,000 AUD/year",
-      ielts: "5.5 Overall",
-      icon: <Plane className="h-8 w-8" />,
+      duration: "1–2 Years",
+      tuition: "$28,000–$45,000 CAD/year",
+      ielts: "6.5 Overall (6.0 minimum)",
+      icon: Globe,
     },
     {
       title: "Media & Communication",
-      duration: "1-2 Years",
-      tuition: "$18,000 AUD/year",
-      ielts: "5.5 Overall",
-      icon: <Plane className="h-8 w-8" />,
+      duration: "1–2 Years",
+      tuition: "$22,000–$35,000 CAD/year",
+      ielts: "6.5 Overall (6.0 minimum)",
+      icon: Camera,
     },
     {
       title: "Accounting & Finance",
-      duration: "1-2 Years",
-      tuition: "$18,000 AUD/year",
-      ielts: "5.5 Overall",
-      icon: <Plane className="h-8 w-8" />,
+      duration: "1–2 Years",
+      tuition: "$25,000–$40,000 CAD/year",
+      ielts: "6.5 Overall (6.0 minimum)",
+      icon: DollarSign,
     },
   ];
 
@@ -338,35 +342,36 @@ export default function CanadaUniversity() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {popularCourses.map((course, index) => (
-                <Card
-                  key={index}
-                  className="border-gray-200 hover:shadow-lg transition-shadow"
-                >
-                  <CardHeader className="pb-4">
-                    <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center mx-auto mb-4 overflow-hidden border border-gray-200">
-                      {course.icon}
-                    </div>
-                    <CardTitle className="text-lg text-gray-900">
-                      {course.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2">
-                    <div className="flex items-center text-sm text-gray-600">
-                      <Clock className="h-4 w-4 mr-2" />
-                      Duration: {course.duration}
-                    </div>
-                    <div className="flex items-center text-sm text-gray-600">
-                      <DollarSign className="h-4 w-4 mr-2" />
-                      Tuition: {course.tuition}
-                    </div>
-                    <div className="flex items-center text-sm text-gray-600">
-                      <BookOpen className="h-4 w-4 mr-2" />
-                      IELTS: {course.ielts}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+              {popularCourses.map((course, index) => {
+                const IconComponent = course.icon;
+                return (
+                  <Card
+                    key={index}
+                    className="hover:shadow-lg transition-shadow duration-300"
+                  >
+                    <CardHeader className="text-center pb-4">
+                      <div className="mx-auto mb-4 p-4 bg-teal-100 rounded-full w-fit">
+                        <IconComponent className="h-8 w-8 text-teal-600" />
+                      </div>
+                      <CardTitle className="text-lg">{course.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-center">
+                      <div className="space-y-2 text-sm text-gray-600">
+                        <div className="flex items-center justify-center gap-2">
+                          <Clock className="h-4 w-4" />
+                          <span>{course.duration}</span>
+                        </div>
+                        <div className="font-semibold text-teal-600">
+                          {course.tuition}
+                        </div>
+                        <div className="text-xs bg-gray-100 px-2 py-1 rounded">
+                          IELTS: {course.ielts}
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
             </div>
           </div>
         </div>

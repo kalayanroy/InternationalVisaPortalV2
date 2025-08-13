@@ -1,4 +1,5 @@
 import { useRoute } from "wouter";
+import { useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -19,6 +20,10 @@ import {
 } from "lucide-react";
 
 export default function CountryUniversities() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
+  
   const [, params] = useRoute("/country/:country");
   const countryKey = params?.country || "australia";
   const countryData = countriesData[countryKey];

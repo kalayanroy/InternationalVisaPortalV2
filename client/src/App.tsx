@@ -72,7 +72,10 @@ function Router() {
       <Route path="/harvard-university" component={HarvardUniversity} />
       <Route path="/university/:id" component={UniversityDetail} />
       <Route path="/country/:country" component={CountryUniversities} />
-      <Route path="/china-universities" component={() => <CountryUniversities />} />
+      <Route
+        path="/china-universities"
+        component={() => <CountryUniversities />}
+      />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       <Route path="/admin-dashboard" component={AdminDashboard} />
@@ -92,10 +95,16 @@ function Router() {
       <Route path="/student-information" component={StudentInformation} />
       <Route path="/insurance" component={Insurance} />
       <Route path="/e-ticketing" component={ETicketing} />
-      <Route path="/courses/university/:university" component={CoursesUniversity} />
+      <Route
+        path="/courses/university/:university"
+        component={CoursesUniversity}
+      />
       <Route path="/courses/details/:course" component={CourseDetails} />
       <Route path="/country/:country" component={CountryUniversities} />
-      <Route path="/china-universities" component={() => <CountryUniversities />} />
+      <Route
+        path="/china-universities"
+        component={() => <CountryUniversities />}
+      />
       <Route path="/demonavigation" component={DemoNavigation} />
       <Route component={NotFound} />
     </Switch>
@@ -110,10 +119,10 @@ function FloatingButton() {
   };
 
   return (
-    <div className="fixed left-4 top-1/2 transform -translate-y-1/2 z-50">
+    <div className="fixed left-0 top-1/2 transform -translate-y-1/2 z-50">
       <div
         onClick={handleClick}
-        className="bg-teal-600 hover:bg-teal-700 text-white px-3 py-6 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 font-semibold text-sm border-2 border-white/20 backdrop-blur-sm cursor-pointer group"
+        className="bg-teal-600 hover:bg-teal-700 text-white px-2 py-6 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 font-semibold text-sm border-2 border-white/20 backdrop-blur-sm cursor-pointer group"
       >
         <div className="writing-mode-vertical-rl text-orientation-mixed transform">
           <span className="whitespace-nowrap tracking-wider">

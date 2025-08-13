@@ -4,7 +4,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { MapPin, Phone, Mail } from "lucide-react";
 
 export default function Contact() {
@@ -22,7 +28,7 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     setTimeout(() => {
       console.log("Form submitted:", formData);
@@ -52,20 +58,29 @@ export default function Contact() {
             Ready to Start Your Journey?
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Get in touch with our expert consultants for a free assessment of your visa eligibility
+            Get in touch with our expert consultants for a free assessment of
+            your visa eligibility
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Information */}
           <div>
-            <h3 className="text-2xl font-semibold text-gray-900 mb-6">Get in Touch</h3>
+            <h3 className="text-2xl font-semibold text-gray-900 mb-6">
+              Get in Touch
+            </h3>
             <div className="space-y-6">
               <div className="flex items-start">
                 <MapPin className="h-6 w-6 text-blue-600 mt-1 mr-4" />
                 <div>
-                  <h4 className="font-semibold text-gray-900">Visit Our Office</h4>
-                  <p className="text-gray-600">123 Education Street, Suite 456<br />New York, NY 10001</p>
+                  <h4 className="font-semibold text-gray-900">
+                    Visit Our Office
+                  </h4>
+                  <p className="text-gray-600">
+                    123 Education Street, Suite 456
+                    <br />
+                    New York, NY 10001
+                  </p>
                 </div>
               </div>
               <div className="flex items-start">
@@ -97,7 +112,9 @@ export default function Contact() {
           {/* Contact Form */}
           <Card>
             <CardContent className="p-6">
-              <h3 className="text-2xl font-semibold text-gray-900 mb-6">Send Us a Message</h3>
+              <h3 className="text-2xl font-semibold text-gray-900 mb-6">
+                Send Us a Message
+              </h3>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
@@ -105,7 +122,9 @@ export default function Contact() {
                     <Input
                       id="firstName"
                       value={formData.firstName}
-                      onChange={(e) => handleInputChange("firstName", e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("firstName", e.target.value)
+                      }
                       required
                     />
                   </div>
@@ -114,7 +133,9 @@ export default function Contact() {
                     <Input
                       id="lastName"
                       value={formData.lastName}
-                      onChange={(e) => handleInputChange("lastName", e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("lastName", e.target.value)
+                      }
                       required
                     />
                   </div>
@@ -142,7 +163,11 @@ export default function Contact() {
 
                 <div>
                   <Label htmlFor="destination">Preferred Destination</Label>
-                  <Select onValueChange={(value) => handleInputChange("destination", value)}>
+                  <Select
+                    onValueChange={(value) =>
+                      handleInputChange("destination", value)
+                    }
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select a country" />
                     </SelectTrigger>
@@ -162,7 +187,9 @@ export default function Contact() {
                   <Textarea
                     id="message"
                     value={formData.message}
-                    onChange={(e) => handleInputChange("message", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("message", e.target.value)
+                    }
                     rows={4}
                     placeholder="Tell us about your educational goals and visa requirements..."
                   />

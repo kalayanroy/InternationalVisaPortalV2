@@ -6,7 +6,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
@@ -89,6 +94,9 @@ interface DocumentRequest {
 }
 
 export default function UserDashboard() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const { toast } = useToast();
   const { user: authUser, isAuthenticated, isLoading } = useAuthState();
   const [, setLocation] = useLocation();
@@ -113,37 +121,42 @@ export default function UserDashboard() {
     message: "",
   });
 
-  const [documentRequestFiles, setDocumentRequestFiles] = useState<{[key: number]: File[]}>({});
-  const [documentRequestMessages, setDocumentRequestMessages] = useState<{[key: number]: string}>({});
-  const [selectedApplication, setSelectedApplication] = useState<Application | null>(null);
-  
+  const [documentRequestFiles, setDocumentRequestFiles] = useState<{
+    [key: number]: File[];
+  }>({});
+  const [documentRequestMessages, setDocumentRequestMessages] = useState<{
+    [key: number]: string;
+  }>({});
+  const [selectedApplication, setSelectedApplication] =
+    useState<Application | null>(null);
+
   // Profile settings state
   const [profileFormData, setProfileFormData] = useState({
-    firstName: user?.firstName || '',
-    lastName: user?.lastName || '',
-    username: user?.username || '',
+    firstName: user?.firstName || "",
+    lastName: user?.lastName || "",
+    username: user?.username || "",
   });
-  
+
   const [passwordFormData, setPasswordFormData] = useState({
-    currentPassword: '',
-    newPassword: '',
-    confirmPassword: '',
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
   });
-  
+
   const [emailFormData, setEmailFormData] = useState({
-    newEmail: user?.email || '',
+    newEmail: user?.email || "",
   });
 
   // Update profile data when user data loads
   React.useEffect(() => {
     if (user) {
       setProfileFormData({
-        firstName: user.firstName || '',
-        lastName: user.lastName || '',
-        username: user.username || '',
+        firstName: user.firstName || "",
+        lastName: user.lastName || "",
+        username: user.username || "",
       });
       setEmailFormData({
-        newEmail: user.email || '',
+        newEmail: user.email || "",
       });
     }
   }, [user]);
@@ -152,12 +165,17 @@ export default function UserDashboard() {
   const markNoticeAsReadMutation = useMutation({
     mutationFn: async (noticeId: number) => {
       console.log("Calling API to mark notice as read:", noticeId);
-      return await apiRequest("POST", `/api/user/notices/${noticeId}/mark-read`);
+      return await apiRequest(
+        "POST",
+        `/api/user/notices/${noticeId}/mark-read`,
+      );
     },
     onSuccess: (data, noticeId) => {
       console.log("Successfully marked notice as read:", noticeId);
       queryClient.invalidateQueries({ queryKey: ["/api/user/notices"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/user/notices/unread-count"] });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/user/notices/unread-count"],
+      });
     },
     onError: (error, noticeId) => {
       console.error("Error marking notice as read:", error, noticeId);
@@ -176,7 +194,9 @@ export default function UserDashboard() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/user/notices"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/user/notices/unread-count"] });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/user/notices/unread-count"],
+      });
       toast({
         title: "Success",
         description: "All notices marked as read",
@@ -187,24 +207,42 @@ export default function UserDashboard() {
   // Mark document request as read mutation
   const markDocumentAsReadMutation = useMutation({
     mutationFn: async (messageId: number) => {
-      return await apiRequest("POST", `/api/user/document-requests/${messageId}/mark-read`);
+      return await apiRequest(
+        "POST",
+        `/api/user/document-requests/${messageId}/mark-read`,
+      );
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests/unread-count"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests/pending-count"] });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/user/document-requests"],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/user/document-requests/unread-count"],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/user/document-requests/pending-count"],
+      });
     },
   });
 
   // Mark all document requests as read mutation
   const markAllDocumentRequestsAsReadMutation = useMutation({
     mutationFn: async () => {
-      return await apiRequest("POST", "/api/user/document-requests/mark-all-read");
+      return await apiRequest(
+        "POST",
+        "/api/user/document-requests/mark-all-read",
+      );
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests/unread-count"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests/pending-count"] });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/user/document-requests"],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/user/document-requests/unread-count"],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/user/document-requests/pending-count"],
+      });
       toast({
         title: "Success",
         description: "All document requests marked as read",
@@ -219,7 +257,9 @@ export default function UserDashboard() {
   });
 
   // Get user applications
-  const { data: applications = [], isLoading: applicationsLoading } = useQuery<Application[]>({
+  const { data: applications = [], isLoading: applicationsLoading } = useQuery<
+    Application[]
+  >({
     queryKey: ["/api/user/applications"],
     retry: false,
   });
@@ -247,7 +287,10 @@ export default function UserDashboard() {
   const unreadDocumentCount = unreadDocumentData?.count || 0;
 
   // Get pending document requests count (viewed but not uploaded)
-  const { data: pendingDocumentData } = useQuery<{ viewedPending: number; totalPending: number }>({
+  const { data: pendingDocumentData } = useQuery<{
+    viewedPending: number;
+    totalPending: number;
+  }>({
     queryKey: ["/api/user/document-requests/pending-count"],
     retry: false,
   });
@@ -256,16 +299,18 @@ export default function UserDashboard() {
   const totalPendingDocumentCount = pendingDocumentData?.totalPending || 0;
 
   // Get document requests
-  const { data: documentRequests = [], isLoading: documentRequestsLoading } = useQuery<DocumentRequest[]>({
-    queryKey: ["/api/user/document-requests"],
-    retry: false,
-  });
+  const { data: documentRequests = [], isLoading: documentRequestsLoading } =
+    useQuery<DocumentRequest[]>({
+      queryKey: ["/api/user/document-requests"],
+      retry: false,
+    });
 
   // Get user consultations
-  const { data: consultations = [], isLoading: consultationsLoading } = useQuery<any[]>({
-    queryKey: ["/api/user/consultations"],
-    retry: false,
-  });
+  const { data: consultations = [], isLoading: consultationsLoading } =
+    useQuery<any[]>({
+      queryKey: ["/api/user/consultations"],
+      retry: false,
+    });
 
   useEffect(() => {
     if (profileData) {
@@ -300,12 +345,14 @@ export default function UserDashboard() {
     },
   });
 
-
-
   // Create sample applications mutation
   const createSampleApplicationsMutation = useMutation({
     mutationFn: async () => {
-      return await apiRequest("POST", "/api/user/create-sample-applications", {});
+      return await apiRequest(
+        "POST",
+        "/api/user/create-sample-applications",
+        {},
+      );
     },
     onSuccess: () => {
       toast({
@@ -325,22 +372,33 @@ export default function UserDashboard() {
 
   // Upload documents for document request mutation
   const uploadDocumentRequestMutation = useMutation({
-    mutationFn: async ({ requestId, files, message }: { requestId: number; files: File[]; message: string }) => {
+    mutationFn: async ({
+      requestId,
+      files,
+      message,
+    }: {
+      requestId: number;
+      files: File[];
+      message: string;
+    }) => {
       const token = localStorage.getItem("token");
       const formData = new FormData();
-      
-      files.forEach(file => {
-        formData.append('documents', file);
-      });
-      formData.append('message', message);
 
-      const response = await fetch(`/api/user/document-requests/${requestId}/upload`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: formData,
+      files.forEach((file) => {
+        formData.append("documents", file);
       });
+      formData.append("message", message);
+
+      const response = await fetch(
+        `/api/user/document-requests/${requestId}/upload`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          body: formData,
+        },
+      );
 
       if (!response.ok) {
         const errorData = await response.json();
@@ -354,8 +412,12 @@ export default function UserDashboard() {
         title: "Success",
         description: "Documents uploaded successfully!",
       });
-      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests/pending-count"] });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/user/document-requests"],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/user/document-requests/pending-count"],
+      });
       setDocumentRequestFiles({});
       setDocumentRequestMessages({});
     },
@@ -370,7 +432,11 @@ export default function UserDashboard() {
 
   // Enhanced profile management mutations
   const updateProfileMutation = useMutation({
-    mutationFn: async (data: { firstName: string; lastName: string; username: string }) => {
+    mutationFn: async (data: {
+      firstName: string;
+      lastName: string;
+      username: string;
+    }) => {
       return await apiRequest("PUT", "/api/user/profile", data);
     },
     onSuccess: () => {
@@ -390,7 +456,10 @@ export default function UserDashboard() {
   });
 
   const changePasswordMutation = useMutation({
-    mutationFn: async (data: { currentPassword: string; newPassword: string }) => {
+    mutationFn: async (data: {
+      currentPassword: string;
+      newPassword: string;
+    }) => {
       return await apiRequest("PUT", "/api/user/password", data);
     },
     onSuccess: () => {
@@ -398,7 +467,11 @@ export default function UserDashboard() {
         title: "Success",
         description: "Password changed successfully!",
       });
-      setPasswordFormData({ currentPassword: '', newPassword: '', confirmPassword: '' });
+      setPasswordFormData({
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
     },
     onError: (error: any) => {
       toast({
@@ -442,8 +515,6 @@ export default function UserDashboard() {
     bookConsultationMutation.mutate(consultationForm);
   };
 
-
-
   const getStatusColor = (status: string) => {
     switch (status?.toLowerCase()) {
       case "approved":
@@ -477,12 +548,15 @@ export default function UserDashboard() {
   const handleDownloadApplication = async (applicationId: number) => {
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`/api/user/applications/${applicationId}/download`, {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        `/api/user/applications/${applicationId}/download`,
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       if (!response.ok) {
         throw new Error("Failed to download application");
@@ -490,8 +564,8 @@ export default function UserDashboard() {
 
       // Get the filename from the response headers
       const contentDisposition = response.headers.get("content-disposition");
-      const filename = contentDisposition 
-        ? contentDisposition.split("filename=")[1]?.replace(/"/g, "") 
+      const filename = contentDisposition
+        ? contentDisposition.split("filename=")[1]?.replace(/"/g, "")
         : `application-${applicationId}.pdf`;
 
       // Create blob and download
@@ -544,7 +618,8 @@ export default function UserDashboard() {
               Welcome back, {user?.firstName}!
             </h1>
             <p className="text-gray-600">
-              Manage your applications, book consultations, and stay updated with your education journey.
+              Manage your applications, book consultations, and stay updated
+              with your education journey.
             </p>
           </div>
 
@@ -577,46 +652,67 @@ export default function UserDashboard() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Total Applications</CardTitle>
+                    <CardTitle className="text-sm font-medium">
+                      Total Applications
+                    </CardTitle>
                     <FileText className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{applications.length}</div>
+                    <div className="text-2xl font-bold">
+                      {applications.length}
+                    </div>
                   </CardContent>
                 </Card>
 
                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Pending Applications</CardTitle>
+                    <CardTitle className="text-sm font-medium">
+                      Pending Applications
+                    </CardTitle>
                     <Clock className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
                     <div className="text-2xl font-bold">
-                      {applications.filter((app: Application) => app.status === "pending").length}
+                      {
+                        applications.filter(
+                          (app: Application) => app.status === "pending",
+                        ).length
+                      }
                     </div>
                   </CardContent>
                 </Card>
 
                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Approved Applications</CardTitle>
+                    <CardTitle className="text-sm font-medium">
+                      Approved Applications
+                    </CardTitle>
                     <CheckCircle className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
                     <div className="text-2xl font-bold">
-                      {applications.filter((app: Application) => app.status === "approved").length}
+                      {
+                        applications.filter(
+                          (app: Application) => app.status === "approved",
+                        ).length
+                      }
                     </div>
                   </CardContent>
                 </Card>
 
                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Unread Notices</CardTitle>
+                    <CardTitle className="text-sm font-medium">
+                      Unread Notices
+                    </CardTitle>
                     <Bell className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
                     <div className="text-2xl font-bold">
-                      {notices.filter((notice: Notice) => !notice.isRead).length}
+                      {
+                        notices.filter((notice: Notice) => !notice.isRead)
+                          .length
+                      }
                     </div>
                   </CardContent>
                 </Card>
@@ -629,7 +725,9 @@ export default function UserDashboard() {
                 </CardHeader>
                 <CardContent>
                   {applicationsLoading ? (
-                    <div className="text-center py-4">Loading applications...</div>
+                    <div className="text-center py-4">
+                      Loading applications...
+                    </div>
                   ) : applications.length === 0 ? (
                     <div className="text-center py-8">
                       <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
@@ -638,32 +736,49 @@ export default function UserDashboard() {
                         <Button className="bg-teal-600 hover:bg-teal-700">
                           Start New Application
                         </Button>
-                        <Button 
-                          variant="outline" 
-                          onClick={() => createSampleApplicationsMutation.mutate()}
+                        <Button
+                          variant="outline"
+                          onClick={() =>
+                            createSampleApplicationsMutation.mutate()
+                          }
                           disabled={createSampleApplicationsMutation.isPending}
                         >
-                          {createSampleApplicationsMutation.isPending ? "Creating..." : "Create Sample Applications"}
+                          {createSampleApplicationsMutation.isPending
+                            ? "Creating..."
+                            : "Create Sample Applications"}
                         </Button>
                       </div>
                     </div>
                   ) : (
                     <div className="space-y-4">
-                      {applications.slice(0, 3).map((application: Application) => (
-                        <div key={application.id} className="flex items-center justify-between p-4 border rounded-lg">
-                          <div className="flex items-center space-x-4">
-                            <GraduationCap className="h-8 w-8 text-teal-600" />
-                            <div>
-                              <h4 className="font-medium">{application.preferredCourse}</h4>
-                              <p className="text-sm text-gray-600">{application.preferredCountries}</p>
+                      {applications
+                        .slice(0, 3)
+                        .map((application: Application) => (
+                          <div
+                            key={application.id}
+                            className="flex items-center justify-between p-4 border rounded-lg"
+                          >
+                            <div className="flex items-center space-x-4">
+                              <GraduationCap className="h-8 w-8 text-teal-600" />
+                              <div>
+                                <h4 className="font-medium">
+                                  {application.preferredCourse}
+                                </h4>
+                                <p className="text-sm text-gray-600">
+                                  {application.preferredCountries}
+                                </p>
+                              </div>
                             </div>
+                            <Badge
+                              className={getStatusColor(application.status)}
+                            >
+                              {getStatusIcon(application.status)}
+                              <span className="ml-1 capitalize">
+                                {application.status}
+                              </span>
+                            </Badge>
                           </div>
-                          <Badge className={getStatusColor(application.status)}>
-                            {getStatusIcon(application.status)}
-                            <span className="ml-1 capitalize">{application.status}</span>
-                          </Badge>
-                        </div>
-                      ))}
+                        ))}
                     </div>
                   )}
                 </CardContent>
@@ -690,7 +805,10 @@ export default function UserDashboard() {
                           type="date"
                           value={consultationForm.preferredDate}
                           onChange={(e) =>
-                            setConsultationForm({ ...consultationForm, preferredDate: e.target.value })
+                            setConsultationForm({
+                              ...consultationForm,
+                              preferredDate: e.target.value,
+                            })
                           }
                           min={new Date().toISOString().split("T")[0]}
                           required
@@ -703,7 +821,10 @@ export default function UserDashboard() {
                           type="time"
                           value={consultationForm.preferredTime}
                           onChange={(e) =>
-                            setConsultationForm({ ...consultationForm, preferredTime: e.target.value })
+                            setConsultationForm({
+                              ...consultationForm,
+                              preferredTime: e.target.value,
+                            })
                           }
                           required
                         />
@@ -711,12 +832,17 @@ export default function UserDashboard() {
                     </div>
 
                     <div>
-                      <Label htmlFor="consultationType">Consultation Type</Label>
+                      <Label htmlFor="consultationType">
+                        Consultation Type
+                      </Label>
                       <select
                         id="consultationType"
                         value={consultationForm.consultationType}
                         onChange={(e) =>
-                          setConsultationForm({ ...consultationForm, consultationType: e.target.value })
+                          setConsultationForm({
+                            ...consultationForm,
+                            consultationType: e.target.value,
+                          })
                         }
                         className="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-teal-500 focus:border-teal-500"
                       >
@@ -729,13 +855,18 @@ export default function UserDashboard() {
                     </div>
 
                     <div>
-                      <Label htmlFor="message">Additional Message (Optional)</Label>
+                      <Label htmlFor="message">
+                        Additional Message (Optional)
+                      </Label>
                       <Textarea
                         id="message"
                         placeholder="Tell us about your specific needs or questions..."
                         value={consultationForm.message}
                         onChange={(e) =>
-                          setConsultationForm({ ...consultationForm, message: e.target.value })
+                          setConsultationForm({
+                            ...consultationForm,
+                            message: e.target.value,
+                          })
                         }
                         rows={4}
                       />
@@ -746,7 +877,9 @@ export default function UserDashboard() {
                       className="w-full bg-teal-600 hover:bg-teal-700"
                       disabled={bookConsultationMutation.isPending}
                     >
-                      {bookConsultationMutation.isPending ? "Booking..." : "Book Consultation"}
+                      {bookConsultationMutation.isPending
+                        ? "Booking..."
+                        : "Book Consultation"}
                     </Button>
                   </form>
                 </CardContent>
@@ -769,51 +902,68 @@ export default function UserDashboard() {
                     <div className="text-center py-8 text-gray-500">
                       <Calendar className="h-12 w-12 mx-auto mb-4 text-gray-300" />
                       <p>No consultations booked yet.</p>
-                      <p className="text-sm">Book your first consultation above!</p>
+                      <p className="text-sm">
+                        Book your first consultation above!
+                      </p>
                     </div>
                   ) : (
                     <div className="space-y-4">
                       {consultations.map((consultation: any) => (
-                        <div key={consultation.id} className="border rounded-lg p-4">
+                        <div
+                          key={consultation.id}
+                          className="border rounded-lg p-4"
+                        >
                           <div className="flex items-start justify-between">
                             <div className="flex-1">
                               <div className="flex items-center space-x-2 mb-2">
-                                <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                                  consultation.status === 'confirmed' 
-                                    ? 'bg-green-100 text-green-800'
-                                    : consultation.status === 'completed'
-                                    ? 'bg-blue-100 text-blue-800'
-                                    : consultation.status === 'cancelled'
-                                    ? 'bg-red-100 text-red-800'
-                                    : 'bg-yellow-100 text-yellow-800'
-                                }`}>
-                                  {consultation.status.charAt(0).toUpperCase() + consultation.status.slice(1)}
+                                <span
+                                  className={`px-3 py-1 rounded-full text-sm font-medium ${
+                                    consultation.status === "confirmed"
+                                      ? "bg-green-100 text-green-800"
+                                      : consultation.status === "completed"
+                                        ? "bg-blue-100 text-blue-800"
+                                        : consultation.status === "cancelled"
+                                          ? "bg-red-100 text-red-800"
+                                          : "bg-yellow-100 text-yellow-800"
+                                  }`}
+                                >
+                                  {consultation.status.charAt(0).toUpperCase() +
+                                    consultation.status.slice(1)}
                                 </span>
                                 <span className="text-sm text-gray-500">
-                                  {consultation.consultationType.charAt(0).toUpperCase() + consultation.consultationType.slice(1)}
+                                  {consultation.consultationType
+                                    .charAt(0)
+                                    .toUpperCase() +
+                                    consultation.consultationType.slice(1)}
                                 </span>
                               </div>
-                              
+
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
                                 <div className="flex items-center space-x-2">
                                   <Calendar className="h-4 w-4 text-gray-400" />
-                                  <span className="text-sm">{consultation.preferredDate}</span>
+                                  <span className="text-sm">
+                                    {consultation.preferredDate}
+                                  </span>
                                 </div>
                                 <div className="flex items-center space-x-2">
                                   <Clock className="h-4 w-4 text-gray-400" />
-                                  <span className="text-sm">{consultation.preferredTime}</span>
+                                  <span className="text-sm">
+                                    {consultation.preferredTime}
+                                  </span>
                                 </div>
                               </div>
 
                               {consultation.message && (
                                 <p className="text-sm text-gray-600 mb-3">
-                                  <strong>Message:</strong> {consultation.message}
+                                  <strong>Message:</strong>{" "}
+                                  {consultation.message}
                                 </p>
                               )}
 
                               {consultation.meetingNotes && (
                                 <p className="text-sm text-gray-600 mb-3">
-                                  <strong>Admin Notes:</strong> {consultation.meetingNotes}
+                                  <strong>Admin Notes:</strong>{" "}
+                                  {consultation.meetingNotes}
                                 </p>
                               )}
 
@@ -842,15 +992,30 @@ export default function UserDashboard() {
                               )}
                             </div>
                           </div>
-                          
+
                           <div className="mt-3 pt-3 border-t border-gray-100">
                             <p className="text-xs text-gray-500">
-                              Booked on {new Date(consultation.createdAt).toLocaleDateString()}
+                              Booked on{" "}
+                              {new Date(
+                                consultation.createdAt,
+                              ).toLocaleDateString()}
                               {consultation.confirmedAt && (
-                                <span> • Confirmed on {new Date(consultation.confirmedAt).toLocaleDateString()}</span>
+                                <span>
+                                  {" "}
+                                  • Confirmed on{" "}
+                                  {new Date(
+                                    consultation.confirmedAt,
+                                  ).toLocaleDateString()}
+                                </span>
                               )}
                               {consultation.completedAt && (
-                                <span> • Completed on {new Date(consultation.completedAt).toLocaleDateString()}</span>
+                                <span>
+                                  {" "}
+                                  • Completed on{" "}
+                                  {new Date(
+                                    consultation.completedAt,
+                                  ).toLocaleDateString()}
+                                </span>
                               )}
                             </p>
                           </div>
@@ -873,11 +1038,15 @@ export default function UserDashboard() {
                 </CardHeader>
                 <CardContent>
                   {applicationsLoading ? (
-                    <div className="text-center py-8">Loading applications...</div>
+                    <div className="text-center py-8">
+                      Loading applications...
+                    </div>
                   ) : applications.length === 0 ? (
                     <div className="text-center py-8">
                       <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                      <p className="text-gray-600 mb-4">No applications submitted yet</p>
+                      <p className="text-gray-600 mb-4">
+                        No applications submitted yet
+                      </p>
                       <Button className="bg-teal-600 hover:bg-teal-700">
                         Start New Application
                       </Button>
@@ -885,47 +1054,73 @@ export default function UserDashboard() {
                   ) : (
                     <div className="space-y-4">
                       {applications.map((application: Application) => (
-                        <Card key={application.id} className="border-l-4 border-l-teal-500">
+                        <Card
+                          key={application.id}
+                          className="border-l-4 border-l-teal-500"
+                        >
                           <CardContent className="pt-6">
                             <div className="flex items-start justify-between">
                               <div className="space-y-2">
                                 <div className="flex items-center space-x-2">
-                                  <h4 className="font-semibold text-lg">{application.preferredCourse}</h4>
-                                  <Badge className={getStatusColor(application.status)}>
+                                  <h4 className="font-semibold text-lg">
+                                    {application.preferredCourse}
+                                  </h4>
+                                  <Badge
+                                    className={getStatusColor(
+                                      application.status,
+                                    )}
+                                  >
                                     {getStatusIcon(application.status)}
-                                    <span className="ml-1 capitalize">{application.status}</span>
+                                    <span className="ml-1 capitalize">
+                                      {application.status}
+                                    </span>
                                   </Badge>
                                 </div>
                                 <div className="flex items-center text-sm text-gray-600 space-x-4">
                                   <div className="flex items-center space-x-1">
                                     <MapPin className="h-4 w-4" />
-                                    <span>{application.preferredCountries}</span>
+                                    <span>
+                                      {application.preferredCountries}
+                                    </span>
                                   </div>
                                   <div className="flex items-center space-x-1">
                                     <Calendar className="h-4 w-4" />
-                                    <span>Applied on {new Date(application.createdAt).toLocaleDateString()}</span>
+                                    <span>
+                                      Applied on{" "}
+                                      {new Date(
+                                        application.createdAt,
+                                      ).toLocaleDateString()}
+                                    </span>
                                   </div>
                                 </div>
-                                {application.submittedDocuments && application.submittedDocuments.length > 0 && (
-                                  <div className="flex items-center space-x-1 text-sm text-green-600">
-                                    <CheckCircle className="h-4 w-4" />
-                                    <span>{application.submittedDocuments.length} documents submitted</span>
-                                  </div>
-                                )}
+                                {application.submittedDocuments &&
+                                  application.submittedDocuments.length > 0 && (
+                                    <div className="flex items-center space-x-1 text-sm text-green-600">
+                                      <CheckCircle className="h-4 w-4" />
+                                      <span>
+                                        {application.submittedDocuments.length}{" "}
+                                        documents submitted
+                                      </span>
+                                    </div>
+                                  )}
                               </div>
                               <div className="flex space-x-2">
-                                <Button 
-                                  variant="outline" 
+                                <Button
+                                  variant="outline"
                                   size="sm"
-                                  onClick={() => setSelectedApplication(application)}
+                                  onClick={() =>
+                                    setSelectedApplication(application)
+                                  }
                                 >
                                   <Eye className="h-4 w-4 mr-1" />
                                   View Details
                                 </Button>
-                                <Button 
-                                  variant="outline" 
+                                <Button
+                                  variant="outline"
                                   size="sm"
-                                  onClick={() => handleDownloadApplication(application.id)}
+                                  onClick={() =>
+                                    handleDownloadApplication(application.id)
+                                  }
                                 >
                                   <Download className="h-4 w-4 mr-1" />
                                   Download
@@ -967,8 +1162,12 @@ export default function UserDashboard() {
                         <Button
                           variant="outline"
                           size="sm"
-                          onClick={() => markAllDocumentRequestsAsReadMutation.mutate()}
-                          disabled={markAllDocumentRequestsAsReadMutation.isPending}
+                          onClick={() =>
+                            markAllDocumentRequestsAsReadMutation.mutate()
+                          }
+                          disabled={
+                            markAllDocumentRequestsAsReadMutation.isPending
+                          }
                         >
                           Mark All as Read
                         </Button>
@@ -978,172 +1177,250 @@ export default function UserDashboard() {
                 </CardHeader>
                 <CardContent>
                   {documentRequestsLoading ? (
-                    <div className="text-center py-4">Loading document requests...</div>
+                    <div className="text-center py-4">
+                      Loading document requests...
+                    </div>
                   ) : documentRequests.length === 0 ? (
                     <div className="text-center py-8">
                       <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                       <p className="text-gray-600">No document requests</p>
-                      <p className="text-sm text-gray-500">When admin requests additional documents, they will appear here.</p>
+                      <p className="text-sm text-gray-500">
+                        When admin requests additional documents, they will
+                        appear here.
+                      </p>
                     </div>
                   ) : (
                     <div className="space-y-6">
-                      {(unreadDocumentCount > 0 || pendingDocumentCount > 0) && (
+                      {(unreadDocumentCount > 0 ||
+                        pendingDocumentCount > 0) && (
                         <div className="bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-lg p-3 mb-4">
                           <p className="text-sm text-gray-700">
-                            💡 <strong>Status Guide:</strong> 
-                            <span className="ml-2 text-red-700">Red = New requests (click to mark as read)</span>
+                            💡 <strong>Status Guide:</strong>
+                            <span className="ml-2 text-red-700">
+                              Red = New requests (click to mark as read)
+                            </span>
                             <span className="mx-2">•</span>
-                            <span className="text-orange-700">Orange = Viewed but need document upload</span>
+                            <span className="text-orange-700">
+                              Orange = Viewed but need document upload
+                            </span>
                             <span className="mx-2">•</span>
-                            <span className="text-green-700">Green = Completed</span>
+                            <span className="text-green-700">
+                              Green = Completed
+                            </span>
                           </p>
                         </div>
                       )}
                       {documentRequests.map((request: DocumentRequest) => (
-                        <div 
-                          key={request.id} 
+                        <div
+                          key={request.id}
                           className={`cursor-pointer transition-colors hover:bg-gray-50 border rounded-lg p-6 ${
-                            !request.read && request.messageType === 'document_request' 
-                              ? "border-l-4 border-l-red-500 bg-red-50/20" 
-                              : request.read && request.status !== 'completed' && request.messageType === 'document_request'
-                              ? "border-l-4 border-l-orange-500 bg-orange-50/20"
-                              : ""
+                            !request.read &&
+                            request.messageType === "document_request"
+                              ? "border-l-4 border-l-red-500 bg-red-50/20"
+                              : request.read &&
+                                  request.status !== "completed" &&
+                                  request.messageType === "document_request"
+                                ? "border-l-4 border-l-orange-500 bg-orange-50/20"
+                                : ""
                           }`}
                           onClick={() => {
-                            if (!request.read && request.messageType === 'document_request') {
+                            if (
+                              !request.read &&
+                              request.messageType === "document_request"
+                            ) {
                               markDocumentAsReadMutation.mutate(request.id);
                             }
                           }}
                         >
                           <div className="flex items-start justify-between mb-4">
                             <div>
-                              <h3 className={`font-semibold text-lg ${
-                                !request.read && request.messageType === 'document_request' ? "text-red-800" : 
-                                request.read && request.status !== 'completed' && request.messageType === 'document_request' ? "text-orange-800" : ""
-                              }`}>
+                              <h3
+                                className={`font-semibold text-lg ${
+                                  !request.read &&
+                                  request.messageType === "document_request"
+                                    ? "text-red-800"
+                                    : request.read &&
+                                        request.status !== "completed" &&
+                                        request.messageType ===
+                                          "document_request"
+                                      ? "text-orange-800"
+                                      : ""
+                                }`}
+                              >
                                 {request.subject}
                               </h3>
                               <p className="text-sm text-gray-500">
-                                Requested on {new Date(request.createdAt).toLocaleDateString()}
+                                Requested on{" "}
+                                {new Date(
+                                  request.createdAt,
+                                ).toLocaleDateString()}
                               </p>
                             </div>
-                            <Badge 
+                            <Badge
                               className={
-                                request.status === 'completed' ? 'bg-green-100 text-green-800' :
-                                !request.read && request.messageType === 'document_request' ? 'bg-red-500 text-white' :
-                                request.read && request.status !== 'completed' && request.messageType === 'document_request' ? 'bg-orange-500 text-white' :
-                                'bg-blue-100 text-blue-800'
+                                request.status === "completed"
+                                  ? "bg-green-100 text-green-800"
+                                  : !request.read &&
+                                      request.messageType === "document_request"
+                                    ? "bg-red-500 text-white"
+                                    : request.read &&
+                                        request.status !== "completed" &&
+                                        request.messageType ===
+                                          "document_request"
+                                      ? "bg-orange-500 text-white"
+                                      : "bg-blue-100 text-blue-800"
                               }
                             >
-                              {request.status === 'completed' ? 'Completed' :
-                               !request.read && request.messageType === 'document_request' ? 'New' :
-                               request.read && request.status !== 'completed' && request.messageType === 'document_request' ? 'Pending Upload' :
-                               'Viewed'}
+                              {request.status === "completed"
+                                ? "Completed"
+                                : !request.read &&
+                                    request.messageType === "document_request"
+                                  ? "New"
+                                  : request.read &&
+                                      request.status !== "completed" &&
+                                      request.messageType === "document_request"
+                                    ? "Pending Upload"
+                                    : "Viewed"}
                             </Badge>
                           </div>
 
                           <div className="mb-4">
-                            <p className="text-gray-700 mb-3">{request.message}</p>
-                            
-                            {request.requestedDocuments && request.requestedDocuments.length > 0 && (
-                              <div>
-                                <h4 className="font-medium mb-2">Requested Documents:</h4>
-                                <ul className="list-disc list-inside text-sm text-gray-600">
-                                  {request.requestedDocuments.map((doc, index) => (
-                                    <li key={index}>{doc}</li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
+                            <p className="text-gray-700 mb-3">
+                              {request.message}
+                            </p>
+
+                            {request.requestedDocuments &&
+                              request.requestedDocuments.length > 0 && (
+                                <div>
+                                  <h4 className="font-medium mb-2">
+                                    Requested Documents:
+                                  </h4>
+                                  <ul className="list-disc list-inside text-sm text-gray-600">
+                                    {request.requestedDocuments.map(
+                                      (doc, index) => (
+                                        <li key={index}>{doc}</li>
+                                      ),
+                                    )}
+                                  </ul>
+                                </div>
+                              )}
                           </div>
 
-                          {request.status !== 'completed' && request.messageType === 'document_request' && (
-                            <div className="mt-4 p-4 bg-gray-50 rounded-lg">
-                              <h4 className="font-medium mb-3">Upload Documents</h4>
-                              
-                              <div className="space-y-4">
-                                <div>
-                                  <Label htmlFor={`files-${request.id}`}>Select Documents</Label>
-                                  <Input
-                                    id={`files-${request.id}`}
-                                    type="file"
-                                    multiple
-                                    accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.txt"
-                                    onChange={(e) => {
-                                      if (e.target.files) {
-                                        setDocumentRequestFiles(prev => ({
-                                          ...prev,
-                                          [request.id]: Array.from(e.target.files!)
-                                        }));
-                                      }
-                                    }}
-                                    className="mt-1"
-                                  />
-                                  <p className="text-xs text-gray-500 mt-1">
-                                    Supported formats: PDF, JPG, PNG, DOC, DOCX, TXT (Max 10MB each)
-                                  </p>
-                                </div>
+                          {request.status !== "completed" &&
+                            request.messageType === "document_request" && (
+                              <div className="mt-4 p-4 bg-gray-50 rounded-lg">
+                                <h4 className="font-medium mb-3">
+                                  Upload Documents
+                                </h4>
 
-                                <div>
-                                  <Label htmlFor={`message-${request.id}`}>Additional Message (Optional)</Label>
-                                  <Textarea
-                                    id={`message-${request.id}`}
-                                    placeholder="Any additional information about the uploaded documents..."
-                                    value={documentRequestMessages[request.id] || ''}
-                                    onChange={(e) => {
-                                      setDocumentRequestMessages(prev => ({
-                                        ...prev,
-                                        [request.id]: e.target.value
-                                      }));
-                                    }}
-                                    className="mt-1"
-                                  />
-                                </div>
-
-                                <Button
-                                  onClick={() => {
-                                    const files = documentRequestFiles[request.id];
-                                    const message = documentRequestMessages[request.id] || '';
-                                    
-                                    if (!files || files.length === 0) {
-                                      toast({
-                                        title: "Error",
-                                        description: "Please select at least one document to upload",
-                                        variant: "destructive",
-                                      });
-                                      return;
-                                    }
-
-                                    uploadDocumentRequestMutation.mutate({
-                                      requestId: request.id,
-                                      files,
-                                      message
-                                    });
-                                  }}
-                                  disabled={uploadDocumentRequestMutation.isPending}
-                                  className="bg-teal-600 hover:bg-teal-700"
-                                >
-                                  {uploadDocumentRequestMutation.isPending ? 'Uploading...' : 'Upload Documents'}
-                                </Button>
-
-                                {documentRequestFiles[request.id] && documentRequestFiles[request.id].length > 0 && (
-                                  <div className="mt-2">
-                                    <p className="text-sm text-gray-600">
-                                      Selected files: {documentRequestFiles[request.id].map(f => f.name).join(', ')}
+                                <div className="space-y-4">
+                                  <div>
+                                    <Label htmlFor={`files-${request.id}`}>
+                                      Select Documents
+                                    </Label>
+                                    <Input
+                                      id={`files-${request.id}`}
+                                      type="file"
+                                      multiple
+                                      accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.txt"
+                                      onChange={(e) => {
+                                        if (e.target.files) {
+                                          setDocumentRequestFiles((prev) => ({
+                                            ...prev,
+                                            [request.id]: Array.from(
+                                              e.target.files!,
+                                            ),
+                                          }));
+                                        }
+                                      }}
+                                      className="mt-1"
+                                    />
+                                    <p className="text-xs text-gray-500 mt-1">
+                                      Supported formats: PDF, JPG, PNG, DOC,
+                                      DOCX, TXT (Max 10MB each)
                                     </p>
                                   </div>
-                                )}
-                              </div>
-                            </div>
-                          )}
 
-                          {request.attachments && request.attachments.length > 0 && (
-                            <div className="mt-4 p-3 bg-blue-50 border-l-4 border-blue-400">
-                              <p className="text-sm text-blue-700">
-                                <strong>Uploaded Documents:</strong> {request.attachments.length} file(s) uploaded
-                              </p>
-                            </div>
-                          )}
+                                  <div>
+                                    <Label htmlFor={`message-${request.id}`}>
+                                      Additional Message (Optional)
+                                    </Label>
+                                    <Textarea
+                                      id={`message-${request.id}`}
+                                      placeholder="Any additional information about the uploaded documents..."
+                                      value={
+                                        documentRequestMessages[request.id] ||
+                                        ""
+                                      }
+                                      onChange={(e) => {
+                                        setDocumentRequestMessages((prev) => ({
+                                          ...prev,
+                                          [request.id]: e.target.value,
+                                        }));
+                                      }}
+                                      className="mt-1"
+                                    />
+                                  </div>
+
+                                  <Button
+                                    onClick={() => {
+                                      const files =
+                                        documentRequestFiles[request.id];
+                                      const message =
+                                        documentRequestMessages[request.id] ||
+                                        "";
+
+                                      if (!files || files.length === 0) {
+                                        toast({
+                                          title: "Error",
+                                          description:
+                                            "Please select at least one document to upload",
+                                          variant: "destructive",
+                                        });
+                                        return;
+                                      }
+
+                                      uploadDocumentRequestMutation.mutate({
+                                        requestId: request.id,
+                                        files,
+                                        message,
+                                      });
+                                    }}
+                                    disabled={
+                                      uploadDocumentRequestMutation.isPending
+                                    }
+                                    className="bg-teal-600 hover:bg-teal-700"
+                                  >
+                                    {uploadDocumentRequestMutation.isPending
+                                      ? "Uploading..."
+                                      : "Upload Documents"}
+                                  </Button>
+
+                                  {documentRequestFiles[request.id] &&
+                                    documentRequestFiles[request.id].length >
+                                      0 && (
+                                      <div className="mt-2">
+                                        <p className="text-sm text-gray-600">
+                                          Selected files:{" "}
+                                          {documentRequestFiles[request.id]
+                                            .map((f) => f.name)
+                                            .join(", ")}
+                                        </p>
+                                      </div>
+                                    )}
+                                </div>
+                              </div>
+                            )}
+
+                          {request.attachments &&
+                            request.attachments.length > 0 && (
+                              <div className="mt-4 p-3 bg-blue-50 border-l-4 border-blue-400">
+                                <p className="text-sm text-blue-700">
+                                  <strong>Uploaded Documents:</strong>{" "}
+                                  {request.attachments.length} file(s) uploaded
+                                </p>
+                              </div>
+                            )}
                         </div>
                       ))}
                     </div>
@@ -1191,18 +1468,26 @@ export default function UserDashboard() {
                       {unreadNoticeCount > 0 && (
                         <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
                           <p className="text-sm text-blue-700">
-                            💡 <strong>Tip:</strong> Click on unread notices (highlighted in blue) to mark them as read.
+                            💡 <strong>Tip:</strong> Click on unread notices
+                            (highlighted in blue) to mark them as read.
                           </p>
                         </div>
                       )}
                       {notices.map((notice: Notice) => (
-                        <Card 
-                          key={notice.id} 
+                        <Card
+                          key={notice.id}
                           className={`cursor-pointer transition-colors hover:bg-gray-50 ${
-                            !notice.isRead ? "border-l-4 border-l-blue-500 bg-blue-50/30" : ""
+                            !notice.isRead
+                              ? "border-l-4 border-l-blue-500 bg-blue-50/30"
+                              : ""
                           }`}
                           onClick={() => {
-                            console.log("Notice clicked:", notice.id, "isRead:", notice.isRead);
+                            console.log(
+                              "Notice clicked:",
+                              notice.id,
+                              "isRead:",
+                              notice.isRead,
+                            );
                             if (!notice.isRead) {
                               console.log("Marking notice as read:", notice.id);
                               markNoticeAsReadMutation.mutate(notice.id);
@@ -1213,16 +1498,24 @@ export default function UserDashboard() {
                             <div className="flex items-start justify-between">
                               <div className="flex-1">
                                 <div className="flex items-center space-x-2 mb-2">
-                                  <h4 className={`font-semibold ${!notice.isRead ? "text-blue-800" : ""}`}>
+                                  <h4
+                                    className={`font-semibold ${!notice.isRead ? "text-blue-800" : ""}`}
+                                  >
                                     {notice.title}
                                   </h4>
                                   {!notice.isRead && (
-                                    <Badge className="bg-blue-500 text-white text-xs">New</Badge>
+                                    <Badge className="bg-blue-500 text-white text-xs">
+                                      New
+                                    </Badge>
                                   )}
                                 </div>
-                                <p className="text-gray-600 mb-2">{notice.message}</p>
+                                <p className="text-gray-600 mb-2">
+                                  {notice.message}
+                                </p>
                                 <p className="text-xs text-gray-500">
-                                  {new Date(notice.createdAt).toLocaleDateString()}
+                                  {new Date(
+                                    notice.createdAt,
+                                  ).toLocaleDateString()}
                                 </p>
                               </div>
                               {notice.type === "warning" && (
@@ -1257,17 +1550,25 @@ export default function UserDashboard() {
                   </CardHeader>
                   <CardContent>
                     {user && (
-                      <form onSubmit={(e) => {
-                        e.preventDefault();
-                        updateProfileMutation.mutate(profileFormData);
-                      }} className="space-y-6">
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          updateProfileMutation.mutate(profileFormData);
+                        }}
+                        className="space-y-6"
+                      >
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
                             <Label htmlFor="firstName">First Name</Label>
                             <Input
                               id="firstName"
                               value={profileFormData.firstName}
-                              onChange={(e) => setProfileFormData({ ...profileFormData, firstName: e.target.value })}
+                              onChange={(e) =>
+                                setProfileFormData({
+                                  ...profileFormData,
+                                  firstName: e.target.value,
+                                })
+                              }
                               required
                             />
                           </div>
@@ -1276,7 +1577,12 @@ export default function UserDashboard() {
                             <Input
                               id="lastName"
                               value={profileFormData.lastName}
-                              onChange={(e) => setProfileFormData({ ...profileFormData, lastName: e.target.value })}
+                              onChange={(e) =>
+                                setProfileFormData({
+                                  ...profileFormData,
+                                  lastName: e.target.value,
+                                })
+                              }
                               required
                             />
                           </div>
@@ -1287,7 +1593,12 @@ export default function UserDashboard() {
                           <Input
                             id="username"
                             value={profileFormData.username}
-                            onChange={(e) => setProfileFormData({ ...profileFormData, username: e.target.value })}
+                            onChange={(e) =>
+                              setProfileFormData({
+                                ...profileFormData,
+                                username: e.target.value,
+                              })
+                            }
                             required
                           />
                         </div>
@@ -1298,7 +1609,9 @@ export default function UserDashboard() {
                           disabled={updateProfileMutation.isPending}
                         >
                           <Save className="h-4 w-4 mr-2" />
-                          {updateProfileMutation.isPending ? "Updating..." : "Update Profile"}
+                          {updateProfileMutation.isPending
+                            ? "Updating..."
+                            : "Update Profile"}
                         </Button>
                       </form>
                     )}
@@ -1314,16 +1627,19 @@ export default function UserDashboard() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <form onSubmit={(e) => {
-                      e.preventDefault();
-                      updateEmailMutation.mutate(emailFormData);
-                    }} className="space-y-6">
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        updateEmailMutation.mutate(emailFormData);
+                      }}
+                      className="space-y-6"
+                    >
                       <div>
                         <Label htmlFor="currentEmail">Current Email</Label>
                         <Input
                           id="currentEmail"
                           type="email"
-                          value={user?.email || ''}
+                          value={user?.email || ""}
                           disabled
                           className="bg-gray-100"
                         />
@@ -1335,7 +1651,12 @@ export default function UserDashboard() {
                           id="newEmail"
                           type="email"
                           value={emailFormData.newEmail}
-                          onChange={(e) => setEmailFormData({ ...emailFormData, newEmail: e.target.value })}
+                          onChange={(e) =>
+                            setEmailFormData({
+                              ...emailFormData,
+                              newEmail: e.target.value,
+                            })
+                          }
                           required
                         />
                       </div>
@@ -1343,10 +1664,15 @@ export default function UserDashboard() {
                       <Button
                         type="submit"
                         className="bg-blue-600 hover:bg-blue-700"
-                        disabled={updateEmailMutation.isPending || emailFormData.newEmail === user?.email}
+                        disabled={
+                          updateEmailMutation.isPending ||
+                          emailFormData.newEmail === user?.email
+                        }
                       >
                         <Mail className="h-4 w-4 mr-2" />
-                        {updateEmailMutation.isPending ? "Updating..." : "Update Email"}
+                        {updateEmailMutation.isPending
+                          ? "Updating..."
+                          : "Update Email"}
                       </Button>
                     </form>
                   </CardContent>
@@ -1361,28 +1687,41 @@ export default function UserDashboard() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <form onSubmit={(e) => {
-                      e.preventDefault();
-                      if (passwordFormData.newPassword !== passwordFormData.confirmPassword) {
-                        toast({
-                          title: "Error",
-                          description: "New passwords do not match",
-                          variant: "destructive",
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        if (
+                          passwordFormData.newPassword !==
+                          passwordFormData.confirmPassword
+                        ) {
+                          toast({
+                            title: "Error",
+                            description: "New passwords do not match",
+                            variant: "destructive",
+                          });
+                          return;
+                        }
+                        changePasswordMutation.mutate({
+                          currentPassword: passwordFormData.currentPassword,
+                          newPassword: passwordFormData.newPassword,
                         });
-                        return;
-                      }
-                      changePasswordMutation.mutate({
-                        currentPassword: passwordFormData.currentPassword,
-                        newPassword: passwordFormData.newPassword,
-                      });
-                    }} className="space-y-6">
+                      }}
+                      className="space-y-6"
+                    >
                       <div>
-                        <Label htmlFor="currentPassword">Current Password</Label>
+                        <Label htmlFor="currentPassword">
+                          Current Password
+                        </Label>
                         <Input
                           id="currentPassword"
                           type="password"
                           value={passwordFormData.currentPassword}
-                          onChange={(e) => setPasswordFormData({ ...passwordFormData, currentPassword: e.target.value })}
+                          onChange={(e) =>
+                            setPasswordFormData({
+                              ...passwordFormData,
+                              currentPassword: e.target.value,
+                            })
+                          }
                           required
                         />
                       </div>
@@ -1393,20 +1732,34 @@ export default function UserDashboard() {
                           id="newPassword"
                           type="password"
                           value={passwordFormData.newPassword}
-                          onChange={(e) => setPasswordFormData({ ...passwordFormData, newPassword: e.target.value })}
+                          onChange={(e) =>
+                            setPasswordFormData({
+                              ...passwordFormData,
+                              newPassword: e.target.value,
+                            })
+                          }
                           required
                           minLength={6}
                         />
-                        <p className="text-xs text-gray-500 mt-1">Password must be at least 6 characters long</p>
+                        <p className="text-xs text-gray-500 mt-1">
+                          Password must be at least 6 characters long
+                        </p>
                       </div>
 
                       <div>
-                        <Label htmlFor="confirmPassword">Confirm New Password</Label>
+                        <Label htmlFor="confirmPassword">
+                          Confirm New Password
+                        </Label>
                         <Input
                           id="confirmPassword"
                           type="password"
                           value={passwordFormData.confirmPassword}
-                          onChange={(e) => setPasswordFormData({ ...passwordFormData, confirmPassword: e.target.value })}
+                          onChange={(e) =>
+                            setPasswordFormData({
+                              ...passwordFormData,
+                              confirmPassword: e.target.value,
+                            })
+                          }
                           required
                           minLength={6}
                         />
@@ -1415,10 +1768,17 @@ export default function UserDashboard() {
                       <Button
                         type="submit"
                         className="bg-red-600 hover:bg-red-700"
-                        disabled={changePasswordMutation.isPending || !passwordFormData.currentPassword || !passwordFormData.newPassword || !passwordFormData.confirmPassword}
+                        disabled={
+                          changePasswordMutation.isPending ||
+                          !passwordFormData.currentPassword ||
+                          !passwordFormData.newPassword ||
+                          !passwordFormData.confirmPassword
+                        }
                       >
                         <Settings className="h-4 w-4 mr-2" />
-                        {changePasswordMutation.isPending ? "Changing..." : "Change Password"}
+                        {changePasswordMutation.isPending
+                          ? "Changing..."
+                          : "Change Password"}
                       </Button>
                     </form>
                   </CardContent>
@@ -1437,19 +1797,23 @@ export default function UserDashboard() {
                       <div>
                         <Label>Account Type</Label>
                         <p className="text-sm text-gray-600 mt-1 capitalize">
-                          {user?.role || 'Student'}
+                          {user?.role || "Student"}
                         </p>
                       </div>
                       <div>
                         <Label>Member Since</Label>
                         <p className="text-sm text-gray-600 mt-1">
-                          {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Unknown'}
+                          {user?.createdAt
+                            ? new Date(user.createdAt).toLocaleDateString()
+                            : "Unknown"}
                         </p>
                       </div>
                       <div>
                         <Label>Last Updated</Label>
                         <p className="text-sm text-gray-600 mt-1">
-                          {user?.updatedAt ? new Date(user.updatedAt).toLocaleDateString() : 'Unknown'}
+                          {user?.updatedAt
+                            ? new Date(user.updatedAt).toLocaleDateString()
+                            : "Unknown"}
                         </p>
                       </div>
                       <div>
@@ -1469,7 +1833,10 @@ export default function UserDashboard() {
 
       {/* Application Details Dialog */}
       {selectedApplication && (
-        <Dialog open={!!selectedApplication} onOpenChange={() => setSelectedApplication(null)}>
+        <Dialog
+          open={!!selectedApplication}
+          onOpenChange={() => setSelectedApplication(null)}
+        >
           <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>Application Details</DialogTitle>
@@ -1477,11 +1844,15 @@ export default function UserDashboard() {
             <div className="space-y-6">
               {/* Personal Information */}
               <div>
-                <h3 className="text-lg font-semibold mb-3">Personal Information</h3>
+                <h3 className="text-lg font-semibold mb-3">
+                  Personal Information
+                </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
                     <span className="font-medium">Full Name:</span>
-                    <p className="text-gray-600">{selectedApplication.fullName}</p>
+                    <p className="text-gray-600">
+                      {selectedApplication.fullName}
+                    </p>
                   </div>
                   <div>
                     <span className="font-medium">Email:</span>
@@ -1489,13 +1860,19 @@ export default function UserDashboard() {
                   </div>
                   <div>
                     <span className="font-medium">Contact Number:</span>
-                    <p className="text-gray-600">{selectedApplication.contactNumber}</p>
+                    <p className="text-gray-600">
+                      {selectedApplication.contactNumber}
+                    </p>
                   </div>
                   <div>
                     <span className="font-medium">Status:</span>
-                    <Badge className={getStatusColor(selectedApplication.status)}>
+                    <Badge
+                      className={getStatusColor(selectedApplication.status)}
+                    >
                       {getStatusIcon(selectedApplication.status)}
-                      <span className="ml-1 capitalize">{selectedApplication.status}</span>
+                      <span className="ml-1 capitalize">
+                        {selectedApplication.status}
+                      </span>
                     </Badge>
                   </div>
                 </div>
@@ -1503,31 +1880,48 @@ export default function UserDashboard() {
 
               {/* Academic Information */}
               <div>
-                <h3 className="text-lg font-semibold mb-3">Academic Information</h3>
+                <h3 className="text-lg font-semibold mb-3">
+                  Academic Information
+                </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
                     <span className="font-medium">Preferred Countries:</span>
-                    <p className="text-gray-600">{selectedApplication.preferredCountries}</p>
+                    <p className="text-gray-600">
+                      {selectedApplication.preferredCountries}
+                    </p>
                   </div>
                   <div>
                     <span className="font-medium">Preferred Course:</span>
-                    <p className="text-gray-600">{selectedApplication.preferredCourse}</p>
+                    <p className="text-gray-600">
+                      {selectedApplication.preferredCourse}
+                    </p>
                   </div>
                   <div>
                     <span className="font-medium">Study Level:</span>
-                    <p className="text-gray-600">{selectedApplication.studyLevel}</p>
+                    <p className="text-gray-600">
+                      {selectedApplication.studyLevel}
+                    </p>
                   </div>
                   <div>
                     <span className="font-medium">Preferred Intake:</span>
-                    <p className="text-gray-600">{selectedApplication.preferredIntake}</p>
+                    <p className="text-gray-600">
+                      {selectedApplication.preferredIntake}
+                    </p>
                   </div>
                   <div>
                     <span className="font-medium">Budget:</span>
-                    <p className="text-gray-600">{selectedApplication.budgetCurrency} {selectedApplication.budget?.toLocaleString()}</p>
+                    <p className="text-gray-600">
+                      {selectedApplication.budgetCurrency}{" "}
+                      {selectedApplication.budget?.toLocaleString()}
+                    </p>
                   </div>
                   <div>
                     <span className="font-medium">Application Date:</span>
-                    <p className="text-gray-600">{new Date(selectedApplication.createdAt).toLocaleDateString()}</p>
+                    <p className="text-gray-600">
+                      {new Date(
+                        selectedApplication.createdAt,
+                      ).toLocaleDateString()}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -1535,19 +1929,30 @@ export default function UserDashboard() {
               {/* Submitted Documents */}
               {selectedApplication.submittedDocuments && (
                 <div>
-                  <h3 className="text-lg font-semibold mb-3">Submitted Documents</h3>
+                  <h3 className="text-lg font-semibold mb-3">
+                    Submitted Documents
+                  </h3>
                   <div className="text-sm">
-                    <p className="text-gray-600">{selectedApplication.submittedDocuments}</p>
+                    <p className="text-gray-600">
+                      {selectedApplication.submittedDocuments}
+                    </p>
                   </div>
                 </div>
               )}
 
               {/* Action Buttons */}
               <div className="flex justify-end space-x-2 pt-4 border-t">
-                <Button variant="outline" onClick={() => setSelectedApplication(null)}>
+                <Button
+                  variant="outline"
+                  onClick={() => setSelectedApplication(null)}
+                >
                   Close
                 </Button>
-                <Button onClick={() => handleDownloadApplication(selectedApplication.id)}>
+                <Button
+                  onClick={() =>
+                    handleDownloadApplication(selectedApplication.id)
+                  }
+                >
                   <Download className="h-4 w-4 mr-2" />
                   Download Application
                 </Button>

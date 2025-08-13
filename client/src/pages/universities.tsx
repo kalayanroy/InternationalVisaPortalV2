@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { useEffect } from "react";
 import { MapPin, Users, GraduationCap, Star, BookOpen } from "lucide-react";
 
 const universities = [
@@ -153,6 +154,9 @@ const universities = [
 ];
 
 export default function Universities() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-white">
       <Header />

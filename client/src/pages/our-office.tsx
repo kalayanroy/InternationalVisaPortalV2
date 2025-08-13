@@ -2,6 +2,7 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useEffect } from "react";
 import {
   Building2,
   Users,
@@ -13,6 +14,9 @@ import {
 } from "lucide-react";
 
 export default function OurOffice() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
@@ -85,16 +89,45 @@ export default function OurOffice() {
                   <div className="flex items-start space-x-3">
                     <Building2 className="h-5 w-5 text-teal-500 mt-1" />
                     <div>
-                      <h3 className="font-semibold text-gray-900">Address</h3>
+                      <h3 className="font-semibold text-gray-900">
+                        Australia Address
+                      </h3>
+
                       <p className="text-gray-600">
-                        Tower One, International Towers
+                        Level 35, International Tower Ono,
                         <br />
-                        100 Barangaroo Ave
+                        100 Barangaroo Ave,
                         <br />
                         Barangaroo NSW 2000
                         <br />
                         Sydney, Australia
                       </p>
+                      <h3 className="font-semibold text-gray-900">Email</h3>
+                      <p className="text-gray-600">
+                        application@dtrconsultation.com
+                      </p>
+                      <h3 className="font-semibold text-gray-900">Phone</h3>
+                      <p className="text-gray-600">+1300 1388 67</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <Building2 className="h-5 w-5 text-teal-500 mt-1" />
+                    <div>
+                      <h3 className="font-semibold text-gray-900">
+                        Bangladesh Address
+                      </h3>
+                      <p className="text-gray-600">
+                        2no gate, Chittagong,
+                        <br />
+                        Bangladesh
+                      </p>
+                      <h3 className="font-semibold text-gray-900">Email</h3>
+                      <p className="text-gray-600">
+                        {" "}
+                        application.bangladesh@dtrconsultation.com
+                      </p>
+                      <h3 className="font-semibold text-gray-900">Phone</h3>
+                      <p className="text-gray-600">+880 1814 226688</p>
                     </div>
                   </div>
 
@@ -162,7 +195,7 @@ export default function OurOffice() {
         </div>
 
         {/* Virtual Tour Section */}
-        <div className="py-16 bg-teal-500">
+        {/*<div className="py-16 bg-teal-500">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl font-bold text-white mb-4">
               Take a Virtual Tour
@@ -185,7 +218,7 @@ export default function OurOffice() {
               </Button>
             </div>
           </div>
-        </div>
+        </div>*/}
       </main>
       <Footer />
     </div>

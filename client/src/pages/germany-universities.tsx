@@ -2,23 +2,27 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
-  ArrowLeft, 
-  Star, 
-  DollarSign, 
-  FileText, 
-  Users, 
-  MapPin, 
+import { useEffect } from "react";
+import {
+  ArrowLeft,
+  Star,
+  DollarSign,
+  FileText,
+  Users,
+  MapPin,
   Clock,
   Award,
   TrendingUp,
   Globe,
   BookOpen,
-  GraduationCap
+  GraduationCap,
 } from "lucide-react";
 import { Link } from "wouter";
 
 export default function GermanyUniversities() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
   const topUniversities = [
     {
       name: "Technical University of Munich",
@@ -29,11 +33,17 @@ export default function GermanyUniversities() {
       tuitionFee: "€150-350",
       averageIELTS: "6.5",
       averageGPA: "2.5+",
-      image: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=300&fit=crop&auto=format",
-      specialties: ["Engineering", "Technology", "Natural Sciences", "Medicine"],
+      image:
+        "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=300&fit=crop&auto=format",
+      specialties: [
+        "Engineering",
+        "Technology",
+        "Natural Sciences",
+        "Medicine",
+      ],
       founded: 1868,
       students: 45000,
-      internationalStudents: "26%"
+      internationalStudents: "26%",
     },
     {
       name: "LMU Munich",
@@ -44,11 +54,12 @@ export default function GermanyUniversities() {
       tuitionFee: "€150-350",
       averageIELTS: "6.5",
       averageGPA: "2.5+",
-      image: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=300&fit=crop&auto=format",
+      image:
+        "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=300&fit=crop&auto=format",
       specialties: ["Medicine", "Law", "Economics", "Liberal Arts"],
       founded: 1472,
       students: 52000,
-      internationalStudents: "17%"
+      internationalStudents: "17%",
     },
     {
       name: "Heidelberg University",
@@ -59,11 +70,12 @@ export default function GermanyUniversities() {
       tuitionFee: "€150-350",
       averageIELTS: "6.5",
       averageGPA: "2.5+",
-      image: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=300&fit=crop&auto=format",
+      image:
+        "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=300&fit=crop&auto=format",
       specialties: ["Medicine", "Natural Sciences", "Law", "Philosophy"],
       founded: 1386,
       students: 30000,
-      internationalStudents: "20%"
+      internationalStudents: "20%",
     },
     {
       name: "KIT Karlsruhe",
@@ -74,11 +86,12 @@ export default function GermanyUniversities() {
       tuitionFee: "€150-350",
       averageIELTS: "6.5",
       averageGPA: "2.5+",
-      image: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=300&fit=crop&auto=format",
+      image:
+        "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=300&fit=crop&auto=format",
       specialties: ["Engineering", "Computer Science", "Physics", "Chemistry"],
       founded: 1825,
       students: 25000,
-      internationalStudents: "22%"
+      internationalStudents: "22%",
     },
     {
       name: "Humboldt University Berlin",
@@ -89,11 +102,12 @@ export default function GermanyUniversities() {
       tuitionFee: "€150-350",
       averageIELTS: "6.5",
       averageGPA: "2.5+",
-      image: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=300&fit=crop&auto=format",
+      image:
+        "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=300&fit=crop&auto=format",
       specialties: ["Philosophy", "Social Sciences", "Medicine", "Law"],
       founded: 1810,
       students: 35000,
-      internationalStudents: "19%"
+      internationalStudents: "19%",
     },
     {
       name: "RWTH Aachen University",
@@ -104,12 +118,18 @@ export default function GermanyUniversities() {
       tuitionFee: "€150-350",
       averageIELTS: "6.5",
       averageGPA: "2.5+",
-      image: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=300&fit=crop&auto=format",
-      specialties: ["Engineering", "Technology", "Natural Sciences", "Medicine"],
+      image:
+        "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=300&fit=crop&auto=format",
+      specialties: [
+        "Engineering",
+        "Technology",
+        "Natural Sciences",
+        "Medicine",
+      ],
       founded: 1870,
       students: 47000,
-      internationalStudents: "23%"
-    }
+      internationalStudents: "23%",
+    },
   ];
 
   const popularCourses = {
@@ -119,7 +139,7 @@ export default function GermanyUniversities() {
       "Electrical Engineering",
       "Automotive Engineering",
       "Industrial Engineering",
-      "Chemical Engineering"
+      "Chemical Engineering",
     ],
     "Business & Economics": [
       "Business Administration",
@@ -127,7 +147,7 @@ export default function GermanyUniversities() {
       "International Business",
       "Finance",
       "Management",
-      "Marketing"
+      "Marketing",
     ],
     "Natural Sciences": [
       "Physics",
@@ -135,7 +155,7 @@ export default function GermanyUniversities() {
       "Mathematics",
       "Biology",
       "Environmental Science",
-      "Materials Science"
+      "Materials Science",
     ],
     "Medicine & Health": [
       "Medicine",
@@ -143,7 +163,7 @@ export default function GermanyUniversities() {
       "Pharmacy",
       "Public Health",
       "Biomedical Engineering",
-      "Health Management"
+      "Health Management",
     ],
     "Liberal Arts": [
       "Philosophy",
@@ -151,8 +171,8 @@ export default function GermanyUniversities() {
       "German Studies",
       "Political Science",
       "Psychology",
-      "International Relations"
-    ]
+      "International Relations",
+    ],
   };
 
   const visaRequirements = [
@@ -167,8 +187,8 @@ export default function GermanyUniversities() {
         "German or English proficiency",
         "Health insurance",
         "Biometric photo",
-        "Visa application fee (€75)"
-      ]
+        "Visa application fee (€75)",
+      ],
     },
     {
       type: "EU Blue Card",
@@ -180,37 +200,37 @@ export default function GermanyUniversities() {
         "Health insurance",
         "Clean criminal record",
         "Valid passport",
-        "Application fee (€140)"
-      ]
-    }
+        "Application fee (€140)",
+      ],
+    },
   ];
 
   const costBreakdown = [
     {
       category: "Tuition Fees (Public)",
       range: "€150 - €350",
-      description: "Semester fees at public universities"
+      description: "Semester fees at public universities",
     },
     {
       category: "Tuition Fees (Private)",
       range: "€20,000 - €40,000",
-      description: "Annual fees at private institutions"
+      description: "Annual fees at private institutions",
     },
     {
       category: "Living Expenses",
       range: "€850 - €1,200",
-      description: "Monthly living costs including accommodation"
+      description: "Monthly living costs including accommodation",
     },
     {
       category: "Health Insurance",
       range: "€110 - €120",
-      description: "Mandatory monthly health insurance"
+      description: "Mandatory monthly health insurance",
     },
     {
       category: "Books & Materials",
       range: "€600 - €1,000",
-      description: "Annual cost for academic materials"
-    }
+      description: "Annual cost for academic materials",
+    },
   ];
 
   return (
@@ -218,11 +238,14 @@ export default function GermanyUniversities() {
       {/* Header */}
       <div className="bg-navy text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="inline-flex items-center text-gold mb-6 hover:text-white transition-colors">
+          <Link
+            href="/"
+            className="inline-flex items-center text-gold mb-6 hover:text-white transition-colors"
+          >
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Home
           </Link>
-          
+
           <div className="flex items-center space-x-6">
             <span className="text-6xl">🇩🇪</span>
             <div>
@@ -230,7 +253,9 @@ export default function GermanyUniversities() {
                 Study in Germany
               </h1>
               <p className="text-xl text-slate-200 max-w-3xl">
-                Experience world-class engineering education with low tuition costs, strong industry connections, and excellent career opportunities in Europe's economic powerhouse.
+                Experience world-class engineering education with low tuition
+                costs, strong industry connections, and excellent career
+                opportunities in Europe's economic powerhouse.
               </p>
             </div>
           </div>
@@ -242,19 +267,27 @@ export default function GermanyUniversities() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="text-3xl font-playfair font-bold text-navy mb-2">400+</div>
+              <div className="text-3xl font-playfair font-bold text-navy mb-2">
+                400+
+              </div>
               <div className="text-slate-600">Universities</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-playfair font-bold text-navy mb-2">300K+</div>
+              <div className="text-3xl font-playfair font-bold text-navy mb-2">
+                300K+
+              </div>
               <div className="text-slate-600">International Students</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-playfair font-bold text-navy mb-2">17,000+</div>
+              <div className="text-3xl font-playfair font-bold text-navy mb-2">
+                17,000+
+              </div>
               <div className="text-slate-600">Programs</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-playfair font-bold text-navy mb-2">18</div>
+              <div className="text-3xl font-playfair font-bold text-navy mb-2">
+                18
+              </div>
               <div className="text-slate-600">Months Job Search</div>
             </div>
           </div>
@@ -265,16 +298,28 @@ export default function GermanyUniversities() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <Tabs defaultValue="universities" className="space-y-8">
           <TabsList className="grid w-full grid-cols-4 bg-slate-100">
-            <TabsTrigger value="universities" className="data-[state=active]:bg-navy data-[state=active]:text-white">
+            <TabsTrigger
+              value="universities"
+              className="data-[state=active]:bg-navy data-[state=active]:text-white"
+            >
               Top Universities
             </TabsTrigger>
-            <TabsTrigger value="courses" className="data-[state=active]:bg-navy data-[state=active]:text-white">
+            <TabsTrigger
+              value="courses"
+              className="data-[state=active]:bg-navy data-[state=active]:text-white"
+            >
               Popular Courses
             </TabsTrigger>
-            <TabsTrigger value="visa" className="data-[state=active]:bg-navy data-[state=active]:text-white">
+            <TabsTrigger
+              value="visa"
+              className="data-[state=active]:bg-navy data-[state=active]:text-white"
+            >
               Visa Requirements
             </TabsTrigger>
-            <TabsTrigger value="costs" className="data-[state=active]:bg-navy data-[state=active]:text-white">
+            <TabsTrigger
+              value="costs"
+              className="data-[state=active]:bg-navy data-[state=active]:text-white"
+            >
               Cost Information
             </TabsTrigger>
           </TabsList>
@@ -285,13 +330,18 @@ export default function GermanyUniversities() {
                 Top German Universities
               </h2>
               <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-                Discover Germany's leading institutions renowned for engineering excellence, research innovation, and strong industry partnerships.
+                Discover Germany's leading institutions renowned for engineering
+                excellence, research innovation, and strong industry
+                partnerships.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {topUniversities.map((university, index) => (
-                <Card key={index} className="overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <Card
+                  key={index}
+                  className="overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                >
                   <div className="relative h-48">
                     <img
                       src={university.image}
@@ -314,22 +364,32 @@ export default function GermanyUniversities() {
                       </p>
                     </div>
                   </div>
-                  
+
                   <CardContent className="p-6">
                     <div className="grid grid-cols-2 gap-4 mb-6">
                       <div className="text-center p-3 bg-slate-50 rounded-lg">
-                        <div className="text-lg font-bold text-navy">{university.acceptanceRate}</div>
-                        <div className="text-sm text-slate-600">Acceptance Rate</div>
+                        <div className="text-lg font-bold text-navy">
+                          {university.acceptanceRate}
+                        </div>
+                        <div className="text-sm text-slate-600">
+                          Acceptance Rate
+                        </div>
                       </div>
                       <div className="text-center p-3 bg-slate-50 rounded-lg">
-                        <div className="text-lg font-bold text-navy">{university.tuitionFee}</div>
-                        <div className="text-sm text-slate-600">Semester Fee</div>
+                        <div className="text-lg font-bold text-navy">
+                          {university.tuitionFee}
+                        </div>
+                        <div className="text-sm text-slate-600">
+                          Semester Fee
+                        </div>
                       </div>
                     </div>
 
                     <div className="space-y-4">
                       <div>
-                        <h4 className="font-semibold text-navy mb-2">Key Information</h4>
+                        <h4 className="font-semibold text-navy mb-2">
+                          Key Information
+                        </h4>
                         <div className="grid grid-cols-2 gap-2 text-sm">
                           <div className="flex items-center">
                             <Users className="h-4 w-4 mr-2 text-slate-500" />
@@ -351,10 +411,16 @@ export default function GermanyUniversities() {
                       </div>
 
                       <div>
-                        <h4 className="font-semibold text-navy mb-2">Popular Specialties</h4>
+                        <h4 className="font-semibold text-navy mb-2">
+                          Popular Specialties
+                        </h4>
                         <div className="flex flex-wrap gap-2">
                           {university.specialties.map((specialty, idx) => (
-                            <Badge key={idx} variant="outline" className="text-xs">
+                            <Badge
+                              key={idx}
+                              variant="outline"
+                              className="text-xs"
+                            >
                               {specialty}
                             </Badge>
                           ))}
@@ -373,33 +439,41 @@ export default function GermanyUniversities() {
                 Popular Academic Programs
               </h2>
               <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-                Explore diverse academic opportunities across top fields of study in German universities.
+                Explore diverse academic opportunities across top fields of
+                study in German universities.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {Object.entries(popularCourses).map(([category, courses], index) => (
-                <Card key={index} className="h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <div className="w-10 h-10 bg-navy rounded-lg flex items-center justify-center">
-                        <BookOpen className="h-5 w-5 text-white" />
-                      </div>
-                      <span className="text-navy">{category}</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      {courses.map((course, idx) => (
-                        <div key={idx} className="flex items-center space-x-3 p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors">
-                          <GraduationCap className="h-4 w-4 text-gold flex-shrink-0" />
-                          <span className="text-sm text-slate-700">{course}</span>
+              {Object.entries(popularCourses).map(
+                ([category, courses], index) => (
+                  <Card key={index} className="h-full">
+                    <CardHeader>
+                      <CardTitle className="flex items-center space-x-2">
+                        <div className="w-10 h-10 bg-navy rounded-lg flex items-center justify-center">
+                          <BookOpen className="h-5 w-5 text-white" />
                         </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+                        <span className="text-navy">{category}</span>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {courses.map((course, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-center space-x-3 p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors"
+                          >
+                            <GraduationCap className="h-4 w-4 text-gold flex-shrink-0" />
+                            <span className="text-sm text-slate-700">
+                              {course}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                ),
+              )}
             </div>
           </TabsContent>
 
@@ -424,12 +498,16 @@ export default function GermanyUniversities() {
                     <p className="text-slate-600">{visa.description}</p>
                   </CardHeader>
                   <CardContent>
-                    <h4 className="font-semibold text-navy mb-4">Required Documents:</h4>
+                    <h4 className="font-semibold text-navy mb-4">
+                      Required Documents:
+                    </h4>
                     <div className="space-y-3">
                       {visa.requirements.map((requirement, idx) => (
                         <div key={idx} className="flex items-start space-x-3">
                           <div className="w-2 h-2 bg-gold rounded-full mt-2 flex-shrink-0" />
-                          <span className="text-sm text-slate-700">{requirement}</span>
+                          <span className="text-sm text-slate-700">
+                            {requirement}
+                          </span>
                         </div>
                       ))}
                     </div>
@@ -445,7 +523,9 @@ export default function GermanyUniversities() {
                     <FileText className="h-5 w-5 text-blue-600" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-blue-900 mb-2">Work & Post-Study Benefits</h3>
+                    <h3 className="font-semibold text-blue-900 mb-2">
+                      Work & Post-Study Benefits
+                    </h3>
                     <ul className="text-sm text-blue-700 space-y-1">
                       <li>• Work 120 full days or 240 half days per year</li>
                       <li>• 18-month job search visa after graduation</li>
@@ -464,7 +544,8 @@ export default function GermanyUniversities() {
                 Cost of Studying in Germany
               </h2>
               <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-                Comprehensive breakdown of expenses for international students studying in Germany.
+                Comprehensive breakdown of expenses for international students
+                studying in Germany.
               </p>
             </div>
 
@@ -475,8 +556,12 @@ export default function GermanyUniversities() {
                     <div className="w-12 h-12 bg-navy rounded-lg flex items-center justify-center mx-auto mb-4">
                       <DollarSign className="h-6 w-6 text-white" />
                     </div>
-                    <h3 className="font-playfair font-bold text-navy mb-2">{cost.category}</h3>
-                    <div className="text-2xl font-bold text-gold mb-3">{cost.range}</div>
+                    <h3 className="font-playfair font-bold text-navy mb-2">
+                      {cost.category}
+                    </h3>
+                    <div className="text-2xl font-bold text-gold mb-3">
+                      {cost.range}
+                    </div>
                     <p className="text-sm text-slate-600">{cost.description}</p>
                   </CardContent>
                 </Card>
@@ -490,9 +575,12 @@ export default function GermanyUniversities() {
                   <h3 className="text-2xl font-playfair font-bold text-navy mb-4">
                     Total Estimated Annual Cost
                   </h3>
-                  <div className="text-4xl font-bold text-navy mb-4">€11,000 - €15,000</div>
+                  <div className="text-4xl font-bold text-navy mb-4">
+                    €11,000 - €15,000
+                  </div>
                   <p className="text-slate-600 max-w-2xl mx-auto">
-                    This includes all expenses for one academic year at public universities. Private universities cost significantly more.
+                    This includes all expenses for one academic year at public
+                    universities. Private universities cost significantly more.
                   </p>
                 </div>
               </CardContent>
@@ -501,7 +589,9 @@ export default function GermanyUniversities() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-navy">Scholarships & Financial Aid</CardTitle>
+                  <CardTitle className="text-navy">
+                    Scholarships & Financial Aid
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
@@ -527,7 +617,9 @@ export default function GermanyUniversities() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-navy">Work Opportunities</CardTitle>
+                  <CardTitle className="text-navy">
+                    Work Opportunities
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
@@ -562,13 +654,17 @@ export default function GermanyUniversities() {
                 Ready to Experience German Excellence?
               </h3>
               <p className="text-xl mb-8 text-slate-200 max-w-2xl mx-auto">
-                Our expert counselors will guide you through every step, from university selection to career opportunities in Germany.
+                Our expert counselors will guide you through every step, from
+                university selection to career opportunities in Germany.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button className="bg-gold text-navy hover:bg-gold/90 px-8 py-3">
                   Schedule Free Consultation
                 </Button>
-                <Button variant="outline" className="border-white text-white hover:bg-white hover:text-navy px-8 py-3">
+                <Button
+                  variant="outline"
+                  className="border-white text-white hover:bg-white hover:text-navy px-8 py-3"
+                >
                   Download Germany Guide
                 </Button>
               </div>
