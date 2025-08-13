@@ -99,9 +99,9 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="min-h-screen bg-gray-50 flex items-center justify-center p-4"
+      className="bg-gray-50 py-8 px-4"
     >
-      <div className="max-w-6xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden">
+      <div className="max-w-6xl mx-auto w-full bg-white rounded-2xl shadow-2xl overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[600px]">
           {/* Left Panel - Teal Contact Information */}
           <div className="bg-teal-500 text-white p-8 lg:p-12 flex flex-col justify-between">
