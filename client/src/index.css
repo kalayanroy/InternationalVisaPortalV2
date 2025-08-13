@@ -124,60 +124,137 @@
     background-color: hsl(var(--main));
   }
 
-  /* Consultation form layout stabilization */
+  /* Comprehensive layout stabilization for consultation form */
+  .consultation-form-container {
+    position: relative;
+    width: 100%;
+    contain: layout style;
+    transform: translateZ(0);
+    overflow-anchor: none;
+  }
+
   .sticky-form-container {
     position: relative;
-    will-change: auto;
+    width: 100%;
+    min-height: 100vh;
+    contain: layout;
   }
 
   .stable-form {
     position: relative;
-    contain: layout;
+    width: 100%;
+    contain: layout style;
+    isolation: isolate;
   }
 
   .stable-select-container {
     position: relative;
+    width: 100%;
+    contain: layout;
     z-index: 1;
   }
 
-  /* Prevent layout shift from Select dropdowns */
+  /* Force Radix Select to use portal and fixed positioning */
   [data-radix-select-content] {
     position: fixed !important;
-    z-index: 50 !important;
+    z-index: 9999 !important;
+    will-change: transform, opacity;
+    contain: layout;
   }
 
-  /* Ensure Select trigger maintains stable width */
+  [data-radix-select-viewport] {
+    position: relative !important;
+    max-height: 200px !important;
+    overflow: auto !important;
+  }
+
+  /* Ensure Select trigger maintains stable dimensions */
   [data-radix-select-trigger] {
     width: 100% !important;
-    min-height: 40px;
+    min-height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    contain: layout;
   }
 
-  /* Prevent body scroll jump when modals open */
-  .RadixSelectContent {
+  /* Prevent document reflow when select opens */
+  [data-radix-popper-content-wrapper] {
     position: fixed !important;
-    z-index: 50 !important;
-    will-change: transform, opacity;
+    z-index: 9999 !important;
+    contain: layout;
   }
 
-  /* Stabilize grid layout on consultation page */
+  /* Stabilize the entire consultation page layout */
+  .consultation-page-wrapper {
+    position: relative;
+    width: 100%;
+    overflow-x: hidden;
+    contain: layout;
+  }
+
   .consultation-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    width: 100%;
     align-items: start;
+    contain: layout;
   }
 
   @media (min-width: 1024px) {
     .consultation-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      gap: 3rem;
+      grid-template-columns: minmax(320px, 1fr) minmax(600px, 2fr);
     }
   }
 
-  /* Fix layout shift when dropdown opens */
-  .consultation-form-container {
-    position: relative;
-    contain: layout style;
+  /* Prevent any scrollbar from causing layout shift */
+  .consultation-content {
+    scrollbar-gutter: stable;
+    overflow-anchor: none;
+  }
+
+  /* Force hardware acceleration for smooth rendering */
+  .stable-select-container select,
+  .stable-select-container [data-radix-select-trigger] {
     transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  /* Ultimate layout stability fixes */
+  .consultation-page-wrapper {
+    overflow-x: hidden !important;
+  }
+
+  /* Prevent any scrollbar changes when dropdown opens */
+  .consultation-page-wrapper:has([data-state="open"]) {
+    scrollbar-gutter: stable both-edges;
+  }
+
+  /* Force dropdown to be completely detached from document flow */
+  [data-radix-select-content][data-state="open"] {
+    position: fixed !important;
+    z-index: 10000 !important;
+    transform: translateZ(0) !important;
+    contain: strict !important;
+  }
+
+  /* Prevent any element from causing reflow when select opens */
+  .stable-select-container:has([data-state="open"]) {
+    contain: layout !important;
+  }
+
+  /* Lock page dimensions when dropdown is open */
+  .consultation-page-wrapper:has([data-radix-select-content][data-state="open"]) {
+    width: 100vw !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+
+  /* Additional stability for the entire consultation form */
+  .consultation-form-container {
+    min-height: 100vh;
+    contain: layout style paint;
+    isolation: isolate;
   }
 
   .hover\:text-main:hover {
