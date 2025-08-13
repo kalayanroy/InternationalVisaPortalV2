@@ -23,6 +23,8 @@ const categories = [
   { id: "courses", name: "Courses", icon: BookOpen, active: false },
 ];
 
+const popularUniversity = ["Australia", "Canada", "USA", "UK"];
+
 const popularFields = [
   "Engineering",
   "Business",
@@ -495,27 +497,40 @@ export default function FindPerfectMatch() {
         {/* Popular Fields or Course Levels */}
         <div className="text-center mb-6">
           <div className="flex flex-wrap justify-center gap-3">
-            {activeCategory === "courses"
-              ? popularCourseLevels.map((level) => (
+            {activeCategory === "countries"
+              ? popularUniversity.map((country) => (
                   <Badge
-                    key={level}
+                    key={country}
                     variant="outline"
                     className="px-4 py-2 text-sm bg-white hover:bg-teal-50 hover:border-teal-300 cursor-pointer transition-colors"
-                    onClick={() => handleCourseLevelClick(level)}
+                    onClick={() => handleCountryClick(country)}
                   >
-                    {level}
+                    {country}
                   </Badge>
                 ))
-              : popularFields.map((field) => (
-                  <Badge
-                    key={field}
-                    variant="outline"
-                    className="px-4 py-2 text-sm bg-white hover:bg-teal-50 hover:border-teal-300 cursor-pointer transition-colors"
-                    onClick={() => handleFieldClick(field)}
-                  >
-                    {field}
-                  </Badge>
-                ))}
+              : activeCategory === "universities"
+                ? popularFields.map((field) => (
+                    <Badge
+                      key={field}
+                      variant="outline"
+                      className="px-4 py-2 text-sm bg-white hover:bg-teal-50 hover:border-teal-300 cursor-pointer transition-colors"
+                      onClick={() => handleFieldClick(field)}
+                    >
+                      {field}
+                    </Badge>
+                  ))
+                : activeCategory === "courses"
+                  ? popularCourseLevels.map((level) => (
+                      <Badge
+                        key={level}
+                        variant="outline"
+                        className="px-4 py-2 text-sm bg-white hover:bg-teal-50 hover:border-teal-300 cursor-pointer transition-colors"
+                        onClick={() => handleCourseLevelClick(level)}
+                      >
+                        {level}
+                      </Badge>
+                    ))
+                  : null}
           </div>
         </div>
 
@@ -610,7 +625,8 @@ export default function FindPerfectMatch() {
                                 {item.name}
                               </h4>
                               <p className="text-sm text-blue-600 font-medium">
-                                {(item as any).ranking} • {(item as any).country}
+                                {(item as any).ranking} •{" "}
+                                {(item as any).country}
                               </p>
                               <p className="text-sm text-gray-600 mt-1">
                                 {(item as any).type} • {(item as any).tuition}
@@ -635,7 +651,8 @@ export default function FindPerfectMatch() {
                                 {(item as any).level} • {(item as any).duration}
                               </p>
                               <p className="text-sm text-gray-600 mt-1">
-                                {(item as any).field} • Popularity: {(item as any).popularity}
+                                {(item as any).field} • Popularity:{" "}
+                                {(item as any).popularity}
                               </p>
                             </div>
                           </div>

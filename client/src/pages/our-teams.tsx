@@ -103,6 +103,7 @@ export default function OurTeams() {
       position: "Marketing Manager",
       department: "Marketing & Communications",
       image: rafi,
+      bio: "Maruful manages DTR Consultation’s digital presence, creating engaging content and campaigns that inspire students and promote our partner institutions across various platforms.",
       expertise: [
         "Digital Marketing",
         "Social Media Strategy",
