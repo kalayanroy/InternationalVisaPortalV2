@@ -46,7 +46,10 @@ export default function MigrationService() {
   const [isSubclass190ModalOpen, setIsSubclass190ModalOpen] = useState(false);
   const [isSubclass491ModalOpen, setIsSubclass491ModalOpen] = useState(false);
   const [isSubclass189ModalOpen, setIsSubclass189ModalOpen] = useState(false);
-  const [isGeneralSkilledMigrationModalOpen, setIsGeneralSkilledMigrationModalOpen] = useState(false);
+  const [
+    isGeneralSkilledMigrationModalOpen,
+    setIsGeneralSkilledMigrationModalOpen,
+  ] = useState(false);
 
   const employerServices = [
     {
@@ -1683,7 +1686,7 @@ export default function MigrationService() {
             </div>
 
             {/* Call to Action */}
-            <div className="bg-green-600 text-white p-6 rounded-lg">
+            {/*<div className="bg-green-600 text-white p-6 rounded-lg">
               <div className="text-center">
                 <p className="text-lg mb-4">
                   The National Innovation visa is designed for exceptional
@@ -1710,7 +1713,7 @@ export default function MigrationService() {
                   </Button>
                 </div>
               </div>
-            </div>
+            </div>*/}
           </div>
         </DialogContent>
       </Dialog>
@@ -2147,7 +2150,7 @@ export default function MigrationService() {
             </div>
 
             {/* Call to Action */}
-            <div className="bg-amber-600 text-white p-6 rounded-lg">
+            {/*<div className="bg-amber-600 text-white p-6 rounded-lg">
               <div className="text-center">
                 <p className="text-lg mb-4">
                   Labour agreements provide a pathway for businesses to access
@@ -2174,7 +2177,7 @@ export default function MigrationService() {
                   </Button>
                 </div>
               </div>
-            </div>
+            </div>*/}
           </div>
         </DialogContent>
       </Dialog>
@@ -2704,7 +2707,7 @@ export default function MigrationService() {
             </div>
 
             {/* Call to Action */}
-            <div className="bg-blue-600 text-white p-6 rounded-lg">
+            {/*<div className="bg-blue-600 text-white p-6 rounded-lg">
               <div className="text-center">
                 <p className="text-lg mb-4">
                   The Skilled Employer Sponsored Regional (Subclass 494) Visa
@@ -2732,7 +2735,7 @@ export default function MigrationService() {
                   </Button>
                 </div>
               </div>
-            </div>
+            </div>*/}
           </div>
         </DialogContent>
       </Dialog>
@@ -3106,7 +3109,7 @@ export default function MigrationService() {
             </div>
 
             {/* Call to Action */}
-            <div className="bg-purple-600 text-white p-6 rounded-lg">
+            {/*<div className="bg-purple-600 text-white p-6 rounded-lg">
               <div className="text-center">
                 <p className="text-lg mb-4">
                   The Temporary Work (Short Stay Specialist) Visa (Subclass 400)
@@ -3133,7 +3136,7 @@ export default function MigrationService() {
                   </Button>
                 </div>
               </div>
-            </div>
+            </div>*/}
           </div>
         </DialogContent>
       </Dialog>
@@ -3622,7 +3625,7 @@ export default function MigrationService() {
             </div>
 
             {/* Call to Action */}
-            <div className="bg-green-600 text-white p-6 rounded-lg">
+            {/*<div className="bg-green-600 text-white p-6 rounded-lg">
               <div className="text-center">
                 <p className="text-lg mb-4">
                   The Training Visa (Subclass 407) offers an excellent pathway
@@ -3650,7 +3653,7 @@ export default function MigrationService() {
                   </Button>
                 </div>
               </div>
-            </div>
+            </div>*/}
           </div>
         </DialogContent>
       </Dialog>
@@ -4229,7 +4232,7 @@ export default function MigrationService() {
             </div>
 
             {/* Call to Action */}
-            <div className="bg-blue-600 text-white p-6 rounded-lg">
+            {/*<div className="bg-blue-600 text-white p-6 rounded-lg">
               <div className="text-center">
                 <p className="text-lg mb-4">
                   The Skills in Demand Visa (Subclass 482) provides excellent
@@ -4257,7 +4260,7 @@ export default function MigrationService() {
                   </Button>
                 </div>
               </div>
-            </div>
+            </div>*/}
           </div>
         </DialogContent>
       </Dialog>
@@ -4840,7 +4843,7 @@ export default function MigrationService() {
             </div>
 
             {/* Call to Action */}
-            <div className="bg-green-600 text-white p-6 rounded-lg">
+            {/*<div className="bg-green-600 text-white p-6 rounded-lg">
               <div className="text-center">
                 <p className="text-lg mb-4">
                   The National Innovation Visa (Subclass 858) is designed for
@@ -4868,7 +4871,7 @@ export default function MigrationService() {
                   </Button>
                 </div>
               </div>
-            </div>
+            </div>*/}
           </div>
         </DialogContent>
       </Dialog>
@@ -5220,7 +5223,7 @@ export default function MigrationService() {
             </div>
 
             {/* Call to Action */}
-            <div className="bg-blue-600 text-white p-6 rounded-lg">
+            {/*<div className="bg-blue-600 text-white p-6 rounded-lg">
               <div className="text-center">
                 <p className="text-lg mb-4">
                   The Skilled Nominated Visa (Subclass 190) offers a direct
@@ -5248,7 +5251,7 @@ export default function MigrationService() {
                   </Button>
                 </div>
               </div>
-            </div>
+            </div>*/}
           </div>
         </DialogContent>
       </Dialog>
@@ -5554,7 +5557,7 @@ export default function MigrationService() {
             </div>
 
             {/* Call to Action */}
-            <div className="bg-teal-600 text-white p-6 rounded-lg">
+            {/*<div className="bg-teal-600 text-white p-6 rounded-lg">
               <div className="text-center">
                 <p className="text-lg mb-4">
                   The Skilled Work Regional (Provisional) Visa (Subclass 491)
@@ -5585,7 +5588,7 @@ export default function MigrationService() {
                   </Button>
                 </div>
               </div>
-            </div>
+            </div>*/}
           </div>
         </DialogContent>
       </Dialog>
@@ -5988,7 +5991,7 @@ export default function MigrationService() {
             </div>
 
             {/* Call to Action */}
-            <div className="bg-purple-600 text-white p-6 rounded-lg">
+            {/*<div className="bg-purple-600 text-white p-6 rounded-lg">
               <div className="text-center">
                 <p className="text-lg mb-4">
                   The Skilled Independent Visa (Subclass 189) represents the
@@ -6018,7 +6021,7 @@ export default function MigrationService() {
                   </Button>
                 </div>
               </div>
-            </div>
+            </div>*/}
           </div>
         </DialogContent>
       </Dialog>
@@ -6046,7 +6049,11 @@ export default function MigrationService() {
                   Your Gateway to Permanent Australian Residency
                 </h2>
                 <p className="text-xl mb-6 max-w-4xl mx-auto">
-                  The General Skilled Migration (GSM) program is Australia's premier pathway for skilled professionals seeking permanent residency based on qualifications, work experience, and age. This points-based system rewards excellence and offers multiple visa subclasses to suit your circumstances.
+                  The General Skilled Migration (GSM) program is Australia's
+                  premier pathway for skilled professionals seeking permanent
+                  residency based on qualifications, work experience, and age.
+                  This points-based system rewards excellence and offers
+                  multiple visa subclasses to suit your circumstances.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
                   <div className="bg-white/20 px-4 py-2 rounded-full">
@@ -6128,7 +6135,8 @@ export default function MigrationService() {
                 Points Assessment System
               </h3>
               <p className="text-center text-gray-700 mb-6">
-                The GSM program uses a comprehensive points system to assess eligibility. Here's how points are allocated:
+                The GSM program uses a comprehensive points system to assess
+                eligibility. Here's how points are allocated:
               </p>
 
               <div className="grid md:grid-cols-2 gap-6">
@@ -6243,32 +6251,49 @@ export default function MigrationService() {
                   <div className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-teal-600 mr-3 mt-0.5 flex-shrink-0" />
                     <div>
-                      <h4 className="font-semibold text-gray-800">Age Requirement</h4>
-                      <p className="text-sm text-gray-600">Must be under 45 years old when invited to apply</p>
+                      <h4 className="font-semibold text-gray-800">
+                        Age Requirement
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        Must be under 45 years old when invited to apply
+                      </p>
                     </div>
                   </div>
 
                   <div className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-teal-600 mr-3 mt-0.5 flex-shrink-0" />
                     <div>
-                      <h4 className="font-semibold text-gray-800">Skills Assessment</h4>
-                      <p className="text-sm text-gray-600">Positive skills assessment for nominated occupation</p>
+                      <h4 className="font-semibold text-gray-800">
+                        Skills Assessment
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        Positive skills assessment for nominated occupation
+                      </p>
                     </div>
                   </div>
 
                   <div className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-teal-600 mr-3 mt-0.5 flex-shrink-0" />
                     <div>
-                      <h4 className="font-semibold text-gray-800">English Language</h4>
-                      <p className="text-sm text-gray-600">Competent English (minimum IELTS 6.0 in each band)</p>
+                      <h4 className="font-semibold text-gray-800">
+                        English Language
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        Competent English (minimum IELTS 6.0 in each band)
+                      </p>
                     </div>
                   </div>
 
                   <div className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-teal-600 mr-3 mt-0.5 flex-shrink-0" />
                     <div>
-                      <h4 className="font-semibold text-gray-800">Points Score</h4>
-                      <p className="text-sm text-gray-600">Minimum 65 points (higher scores improve invitation chances)</p>
+                      <h4 className="font-semibold text-gray-800">
+                        Points Score
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        Minimum 65 points (higher scores improve invitation
+                        chances)
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -6277,32 +6302,50 @@ export default function MigrationService() {
                   <div className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-teal-600 mr-3 mt-0.5 flex-shrink-0" />
                     <div>
-                      <h4 className="font-semibold text-gray-800">Health Requirements</h4>
-                      <p className="text-sm text-gray-600">Meet health standards through approved medical examinations</p>
+                      <h4 className="font-semibold text-gray-800">
+                        Health Requirements
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        Meet health standards through approved medical
+                        examinations
+                      </p>
                     </div>
                   </div>
 
                   <div className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-teal-600 mr-3 mt-0.5 flex-shrink-0" />
                     <div>
-                      <h4 className="font-semibold text-gray-800">Character Requirements</h4>
-                      <p className="text-sm text-gray-600">Police clearances and good character declarations</p>
+                      <h4 className="font-semibold text-gray-800">
+                        Character Requirements
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        Police clearances and good character declarations
+                      </p>
                     </div>
                   </div>
 
                   <div className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-teal-600 mr-3 mt-0.5 flex-shrink-0" />
                     <div>
-                      <h4 className="font-semibold text-gray-800">Occupation List</h4>
-                      <p className="text-sm text-gray-600">Nominated occupation must be on relevant skilled occupation list</p>
+                      <h4 className="font-semibold text-gray-800">
+                        Occupation List
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        Nominated occupation must be on relevant skilled
+                        occupation list
+                      </p>
                     </div>
                   </div>
 
                   <div className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-teal-600 mr-3 mt-0.5 flex-shrink-0" />
                     <div>
-                      <h4 className="font-semibold text-gray-800">Australian Values</h4>
-                      <p className="text-sm text-gray-600">Sign Australian Values Statement</p>
+                      <h4 className="font-semibold text-gray-800">
+                        Australian Values
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        Sign Australian Values Statement
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -6321,8 +6364,13 @@ export default function MigrationService() {
                     1
                   </span>
                   <div>
-                    <h4 className="font-semibold text-blue-800 mb-1">Skills Assessment</h4>
-                    <p className="text-sm text-gray-700">Get your qualifications and experience assessed by the relevant assessing authority for your occupation.</p>
+                    <h4 className="font-semibold text-blue-800 mb-1">
+                      Skills Assessment
+                    </h4>
+                    <p className="text-sm text-gray-700">
+                      Get your qualifications and experience assessed by the
+                      relevant assessing authority for your occupation.
+                    </p>
                   </div>
                 </div>
 
@@ -6331,8 +6379,14 @@ export default function MigrationService() {
                     2
                   </span>
                   <div>
-                    <h4 className="font-semibold text-blue-800 mb-1">English Language Test</h4>
-                    <p className="text-sm text-gray-700">Take an approved English language test (IELTS, PTE Academic, TOEFL iBT, OET, or CAE) and achieve required scores.</p>
+                    <h4 className="font-semibold text-blue-800 mb-1">
+                      English Language Test
+                    </h4>
+                    <p className="text-sm text-gray-700">
+                      Take an approved English language test (IELTS, PTE
+                      Academic, TOEFL iBT, OET, or CAE) and achieve required
+                      scores.
+                    </p>
                   </div>
                 </div>
 
@@ -6341,8 +6395,13 @@ export default function MigrationService() {
                     3
                   </span>
                   <div>
-                    <h4 className="font-semibold text-blue-800 mb-1">Expression of Interest (EOI)</h4>
-                    <p className="text-sm text-gray-700">Submit an EOI through SkillSelect with your points calculation and supporting documents.</p>
+                    <h4 className="font-semibold text-blue-800 mb-1">
+                      Expression of Interest (EOI)
+                    </h4>
+                    <p className="text-sm text-gray-700">
+                      Submit an EOI through SkillSelect with your points
+                      calculation and supporting documents.
+                    </p>
                   </div>
                 </div>
 
@@ -6351,8 +6410,13 @@ export default function MigrationService() {
                     4
                   </span>
                   <div>
-                    <h4 className="font-semibold text-blue-800 mb-1">Invitation to Apply</h4>
-                    <p className="text-sm text-gray-700">Wait for invitation round. Higher points scores receive priority for invitations.</p>
+                    <h4 className="font-semibold text-blue-800 mb-1">
+                      Invitation to Apply
+                    </h4>
+                    <p className="text-sm text-gray-700">
+                      Wait for invitation round. Higher points scores receive
+                      priority for invitations.
+                    </p>
                   </div>
                 </div>
 
@@ -6361,8 +6425,13 @@ export default function MigrationService() {
                     5
                   </span>
                   <div>
-                    <h4 className="font-semibold text-blue-800 mb-1">Visa Application</h4>
-                    <p className="text-sm text-gray-700">Lodge your visa application within 60 days of receiving invitation, including all required documents and fees.</p>
+                    <h4 className="font-semibold text-blue-800 mb-1">
+                      Visa Application
+                    </h4>
+                    <p className="text-sm text-gray-700">
+                      Lodge your visa application within 60 days of receiving
+                      invitation, including all required documents and fees.
+                    </p>
                   </div>
                 </div>
 
@@ -6371,8 +6440,13 @@ export default function MigrationService() {
                     6
                   </span>
                   <div>
-                    <h4 className="font-semibold text-blue-800 mb-1">Health and Character Checks</h4>
-                    <p className="text-sm text-gray-700">Complete medical examinations and provide police clearances as requested by the Department.</p>
+                    <h4 className="font-semibold text-blue-800 mb-1">
+                      Health and Character Checks
+                    </h4>
+                    <p className="text-sm text-gray-700">
+                      Complete medical examinations and provide police
+                      clearances as requested by the Department.
+                    </p>
                   </div>
                 </div>
 
@@ -6381,8 +6455,13 @@ export default function MigrationService() {
                     7
                   </span>
                   <div>
-                    <h4 className="font-semibold text-blue-800 mb-1">Visa Decision</h4>
-                    <p className="text-sm text-gray-700">Await visa decision. Processing times vary but typically range from 8-12 months for most applications.</p>
+                    <h4 className="font-semibold text-blue-800 mb-1">
+                      Visa Decision
+                    </h4>
+                    <p className="text-sm text-gray-700">
+                      Await visa decision. Processing times vary but typically
+                      range from 8-12 months for most applications.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -6401,8 +6480,12 @@ export default function MigrationService() {
                       <Shield className="h-5 w-5 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-green-800">Permanent Residency</h4>
-                      <p className="text-sm text-gray-700">Live, work, and study in Australia permanently</p>
+                      <h4 className="font-semibold text-green-800">
+                        Permanent Residency
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Live, work, and study in Australia permanently
+                      </p>
                     </div>
                   </div>
 
@@ -6411,8 +6494,12 @@ export default function MigrationService() {
                       <Users className="h-5 w-5 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-green-800">Include Family</h4>
-                      <p className="text-sm text-gray-700">Include spouse/partner and dependent children</p>
+                      <h4 className="font-semibold text-green-800">
+                        Include Family
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Include spouse/partner and dependent children
+                      </p>
                     </div>
                   </div>
 
@@ -6421,8 +6508,12 @@ export default function MigrationService() {
                       <Globe className="h-5 w-5 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-green-800">Travel Freedom</h4>
-                      <p className="text-sm text-gray-700">Travel in and out of Australia for 5 years</p>
+                      <h4 className="font-semibold text-green-800">
+                        Travel Freedom
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Travel in and out of Australia for 5 years
+                      </p>
                     </div>
                   </div>
 
@@ -6431,8 +6522,12 @@ export default function MigrationService() {
                       <FileText className="h-5 w-5 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-green-800">Medicare Access</h4>
-                      <p className="text-sm text-gray-700">Access to Australia's public healthcare system</p>
+                      <h4 className="font-semibold text-green-800">
+                        Medicare Access
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Access to Australia's public healthcare system
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -6443,8 +6538,12 @@ export default function MigrationService() {
                       <Scale className="h-5 w-5 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-green-800">Citizenship Pathway</h4>
-                      <p className="text-sm text-gray-700">Eligible for Australian citizenship after 4 years</p>
+                      <h4 className="font-semibold text-green-800">
+                        Citizenship Pathway
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Eligible for Australian citizenship after 4 years
+                      </p>
                     </div>
                   </div>
 
@@ -6453,8 +6552,12 @@ export default function MigrationService() {
                       <Calendar className="h-5 w-5 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-green-800">Social Security</h4>
-                      <p className="text-sm text-gray-700">Access to certain social security payments</p>
+                      <h4 className="font-semibold text-green-800">
+                        Social Security
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Access to certain social security payments
+                      </p>
                     </div>
                   </div>
 
@@ -6463,8 +6566,12 @@ export default function MigrationService() {
                       <Users className="h-5 w-5 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-green-800">Sponsor Relatives</h4>
-                      <p className="text-sm text-gray-700">Sponsor eligible relatives for permanent residence</p>
+                      <h4 className="font-semibold text-green-800">
+                        Sponsor Relatives
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Sponsor eligible relatives for permanent residence
+                      </p>
                     </div>
                   </div>
 
@@ -6473,8 +6580,12 @@ export default function MigrationService() {
                       <FileText className="h-5 w-5 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-green-800">Education Benefits</h4>
-                      <p className="text-sm text-gray-700">Access to subsidized education and student loans</p>
+                      <h4 className="font-semibold text-green-800">
+                        Education Benefits
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Access to subsidized education and student loans
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -6493,7 +6604,9 @@ export default function MigrationService() {
                     Q: What's the minimum points score needed?
                   </h4>
                   <p className="text-sm text-gray-600">
-                    A: While the minimum is 65 points, successful candidates typically need 70-85+ points depending on their occupation and invitation rounds.
+                    A: While the minimum is 65 points, successful candidates
+                    typically need 70-85+ points depending on their occupation
+                    and invitation rounds.
                   </p>
                 </div>
 
@@ -6502,7 +6615,9 @@ export default function MigrationService() {
                     Q: How long does the entire process take?
                   </h4>
                   <p className="text-sm text-gray-600">
-                    A: From skills assessment to visa grant, the process typically takes 12-18 months, depending on your occupation and circumstances.
+                    A: From skills assessment to visa grant, the process
+                    typically takes 12-18 months, depending on your occupation
+                    and circumstances.
                   </p>
                 </div>
 
@@ -6511,7 +6626,8 @@ export default function MigrationService() {
                     Q: Can I include my family in the application?
                   </h4>
                   <p className="text-sm text-gray-600">
-                    A: Yes, you can include your spouse/de facto partner and dependent children under 25 years old in your application.
+                    A: Yes, you can include your spouse/de facto partner and
+                    dependent children under 25 years old in your application.
                   </p>
                 </div>
 
@@ -6520,7 +6636,9 @@ export default function MigrationService() {
                     Q: Do I need a job offer to apply?
                   </h4>
                   <p className="text-sm text-gray-600">
-                    A: No, skilled migration visas don't require a job offer. However, having Australian work experience can boost your points score.
+                    A: No, skilled migration visas don't require a job offer.
+                    However, having Australian work experience can boost your
+                    points score.
                   </p>
                 </div>
 
@@ -6529,7 +6647,9 @@ export default function MigrationService() {
                     Q: What happens if my occupation is not on the list?
                   </h4>
                   <p className="text-sm text-gray-600">
-                    A: You'll need to choose a closely related occupation that is on the list, or consider other visa options like state-nominated visas.
+                    A: You'll need to choose a closely related occupation that
+                    is on the list, or consider other visa options like
+                    state-nominated visas.
                   </p>
                 </div>
 
@@ -6538,19 +6658,23 @@ export default function MigrationService() {
                     Q: Can I work immediately after getting the visa?
                   </h4>
                   <p className="text-sm text-gray-600">
-                    A: Yes, skilled migration visas grant immediate work rights in Australia with no restrictions on employment.
+                    A: Yes, skilled migration visas grant immediate work rights
+                    in Australia with no restrictions on employment.
                   </p>
                 </div>
               </div>
             </div>
 
             {/* Call to Action */}
-            <div className="bg-gradient-to-r from-teal-600 to-green-600 text-white p-8 rounded-2xl text-center">
+            {/*<div className="bg-gradient-to-r from-teal-600 to-green-600 text-white p-8 rounded-2xl text-center">
               <h3 className="text-2xl font-bold mb-4">
                 Ready to Start Your Australian Journey?
               </h3>
               <p className="text-lg mb-6 max-w-3xl mx-auto">
-                The General Skilled Migration program offers your best chance for permanent residency in Australia. Our expert migration agents can assess your eligibility, calculate your points score, and guide you through every step of the process.
+                The General Skilled Migration program offers your best chance
+                for permanent residency in Australia. Our expert migration
+                agents can assess your eligibility, calculate your points score,
+                and guide you through every step of the process.
               </p>
               <div className="flex flex-col sm:flex-row justify-center gap-4">
                 <Button className="bg-white text-teal-600 hover:bg-gray-100">
@@ -6570,7 +6694,7 @@ export default function MigrationService() {
                   Download GSM Guide
                 </Button>
               </div>
-            </div>
+            </div>*/}
           </div>
         </DialogContent>
       </Dialog>

@@ -45,6 +45,7 @@ import Insurance from "@/pages/insurance";
 import ETicketing from "@/pages/e-ticketing";
 import CoursesUniversity from "@/pages/courses-university";
 import CourseDetails from "@/pages/course-details";
+import PrivacyPolicy from "@/pages/privacy-policy";
 
 function Router() {
   return (
@@ -100,6 +101,7 @@ function Router() {
         component={CoursesUniversity}
       />
       <Route path="/courses/details/:course" component={CourseDetails} />
+      <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/country/:country" component={CountryUniversities} />
       <Route
         path="/china-universities"
