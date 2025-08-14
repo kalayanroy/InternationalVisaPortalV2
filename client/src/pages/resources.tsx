@@ -46,44 +46,45 @@ export default function Resources() {
     {
       icon: BookOpen,
       title: "Complete IELTS Preparation Package",
-      description: "Comprehensive IELTS study guide with 500+ practice questions, speaking templates, and writing samples from band 9 students.",
+      description:
+        "Comprehensive IELTS study guide with 500+ practice questions, speaking templates, and writing samples from band 9 students.",
       category: "tests",
       level: "Beginner to Advanced",
       duration: "6-8 weeks",
       rating: 4.8,
       downloads: "25,341",
       actionText: "Download Free",
-      actionLink: "https://www.ielts.idp.co.th/download/IELTS-Preparation-Guide.pdf",
+      actionLink:
+        "https://www.ielts.idp.co.th/download/IELTS-Preparation-Guide.pdf",
       isPremium: false,
       badge: "Most Popular",
       gradientColor: "from-teal-500 to-green-500",
     },
     {
-      icon: GraduationCap,
-      title: "University Application Masterclass",
-      description: "Step-by-step guide to crafting winning applications, SOP templates, and interview preparation for top universities.",
-      category: "university",
-      level: "Intermediate",
-      duration: "4-5 weeks",
-      rating: 4.9,
-      downloads: "18,729",
-      actionText: "Access Guide",
-      actionLink: "#",
-      isPremium: true,
-      badge: "Premium",
-      gradientColor: "from-green-500 to-teal-500",
+      icon: BarChart3,
+      title: "PTE Academic Study Kit",
+      description:
+        "Comprehensive PTE preparation materials and mock tests with AI scoring.",
+      category: "tests",
+      type: "Study Materials",
+      duration: "4-6 weeks",
+      actionLink:
+        "https://www.pteacademy.in/wp-content/uploads/2021/05/PTE-Practice-material.pdf",
+      gradientColor: "from-green-400 to-teal-400",
     },
     {
       icon: Trophy,
       title: "Global Scholarship Directory 2024",
-      description: "Curated list of 500+ scholarships worldwide with application deadlines, eligibility criteria, and success tips.",
+      description:
+        "Curated list of 500+ scholarships worldwide with application deadlines, eligibility criteria, and success tips.",
       category: "scholarships",
       level: "All Levels",
       duration: "Ongoing",
       rating: 4.7,
       downloads: "31,542",
       actionText: "Browse Database",
-      actionLink: "#",
+      actionLink:
+        "https://englishtest-static.duolingo.com/media/resources/test-taker-guide/DET%20Official%20Guide%202024%20English.pdf",
       isPremium: false,
       badge: "Updated Weekly",
       gradientColor: "from-teal-600 to-green-400",
@@ -95,36 +96,43 @@ export default function Resources() {
     {
       icon: FileText,
       title: "TOEFL iBT Practice Tests",
-      description: "Full-length TOEFL practice tests with detailed explanations and scoring guides.",
+      description:
+        "Full-length TOEFL practice tests with detailed explanations and scoring guides.",
       category: "tests",
       type: "Practice Test",
       duration: "3 hours",
-      actionLink: "https://www.ets.org/s/toefl-itp/l1v3_ebook/itp-practice-test-level-1-volume-3-ebook.pdf",
+      actionLink:
+        "https://www.ets.org/s/toefl-itp/l1v3_ebook/itp-practice-test-level-1-volume-3-ebook.pdf",
       gradientColor: "from-teal-400 to-green-400",
     },
     {
       icon: BarChart3,
       title: "PTE Academic Study Kit",
-      description: "Comprehensive PTE preparation materials and mock tests with AI scoring.",
+      description:
+        "Comprehensive PTE preparation materials and mock tests with AI scoring.",
       category: "tests",
       type: "Study Materials",
       duration: "4-6 weeks",
-      actionLink: "https://www.pteacademy.in/wp-content/uploads/2021/05/PTE-Practice-material.pdf",
+      actionLink:
+        "https://www.pteacademy.in/wp-content/uploads/2021/05/PTE-Practice-material.pdf",
       gradientColor: "from-green-400 to-teal-400",
     },
     {
       icon: BookMarked,
       title: "Duolingo English Test Guide",
-      description: "Complete preparation guide for the Duolingo English Test with tips and strategies.",
+      description:
+        "Complete preparation guide for the Duolingo English Test with tips and strategies.",
       category: "tests",
       type: "Study Guide",
       duration: "2-3 weeks",
-      actionLink: "#",
+      actionLink:
+        "https://englishtest-static.duolingo.com/media/resources/test-taker-guide/DET%20Official%20Guide%202024%20English.pdf",
       gradientColor: "from-teal-500 to-green-500",
     },
-    
+
     // University Resources
-    {
+
+    /*{
       icon: Search,
       title: "Course Comparison Tool",
       description: "Interactive tool to compare courses, fees, and requirements across universities.",
@@ -207,12 +215,13 @@ export default function Resources() {
       duration: "3-4 hours",
       actionLink: "#",
       gradientColor: "from-teal-500 to-green-500",
-    },
+    },*/
   ];
 
-  const filteredResources = activeFilter === "all" 
-    ? allResources 
-    : allResources.filter(resource => resource.category === activeFilter);
+  const filteredResources =
+    activeFilter === "all"
+      ? allResources
+      : allResources.filter((resource) => resource.category === activeFilter);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -229,14 +238,17 @@ export default function Resources() {
                 </h1>
               </div>
               <p className="text-xl text-teal-50 max-w-3xl mx-auto mb-8">
-                Comprehensive guides, tools, and materials to accelerate your study abroad journey
+                Comprehensive guides, tools, and materials to accelerate your
+                study abroad journey
               </p>
-              
+
               {/* Stats Bar */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
                 <div className="bg-white bg-opacity-20 rounded-lg p-4">
                   <div className="text-2xl font-bold text-white">500+</div>
-                  <div className="text-sm text-teal-50">Resources Available</div>
+                  <div className="text-sm text-teal-50">
+                    Resources Available
+                  </div>
                 </div>
                 <div className="bg-white bg-opacity-20 rounded-lg p-4">
                   <div className="text-2xl font-bold text-white">75K+</div>
@@ -256,25 +268,27 @@ export default function Resources() {
         </section>
 
         {/* Search and Filter Section */}
-        <section className="bg-white py-8 border-b border-gray-200">
+        {/*<section className="bg-white py-8 border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row gap-6 items-center justify-between">
               {/* Search Bar */}
-              <div className="relative flex-1 max-w-md">
+        {/*<div className="relative flex-1 max-w-md">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <Input
                   type="text"
                   placeholder="Search resources..."
                   className="pl-10 h-12 border-gray-300 focus:border-teal-500 focus:ring-teal-500"
                 />
-              </div>
-              
-              {/* Category Filters */}
-              <div className="flex flex-wrap gap-3">
+              </div>*/}
+
+        {/* Category Filters */}
+        {/*<div className="flex flex-wrap gap-3">
                 {resourceCategories.map((category) => (
                   <Button
                     key={category.id}
-                    variant={activeFilter === category.id ? "default" : "outline"}
+                    variant={
+                      activeFilter === category.id ? "default" : "outline"
+                    }
                     size="sm"
                     onClick={() => setActiveFilter(category.id)}
                     className={`${
@@ -293,32 +307,43 @@ export default function Resources() {
               </div>
             </div>
           </div>
-        </section>
+        </section>*/}
 
         {/* Featured Resources */}
-        <section className="py-8 bg-gradient-to-br from-green-50 to-teal-50">
+        {/*<section className="py-8 bg-gradient-to-br from-green-50 to-teal-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center mb-8">
               <Star className="w-8 h-8 text-yellow-500 mr-3" />
-              <h2 className="text-3xl font-bold text-gray-900">Featured Resources</h2>
+              <h2 className="text-3xl font-bold text-gray-900">
+                Featured Resources
+              </h2>
             </div>
-            
+
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {featuredResources.map((resource, index) => (
-                <Card key={index} className="bg-white border-0 shadow-lg hover:shadow-xl transition-all duration-300 group overflow-hidden">
-                  <div className={`h-2 bg-gradient-to-r ${resource.gradientColor}`}></div>
+                <Card
+                  key={index}
+                  className="bg-white border-0 shadow-lg hover:shadow-xl transition-all duration-300 group overflow-hidden"
+                >
+                  <div
+                    className={`h-2 bg-gradient-to-r ${resource.gradientColor}`}
+                  ></div>
                   <CardHeader className="p-6 pb-4">
                     <div className="flex items-start justify-between mb-4">
-                      <div className={`p-3 rounded-lg bg-gradient-to-r ${resource.gradientColor} shadow-lg`}>
+                      <div
+                        className={`p-3 rounded-lg bg-gradient-to-r ${resource.gradientColor} shadow-lg`}
+                      >
                         <resource.icon className="h-6 w-6 text-white" />
                       </div>
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                        resource.isPremium 
-                          ? 'bg-yellow-100 text-yellow-800' 
-                          : resource.badge === 'Most Popular'
-                          ? 'bg-green-100 text-green-800'
-                          : 'bg-blue-100 text-blue-800'
-                      }`}>
+                      <span
+                        className={`px-3 py-1 rounded-full text-xs font-medium ${
+                          resource.isPremium
+                            ? "bg-yellow-100 text-yellow-800"
+                            : resource.badge === "Most Popular"
+                              ? "bg-green-100 text-green-800"
+                              : "bg-blue-100 text-blue-800"
+                        }`}
+                      >
                         {resource.badge}
                       </span>
                     </div>
@@ -329,7 +354,7 @@ export default function Resources() {
                       {resource.description}
                     </p>
                   </CardHeader>
-                  
+
                   <CardContent className="p-6 pt-0">
                     <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
                       <div className="flex items-center">
@@ -341,7 +366,7 @@ export default function Resources() {
                         {resource.downloads}
                       </div>
                     </div>
-                    
+
                     <div className="flex items-center justify-between text-sm text-gray-500 mb-6">
                       <div className="flex items-center">
                         <Star className="w-4 h-4 mr-1 text-yellow-500" />
@@ -351,10 +376,10 @@ export default function Resources() {
                         {resource.level}
                       </div>
                     </div>
-                    
-                    <Button 
+
+                    <Button
                       className={`w-full bg-gradient-to-r ${resource.gradientColor} hover:opacity-90 text-white border-none`}
-                      onClick={() => window.open(resource.actionLink, '_blank')}
+                      onClick={() => window.open(resource.actionLink, "_blank")}
                     >
                       {resource.actionText}
                       <ArrowRight className="w-4 h-4 ml-2" />
@@ -364,7 +389,7 @@ export default function Resources() {
               ))}
             </div>
           </div>
-        </section>
+        </section>*/}
 
         {/* All Resources Grid */}
         <section className="py-8 bg-white">
@@ -381,32 +406,36 @@ export default function Resources() {
                 Sorted by popularity
               </div>
             </div>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredResources.map((resource, index) => (
-                <Card 
-                  key={index} 
+                <Card
+                  key={index}
                   className="bg-white border border-gray-200 hover:border-teal-300 hover:shadow-lg transition-all duration-300 group cursor-pointer"
-                  onClick={() => window.open(resource.actionLink, '_blank')}
+                  onClick={() => window.open(resource.actionLink, "_blank")}
                 >
-                  <div className={`h-1 bg-gradient-to-r ${resource.gradientColor}`}></div>
+                  <div
+                    className={`h-1 bg-gradient-to-r ${resource.gradientColor}`}
+                  ></div>
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between mb-4">
-                      <div className={`p-2 rounded-lg bg-gradient-to-r ${resource.gradientColor} shadow-sm`}>
+                      <div
+                        className={`p-2 rounded-lg bg-gradient-to-r ${resource.gradientColor} shadow-sm`}
+                      >
                         <resource.icon className="h-5 w-5 text-white" />
                       </div>
                       <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs font-medium">
                         {resource.type}
                       </span>
                     </div>
-                    
+
                     <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-teal-600 transition-colors">
                       {resource.title}
                     </h3>
                     <p className="text-gray-600 text-sm leading-relaxed mb-4">
                       {resource.description}
                     </p>
-                    
+
                     <div className="flex items-center justify-between text-xs text-gray-500 mb-4">
                       <div className="flex items-center">
                         <Clock className="w-3 h-3 mr-1" />
@@ -416,18 +445,18 @@ export default function Resources() {
                         {resource.category}
                       </div>
                     </div>
-                    
-                    <Button 
+
+                    <Button
                       size="sm"
                       variant="outline"
-                      className="w-full text-teal-600 border-teal-200 hover:bg-teal-50"
+                      className="w-full text-teal-600 border-teal-200 hover:bg-teal-50 hover:text-black"
                       onClick={(e) => {
                         e.stopPropagation();
-                        window.open(resource.actionLink, '_blank');
+                        window.open(resource.actionLink, "_blank");
                       }}
                     >
                       <ExternalLink className="w-3 h-3 mr-1" />
-                      Access Resource
+                      Download Now
                     </Button>
                   </CardContent>
                 </Card>
@@ -437,24 +466,25 @@ export default function Resources() {
         </section>
 
         {/* Call-to-Action Section */}
-        <section className="py-8 bg-gradient-to-r from-teal-600 to-green-500">
+        {/*<section className="py-8 bg-gradient-to-r from-teal-600 to-green-500">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="max-w-3xl mx-auto">
               <h2 className="text-3xl font-bold text-white mb-4">
                 Ready to Start Your Journey?
               </h2>
               <p className="text-xl text-teal-50 mb-8">
-                Get personalized guidance from our expert consultants and access premium resources
+                Get personalized guidance from our expert consultants and access
+                premium resources
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button 
+                <Button
                   size="lg"
                   className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-3"
                 >
                   <Calendar className="w-5 h-5 mr-2" />
                   Book Consultation
                 </Button>
-                <Button 
+                <Button
                   size="lg"
                   variant="outline"
                   className="border-white text-white hover:bg-white hover:text-teal-600 px-8 py-3"
@@ -465,7 +495,7 @@ export default function Resources() {
               </div>
             </div>
           </div>
-        </section>
+        </section>*/}
       </main>
       <Footer />
     </div>

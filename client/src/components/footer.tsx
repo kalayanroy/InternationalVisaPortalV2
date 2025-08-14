@@ -117,7 +117,10 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-white transition-colors">
+                <a
+                  href="/e-ticketing"
+                  className="hover:text-white transition-colors"
+                >
                   E-Ticketing
                 </a>
               </li>
@@ -139,12 +142,22 @@ export default function Footer() {
                 <span className="mr-3 text-primary">📞</span>
                 <span>+61 28553 0697</span>
               </div>
+            </div>
+            <h4 className="text-lg font-semibold mb-6">Australia Address</h4>
+            <div className="space-y-3 text-gray-300">
               <div className="flex items-start">
                 <span className="mr-3 text-primary mt-1">📍</span>
                 <span>
                   Level 35, Tower One Barangaroo International Towers Sydney,
                   100 Barangaroo Ave, Sydney NSW 2000
                 </span>
+              </div>
+            </div>
+            <h4 className="text-lg font-semibold mb-6">Bangladesh Address</h4>
+            <div className="space-y-3 text-gray-300">
+              <div className="flex items-start">
+                <span className="mr-3 text-primary mt-1">📍</span>
+                <span>2no gate, Chittagong, Bangladesh</span>
               </div>
             </div>
           </div>

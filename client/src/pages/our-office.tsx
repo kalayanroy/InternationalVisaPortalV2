@@ -40,7 +40,7 @@ export default function OurOffice() {
       fullAddress:
         "Level 35, International Tower One, 100 Barangaroo Ave, Barangaroo NSW 2000, Sydney, Australia",
       phone: "+61 2 8553 0697",
-      email: "australia@dtrconsultation.com",
+      email: "application@dtrconsultation.com",
       hours: {
         weekdays: "9:00 AM - 6:00 PM",
         saturday: "10:00 AM - 3:00 PM",
