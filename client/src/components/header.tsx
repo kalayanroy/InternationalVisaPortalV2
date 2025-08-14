@@ -31,20 +31,51 @@ export default function Header() {
     setIsMenuOpen(false);
   };
 
+  // Close mobile menu when route changes
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location]);
+
+  // Close mobile menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Element;
+      if (isMenuOpen && !target.closest('header')) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [isMenuOpen]);
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
-      {/* Top Contact Bar */}
-      <div className="bg-gray-50 border-b border-gray-100">
+      {/* Top Contact Bar - Hidden on mobile, shown on desktop */}
+      <div className="hidden md:block bg-gray-50 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-2 text-sm text-gray-600">
-            <div className="flex items-center space-x-6">
+            <div className="flex items-center space-x-4 lg:space-x-6">
               <div className="flex items-center space-x-2">
                 <Phone className="h-4 w-4" />
-                <span>+ 1300 138 867</span>
+                <span className="hidden lg:inline">+ 1300 138 867</span>
+                <span className="lg:hidden">Call Us</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="h-4 w-4" />
-                <span>application@dtrconsultation.com</span>
+                <span className="hidden xl:inline">application@dtrconsultation.com</span>
+                <span className="xl:hidden">Email</span>
               </div>
             </div>
             <div className="flex items-center">
@@ -116,17 +147,20 @@ export default function Header() {
       {/* Main Navigation */}
       <nav className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex justify-between items-center h-16 md:h-20">
             {/* Logo */}
-            <Link href="/">
+            <Link href="/" className="flex-shrink-0">
               <div className="flex items-center">
                 <img
                   src={websiteLogo}
                   alt="DTRConsulation Logo"
-                  className="h-20 w-auto mr-2"
+                  className="h-12 md:h-16 lg:h-20 w-auto mr-2"
                 />
-                <span className="text-xl font-bold text-[#0891b2]">
+                <span className="text-lg md:text-xl font-bold text-[#0891b2] hidden sm:block">
                   DTR Consultation
+                </span>
+                <span className="text-sm font-bold text-[#0891b2] sm:hidden">
+                  DTR
                 </span>
               </div>
             </Link>
@@ -361,11 +395,73 @@ export default function Header() {
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="lg:hidden">
+            <div className="lg:hidden flex items-center space-x-2">
+              {/* Mobile Login Button */}
+              {isAuthenticated ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-gray-600 hover:text-[#0891b2] px-2"
+                    >
+                      <User className="h-4 w-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-48">
+                    <DropdownMenuItem>
+                      <User className="h-4 w-4 mr-2" />
+                      Profile
+                    </DropdownMenuItem>
+                    {user?.role === "admin" && (
+                      <DropdownMenuItem>
+                        <Link
+                          href="/admin-dashboard"
+                          className="flex items-center w-full"
+                        >
+                          <Settings className="h-4 w-4 mr-2" />
+                          Admin Dashboard
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    {user?.role === "user" && (
+                      <DropdownMenuItem>
+                        <Link
+                          href="/user-dashboard"
+                          className="flex items-center w-full"
+                        >
+                          <Settings className="h-4 w-4 mr-2" />
+                          Dashboard
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      className="text-red-600"
+                      onClick={handleLogout}
+                    >
+                      <LogOut className="h-4 w-4 mr-2" />
+                      Logout
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-gray-600 hover:text-[#0891b2] px-2 text-xs"
+                  asChild
+                >
+                  <Link href="/login">Login</Link>
+                </Button>
+              )}
+              
+              {/* Hamburger Menu */}
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="p-2"
               >
                 {isMenuOpen ? (
                   <X className="h-5 w-5" />
@@ -380,140 +476,172 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-gray-200">
-          <div className="max-w-7xl mx-auto px-4 py-4 space-y-2">
-            <div className="space-y-1">
-              <div className="font-medium text-gray-900 px-3 py-2">
-                Offers in Australia
+        <div className="lg:hidden bg-white border-b border-gray-200 shadow-lg">
+          <div className="max-w-7xl mx-auto px-4 py-4">
+            {/* Mobile Contact Info */}
+            <div className="border-b border-gray-100 pb-4 mb-4">
+              <div className="flex flex-col space-y-2 text-sm text-gray-600">
+                <div className="flex items-center space-x-2">
+                  <Phone className="h-4 w-4 text-teal-600" />
+                  <a href="tel:+1300138867" className="hover:text-teal-600">+ 1300 138 867</a>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Mail className="h-4 w-4 text-teal-600" />
+                  <a href="mailto:application@dtrconsultation.com" className="hover:text-teal-600 break-all">
+                    application@dtrconsultation.com
+                  </a>
+                </div>
               </div>
-              <Link
-                href="/migration-service"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                Migration Service
-              </Link>
-              <Link
-                href="/english-test-book"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                English Test Book
-              </Link>
             </div>
-            <div className="space-y-1">
-              <div className="font-medium text-gray-900 px-3 py-2">
-                Study Destination
+
+            <div className="space-y-3">
+              {/* Study Destinations */}
+              <div className="space-y-1">
+                <div className="font-semibold text-gray-900 px-3 py-2 text-teal-700 border-l-4 border-teal-500 bg-teal-50">
+                  Study Destinations
+                </div>
+                <div className="grid grid-cols-2 gap-1 px-3">
+                  <Link
+                    href="/australia-universities"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Australia
+                  </Link>
+                  <Link
+                    href="/uk-university"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    UK
+                  </Link>
+                  <Link
+                    href="/usa-university"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    USA
+                  </Link>
+                  <Link
+                    href="/canada-university"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Canada
+                  </Link>
+                </div>
               </div>
-              <Link
-                href="/australia-universities"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                Australia
-              </Link>
-              <Link
-                href="/uk-university"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                UK
-              </Link>
-              <Link
-                href="/usa-university"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                USA
-              </Link>
-              <Link
-                href="/canada-university"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                Canada
-              </Link>
-            </div>
-            <div className="space-y-1">
-              <div className="font-medium text-gray-900 px-3 py-2">
-                Find Course
+
+              {/* Services */}
+              <div className="space-y-1">
+                <div className="font-semibold text-gray-900 px-3 py-2 text-green-700 border-l-4 border-green-500 bg-green-50">
+                  Our Services
+                </div>
+                <div className="px-3 space-y-1">
+                  <Link
+                    href="/consultation"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Book Consultation
+                  </Link>
+                  <Link
+                    href="/insurance"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Insurance
+                  </Link>
+                  <Link
+                    href="/e-ticketing"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    E-Ticketing
+                  </Link>
+                  <Link
+                    href="/migration-service"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Migration Service
+                  </Link>
+                </div>
               </div>
-              <Link
-                href="/courses/undergraduate"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                Undergraduate
-              </Link>
-              <Link
-                href="/courses/postgraduate"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                Postgraduate
-              </Link>
-              <Link
-                href="/courses/phd"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                PhD
-              </Link>
-              <Link
-                href="/courses/diploma"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                Diploma
-              </Link>
-            </div>
-            <div className="space-y-1">
-              <div className="font-medium text-gray-900 px-3 py-2">
-                Our Services
+
+              {/* Courses */}
+              <div className="space-y-1">
+                <div className="font-semibold text-gray-900 px-3 py-2 text-blue-700 border-l-4 border-blue-500 bg-blue-50">
+                  Find Courses
+                </div>
+                <div className="grid grid-cols-2 gap-1 px-3">
+                  <Link
+                    href="/courses/undergraduate"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Undergraduate
+                  </Link>
+                  <Link
+                    href="/courses/postgraduate"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Postgraduate
+                  </Link>
+                  <Link
+                    href="/courses/phd"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    PhD
+                  </Link>
+                  <Link
+                    href="/courses/diploma"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Diploma
+                  </Link>
+                </div>
               </div>
-              <Link
-                href="/consultation"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                Book Consultation
-              </Link>
-              <Link
-                href="/insurance"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                Insurance
-              </Link>
-              <Link
-                href="/e-ticketing"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                E-Ticketing
-              </Link>
-            </div>
-            <Link
-              href="/student-application"
-              className="block px-3 py-2 text-gray-700 hover:text-[#0891b2] font-medium"
-            >
-              Apply Now
-            </Link>
-            <div className="space-y-1">
-              <div className="font-medium text-gray-900 px-3 py-2">
-                About Us
+
+              {/* Important Links */}
+              <div className="space-y-1">
+                <div className="font-semibold text-gray-900 px-3 py-2 text-purple-700 border-l-4 border-purple-500 bg-purple-50">
+                  Important Links
+                </div>
+                <div className="px-3 space-y-1">
+                  <Link
+                    href="/student-application"
+                    className="block px-3 py-2 text-sm font-medium text-white bg-teal-600 hover:bg-teal-700 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    🎓 Apply Now
+                  </Link>
+                  <Link
+                    href="/our-teams"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Our Team
+                  </Link>
+                  <Link
+                    href="/contact-fixed"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Contact Us
+                  </Link>
+                  <Link
+                    href="/faqs"
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    FAQs
+                  </Link>
+                </div>
               </div>
-              <Link
-                href="/our-teams"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                Our Team
-              </Link>
-              <Link
-                href="/our-office"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                Our Office
-              </Link>
-              <Link
-                href="/contact-fixed"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                Contact Us
-              </Link>
-              <Link
-                href="/faqs"
-                className="block px-6 py-2 text-sm text-gray-600 hover:text-[#0891b2]"
-              >
-                FAQs
-              </Link>
             </div>
           </div>
         </div>
