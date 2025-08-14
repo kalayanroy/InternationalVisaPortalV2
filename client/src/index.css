@@ -69,7 +69,14 @@
   body {
     @apply font-inter antialiased bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
-    padding-top: 96px; /* Account for new two-row header height: top bar (36px) + main nav (60px) */
+    padding-top: 56px; /* Mobile header height */
+  }
+
+  /* Responsive header spacing */
+  @media (min-width: 768px) {
+    body {
+      padding-top: 96px; /* Desktop header height: top bar + main nav */
+    }
   }
 
   /* Vertical text writing modes for floating button */
