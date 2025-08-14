@@ -29,18 +29,18 @@ import {
 } from "lucide-react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import heroImage from "@assets/Hero_page_5.jpg";
+import heroImage from "@assets/insurance1.png";
 
 // Hero Section Component
 const InsuranceHero = () => {
   return (
-    <section 
+    <section
       className="h-[70vh] bg-gradient-to-br from-teal-500 to-teal-600 text-white py-8 px-4 relative overflow-hidden flex items-center"
       style={{
-        backgroundImage: `linear-gradient(rgba(20, 184, 166, 0.85), rgba(5, 150, 105, 0.85)), url(${heroImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
+        backgroundImage: `linear-gradient(rgba(20, 184, 166, 0.1), rgba(5, 150, 105, 0.1)), url(${heroImage})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
       }}
     >
       <div className="max-w-7xl mx-auto w-full">
@@ -95,13 +95,15 @@ const InsuranceHero = () => {
           </div>
 
           {/* Right Side - Feature Cards */}
-          <div className="grid gap-4">
+          {/*<div className="grid gap-4">
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
               <div className="flex items-center gap-3">
                 <Zap className="w-6 h-6 text-yellow-300 flex-shrink-0" />
                 <div>
                   <h3 className="text-base font-bold">Instant Quotes</h3>
-                  <p className="text-sm opacity-90">Get accurate pricing in under 30 seconds</p>
+                  <p className="text-sm opacity-90">
+                    Get accurate pricing in under 30 seconds
+                  </p>
                 </div>
               </div>
             </div>
@@ -111,7 +113,9 @@ const InsuranceHero = () => {
                 <CheckCircle className="w-6 h-6 text-yellow-300 flex-shrink-0" />
                 <div>
                   <h3 className="text-base font-bold">100% Compliant</h3>
-                  <p className="text-sm opacity-90">Meets all Australian visa requirements</p>
+                  <p className="text-sm opacity-90">
+                    Meets all Australian visa requirements
+                  </p>
                 </div>
               </div>
             </div>
@@ -121,11 +125,13 @@ const InsuranceHero = () => {
                 <Star className="w-6 h-6 text-yellow-300 flex-shrink-0" />
                 <div>
                   <h3 className="text-base font-bold">Best Prices</h3>
-                  <p className="text-sm opacity-90">Compare Bupa & Allianz side-by-side</p>
+                  <p className="text-sm opacity-90">
+                    Compare Bupa & Allianz side-by-side
+                  </p>
                 </div>
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>
