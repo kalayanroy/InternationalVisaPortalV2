@@ -231,12 +231,12 @@ export default function Hero() {
         <ChevronLeft className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
       </button>*/}
 
-      <button
+      {/*<button
         onClick={nextSlide}
         className="absolute right-6 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-300 group"
       >
         <ChevronRight className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
-      </button>
+      </button>*/}
 
       {/* Content */}
       <div className="relative z-10 h-full flex items-center">
