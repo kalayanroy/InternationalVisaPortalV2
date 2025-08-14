@@ -298,7 +298,8 @@ export default function InquiryForm() {
                           render={({ field }) => (
                             <FormItem>
                               <FormLabel className="text-gray-700 font-medium">
-                                Full Name <span className="text-red-500">*</span>
+                                Full Name{" "}
+                                <span className="text-red-500">*</span>
                               </FormLabel>
                               <FormControl>
                                 <div className="relative">
@@ -373,26 +374,24 @@ export default function InquiryForm() {
                                 Country of Interest{" "}
                                 <span className="text-red-500">*</span>
                               </FormLabel>
-                              <Select
-                                onValueChange={field.onChange}
-                                defaultValue={field.value}
-                              >
-                                <FormControl>
-                                  <div className="relative">
-                                    <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 z-10" />
-                                    <SelectTrigger className="pl-10 py-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500">
-                                      <SelectValue placeholder="Select a country" />
-                                    </SelectTrigger>
-                                  </div>
-                                </FormControl>
-                                <SelectContent>
-                                  {countries.map((country) => (
-                                    <SelectItem key={country} value={country}>
-                                      {country}
-                                    </SelectItem>
-                                  ))}
-                                </SelectContent>
-                              </Select>
+
+                              <FormControl>
+                                <div className="relative">
+                                  <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 z-10" />
+                                  <select
+                                    {...field}
+                                    className="pl-10 py-2 border border-gray-300 rounded w-full focus:border-blue-500 focus:ring-blue-500"
+                                  >
+                                    <option value="">Select a country</option>
+                                    {countries.map((country) => (
+                                      <option key={country} value={country}>
+                                        {country}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                              </FormControl>
+
                               <FormMessage />
                             </FormItem>
                           )}
@@ -463,11 +462,13 @@ export default function InquiryForm() {
                   alt="International Education Journey"
                   className="w-full max-w-md mx-auto rounded-xl shadow-lg object-cover h-96"
                 />
-                
+
                 {/* Statistics */}
                 <div className="grid grid-cols-3 gap-4 max-w-md mx-auto w-full">
                   <div className="text-center bg-white rounded-lg p-3 shadow-md">
-                    <div className="text-2xl font-bold text-teal-600">5000+</div>
+                    <div className="text-2xl font-bold text-teal-600">
+                      5000+
+                    </div>
                     <div className="text-sm text-gray-600">Students Placed</div>
                   </div>
                   <div className="text-center bg-white rounded-lg p-3 shadow-md">

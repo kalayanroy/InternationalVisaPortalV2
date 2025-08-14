@@ -97,10 +97,7 @@ export default function Contact() {
   };
 
   return (
-    <section
-      id="contact"
-      className="bg-gray-50 py-8 px-4"
-    >
+    <section id="contact" className="bg-gray-50 py-8 px-4">
       <div className="max-w-6xl mx-auto w-full bg-white rounded-2xl shadow-2xl overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[600px]">
           {/* Left Panel - Teal Contact Information */}
@@ -304,7 +301,7 @@ export default function Contact() {
                     >
                       Preferred Country
                     </Label>
-                    <Select
+                    {/*<Select
                       value={formData.preferredCountry}
                       onValueChange={(value) =>
                         handleInputChange("preferredCountry", value)
@@ -322,7 +319,23 @@ export default function Contact() {
                         <SelectItem value="singapore">Singapore</SelectItem>
                         <SelectItem value="other">Other</SelectItem>
                       </SelectContent>
-                    </Select>
+                    </Select>*/}
+                    <select
+                      className="border mt-2 border-gray-300 rounded-md px-3 py-2 w-full"
+                      value={formData.preferredCountry}
+                      onChange={(e) =>
+                        handleInputChange("preferredCountry", e.target.value)
+                      }
+                    >
+                      <option value="">Select a country</option>
+                      <option value="australia">Australia</option>
+                      <option value="canada">Canada</option>
+                      <option value="uk">United Kingdom</option>
+                      <option value="usa">United States</option>
+                      <option value="germany">Germany</option>
+                      <option value="singapore">Singapore</option>
+                      <option value="other">Other</option>
+                    </select>
                   </div>
                 </div>
 
