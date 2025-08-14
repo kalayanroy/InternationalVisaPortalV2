@@ -170,7 +170,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative h-[50vh] sm:h-[60vh] md:h-[70vh] overflow-hidden"
+      className="relative h-[70vh] overflow-hidden"
       style={{ contain: "layout style paint" }}
     >
       {/* Background Image without blur */}
@@ -191,7 +191,6 @@ export default function Hero() {
           backgroundImage: `linear-gradient(135deg, rgba(45, 212, 191, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%), url(${currentSlideData.backgroundImage})`,
           backgroundSize: "cover",
           backgroundPosition: "center center",
-          backgroundRepeat: "no-repeat",
           willChange: "background-image, opacity", // Optimize for frequent changes
           transform: "translateZ(0)", // Force hardware acceleration
           backfaceVisibility: "hidden", // Optimize repainting
@@ -234,46 +233,46 @@ export default function Hero() {
 
       <button
         onClick={nextSlide}
-        className="absolute right-2 sm:right-6 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-2 sm:p-3 transition-all duration-300 group"
+        className="absolute right-6 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-300 group"
       >
-        <ChevronRight className="w-4 h-4 sm:w-6 sm:h-6 text-white group-hover:scale-110 transition-transform" />
+        <ChevronRight className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
       </button>
 
       {/* Content */}
       <div className="relative z-10 h-full flex items-center">
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 w-full">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div className="text-left">
               {/* Badge */}
-              <div className="inline-flex items-center px-3 sm:px-4 py-1 sm:py-2 bg-black/20 backdrop-blur-sm border border-white/30 rounded-full text-white text-xs sm:text-sm font-medium mb-4 sm:mb-6">
+              <div className="inline-flex items-center px-4 py-2 bg-black/20 backdrop-blur-sm border border-white/30 rounded-full text-white text-sm font-medium mb-6">
                 {/*<IconComponent className="h-4 w-4 mr-2" />*/}
                 {currentSlideData.badge}
               </div>
 
               {/* Title */}
-              <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-bold text-black mb-3 sm:mb-6 leading-tight">
+              <h1 className="text-3xl lg:text-5xl font-bold text-black mb-6 leading-tight">
                 {currentSlideData.title}
               </h1>
 
               {/* Description */}
-              <p className="text-sm sm:text-base md:text-lg lg:text-xl text-black/90 mb-4 sm:mb-8 leading-relaxed max-w-xl">
+              <p className="text-xl text-black/90 mb-8 leading-relaxed max-w-xl">
                 {currentSlideData.description}
               </p>
 
               {/* Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-4 sm:mb-8">
+              <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <Link href={currentSlideData.primaryButtonLink}>
-                  <Button className="w-full sm:w-auto bg-white text-black-600 px-4 sm:px-6 lg:px-8 py-2 sm:py-3 lg:py-4 text-sm sm:text-base lg:text-lg font-semibold hover:bg-white/90 transition-all transform hover:scale-105 shadow-lg group">
+                  <Button className="bg-white text-black-600 px-8 py-4 text-lg font-semibold hover:bg-white/90 transition-all transform hover:scale-105 shadow-lg group">
                     {currentSlideData.primaryButton}
-                    <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </Link>
 
                 <Link href={currentSlideData.secondaryButtonLink}>
                   <Button
                     variant="outline"
-                    className="w-full sm:w-auto bg-transparent border-2 border-white text-black px-4 sm:px-6 lg:px-8 py-2 sm:py-3 lg:py-4 text-sm sm:text-base lg:text-lg font-semibold hover:bg-white hover:text-teal-600 transition-all duration-300"
+                    className="bg-transparent border-2 border-white text-black px-8 py-4 text-lg font-semibold hover:bg-white hover:text-teal-600 transition-all duration-300"
                   >
                     {currentSlideData.secondaryButton}
                   </Button>
@@ -299,13 +298,13 @@ export default function Hero() {
       </div>
 
       {/* Dot Navigation */}
-      <div className="absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2 z-20">
-        <div className="flex space-x-2 sm:space-x-3">
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+        <div className="flex space-x-3">
           {slides.map((_, index) => (
             <button
               key={index}
               onClick={() => goToSlide(index)}
-              className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full transition-all duration-300 ${
+              className={`w-3 h-3 rounded-full transition-all duration-300 ${
                 index === currentSlide
                   ? "bg-white scale-125"
                   : "bg-white/50 hover:bg-white/80"

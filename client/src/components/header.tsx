@@ -61,7 +61,7 @@ export default function Header() {
   }, [isMenuOpen]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm w-full">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
       {/* Top Contact Bar - Hidden on mobile, shown on desktop */}
       <div className="hidden md:block bg-gray-50 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -146,18 +146,21 @@ export default function Header() {
 
       {/* Main Navigation */}
       <nav className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
-          <div className="flex justify-between items-center h-14 sm:h-16 md:h-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16 md:h-20">
             {/* Logo */}
-            <Link href="/" className="flex-shrink-0 min-w-0">
+            <Link href="/" className="flex-shrink-0">
               <div className="flex items-center">
                 <img
                   src={websiteLogo}
                   alt="DTRConsulation Logo"
-                  className="h-8 sm:h-10 md:h-14 lg:h-16 w-auto mr-1 sm:mr-2"
+                  className="h-12 md:h-16 lg:h-20 w-auto mr-2"
                 />
-                <span className="text-xs sm:text-sm md:text-lg lg:text-xl font-bold text-[#0891b2] hidden xs:block truncate">
+                <span className="text-lg md:text-xl font-bold text-[#0891b2] hidden sm:block">
                   DTR Consultation
+                </span>
+                <span className="text-sm font-bold text-[#0891b2] sm:hidden">
+                  DTR
                 </span>
               </div>
             </Link>
@@ -392,7 +395,7 @@ export default function Header() {
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="lg:hidden flex items-center space-x-1 flex-shrink-0">
+            <div className="lg:hidden flex items-center space-x-2">
               {/* Mobile Login Button */}
               {isAuthenticated ? (
                 <DropdownMenu>
@@ -400,7 +403,7 @@ export default function Header() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-gray-600 hover:text-[#0891b2] p-1"
+                      className="text-gray-600 hover:text-[#0891b2] px-2"
                     >
                       <User className="h-4 w-4" />
                     </Button>
@@ -446,7 +449,7 @@ export default function Header() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-gray-600 hover:text-[#0891b2] px-1 py-1 text-xs h-8"
+                  className="text-gray-600 hover:text-[#0891b2] px-2 text-xs"
                   asChild
                 >
                   <Link href="/login">Login</Link>
@@ -458,12 +461,12 @@ export default function Header() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="p-1 h-8 w-8"
+                className="p-2"
               >
                 {isMenuOpen ? (
-                  <X className="h-4 w-4" />
+                  <X className="h-5 w-5" />
                 ) : (
-                  <Menu className="h-4 w-4" />
+                  <Menu className="h-5 w-5" />
                 )}
               </Button>
             </div>
