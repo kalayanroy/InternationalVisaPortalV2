@@ -47,6 +47,7 @@ import CoursesUniversity from "@/pages/courses-university";
 import CourseDetails from "@/pages/course-details";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsConditions from "@/pages/terms-conditions";
+import CookiePolicy from "@/pages/cookie-policy";
 
 function Router() {
   return (
@@ -104,6 +105,7 @@ function Router() {
       <Route path="/courses/details/:course" component={CourseDetails} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-conditions" component={TermsConditions} />
+      <Route path="/cookie-policy" component={CookiePolicy} />
       <Route path="/country/:country" component={CountryUniversities} />
       <Route
         path="/china-universities"

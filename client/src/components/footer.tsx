@@ -181,12 +181,12 @@ export default function Footer() {
               >
                 Terms of Service
               </Link>
-              {/*<a
-                href="#"
+              <Link
+                href="/cookie-policy"
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 Cookie Policy
-              </a>*/}
+              </Link>
             </div>
           </div>
         </div>

@@ -807,7 +807,7 @@ export default function StudyDestinations() {
           <Link href="/student-application" className="flex-1">
             <Button
               variant="outline"
-              className="w-full border-teal-500 text-teal-600 hover:bg-teal-50"
+              className="w-full border-teal-500 text-teal-600 hover:bg-teal-50 hover:text-black"
             >
               Apply Now
             </Button>
