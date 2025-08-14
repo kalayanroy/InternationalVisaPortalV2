@@ -29,11 +29,20 @@ import {
 } from "lucide-react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import heroImage from "@assets/Hero_page_5.jpg";
 
 // Hero Section Component
 const InsuranceHero = () => {
   return (
-    <section className="h-[70vh] bg-gradient-to-br from-teal-500 to-teal-600 text-white py-8 px-4 relative overflow-hidden flex items-center">
+    <section 
+      className="h-[70vh] bg-gradient-to-br from-teal-500 to-teal-600 text-white py-8 px-4 relative overflow-hidden flex items-center"
+      style={{
+        backgroundImage: `linear-gradient(rgba(20, 184, 166, 0.85), rgba(5, 150, 105, 0.85)), url(${heroImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
       <div className="max-w-7xl mx-auto w-full">
         <div className="grid md:grid-cols-2 gap-8 items-center">
           {/* Left Side Content */}
