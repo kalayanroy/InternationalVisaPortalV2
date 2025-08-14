@@ -145,21 +145,21 @@ export default function Header() {
       </div>
 
       {/* Main Navigation */}
-      <nav className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16 md:h-20">
-            {/* Logo */}
-            <Link href="/" className="flex-shrink-0">
-              <div className="flex items-center">
-                <img
-                  src={websiteLogo}
-                  alt="DTRConsulation Logo"
-                  className="h-12 md:h-16 lg:h-20 w-auto mr-2"
-                />
-                <span className="text-lg md:text-xl font-bold text-[#0891b2] hidden sm:block">
+      <nav className="bg-white border-b relative z-40">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+          <div className="flex justify-between items-center h-16 md:h-18 lg:h-20">
+            {/* Logo - Mobile Optimized */}
+            <Link href="/" className="flex-shrink-0 flex items-center min-w-0">
+              <img
+                src={websiteLogo}
+                alt="DTRConsulation Logo"
+                className="h-10 md:h-14 lg:h-16 w-auto mr-2 flex-shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <span className="text-base md:text-lg lg:text-xl font-bold text-[#0891b2] hidden xs:block truncate">
                   DTR Consultation
                 </span>
-                <span className="text-sm font-bold text-[#0891b2] sm:hidden">
+                <span className="text-xs font-bold text-[#0891b2] xs:hidden">
                   DTR
                 </span>
               </div>
@@ -394,21 +394,21 @@ export default function Header() {
               </div>
             </div>
 
-            {/* Mobile Menu Button */}
-            <div className="lg:hidden flex items-center space-x-2">
-              {/* Mobile Login Button */}
+            {/* Mobile Controls */}
+            <div className="lg:hidden flex items-center space-x-1">
+              {/* Mobile Login Button - Compact */}
               {isAuthenticated ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-gray-600 hover:text-[#0891b2] px-2"
+                      className="text-gray-600 hover:text-[#0891b2] p-2 h-8 w-8"
                     >
                       <User className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-48">
+                  <DropdownMenuContent align="end" className="w-48 z-50">
                     <DropdownMenuItem>
                       <User className="h-4 w-4 mr-2" />
                       Profile
@@ -449,19 +449,20 @@ export default function Header() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-gray-600 hover:text-[#0891b2] px-2 text-xs"
+                  className="text-gray-600 hover:text-[#0891b2] px-2 py-1 text-xs h-8 min-w-0"
                   asChild
                 >
                   <Link href="/login">Login</Link>
                 </Button>
               )}
               
-              {/* Hamburger Menu */}
+              {/* Hamburger Menu Button */}
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="p-2"
+                className="p-2 h-8 w-8 flex items-center justify-center"
+                aria-label="Toggle mobile menu"
               >
                 {isMenuOpen ? (
                   <X className="h-5 w-5" />
@@ -474,177 +475,142 @@ export default function Header() {
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Enhanced Mobile Menu */}
       {isMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-gray-200 shadow-lg">
-          <div className="max-w-7xl mx-auto px-4 py-4">
-            {/* Mobile Contact Info */}
-            <div className="border-b border-gray-100 pb-4 mb-4">
-              <div className="flex flex-col space-y-2 text-sm text-gray-600">
-                <div className="flex items-center space-x-2">
-                  <Phone className="h-4 w-4 text-teal-600" />
-                  <a href="tel:+1300138867" className="hover:text-teal-600">+ 1300 138 867</a>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Mail className="h-4 w-4 text-teal-600" />
-                  <a href="mailto:application@dtrconsultation.com" className="hover:text-teal-600 break-all">
-                    application@dtrconsultation.com
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              {/* Study Destinations */}
-              <div className="space-y-1">
-                <div className="font-semibold text-gray-900 px-3 py-2 text-teal-700 border-l-4 border-teal-500 bg-teal-50">
-                  Study Destinations
-                </div>
-                <div className="grid grid-cols-2 gap-1 px-3">
-                  <Link
-                    href="/australia-universities"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Australia
-                  </Link>
-                  <Link
-                    href="/uk-university"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    UK
-                  </Link>
-                  <Link
-                    href="/usa-university"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    USA
-                  </Link>
-                  <Link
-                    href="/canada-university"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Canada
-                  </Link>
+        <>
+          {/* Mobile Overlay */}
+          <div 
+            className="lg:hidden fixed inset-0 bg-black/20 z-40 transition-opacity"
+            onClick={() => setIsMenuOpen(false)}
+          />
+          
+          {/* Mobile Menu Panel */}
+          <div className="lg:hidden fixed top-[96px] left-0 right-0 bg-white border-b border-gray-200 shadow-xl z-50 mobile-menu-container">
+            <div className="px-3 py-4">
+              {/* Quick Contact Bar - Mobile */}
+              <div className="bg-gradient-to-r from-teal-500 to-green-600 text-white p-3 rounded-lg mb-4">
+                <div className="grid grid-cols-1 gap-2 text-xs">
+                  <div className="flex items-center space-x-2">
+                    <Phone className="h-3 w-3" />
+                    <a href="tel:+1300138867" className="hover:underline">1300 138 867</a>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Mail className="h-3 w-3" />
+                    <a href="mailto:application@dtrconsultation.com" className="hover:underline text-xs break-all">
+                      application@dtrconsultation.com
+                    </a>
+                  </div>
                 </div>
               </div>
 
-              {/* Services */}
-              <div className="space-y-1">
-                <div className="font-semibold text-gray-900 px-3 py-2 text-green-700 border-l-4 border-green-500 bg-green-50">
-                  Our Services
+              {/* Compact Navigation Sections */}
+              <div className="space-y-3">
+                {/* Study Destinations - Compact */}
+                <div className="bg-teal-50 border border-teal-200 rounded-lg p-3">
+                  <h3 className="font-semibold text-teal-700 text-sm mb-2 flex items-center">
+                    <Globe className="h-4 w-4 mr-2" />
+                    Study Destinations
+                  </h3>
+                  <div className="grid grid-cols-2 gap-1 text-xs">
+                    {[
+                      { name: "Australia", href: "/australia-universities" },
+                      { name: "UK", href: "/uk-university" },
+                      { name: "USA", href: "/usa-university" },
+                      { name: "Canada", href: "/canada-university" }
+                    ].map((dest) => (
+                      <Link
+                        key={dest.name}
+                        href={dest.href}
+                        className="block p-2 text-gray-700 hover:bg-teal-100 hover:text-teal-700 rounded transition-colors"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {dest.name}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                <div className="px-3 space-y-1">
-                  <Link
-                    href="/consultation"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Book Consultation
-                  </Link>
-                  <Link
-                    href="/insurance"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Insurance
-                  </Link>
-                  <Link
-                    href="/e-ticketing"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    E-Ticketing
-                  </Link>
-                  <Link
-                    href="/migration-service"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Migration Service
-                  </Link>
-                </div>
-              </div>
 
-              {/* Courses */}
-              <div className="space-y-1">
-                <div className="font-semibold text-gray-900 px-3 py-2 text-blue-700 border-l-4 border-blue-500 bg-blue-50">
-                  Find Courses
+                {/* Services - Compact */}
+                <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                  <h3 className="font-semibold text-green-700 text-sm mb-2 flex items-center">
+                    <Star className="h-4 w-4 mr-2" />
+                    Our Services
+                  </h3>
+                  <div className="space-y-1 text-xs">
+                    {[
+                      { name: "Book Consultation", href: "/consultation" },
+                      { name: "Insurance", href: "/insurance" },
+                      { name: "E-Ticketing", href: "/e-ticketing" },
+                      { name: "Migration Service", href: "/migration-service" }
+                    ].map((service) => (
+                      <Link
+                        key={service.name}
+                        href={service.href}
+                        className="block p-2 text-gray-700 hover:bg-green-100 hover:text-green-700 rounded transition-colors"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {service.name}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                <div className="grid grid-cols-2 gap-1 px-3">
-                  <Link
-                    href="/courses/undergraduate"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Undergraduate
-                  </Link>
-                  <Link
-                    href="/courses/postgraduate"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Postgraduate
-                  </Link>
-                  <Link
-                    href="/courses/phd"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    PhD
-                  </Link>
-                  <Link
-                    href="/courses/diploma"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Diploma
-                  </Link>
-                </div>
-              </div>
 
-              {/* Important Links */}
-              <div className="space-y-1">
-                <div className="font-semibold text-gray-900 px-3 py-2 text-purple-700 border-l-4 border-purple-500 bg-purple-50">
-                  Important Links
+                {/* Courses - Compact */}
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                  <h3 className="font-semibold text-blue-700 text-sm mb-2 flex items-center">
+                    <GraduationCap className="h-4 w-4 mr-2" />
+                    Find Courses
+                  </h3>
+                  <div className="grid grid-cols-2 gap-1 text-xs">
+                    {[
+                      { name: "Undergraduate", href: "/courses/undergraduate" },
+                      { name: "Postgraduate", href: "/courses/postgraduate" },
+                      { name: "PhD", href: "/courses/phd" },
+                      { name: "Diploma", href: "/courses/diploma" }
+                    ].map((course) => (
+                      <Link
+                        key={course.name}
+                        href={course.href}
+                        className="block p-2 text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded transition-colors"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {course.name}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                <div className="px-3 space-y-1">
+
+                {/* Quick Actions - Prominent */}
+                <div className="space-y-2">
                   <Link
                     href="/student-application"
-                    className="block px-3 py-2 text-sm font-medium text-white bg-teal-600 hover:bg-teal-700 rounded"
+                    className="block w-full p-3 text-center font-medium text-white bg-gradient-to-r from-teal-600 to-green-600 hover:from-teal-700 hover:to-green-700 rounded-lg transition-all shadow-md"
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    🎓 Apply Now
+                    Apply Now
                   </Link>
-                  <Link
-                    href="/our-teams"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Our Team
-                  </Link>
-                  <Link
-                    href="/contact-fixed"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Contact Us
-                  </Link>
-                  <Link
-                    href="/faqs"
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    FAQs
-                  </Link>
+                  
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <Link
+                      href="/our-teams"
+                      className="block p-2 text-center text-gray-700 bg-gray-100 hover:bg-gray-200 rounded"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Our Team
+                    </Link>
+                    <Link
+                      href="/contact-fixed"
+                      className="block p-2 text-center text-gray-700 bg-gray-100 hover:bg-gray-200 rounded"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Contact Us
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );
