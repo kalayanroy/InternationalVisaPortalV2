@@ -48,7 +48,6 @@ import CourseDetails from "@/pages/course-details";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsConditions from "@/pages/terms-conditions";
 import CookiePolicy from "@/pages/cookie-policy";
-import ZapierChatbot from "@/components/ZapierChatbot";
 
 function Router() {
   return (
@@ -147,7 +146,6 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <FloatingButton />
-        <ZapierChatbot /> {/* এখানে বসানো হলো */}
         <Router />
       </TooltipProvider>
     </QueryClientProvider>

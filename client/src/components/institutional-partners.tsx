@@ -399,7 +399,7 @@ export default function InstitutionalPartners() {
       <div className="relative group">
         <div
           className={`
-            w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 rounded-full border-2 sm:border-3 lg:border-4 border-teal-600 bg-white
+            w-20 h-20 rounded-full border-4 border-teal-600 bg-white
             flex items-center justify-center cursor-pointer
             transition-all duration-300
             animate-slide-in
@@ -414,7 +414,7 @@ export default function InstitutionalPartners() {
             <img
               src={partner.imageUrl}
               alt={partner.name}
-              className="w-8 h-8 sm:w-12 sm:h-12 lg:w-16 lg:h-16 object-contain"
+              className="w-40 h-40 object-contain"
               loading="lazy"
               onError={(e) => {
                 // Fallback to icon if image fails to load
@@ -424,12 +424,12 @@ export default function InstitutionalPartners() {
               }}
             />
           ) : IconComponent ? (
-            <IconComponent className="w-4 h-4 sm:w-6 sm:h-6 lg:w-8 lg:h-8 text-teal-600" />
+            <IconComponent className="w-8 h-8 text-teal-600" />
           ) : (
-            <GraduationCap className="w-4 h-4 sm:w-6 sm:h-6 lg:w-8 lg:h-8 text-teal-600" />
+            <GraduationCap className="w-8 h-8 text-teal-600" />
           )}
           {partner.imageUrl && IconComponent && (
-            <IconComponent className="w-4 h-4 sm:w-6 sm:h-6 lg:w-8 lg:h-8 text-teal-600 hidden" />
+            <IconComponent className="w-8 h-8 text-teal-600 hidden" />
           )}
         </div>
       </div>
@@ -446,9 +446,9 @@ export default function InstitutionalPartners() {
     if (!partners || partners.length === 0) return null;
 
     return (
-      <div className="relative overflow-hidden py-3 sm:py-4 lg:py-6">
+      <div className="relative overflow-hidden py-6">
         <div
-          className={`flex gap-4 sm:gap-6 lg:gap-8 ${direction === "left" ? "animate-slide-left" : "animate-slide-right"}`}
+          className={`flex gap-8 ${direction === "left" ? "animate-slide-left" : "animate-slide-right"}`}
           style={{
             width: "max-content",
           }}
@@ -474,27 +474,27 @@ export default function InstitutionalPartners() {
   };
 
   return (
-    <section className="py-4 sm:py-6 lg:py-8 bg-gradient-to-br from-gray-50 to-teal-50">
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+    <section className="py-8 bg-gradient-to-br from-gray-50 to-teal-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-6 sm:mb-8">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">
+        <div className="text-center mb-8">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             OUR PARTNERS
           </h2>
-          <p className="text-sm sm:text-base lg:text-lg text-gray-600 max-w-3xl mx-auto px-2">
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             Trusted partnerships that enhance your educational journey
           </p>
         </div>
 
         {/* Category Tabs */}
-        <div className="flex justify-center mb-8 sm:mb-12">
-          <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 bg-white rounded-xl sm:rounded-2xl p-1 sm:p-2 shadow-lg w-full sm:w-auto">
+        <div className="flex justify-center mb-12">
+          <div className="flex gap-4 bg-white rounded-2xl p-2 shadow-lg">
             {categories.map((category) => (
               <Button
                 key={category.id}
                 onClick={() => setActiveCategory(category.id)}
                 className={`
-                  px-3 sm:px-4 lg:px-6 py-2 sm:py-3 rounded-lg sm:rounded-xl font-semibold text-xs sm:text-sm transition-all duration-300
+                  px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300
                   ${
                     activeCategory === category.id
                       ? `${category.color} text-white shadow-lg transform scale-105`
@@ -502,15 +502,14 @@ export default function InstitutionalPartners() {
                   }
                 `}
               >
-                <span className="hidden sm:inline">{category.name}</span>
-                <span className="sm:hidden">{category.name.split(' ')[0]}</span>
+                {category.name}
               </Button>
             ))}
           </div>
         </div>
 
         {/* Partner Icons - Sliding Animation with 4 rows */}
-        <div className="space-y-4 sm:space-y-6 lg:space-y-8">
+        <div className="space-y-8">
           {/* Row 1 - Sliding Left */}
           <SlidingRow
             partners={getPartnersForCategory(activeCategory).slice(0, 6)}
@@ -540,23 +539,21 @@ export default function InstitutionalPartners() {
         </div>
 
         {/* Stats */}
-        <div className="text-center mt-8 sm:mt-12 lg:mt-16">
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 lg:gap-8 bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-lg max-w-4xl mx-auto">
+        <div className="text-center mt-16">
+          <div className="inline-flex items-center gap-8 bg-white rounded-2xl p-6 shadow-lg">
             <div className="text-center">
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-teal-600">500+</div>
-              <div className="text-xs sm:text-sm text-gray-600">Partner Institutions</div>
+              <div className="text-3xl font-bold text-teal-600">500+</div>
+              <div className="text-sm text-gray-600">Partner Institutions</div>
             </div>
-            <div className="hidden sm:block w-px h-8 sm:h-10 lg:h-12 bg-gray-200"></div>
-            <div className="sm:hidden w-full h-px bg-gray-200"></div>
+            <div className="w-px h-12 bg-gray-200"></div>
             <div className="text-center">
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-blue-600">50+</div>
-              <div className="text-xs sm:text-sm text-gray-600">Countries</div>
+              <div className="text-3xl font-bold text-blue-600">50+</div>
+              <div className="text-sm text-gray-600">Countries</div>
             </div>
-            <div className="hidden sm:block w-px h-8 sm:h-10 lg:h-12 bg-gray-200"></div>
-            <div className="sm:hidden w-full h-px bg-gray-200"></div>
+            <div className="w-px h-12 bg-gray-200"></div>
             <div className="text-center">
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-purple-600">15+</div>
-              <div className="text-xs sm:text-sm text-gray-600">Years Partnership</div>
+              <div className="text-3xl font-bold text-purple-600">15+</div>
+              <div className="text-sm text-gray-600">Years Partnership</div>
             </div>
           </div>
         </div>

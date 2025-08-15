@@ -60,35 +60,33 @@ import Footer from "@/components/footer";
 // Hero Section Component
 const ETicketingHero = () => {
   return (
-    <section className="bg-gradient-to-br from-teal-500 to-teal-600 text-white py-12 sm:py-16 lg:py-20 px-4 relative overflow-hidden">
+    <section className="bg-gradient-to-br from-teal-500 to-teal-600 text-white py-20 px-4 relative overflow-hidden">
       {/* Background decorative elements */}
-      <div className="absolute top-10 right-10 opacity-20 hidden lg:block">
-        <div className="w-24 lg:w-32 h-24 lg:h-32 rounded-full border-2 border-white flex items-center justify-center">
-          <Plane className="w-12 lg:w-16 h-12 lg:h-16" />
+      <div className="absolute top-10 right-10 opacity-20">
+        <div className="w-32 h-32 rounded-full border-2 border-white flex items-center justify-center">
+          <Plane className="w-16 h-16" />
         </div>
       </div>
-      <div className="absolute top-20 right-32 w-4 h-4 bg-white rounded-full opacity-60 hidden lg:block"></div>
-      <div className="absolute top-32 right-20 w-6 h-6 bg-yellow-400 rounded-full opacity-80 hidden lg:block"></div>
+      <div className="absolute top-20 right-32 w-4 h-4 bg-white rounded-full opacity-60"></div>
+      <div className="absolute top-32 right-20 w-6 h-6 bg-yellow-400 rounded-full opacity-80"></div>
 
-      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
         {/* Left Content */}
         <div>
           {/* Promo Banner */}
-          <div className="bg-black bg-opacity-20 rounded-full px-4 sm:px-6 py-2 inline-flex items-center mb-6 sm:mb-8">
+          <div className="bg-black bg-opacity-20 rounded-full px-6 py-2 inline-flex items-center mb-8">
             <span className="text-yellow-400 mr-2">✈️</span>
-            <span className="text-xs sm:text-sm font-medium">
+            <span className="text-sm font-medium">
               Limited Time: Up to 30% Off International Flights!
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+          <h1 className="text-5xl md:text-6xl font-bold mb-4">
             Your Dream <span className="text-yellow-400">Journey</span>
           </h1>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6">
-            Starts Here
-          </h2>
+          <h2 className="text-3xl font-bold mb-6">Starts Here</h2>
 
-          <p className="text-base sm:text-lg md:text-xl mb-6 sm:mb-8 leading-relaxed">
+          <p className="text-xl mb-8 leading-relaxed">
             Experience seamless flight booking with our premium e-ticketing
             service.
             <span className="text-yellow-400 font-semibold">
@@ -101,95 +99,81 @@ const ETicketingHero = () => {
             </span>
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8 sm:mb-12">
-            <Button className="bg-white text-teal-600 hover:bg-gray-100 px-6 sm:px-8 py-3 text-base sm:text-lg font-semibold w-full sm:w-auto">
-              <Plane className="w-4 sm:w-5 h-4 sm:h-5 mr-2" />
+          <div className="flex flex-col sm:flex-row gap-4 mb-12">
+            <Button className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold">
+              <Plane className="w-5 h-5 mr-2" />
               Book Now
             </Button>
             <Button
               variant="outline"
-              className="border-white text-teal-600 hover:bg-gray-100 hover:text-teal-600 px-6 sm:px-8 py-3 text-base sm:text-lg w-full sm:w-auto"
+              className="border-white text-teal-600 hover:bg-white hover:text-teal-600 px-8 py-3 text-lg"
             >
               ▶ Watch Demo
             </Button>
           </div>
 
           {/* Statistics */}
-          <div className="grid grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+          <div className="grid grid-cols-3 gap-8">
             <div>
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold mb-1">
-                50K+
-              </div>
-              <div className="text-xs sm:text-sm opacity-90">
-                Happy Travelers
-              </div>
+              <div className="text-3xl font-bold mb-1">50K+</div>
+              <div className="text-sm opacity-90">Happy Travelers</div>
             </div>
             <div>
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold mb-1">
-                200+
-              </div>
-              <div className="text-xs sm:text-sm opacity-90">Destinations</div>
+              <div className="text-3xl font-bold mb-1">200+</div>
+              <div className="text-sm opacity-90">Destinations</div>
             </div>
             <div>
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold mb-1">
-                24/7
-              </div>
-              <div className="text-xs sm:text-sm opacity-90">Support</div>
+              <div className="text-3xl font-bold mb-1">24/7</div>
+              <div className="text-sm opacity-90">Support</div>
             </div>
           </div>
         </div>
 
         {/* Right Content - Feature Cards */}
-        <div className="space-y-4 sm:space-y-6 mt-8 lg:mt-0">
+        <div className="space-y-6">
           {/* Feature Cards */}
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:gap-4 mb-6 sm:mb-8">
-            <div className="bg-black bg-opacity-20 rounded-lg p-2 sm:p-3 lg:p-4 text-center">
-              <Shield className="w-6 sm:w-7 lg:w-8 h-6 sm:h-7 lg:h-8 mx-auto mb-1 sm:mb-2 text-green-400" />
-              <div className="text-xs sm:text-sm font-medium">
-                Secure Booking
-              </div>
+          <div className="grid grid-cols-3 gap-4 mb-8">
+            <div className="bg-black bg-opacity-20 rounded-lg p-4 text-center">
+              <Shield className="w-8 h-8 mx-auto mb-2 text-green-400" />
+              <div className="text-sm font-medium">Secure Booking</div>
             </div>
-            <div className="bg-black bg-opacity-20 rounded-lg p-2 sm:p-3 lg:p-4 text-center">
-              <Clock className="w-6 sm:w-7 lg:w-8 h-6 sm:h-7 lg:h-8 mx-auto mb-1 sm:mb-2 text-blue-400" />
-              <div className="text-xs sm:text-sm font-medium">24/7 Support</div>
+            <div className="bg-black bg-opacity-20 rounded-lg p-4 text-center">
+              <Clock className="w-8 h-8 mx-auto mb-2 text-blue-400" />
+              <div className="text-sm font-medium">24/7 Support</div>
             </div>
-            <div className="bg-black bg-opacity-20 rounded-lg p-2 sm:p-3 lg:p-4 text-center">
-              <DollarSign className="w-6 sm:w-7 lg:w-8 h-6 sm:h-7 lg:h-8 mx-auto mb-1 sm:mb-2 text-yellow-400" />
-              <div className="text-xs sm:text-sm font-medium">Best Prices</div>
+            <div className="bg-black bg-opacity-20 rounded-lg p-4 text-center">
+              <DollarSign className="w-8 h-8 mx-auto mb-2 text-yellow-400" />
+              <div className="text-sm font-medium">Best Prices</div>
             </div>
           </div>
 
           {/* Flight Card Example */}
-          <div className="bg-black bg-opacity-30 rounded-lg p-4 sm:p-5 lg:p-6">
-            <div className="flex justify-between items-center mb-3 sm:mb-4">
+          <div className="bg-black bg-opacity-30 rounded-lg p-6">
+            <div className="flex justify-between items-center mb-4">
               <div className="text-left">
-                <div className="text-lg sm:text-xl lg:text-2xl font-bold">
-                  AU
-                </div>
-                <div className="text-xs sm:text-sm">Sydney</div>
+                <div className="text-2xl font-bold">AU</div>
+                <div className="text-sm">Sydney</div>
                 <div className="text-xs text-gray-300">SYD</div>
                 <div className="text-xs text-gray-300">03:04</div>
               </div>
-              <div className="text-center flex-1 px-2 sm:px-3 lg:px-4">
-                <div className="text-xs sm:text-sm text-gray-300">14h 25m</div>
-                <div className="w-full h-px bg-gray-400 my-1 sm:my-2"></div>
+              <div className="text-center flex-1 px-4">
+                <div className="text-sm text-gray-300">14h 25m</div>
+                <div className="w-full h-px bg-gray-400 my-2"></div>
                 <div className="text-xs text-gray-300">● Arrived in Dhaka</div>
               </div>
               <div className="text-right">
-                <div className="text-lg sm:text-xl lg:text-2xl font-bold">
-                  BD
-                </div>
-                <div className="text-xs sm:text-sm">Dhaka</div>
+                <div className="text-2xl font-bold">BD</div>
+                <div className="text-sm">Dhaka</div>
                 <div className="text-xs text-gray-300">DAC</div>
                 <div className="text-xs text-gray-300">23:04</div>
               </div>
             </div>
 
             <div className="text-center">
-              <div className="text-lg sm:text-xl lg:text-2xl font-bold text-yellow-400 mb-1">
+              <div className="text-2xl font-bold text-yellow-400 mb-1">
                 From $1,299
               </div>
-              <div className="text-xs sm:text-sm text-gray-300 mb-1 sm:mb-2">
+              <div className="text-sm text-gray-300 mb-2">
                 Round trip • Economy
               </div>
               <div className="text-xs text-gray-300">
@@ -276,105 +260,67 @@ const BookingForm = () => {
         </div>
 
         {/* Progress Steps */}
-        <div className="mb-8 sm:mb-12">
-          {/* Mobile Progress - Vertical layout */}
-          <div className="block sm:hidden">
-            <div className="space-y-3">
-              {steps.map((step, index) => {
-                return (
-                  <div key={step.number} className="flex items-center">
-                    <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${
-                        currentStep === step.number
-                          ? "bg-teal-600 text-white"
-                          : currentStep > step.number
-                            ? "bg-green-500 text-white"
-                            : "bg-gray-300 text-gray-600"
-                      }`}
-                    >
-                      {currentStep > step.number ? (
-                        <CheckCircle className="w-4 h-4" />
-                      ) : (
-                        step.number
-                      )}
-                    </div>
-                    <span
-                      className={`ml-3 font-medium text-sm ${
-                        currentStep === step.number
-                          ? "text-teal-600"
-                          : "text-gray-600"
-                      }`}
-                    >
-                      {step.title}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Desktop Progress - Horizontal layout */}
-          <div className="hidden sm:flex justify-center">
-            <div className="flex items-center space-x-4 lg:space-x-8">
-              {steps.map((step, index) => {
-                return (
-                  <div key={step.number} className="flex items-center">
-                    <div
-                      className={`w-10 sm:w-12 h-10 sm:h-12 rounded-full flex items-center justify-center font-bold text-base sm:text-lg ${
-                        currentStep === step.number
-                          ? "bg-teal-600 text-white"
-                          : currentStep > step.number
-                            ? "bg-green-500 text-white"
-                            : "bg-gray-300 text-gray-600"
-                      }`}
-                    >
-                      {currentStep > step.number ? (
-                        <CheckCircle className="w-5 sm:w-6 h-5 sm:h-6" />
-                      ) : (
-                        step.number
-                      )}
-                    </div>
-                    <span
-                      className={`ml-2 font-medium text-sm sm:text-base ${
-                        currentStep === step.number
-                          ? "text-teal-600"
-                          : "text-gray-600"
-                      }`}
-                    >
-                      {step.title}
-                    </span>
-                    {index < steps.length - 1 && (
-                      <div
-                        className={`w-8 sm:w-12 lg:w-16 h-1 mx-2 sm:mx-4 ${
-                          currentStep > step.number
-                            ? "bg-green-500"
-                            : "bg-gray-300"
-                        }`}
-                      ></div>
+        <div className="flex justify-center mb-12">
+          <div className="flex items-center space-x-8">
+            {steps.map((step, index) => {
+              const IconComponent = step.icon;
+              return (
+                <div key={step.number} className="flex items-center">
+                  <div
+                    className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg ${
+                      currentStep === step.number
+                        ? "bg-teal-600 text-white"
+                        : currentStep > step.number
+                          ? "bg-green-500 text-white"
+                          : "bg-gray-300 text-gray-600"
+                    }`}
+                  >
+                    {currentStep > step.number ? (
+                      <CheckCircle className="w-6 h-6" />
+                    ) : (
+                      step.number
                     )}
                   </div>
-                );
-              })}
-            </div>
+                  <span
+                    className={`ml-2 font-medium ${
+                      currentStep === step.number
+                        ? "text-teal-600"
+                        : "text-gray-600"
+                    }`}
+                  >
+                    {step.title}
+                  </span>
+                  {index < steps.length - 1 && (
+                    <div
+                      className={`w-16 h-1 mx-4 ${
+                        currentStep > step.number
+                          ? "bg-green-500"
+                          : "bg-gray-300"
+                      }`}
+                    ></div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
 
         {/* Form Content */}
         <Card className="max-w-4xl mx-auto">
-          <CardContent className="p-4 sm:p-6 lg:p-8">
+          <CardContent className="p-8">
             {/* Step 1: Personal Information */}
             {currentStep === 1 && (
               <div>
-                <div className="flex items-center mb-6 sm:mb-8">
-                  <div className="w-10 sm:w-12 h-10 sm:h-12 bg-teal-600 rounded-full flex items-center justify-center mr-3 sm:mr-4">
-                    <User className="w-5 sm:w-6 h-5 sm:h-6 text-white" />
+                <div className="flex items-center mb-8">
+                  <div className="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center mr-4">
+                    <User className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-gray-900">
+                  <h3 className="text-2xl font-bold text-gray-900">
                     Personal Information
                   </h3>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+                <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <Label className="text-teal-600 font-medium mb-2 block">
                       <User className="w-4 h-4 inline mr-2" />
@@ -482,13 +428,13 @@ const BookingForm = () => {
                   />
                 </div>
 
-                <div className="flex justify-end mt-6 sm:mt-8">
+                <div className="flex justify-end mt-8">
                   <Button
                     onClick={nextStep}
-                    className="bg-teal-600 hover:bg-teal-700 px-6 sm:px-8 py-3 text-sm sm:text-base w-full sm:w-auto"
+                    className="bg-teal-600 hover:bg-teal-700 px-8 py-3"
                   >
                     Next: Travel Details
-                    <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5 ml-2" />
+                    <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </div>
               </div>
@@ -497,71 +443,59 @@ const BookingForm = () => {
             {/* Step 2: Travel Details */}
             {currentStep === 2 && (
               <div>
-                <div className="flex items-center mb-6 sm:mb-8">
-                  <div className="w-10 sm:w-12 h-10 sm:h-12 bg-teal-600 rounded-full flex items-center justify-center mr-3 sm:mr-4">
-                    <Plane className="w-5 sm:w-6 h-5 sm:h-6 text-white" />
+                <div className="flex items-center mb-8">
+                  <div className="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center mr-4">
+                    <Plane className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-gray-900">
+                  <h3 className="text-2xl font-bold text-gray-900">
                     Travel Details
                   </h3>
                 </div>
 
                 {/* Trip Type */}
                 <div className="mb-6">
-                  <Label className="text-teal-600 font-medium mb-3 sm:mb-4 block">
+                  <Label className="text-teal-600 font-medium mb-4 block">
                     <Plane className="w-4 h-4 inline mr-2" />
                     Trip Type *
                   </Label>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                  <div className="grid grid-cols-3 gap-4">
                     <div
-                      className={`border-2 rounded-lg p-3 sm:p-4 cursor-pointer text-center transition-all ${
+                      className={`border-2 rounded-lg p-4 cursor-pointer text-center transition-all ${
                         formData.tripType === "roundtrip"
                           ? "border-teal-500 bg-teal-50"
                           : "border-gray-200"
                       }`}
                       onClick={() => updateFormData("tripType", "roundtrip")}
                     >
-                      <div className="text-teal-600 mb-1 sm:mb-2 text-lg sm:text-xl">
-                        ⇄
-                      </div>
-                      <div className="font-medium text-sm sm:text-base">
-                        Round Trip
-                      </div>
+                      <div className="text-teal-600 mb-2">⇄</div>
+                      <div className="font-medium">Round Trip</div>
                     </div>
                     <div
-                      className={`border-2 rounded-lg p-3 sm:p-4 cursor-pointer text-center transition-all ${
+                      className={`border-2 rounded-lg p-4 cursor-pointer text-center transition-all ${
                         formData.tripType === "oneway"
                           ? "border-teal-500 bg-teal-50"
                           : "border-gray-200"
                       }`}
                       onClick={() => updateFormData("tripType", "oneway")}
                     >
-                      <div className="text-teal-600 mb-1 sm:mb-2 text-lg sm:text-xl">
-                        →
-                      </div>
-                      <div className="font-medium text-sm sm:text-base">
-                        One Way
-                      </div>
+                      <div className="text-teal-600 mb-2">→</div>
+                      <div className="font-medium">One Way</div>
                     </div>
                     <div
-                      className={`border-2 rounded-lg p-3 sm:p-4 cursor-pointer text-center transition-all ${
+                      className={`border-2 rounded-lg p-4 cursor-pointer text-center transition-all ${
                         formData.tripType === "multicity"
                           ? "border-teal-500 bg-teal-50"
                           : "border-gray-200"
                       }`}
                       onClick={() => updateFormData("tripType", "multicity")}
                     >
-                      <div className="text-teal-600 mb-1 sm:mb-2 text-lg sm:text-xl">
-                        ⊚
-                      </div>
-                      <div className="font-medium text-sm sm:text-base">
-                        Multi-City
-                      </div>
+                      <div className="text-teal-600 mb-2">⊚</div>
+                      <div className="font-medium">Multi-City</div>
                     </div>
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+                <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <Label className="text-teal-600 font-medium mb-2 block">
                       <Plane className="w-4 h-4 inline mr-2" />
@@ -728,21 +662,21 @@ const BookingForm = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0 mt-6 sm:mt-8">
+                <div className="flex justify-between mt-8">
                   <Button
                     onClick={prevStep}
                     variant="outline"
-                    className="px-6 sm:px-8 py-3 text-sm sm:text-base w-full sm:w-auto order-2 sm:order-1"
+                    className="px-8 py-3"
                   >
-                    <ArrowLeft className="w-4 sm:w-5 h-4 sm:h-5 mr-2" />
+                    <ArrowLeft className="w-5 h-5 mr-2" />
                     Previous
                   </Button>
                   <Button
                     onClick={nextStep}
-                    className="bg-teal-600 hover:bg-teal-700 px-6 sm:px-8 py-3 text-sm sm:text-base w-full sm:w-auto order-1 sm:order-2"
+                    className="bg-teal-600 hover:bg-teal-700 px-8 py-3"
                   >
                     Next: Passport Info
-                    <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5 ml-2" />
+                    <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </div>
               </div>
@@ -751,16 +685,16 @@ const BookingForm = () => {
             {/* Step 3: Passport Information */}
             {currentStep === 3 && (
               <div>
-                <div className="flex items-center mb-6 sm:mb-8">
-                  <div className="w-10 sm:w-12 h-10 sm:h-12 bg-purple-600 rounded-full flex items-center justify-center mr-3 sm:mr-4">
-                    <FileText className="w-5 sm:w-6 h-5 sm:h-6 text-white" />
+                <div className="flex items-center mb-8">
+                  <div className="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center mr-4">
+                    <FileText className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-gray-900">
+                  <h3 className="text-2xl font-bold text-gray-900">
                     Passport Information
                   </h3>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+                <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <Label className="text-teal-600 font-medium mb-2 block">
                       <FileText className="w-4 h-4 inline mr-2" />
@@ -832,21 +766,21 @@ const BookingForm = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0 mt-6 sm:mt-8">
+                <div className="flex justify-between mt-8">
                   <Button
                     onClick={prevStep}
                     variant="outline"
-                    className="px-6 sm:px-8 py-3 text-sm sm:text-base w-full sm:w-auto order-2 sm:order-1"
+                    className="px-8 py-3"
                   >
-                    <ArrowLeft className="w-4 sm:w-5 h-4 sm:h-5 mr-2" />
+                    <ArrowLeft className="w-5 h-5 mr-2" />
                     Previous
                   </Button>
                   <Button
                     onClick={nextStep}
-                    className="bg-teal-600 hover:bg-teal-700 px-6 sm:px-8 py-3 text-sm sm:text-base w-full sm:w-auto order-1 sm:order-2"
+                    className="bg-teal-600 hover:bg-teal-700 px-8 py-3"
                   >
                     Next: Documents
-                    <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5 ml-2" />
+                    <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </div>
               </div>
@@ -855,17 +789,17 @@ const BookingForm = () => {
             {/* Step 4: Document Upload */}
             {currentStep === 4 && (
               <div>
-                <div className="flex items-center mb-6 sm:mb-8">
-                  <div className="w-10 sm:w-12 h-10 sm:h-12 bg-orange-500 rounded-full flex items-center justify-center mr-3 sm:mr-4">
-                    <Upload className="w-5 sm:w-6 h-5 sm:h-6 text-white" />
+                <div className="flex items-center mb-8">
+                  <div className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mr-4">
+                    <Upload className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-gray-900">
+                  <h3 className="text-2xl font-bold text-gray-900">
                     Document Upload
                   </h3>
                 </div>
 
                 {/* Required Documents Info */}
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 sm:p-4 mb-6 sm:mb-8">
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-8">
                   <div className="flex items-center mb-3">
                     <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center mr-2">
                       <span className="text-white text-sm">i</span>
@@ -882,19 +816,19 @@ const BookingForm = () => {
                   </ul>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+                <div className="grid md:grid-cols-2 gap-6">
                   {/* Passport Copy */}
                   <div>
                     <Label className="text-teal-600 font-medium mb-3 block">
                       <FileText className="w-4 h-4 inline mr-2" />
                       Passport Copy *
                     </Label>
-                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 sm:p-8 text-center hover:border-teal-500 transition-colors cursor-pointer">
-                      <Upload className="w-10 sm:w-12 h-10 sm:h-12 text-gray-400 mx-auto mb-3 sm:mb-4" />
-                      <p className="text-gray-600 font-medium mb-1 text-sm sm:text-base">
+                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-teal-500 transition-colors cursor-pointer">
+                      <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                      <p className="text-gray-600 font-medium mb-1">
                         Click to upload passport copy
                       </p>
-                      <p className="text-gray-500 text-xs sm:text-sm">
+                      <p className="text-gray-500 text-sm">
                         PDF, JPG, PNG (Max 5MB)
                       </p>
                     </div>
@@ -906,12 +840,12 @@ const BookingForm = () => {
                       <FileText className="w-4 h-4 inline mr-2" />
                       Visa Copy (if applicable)
                     </Label>
-                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 sm:p-8 text-center hover:border-teal-500 transition-colors cursor-pointer">
-                      <Upload className="w-10 sm:w-12 h-10 sm:h-12 text-gray-400 mx-auto mb-3 sm:mb-4" />
-                      <p className="text-gray-600 font-medium mb-1 text-sm sm:text-base">
+                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-teal-500 transition-colors cursor-pointer">
+                      <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                      <p className="text-gray-600 font-medium mb-1">
                         Click to upload visa copy
                       </p>
-                      <p className="text-gray-500 text-xs sm:text-sm">
+                      <p className="text-gray-500 text-sm">
                         PDF, JPG, PNG (Max 5MB)
                       </p>
                     </div>
@@ -923,12 +857,12 @@ const BookingForm = () => {
                       <Shield className="w-4 h-4 inline mr-2" />
                       Vaccination Certificate
                     </Label>
-                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 sm:p-8 text-center hover:border-teal-500 transition-colors cursor-pointer">
-                      <Upload className="w-10 sm:w-12 h-10 sm:h-12 text-gray-400 mx-auto mb-3 sm:mb-4" />
-                      <p className="text-gray-600 font-medium mb-1 text-sm sm:text-base">
+                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-teal-500 transition-colors cursor-pointer">
+                      <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                      <p className="text-gray-600 font-medium mb-1">
                         Click to upload vaccination certificate
                       </p>
-                      <p className="text-gray-500 text-xs sm:text-sm">
+                      <p className="text-gray-500 text-sm">
                         PDF, JPG, PNG (Max 5MB)
                       </p>
                     </div>
@@ -1084,25 +1018,36 @@ const BookingForm = () => {
                   </div>
 
                   {/* Submit Section */}
-                  <div className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-0 mt-6 sm:mt-8">
+                  <div className="flex justify-between items-center mt-8">
                     <Button
                       onClick={prevStep}
                       variant="outline"
-                      className="px-6 sm:px-8 py-3 text-sm sm:text-base w-full sm:w-auto order-2 sm:order-1"
+                      className="px-8 py-3"
                     >
-                      <ArrowLeft className="w-4 sm:w-5 h-4 sm:h-5 mr-2" />
+                      <ArrowLeft className="w-5 h-5 mr-2" />
                       Previous
                     </Button>
-                    <Button className="bg-teal-600 hover:bg-teal-700 px-6 sm:px-8 py-3 text-base sm:text-lg w-full sm:w-auto order-1 sm:order-2">
-                      <Plane className="w-4 sm:w-5 h-4 sm:h-5 mr-2" />
+                    <Button className="bg-teal-600 hover:bg-teal-700 px-8 py-3 text-lg">
+                      <Plane className="w-5 h-5 mr-2" />
                       Submit Booking Request
                     </Button>
                   </div>
 
-                  <p className="text-center text-gray-600 text-xs sm:text-sm mt-3 sm:mt-4">
+                  <p className="text-center text-gray-600 text-sm mt-4">
                     After submission, our team will review your request and
                     contact you within 2 hours with flight options and pricing.
                   </p>
+                </div>
+
+                <div className="flex justify-between mt-8">
+                  <Button
+                    onClick={prevStep}
+                    variant="outline"
+                    className="px-8 py-3"
+                  >
+                    <ArrowLeft className="w-5 h-5 mr-2" />
+                    Previous
+                  </Button>
                 </div>
               </div>
             )}
@@ -1116,29 +1061,29 @@ const BookingForm = () => {
 // Live Travel Information Section
 const LiveTravelInfo = () => {
   return (
-    <section className="py-12 sm:py-16 bg-white">
+    <section className="py-16 bg-white">
       <div className="max-w-6xl mx-auto px-4">
-        <div className="text-center mb-8 sm:mb-12">
+        <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
-            <Plane className="w-6 sm:w-8 h-6 sm:h-8 text-teal-600 mr-2 sm:mr-3" />
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">
+            <Plane className="w-8 h-8 text-teal-600 mr-3" />
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
               Live Travel Information
             </h2>
           </div>
-          <p className="text-base sm:text-lg text-gray-600">
+          <p className="text-lg text-gray-600">
             Stay updated with real-time travel data and essential information
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
           {/* Essential Travel Documents */}
           <Card className="bg-blue-50 border-blue-100">
-            <CardContent className="p-6 sm:p-8">
-              <div className="flex items-center mb-4 sm:mb-6">
-                <div className="w-10 sm:w-12 h-10 sm:h-12 bg-blue-500 rounded-full flex items-center justify-center mr-3 sm:mr-4">
-                  <FileText className="w-5 sm:w-6 h-5 sm:h-6 text-white" />
+            <CardContent className="p-8">
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                  <FileText className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900">
+                <h3 className="text-xl font-bold text-gray-900">
                   Essential Travel Documents
                 </h3>
               </div>
@@ -1205,12 +1150,12 @@ const LiveTravelInfo = () => {
 
           {/* Smart Packing Tips */}
           <Card className="bg-green-50 border-green-100">
-            <CardContent className="p-6 sm:p-8">
-              <div className="flex items-center mb-4 sm:mb-6">
-                <div className="w-10 sm:w-12 h-10 sm:h-12 bg-green-500 rounded-full flex items-center justify-center mr-3 sm:mr-4">
-                  <Upload className="w-5 sm:w-6 h-5 sm:h-6 text-white" />
+            <CardContent className="p-8">
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                  <Upload className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900">
+                <h3 className="text-xl font-bold text-gray-900">
                   Smart Packing Tips
                 </h3>
               </div>
@@ -1764,7 +1709,7 @@ const PopularDestinations = () => {
           >
             <DialogTrigger asChild>
               <Button className="bg-teal-600 hover:bg-teal-700 px-8 py-3 text-lg">
-                🌍 View All Destinations
+                🌍 View All Destinations (50+ Cities)
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
@@ -2172,9 +2117,9 @@ const BookingTimeline = () => {
               <Button className="bg-gradient-to-r from-teal-500 to-purple-600 hover:from-teal-600 hover:to-purple-700 px-8 py-4 text-lg font-semibold">
                 <Plane className="w-5 h-5 mr-2" />
                 Start Booking Now
-                {/*<span className="block text-sm font-normal">
+                <span className="block text-sm font-normal">
                   It only takes a few minutes!
-                </span>*/}
+                </span>
               </Button>
             </div>
           </CardContent>
