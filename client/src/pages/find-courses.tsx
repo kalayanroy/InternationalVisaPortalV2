@@ -19,6 +19,9 @@ interface University {
   researchRank?: string;
   description: string;
   tags: string[];
+  faculties: string[];
+  studyLevels: string[];
+  intakeMonths: string[];
 }
 
 const universities: University[] = [
@@ -32,7 +35,10 @@ const universities: University[] = [
     ranking: 'THE: 1862',
     studentsRank: 'QS: #1001',
     description: 'Amity University London offers a unique educational experience with modern facilities and expert faculty.',
-    tags: ['Business', 'Management', 'Engineering']
+    tags: ['Business', 'Management', 'Engineering'],
+    faculties: ['Business and Management', 'Engineering', 'Computing'],
+    studyLevels: ['Undergraduate', 'Masters', 'PhD Doctorate'],
+    intakeMonths: ['January', 'September', 'May']
   },
   {
     id: '2',
@@ -44,7 +50,10 @@ const universities: University[] = [
     ranking: 'THE: Not Ranked',
     studentsRank: 'QS: Not Ranked',
     description: 'The Arts University Bournemouth is a specialist university offering creative and performance courses.',
-    tags: ['Arts', 'Design', 'Media']
+    tags: ['Arts', 'Design', 'Media'],
+    faculties: ['Business and Management', 'Computing'],
+    studyLevels: ['Undergraduate', 'Masters', 'Foundation'],
+    intakeMonths: ['September', 'January', 'May']
   },
   {
     id: '3',
@@ -56,7 +65,10 @@ const universities: University[] = [
     ranking: 'THE: #601',
     studentsRank: 'QS: #441',
     description: 'Aston University is known for its excellence in business, engineering and applied sciences.',
-    tags: ['Business', 'Engineering', 'Health Sciences']
+    tags: ['Business', 'Engineering', 'Health Sciences'],
+    faculties: ['Business and Management', 'Engineering', 'Medicine and Dentistry'],
+    studyLevels: ['Undergraduate', 'Masters', 'PhD Doctorate'],
+    intakeMonths: ['September', 'January']
   },
   {
     id: '4',
@@ -68,7 +80,10 @@ const universities: University[] = [
     ranking: 'THE: Not Ranked',
     studentsRank: 'QS: #761',
     description: 'Bangor University is located in the heart of North Wales, offering a wide range of academic opportunities.',
-    tags: ['Sciences', 'Psychology', 'Languages']
+    tags: ['Sciences', 'Psychology', 'Languages'],
+    faculties: ['Allied Health', 'Law', 'Medicine and Dentistry'],
+    studyLevels: ['Undergraduate', 'Masters', 'PhD Doctorate', 'Foundation'],
+    intakeMonths: ['September', 'January', 'June']
   },
   {
     id: '5',
@@ -80,7 +95,10 @@ const universities: University[] = [
     ranking: 'THE: #401',
     studentsRank: 'QS: #401',
     description: "Birkbeck, University of London specializes in evening higher education, making it unique among UK universities.",
-    tags: ['Evening Studies', 'Research', 'Social Sciences']
+    tags: ['Evening Studies', 'Research', 'Social Sciences'],
+    faculties: ['Law', 'Business and Management', 'Computing'],
+    studyLevels: ['Masters', 'PhD Doctorate', 'Top-up Degree'],
+    intakeMonths: ['September', 'January', 'June']
   },
   {
     id: '6',
@@ -92,7 +110,10 @@ const universities: University[] = [
     ranking: 'THE: Not Ranked',
     studentsRank: 'QS: #701',
     description: 'Bishop Grosseteste University (BGU) is a small public university offering specialized programs.',
-    tags: ['Education', 'Teacher Training', 'Theology']
+    tags: ['Education', 'Teacher Training', 'Theology'],
+    faculties: ['Nursing and Midwifery', 'Allied Health'],
+    studyLevels: ['Undergraduate', 'Foundation', 'Top-up Degree'],
+    intakeMonths: ['September', 'February']
   }
 ];
 
@@ -135,10 +156,37 @@ export default function FindCourses() {
     }
   };
 
-  const filteredUniversities = universities.filter(uni =>
-    uni.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    uni.location.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const resetFilters = () => {
+    setSearchQuery('');
+    setSelectedFaculties([]);
+    setSelectedStudyLevel('');
+    setSelectedIntakeMonth('');
+    setSelectedIntakeYear('');
+  };
+
+  const filteredUniversities = universities.filter(uni => {
+    // Search query filter
+    const matchesSearch = !searchQuery || 
+      uni.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      uni.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      uni.description.toLowerCase().includes(searchQuery.toLowerCase());
+
+    // Faculty filter
+    const matchesFaculty = selectedFaculties.length === 0 || 
+      selectedFaculties.some(faculty => 
+        uni.faculties.includes(faculty)
+      );
+
+    // Study level filter
+    const matchesStudyLevel = !selectedStudyLevel || 
+      uni.studyLevels.includes(selectedStudyLevel);
+
+    // Intake month filter
+    const matchesIntakeMonth = !selectedIntakeMonth ||
+      uni.intakeMonths.includes(selectedIntakeMonth);
+
+    return matchesSearch && matchesFaculty && matchesStudyLevel && matchesIntakeMonth;
+  });
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -182,7 +230,11 @@ export default function FindCourses() {
               <div className={`${showFilters ? 'block' : 'hidden'} lg:block space-y-6`}>
                 <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-200 pb-2">
                   Filters
-                  <Button variant="link" className="text-sm text-teal-600 float-right p-0 h-auto">
+                  <Button 
+                    variant="link" 
+                    className="text-sm text-teal-600 float-right p-0 h-auto hover:text-teal-700"
+                    onClick={resetFilters}
+                  >
                     Reset
                   </Button>
                 </h2>
@@ -274,18 +326,64 @@ export default function FindCourses() {
 
           {/* Results Section */}
           <div className="flex-1">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-semibold text-gray-900">
-                Available Universities 
-                <span className="text-sm font-normal text-gray-500 ml-2">
-                  ({filteredUniversities.length} Results)
-                </span>
-              </h2>
+            <div className="flex flex-col space-y-4 mb-6">
+              <div className="flex items-center justify-between">
+                <h2 className="text-xl font-semibold text-gray-900">
+                  Available Universities 
+                  <span className="text-sm font-normal text-gray-500 ml-2">
+                    ({filteredUniversities.length} Results)
+                  </span>
+                </h2>
+              </div>
+
+              {/* Active Filters Display */}
+              {(searchQuery || selectedFaculties.length > 0 || selectedStudyLevel || selectedIntakeMonth) && (
+                <div className="flex flex-wrap gap-2">
+                  <span className="text-sm text-gray-600">Active filters:</span>
+                  {searchQuery && (
+                    <Badge variant="secondary" className="bg-blue-50 text-blue-700 border-blue-200">
+                      Search: "{searchQuery}"
+                    </Badge>
+                  )}
+                  {selectedFaculties.map((faculty) => (
+                    <Badge key={faculty} variant="secondary" className="bg-green-50 text-green-700 border-green-200">
+                      Faculty: {faculty}
+                    </Badge>
+                  ))}
+                  {selectedStudyLevel && (
+                    <Badge variant="secondary" className="bg-purple-50 text-purple-700 border-purple-200">
+                      Level: {selectedStudyLevel}
+                    </Badge>
+                  )}
+                  {selectedIntakeMonth && (
+                    <Badge variant="secondary" className="bg-orange-50 text-orange-700 border-orange-200">
+                      Intake: {selectedIntakeMonth}
+                    </Badge>
+                  )}
+                  <Button
+                    variant="link"
+                    size="sm"
+                    onClick={resetFilters}
+                    className="text-xs text-teal-600 hover:text-teal-700 p-0 h-auto"
+                  >
+                    Clear all
+                  </Button>
+                </div>
+              )}
+
+              {/* No Results Message */}
+              {filteredUniversities.length === 0 && (
+                <div className="text-center py-8 text-gray-500">
+                  <div className="text-lg mb-2">No universities found</div>
+                  <div className="text-sm">Try adjusting your search criteria or clearing some filters</div>
+                </div>
+              )}
             </div>
 
             {/* University Cards Grid */}
-            <div className="grid gap-6 md:grid-cols-2">
-              {filteredUniversities.map((university) => (
+            {filteredUniversities.length > 0 && (
+              <div className="grid gap-6 md:grid-cols-2">
+                {filteredUniversities.map((university) => (
                 <Card key={university.id} className="overflow-hidden hover:shadow-lg transition-shadow duration-300 border-l-4 border-l-teal-500">
                   <CardHeader className="pb-4">
                     <div className="flex items-start justify-between">
@@ -366,7 +464,8 @@ export default function FindCourses() {
                   </CardContent>
                 </Card>
               ))}
-            </div>
+              </div>
+            )}
 
             {/* Load More Button */}
             {filteredUniversities.length > 6 && (
