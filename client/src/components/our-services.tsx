@@ -117,19 +117,19 @@ export default function OurServices() {
           className={`
             ${service.bgColor} border-0 h-full cursor-pointer relative overflow-hidden
             transition-all duration-700 ease-out transform
-            hover:shadow-2xl hover:-translate-y-3 hover:scale-105
+            hover:shadow-2xl hover:-translate-y-1 sm:hover:-translate-y-2 lg:hover:-translate-y-3 hover:scale-105
             ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-95'}
           `}
         >
-          <CardContent className="p-8">
+          <CardContent className="p-4 sm:p-6 lg:p-8">
             {/* Icon */}
             <div className={`
-              w-16 h-16 rounded-2xl flex items-center justify-center mb-6
+              w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center mb-4 sm:mb-5 lg:mb-6
               transition-all duration-300
               ${isHovered ? 'bg-white shadow-lg scale-110' : 'bg-white/60'}
             `}>
               <IconComponent className={`
-                w-8 h-8 transition-all duration-300
+                w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 transition-all duration-300
                 ${service.id === 1 ? 'text-blue-600' : 
                   service.id === 2 ? 'text-green-600' :
                   service.id === 3 ? 'text-purple-600' :
@@ -141,9 +141,9 @@ export default function OurServices() {
             </div>
 
             {/* Content */}
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               <h3 className={`
-                text-xl font-bold transition-all duration-300
+                text-lg sm:text-xl font-bold transition-all duration-300
                 ${service.id === 1 ? 'text-blue-800' : 
                   service.id === 2 ? 'text-green-800' :
                   service.id === 3 ? 'text-purple-800' :
@@ -155,17 +155,17 @@ export default function OurServices() {
                 {service.title}
               </h3>
               
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
                 {service.description}
               </p>
 
               {/* Features List */}
-              <div className="space-y-2 pt-2">
+              <div className="space-y-1 sm:space-y-2 pt-2">
                 {service.features.map((feature, idx) => (
                   <div 
                     key={idx}
                     className={`
-                      flex items-center gap-2 text-sm transition-all duration-300
+                      flex items-center gap-2 text-xs sm:text-sm transition-all duration-300
                       ${isHovered ? 'translate-x-1' : ''}
                     `}
                     style={{
@@ -173,7 +173,7 @@ export default function OurServices() {
                     }}
                   >
                     <Check className={`
-                      w-4 h-4 transition-all duration-300
+                      w-3 h-3 sm:w-4 sm:h-4 transition-all duration-300 flex-shrink-0
                       ${service.id === 1 ? 'text-blue-600' : 
                         service.id === 2 ? 'text-green-600' :
                         service.id === 3 ? 'text-purple-600' :
@@ -200,46 +200,49 @@ export default function OurServices() {
   };
 
   return (
-    <section className="py-8 bg-gradient-to-br from-white to-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-4 sm:py-6 lg:py-8 bg-gradient-to-br from-white to-gray-50">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        <div className="text-center mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">
             Our Services
           </h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          <p className="text-sm sm:text-base lg:text-lg text-gray-600 max-w-3xl mx-auto px-2">
             Comprehensive support for your study abroad journey
           </p>
         </div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
           {services.map((service, index) => (
             <ServiceCard key={service.id} service={service} index={index} />
           ))}
         </div>
 
         {/* Bottom CTA */}
-        <div className="text-center mt-16">
-          <div className="inline-flex items-center gap-8 bg-white rounded-2xl p-8 shadow-xl">
+        <div className="text-center mt-8 sm:mt-12 lg:mt-16">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 lg:gap-8 bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 shadow-xl max-w-4xl mx-auto">
             <div className="text-center">
-              <div className="text-3xl font-bold text-blue-600">15+</div>
-              <div className="text-sm text-gray-600">Years Experience</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-blue-600">15+</div>
+              <div className="text-xs sm:text-sm text-gray-600">Years Experience</div>
             </div>
-            <div className="w-px h-12 bg-gray-200"></div>
+            <div className="hidden sm:block w-px h-8 sm:h-10 lg:h-12 bg-gray-200"></div>
+            <div className="sm:hidden w-full h-px bg-gray-200"></div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-green-600">10,000+</div>
-              <div className="text-sm text-gray-600">Students Served</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-green-600">10,000+</div>
+              <div className="text-xs sm:text-sm text-gray-600">Students Served</div>
             </div>
-            <div className="w-px h-12 bg-gray-200"></div>
+            <div className="hidden sm:block w-px h-8 sm:h-10 lg:h-12 bg-gray-200"></div>
+            <div className="sm:hidden w-full h-px bg-gray-200"></div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-purple-600">98%</div>
-              <div className="text-sm text-gray-600">Success Rate</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-purple-600">98%</div>
+              <div className="text-xs sm:text-sm text-gray-600">Success Rate</div>
             </div>
-            <div className="w-px h-12 bg-gray-200"></div>
+            <div className="hidden sm:block w-px h-8 sm:h-10 lg:h-12 bg-gray-200"></div>
+            <div className="sm:hidden w-full h-px bg-gray-200"></div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-orange-600">50+</div>
-              <div className="text-sm text-gray-600">Countries</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-orange-600">50+</div>
+              <div className="text-xs sm:text-sm text-gray-600">Countries</div>
             </div>
           </div>
         </div>

@@ -10,6 +10,26 @@ import {
   Settings,
   Phone,
   Mail,
+  Globe,
+  Star,
+  BookOpen,
+  Laptop,
+  Heart,
+  Plane,
+  FileText,
+  CreditCard,
+  Languages,
+  DollarSign,
+  GraduationCap,
+  CheckCircle,
+  Trophy,
+  Briefcase,
+  Clock,
+  Users,
+  MapPin,
+  Award,
+  Camera,
+  TrendingUp,
 } from "lucide-react";
 import { useAuthState } from "@/hooks/useAuth";
 import {
@@ -40,7 +60,7 @@ export default function Header() {
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Element;
-      if (isMenuOpen && !target.closest('header')) {
+      if (isMenuOpen && !target.closest("header")) {
         setIsMenuOpen(false);
       }
     };
@@ -51,12 +71,12 @@ export default function Header() {
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    window.addEventListener('resize', handleResize);
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("resize", handleResize);
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      window.removeEventListener('resize', handleResize);
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("resize", handleResize);
     };
   }, [isMenuOpen]);
 
@@ -74,7 +94,9 @@ export default function Header() {
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="h-4 w-4" />
-                <span className="hidden xl:inline">application@dtrconsultation.com</span>
+                <span className="hidden xl:inline">
+                  application@dtrconsultation.com
+                </span>
                 <span className="xl:hidden">Email</span>
               </div>
             </div>
@@ -145,9 +167,9 @@ export default function Header() {
       </div>
 
       {/* Main Navigation */}
-      <nav className="bg-white border-b relative z-40">
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
-          <div className="flex justify-between items-center h-16 md:h-18 lg:h-20">
+      <nav className="bg-white border-b relative z-40 overflow-x-hidden">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 w-full overflow-x-hidden">
+          <div className="flex justify-between items-center h-16 md:h-18 lg:h-20 flex-nowrap">
             {/* Logo - Mobile Optimized */}
             <Link href="/" className="flex-shrink-0 flex items-center min-w-0">
               <img
@@ -455,7 +477,7 @@ export default function Header() {
                   <Link href="/login">Login</Link>
                 </Button>
               )}
-              
+
               {/* Hamburger Menu Button */}
               <Button
                 variant="ghost"
@@ -479,11 +501,11 @@ export default function Header() {
       {isMenuOpen && (
         <>
           {/* Mobile Overlay */}
-          <div 
+          <div
             className="lg:hidden fixed inset-0 bg-black/20 z-40 transition-opacity"
             onClick={() => setIsMenuOpen(false)}
           />
-          
+
           {/* Mobile Menu Panel */}
           <div className="lg:hidden fixed top-[96px] left-0 right-0 bg-white border-b border-gray-200 shadow-xl z-50 mobile-menu-container">
             <div className="px-3 py-4">
@@ -492,11 +514,16 @@ export default function Header() {
                 <div className="grid grid-cols-1 gap-2 text-xs">
                   <div className="flex items-center space-x-2">
                     <Phone className="h-3 w-3" />
-                    <a href="tel:+1300138867" className="hover:underline">1300 138 867</a>
+                    <a href="tel:+1300138867" className="hover:underline">
+                      1300 138 867
+                    </a>
                   </div>
                   <div className="flex items-center space-x-2">
                     <Mail className="h-3 w-3" />
-                    <a href="mailto:application@dtrconsultation.com" className="hover:underline text-xs break-all">
+                    <a
+                      href="mailto:application@dtrconsultation.com"
+                      className="hover:underline text-xs break-all"
+                    >
                       application@dtrconsultation.com
                     </a>
                   </div>
@@ -516,7 +543,7 @@ export default function Header() {
                       { name: "Australia", href: "/australia-universities" },
                       { name: "UK", href: "/uk-university" },
                       { name: "USA", href: "/usa-university" },
-                      { name: "Canada", href: "/canada-university" }
+                      { name: "Canada", href: "/canada-university" },
                     ].map((dest) => (
                       <Link
                         key={dest.name}
@@ -541,7 +568,7 @@ export default function Header() {
                       { name: "Book Consultation", href: "/consultation" },
                       { name: "Insurance", href: "/insurance" },
                       { name: "E-Ticketing", href: "/e-ticketing" },
-                      { name: "Migration Service", href: "/migration-service" }
+                      { name: "Migration Service", href: "/migration-service" },
                     ].map((service) => (
                       <Link
                         key={service.name}
@@ -566,7 +593,7 @@ export default function Header() {
                       { name: "Undergraduate", href: "/courses/undergraduate" },
                       { name: "Postgraduate", href: "/courses/postgraduate" },
                       { name: "PhD", href: "/courses/phd" },
-                      { name: "Diploma", href: "/courses/diploma" }
+                      { name: "Diploma", href: "/courses/diploma" },
                     ].map((course) => (
                       <Link
                         key={course.name}
@@ -589,7 +616,7 @@ export default function Header() {
                   >
                     Apply Now
                   </Link>
-                  
+
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <Link
                       href="/our-teams"
