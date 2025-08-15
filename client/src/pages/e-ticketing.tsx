@@ -84,7 +84,9 @@ const ETicketingHero = () => {
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
             Your Dream <span className="text-yellow-400">Journey</span>
           </h1>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6">Starts Here</h2>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6">
+            Starts Here
+          </h2>
 
           <p className="text-base sm:text-lg md:text-xl mb-6 sm:mb-8 leading-relaxed">
             Experience seamless flight booking with our premium e-ticketing
@@ -106,7 +108,7 @@ const ETicketingHero = () => {
             </Button>
             <Button
               variant="outline"
-              className="border-white text-white hover:bg-white hover:text-teal-600 px-6 sm:px-8 py-3 text-base sm:text-lg w-full sm:w-auto"
+              className="border-white text-teal-600 hover:bg-gray-100 hover:text-teal-600 px-6 sm:px-8 py-3 text-base sm:text-lg w-full sm:w-auto"
             >
               ▶ Watch Demo
             </Button>
@@ -115,15 +117,23 @@ const ETicketingHero = () => {
           {/* Statistics */}
           <div className="grid grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             <div>
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold mb-1">50K+</div>
-              <div className="text-xs sm:text-sm opacity-90">Happy Travelers</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold mb-1">
+                50K+
+              </div>
+              <div className="text-xs sm:text-sm opacity-90">
+                Happy Travelers
+              </div>
             </div>
             <div>
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold mb-1">200+</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold mb-1">
+                200+
+              </div>
               <div className="text-xs sm:text-sm opacity-90">Destinations</div>
             </div>
             <div>
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold mb-1">24/7</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold mb-1">
+                24/7
+              </div>
               <div className="text-xs sm:text-sm opacity-90">Support</div>
             </div>
           </div>
@@ -135,7 +145,9 @@ const ETicketingHero = () => {
           <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:gap-4 mb-6 sm:mb-8">
             <div className="bg-black bg-opacity-20 rounded-lg p-2 sm:p-3 lg:p-4 text-center">
               <Shield className="w-6 sm:w-7 lg:w-8 h-6 sm:h-7 lg:h-8 mx-auto mb-1 sm:mb-2 text-green-400" />
-              <div className="text-xs sm:text-sm font-medium">Secure Booking</div>
+              <div className="text-xs sm:text-sm font-medium">
+                Secure Booking
+              </div>
             </div>
             <div className="bg-black bg-opacity-20 rounded-lg p-2 sm:p-3 lg:p-4 text-center">
               <Clock className="w-6 sm:w-7 lg:w-8 h-6 sm:h-7 lg:h-8 mx-auto mb-1 sm:mb-2 text-blue-400" />
@@ -151,7 +163,9 @@ const ETicketingHero = () => {
           <div className="bg-black bg-opacity-30 rounded-lg p-4 sm:p-5 lg:p-6">
             <div className="flex justify-between items-center mb-3 sm:mb-4">
               <div className="text-left">
-                <div className="text-lg sm:text-xl lg:text-2xl font-bold">AU</div>
+                <div className="text-lg sm:text-xl lg:text-2xl font-bold">
+                  AU
+                </div>
                 <div className="text-xs sm:text-sm">Sydney</div>
                 <div className="text-xs text-gray-300">SYD</div>
                 <div className="text-xs text-gray-300">03:04</div>
@@ -162,7 +176,9 @@ const ETicketingHero = () => {
                 <div className="text-xs text-gray-300">● Arrived in Dhaka</div>
               </div>
               <div className="text-right">
-                <div className="text-lg sm:text-xl lg:text-2xl font-bold">BD</div>
+                <div className="text-lg sm:text-xl lg:text-2xl font-bold">
+                  BD
+                </div>
                 <div className="text-xs sm:text-sm">Dhaka</div>
                 <div className="text-xs text-gray-300">DAC</div>
                 <div className="text-xs text-gray-300">23:04</div>
@@ -505,8 +521,12 @@ const BookingForm = () => {
                       }`}
                       onClick={() => updateFormData("tripType", "roundtrip")}
                     >
-                      <div className="text-teal-600 mb-1 sm:mb-2 text-lg sm:text-xl">⇄</div>
-                      <div className="font-medium text-sm sm:text-base">Round Trip</div>
+                      <div className="text-teal-600 mb-1 sm:mb-2 text-lg sm:text-xl">
+                        ⇄
+                      </div>
+                      <div className="font-medium text-sm sm:text-base">
+                        Round Trip
+                      </div>
                     </div>
                     <div
                       className={`border-2 rounded-lg p-3 sm:p-4 cursor-pointer text-center transition-all ${
@@ -516,8 +536,12 @@ const BookingForm = () => {
                       }`}
                       onClick={() => updateFormData("tripType", "oneway")}
                     >
-                      <div className="text-teal-600 mb-1 sm:mb-2 text-lg sm:text-xl">→</div>
-                      <div className="font-medium text-sm sm:text-base">One Way</div>
+                      <div className="text-teal-600 mb-1 sm:mb-2 text-lg sm:text-xl">
+                        →
+                      </div>
+                      <div className="font-medium text-sm sm:text-base">
+                        One Way
+                      </div>
                     </div>
                     <div
                       className={`border-2 rounded-lg p-3 sm:p-4 cursor-pointer text-center transition-all ${
@@ -527,8 +551,12 @@ const BookingForm = () => {
                       }`}
                       onClick={() => updateFormData("tripType", "multicity")}
                     >
-                      <div className="text-teal-600 mb-1 sm:mb-2 text-lg sm:text-xl">⊚</div>
-                      <div className="font-medium text-sm sm:text-base">Multi-City</div>
+                      <div className="text-teal-600 mb-1 sm:mb-2 text-lg sm:text-xl">
+                        ⊚
+                      </div>
+                      <div className="font-medium text-sm sm:text-base">
+                        Multi-City
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1736,7 +1764,7 @@ const PopularDestinations = () => {
           >
             <DialogTrigger asChild>
               <Button className="bg-teal-600 hover:bg-teal-700 px-8 py-3 text-lg">
-                🌍 View All Destinations (50+ Cities)
+                🌍 View All Destinations
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
@@ -2144,9 +2172,9 @@ const BookingTimeline = () => {
               <Button className="bg-gradient-to-r from-teal-500 to-purple-600 hover:from-teal-600 hover:to-purple-700 px-8 py-4 text-lg font-semibold">
                 <Plane className="w-5 h-5 mr-2" />
                 Start Booking Now
-                <span className="block text-sm font-normal">
+                {/*<span className="block text-sm font-normal">
                   It only takes a few minutes!
-                </span>
+                </span>*/}
               </Button>
             </div>
           </CardContent>
