@@ -23,7 +23,12 @@ const categories = [
   { id: "courses", name: "Courses", icon: BookOpen, active: false },
 ];
 
-const popularUniversity = ["Australia", "Canada", "USA", "UK"];
+const popularUniversity = [
+  "Australia",
+  "Canada",
+  "United States",
+  "United Kingdom",
+];
 
 const popularFields = [
   "Engineering",

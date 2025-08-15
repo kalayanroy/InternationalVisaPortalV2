@@ -69,7 +69,60 @@
   body {
     @apply font-inter antialiased bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
-    padding-top: 96px; /* Account for new two-row header height: top bar (36px) + main nav (60px) */
+    padding-top: 96px; /* Account for header height on desktop */
+  }
+
+  /* Mobile-specific padding adjustment */
+  @media (max-width: 768px) {
+    body {
+      padding-top: 56px; /* Smaller padding for mobile header */
+    }
+  }
+
+  @media (max-width: 640px) {
+    body {
+      padding-top: 52px; /* Even smaller for very small screens */
+    }
+  }
+
+  /* Mobile header responsiveness fixes */
+  .mobile-header-optimized {
+    min-height: 52px;
+  }
+
+  @media (min-width: 640px) {
+    .mobile-header-optimized {
+      min-height: 64px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .mobile-header-optimized {
+      min-height: 72px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-header-optimized {
+      min-height: 80px;
+    }
+  }
+
+  /* Ensure mobile menu doesn't break layout */
+  .mobile-menu-container {
+    max-height: calc(100vh - 52px);
+    overflow-y: auto;
+  }
+
+  @media (min-width: 640px) {
+    .mobile-menu-container {
+      max-height: calc(100vh - 64px);
+    }
+  }
+
+  /* Border width utilities for mobile menu */
+  .border-l-3 {
+    border-left-width: 3px;
   }
 
   /* Vertical text writing modes for floating button */

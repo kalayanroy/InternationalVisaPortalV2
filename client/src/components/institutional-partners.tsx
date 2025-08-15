@@ -377,9 +377,24 @@ export default function InstitutionalPartners() {
   const [hoveredPartner, setHoveredPartner] = useState<number | null>(null);
 
   const categories = [
-    { id: "education", name: "EDUCATION PARTNERS", color: "bg-gray-900" },
-    { id: "insurance", name: "INSURANCE PARTNERS", color: "bg-gray-300" },
-    { id: "legal", name: "LEGAL PARTNERS", color: "bg-gray-900" },
+    {
+      id: "education",
+      name: "EDUCATION PARTNERS",
+      shortName: "EDU",
+      color: "bg-gray-900",
+    },
+    {
+      id: "insurance",
+      name: "INSURANCE PARTNERS",
+      shortName: "INSUR",
+      color: "bg-gray-300",
+    },
+    {
+      id: "legal",
+      name: "LEGAL PARTNERS",
+      shortName: "LEGL",
+      color: "bg-gray-900",
+    },
   ];
 
   const getPartnersForCategory = (category: string) => {
@@ -488,13 +503,13 @@ export default function InstitutionalPartners() {
 
         {/* Category Tabs */}
         <div className="flex justify-center mb-12">
-          <div className="flex gap-4 bg-white rounded-2xl p-2 shadow-lg">
+          <div className="flex gap-2 sm:gap-4 bg-white rounded-2xl p-2 shadow-lg">
             {categories.map((category) => (
               <Button
                 key={category.id}
                 onClick={() => setActiveCategory(category.id)}
                 className={`
-                  px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300
+                  px-3 py-2 text-xs sm:px-6 sm:py-3 sm:text-sm rounded-xl font-semibold transition-all duration-300
                   ${
                     activeCategory === category.id
                       ? `${category.color} text-white shadow-lg transform scale-105`
@@ -502,7 +517,9 @@ export default function InstitutionalPartners() {
                   }
                 `}
               >
-                {category.name}
+                {/* Short label for mobile, full for sm+ */}
+                <span className="block sm:hidden">{category.shortName}</span>
+                <span className="hidden sm:block">{category.name}</span>
               </Button>
             ))}
           </div>
@@ -539,21 +556,31 @@ export default function InstitutionalPartners() {
         </div>
 
         {/* Stats */}
-        <div className="text-center mt-16">
-          <div className="inline-flex items-center gap-8 bg-white rounded-2xl p-6 shadow-lg">
+        <div className="text-center mt-16 px-4 sm:px-0 overflow-x-auto">
+          <div className="inline-flex items-center gap-4 sm:gap-8 bg-white rounded-2xl p-4 sm:p-6 shadow-lg min-w-max">
             <div className="text-center">
-              <div className="text-3xl font-bold text-teal-600">500+</div>
-              <div className="text-sm text-gray-600">Partner Institutions</div>
+              <div className="text-2xl sm:text-xl font-bold text-teal-600">
+                500+
+              </div>
+              <div className="text-xs sm:text-sm text-gray-600">
+                Partner Institutions
+              </div>
             </div>
-            <div className="w-px h-12 bg-gray-200"></div>
+            <div className="w-px h-6 sm:h-12 bg-gray-200"></div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-blue-600">50+</div>
-              <div className="text-sm text-gray-600">Countries</div>
+              <div className="text-2xl sm:text-xl font-bold text-blue-600">
+                50+
+              </div>
+              <div className="text-xs sm:text-sm text-gray-600">Countries</div>
             </div>
-            <div className="w-px h-12 bg-gray-200"></div>
+            <div className="w-px h-6 sm:h-12 bg-gray-200"></div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-purple-600">15+</div>
-              <div className="text-sm text-gray-600">Years Partnership</div>
+              <div className="text-2xl sm:text-xl font-bold text-purple-600">
+                15+
+              </div>
+              <div className="text-xs sm:text-sm text-gray-600">
+                Years Partnership
+              </div>
             </div>
           </div>
         </div>
