@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Search, MapPin, Calendar, Users, Star, Filter, ChevronDown } from 'lucide-react';
+import { Link } from 'wouter';
 
 interface University {
   id: string;
@@ -455,12 +456,14 @@ export default function FindCourses() {
                       ))}
                     </div>
 
-                    <Button 
-                      className="w-full bg-gradient-to-r from-teal-600 to-green-600 hover:from-teal-700 hover:to-green-700 text-white"
-                      size="sm"
-                    >
-                      View Details
-                    </Button>
+                    <Link href={`/university/${university.id}`}>
+                      <Button 
+                        className="w-full bg-gradient-to-r from-teal-600 to-green-600 hover:from-teal-700 hover:to-green-700 text-white"
+                        size="sm"
+                      >
+                        View Details
+                      </Button>
+                    </Link>
                   </CardContent>
                 </Card>
               ))}

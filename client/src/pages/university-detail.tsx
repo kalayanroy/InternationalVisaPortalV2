@@ -1,1460 +1,647 @@
-import Header from "@/components/header";
-import { useEffect, useMemo } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  ArrowLeft,
-  Star,
-  DollarSign,
-  FileText,
-  Users,
-  MapPin,
-  Clock,
-  Award,
-  TrendingUp,
-  Globe,
-  BookOpen,
-  GraduationCap,
-  Calendar,
-  CheckCircle,
-  Building,
-  Download,
-} from "lucide-react";
-import { Link, useLocation } from "wouter";
-import ausNationUniversity from "@assets/audNationUniversity1.png";
-import bondUniversity from "@assets/BondUniversity.jpg";
-import cqUniversity from "@assets/CNSUniversity.jpg";
-import cduUniversity from "@assets/CDU.jpg";
-import courseGuidePdf from "@assets/Client Enquiry Form (1)_1751003185657.pdf";
-// Country data with university details
-const countryData = {
-  australia: {
-    id: "australia",
-    name: "Australia",
-    code: "AU",
-    flag: "🇦🇺",
-    description:
-      "World-class education in a vibrant multicultural environment with great weather.",
-    image:
-      "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+import { useState } from 'react';
+import { useParams, Link } from 'wouter';
+import { ArrowLeft, MapPin, Star, Calendar, Users, GraduationCap, Building, Phone, Mail, Globe, Share2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
+
+// Mock university data - would normally come from API
+const getUniversityData = (id: string) => {
+  return {
+    id,
+    name: 'Arts University Bournemouth',
+    shortName: 'AUB',
+    location: 'Poole, England',
+    country: 'United Kingdom',
+    founded: 1880,
+    image: '/api/placeholder/1200/400',
+    logo: 'AUB',
+    description: 'Arts University Bournemouth (AUB) in the UK is one of the top specialist universities for Art and Design in the UK. Known for its high-quality education in creative subjects, it is the perfect university for someone who wants to pursue a career in a creative industry.',
+    fullDescription: `Located in the beautiful southern town of Bournemouth, students will still be able to enjoy the excitement of a famously student-friendly city in combination with the laid-back lifestyle of a seaside town.
+
+Arts University Bournemouth is a fantastic choice for any creative students looking to study in a supportive, well-equipped environment. With its excellent facilities, expert teaching staff, and strong industry connections, AUB provides students with the skills and knowledge they need to succeed in their chosen creative field.`,
+    
+    // Rankings and stats
     stats: {
-      universities: "4,000+",
-      internationalStudents: "1M+",
-      programs: "15,000+",
-      states: "50",
+      foundingYear: '1880',
+      guardiankings: '#100',
+      worldRanking: 'Not Rated',
+      ukRanking: 'Not Rated',
+      graduateAvailable: 'DA'
     },
-    topUniversities: [
-      "Australian National University",
-      "Bond University",
-      "University of Sydney",
-      "More +",
+    
+    rankings: {
+      guardian: '#100 | The World Rankings, Year 2024 - #909009 | QS World Rankings, Year 2024 - #909009'
+    },
+    
+    // Programs
+    programs: [
+      { name: 'BA Acting', level: 'Undergraduate', intake: 'September 2025' },
+      { name: 'BA Animation Production', level: 'Undergraduate', intake: 'September 2025' },
+      { name: 'BA Architecture Part 1 ARB RIBA', level: 'Undergraduate', intake: 'September 2025' },
+      { name: 'BA Business of Games', level: 'Undergraduate', intake: 'September 2025' },
+      { name: 'BA Commercial Photography', level: 'Undergraduate', intake: 'September 2025' },
+      { name: 'BA Communication Design and Strategy', level: 'Undergraduate', intake: 'September 2025' },
+      { name: 'BA Costume', level: 'Undergraduate', intake: 'September 2025' },
+      { name: 'BA Creative Direction', level: 'Undergraduate', intake: 'September 2025' },
+      { name: 'BA Creative Writing', level: 'Undergraduate', intake: 'September 2025' },
+      { name: 'BA Creative Writing Online', level: 'Undergraduate', intake: 'September 2025' }
     ],
-    keyBenefits: [
-      //"Silicon Valley Access",
-      //"Research Excellence",
-      //"Career Opportunities",
-    ],
-    universities: [
-      {
-        id: "nationalUniversity",
-        name: "Australian National University",
-        location: "Canberra, the capital city of Australia",
-        ranking: "32",
-        acceptance: "35%",
-        tuition: "AUD 27,916",
-        image: ausNationUniversity,
-        specialties: ["Business", "Medicine", "Law", "Engineering"],
-        courseGuid:
-          "https://drive.google.com/file/d/1l-fM7BaCIeH4UZUZpJYUcJUl_6BXmqyA/view?usp=sharing",
-        topCourses: [
-          {
-            Name: "Undergraduate",
-            amount: "A$39,000 – A$49,000/year",
-            criteria:
-              "depending on program (e.g., bachelor’s degrees A$39K–48.9K)",
-          },
-          {
-            Name: "Postgraduate",
-            amount: "A$38,000 – A$50,400/year",
-            criteria: "masters and professional degrees on higher end",
-          },
-          {
-            Name: "PhD (HDR)",
-            amount: "~A$40,000/year",
-            criteria: "(often scholarship-subsidized)",
-          },
-          {
-            Name: "OSHC (Health Cover)",
-            amount: "A$600 – 700/year",
-            criteria: "",
-          },
-        ],
-        description:
-          "Leading Australian university with world-class research and academic programs.",
-        students: "25,000+",
-        international: "40%",
-        founded: 1946,
-        scholarships: [
-          {
-            name: "Chancellor’s International Scholarship",
-            amount: "",
-            criteria: "",
-            coverage:
-              "25–50% tuition reduction for high-achieving undergrad/postgrad applicants",
-          },
-          {
-            name: "Higher Degrees by Research (HDR)",
-            amount: "",
-            criteria: "",
-            coverage:
-              "Fee merit scholarships often include stipend for research students",
-          },
-          {
-            name: "Tuckwell Scholarship",
-            amount: "",
-            criteria: "",
-            coverage:
-              "Prestigious award (~A $76K–136K total) covering accommodation, living allowance, mentorship, and more        study.anu.edu.au",
-          },
-          {
-            name: "Specialised Scholarships",
-            amount: "",
-            criteria: "",
-            coverage:
-              "Regional (e.g., Indonesian), discipline-based (Law, Business, Engineering), Indigenous support",
-          },
-        ],
-        whyChoose: [
-          {
-            name: "Australia’s National University",
-            description:
-              "Founded in 1946 and ranked among the top 30 globally in QS 2025, ANU is recognized for academic and research excellence .",
-          },
-          {
-            name: "Elite Group of Eight Member",
-            description:
-              "ANU is part of Australia’s leading research universities with strong global partnerships (Oxford, Harvard, Yale, MIT).",
-          },
-          {
-            name: "Outstanding Academic Environment",
-            description:
-              "13 disciplines rank #1 nationally; boasts a 5-star student‑staff ratio of 11:1, ensuring small classes and close faculty interaction.",
-          },
-          {
-            name: "Capitol-Based Opportunities",
-            description:
-              "Located in Canberra, ANU students benefit from internships and engagement with government, embassies, NGOs, and policy-making bodies.",
-          },
-          {
-            name: "Supportive & Vibrant Campus Life",
-            description:
-              "With 110+ student clubs, residential colleges, and strong welfare programs, ANU fosters a welcoming environment.",
-          },
-          {
-            name: "Graduate Employability",
-            description:
-              "ANU graduates are ranked #1 in Australia for employability; graduate employment rates are ~81% undergrad and ~88% postgrad.",
-          },
-        ],
-      },
-      {
-        id: "bond",
-        name: "Bond University",
-        location: "Robina on the Gold Coast in Queensland, Australia",
-        ranking: "600",
-        acceptance: "60%",
-        tuition: "AUD 33,000",
-        image: bondUniversity,
-        courseGuid:
-          "https://drive.google.com/file/d/1nOA_u-y-5vGydxx7UoNeaK1nCkF2HQrO/view?usp=sharing",
-        specialties: [
-          "Computer Science",
-          "Engineering",
-          "Business",
-          "Medicine",
-        ],
-        topCourses: [
-          {
-            Name: "Undergraduate",
-            amount: "A$30,000–A$35,000/year",
-            criteria:
-              "Approximately AUD $30,000–$35,000 per year for international students",
-          },
-          {
-            Name: "Postgraduate",
-            amount: "A$58,000 for 16 units",
-            criteria:
-              "the Master of Business Administration (MBA) is AUD $58,000 for 16 units",
-          },
-        ],
-        description:
-          "Leading Australian university with world-class research and academic programs.",
-        students: "25,000+",
-        international: "40%",
-        founded: 1946,
-        scholarships: [
-          {
-            name: "International Undergraduate Excellence Scholarship",
-            amount: "",
-            criteria: "",
-            coverage:
-              "50% tuition fee remission for high-achieving undergraduate students",
-          },
-          {
-            name: "International Stand Out Scholarship",
-            amount: "",
-            criteria: "",
-            coverage:
-              "25% tuition fee remission for standout students applying to study at an undergraduate or postgraduate level",
-          },
-          {
-            name: "Transformer Scholarship",
-            amount: "",
-            criteria: "",
-            coverage:
-              "50% tuition fee remission for students demonstrating strong leadership skills and community involvement.",
-          },
-          {
-            name: "Student Loyalty Discount",
-            amount: "",
-            criteria: "",
-            coverage:
-              "10% discount for students with direct family members attending Bond University or alumni graduates.bond.edu.au",
-          },
-        ],
-        whyChoose: [
-          {
-            name: "Accelerated Learning Model",
-            description:
-              "Bond operates on a three-semester-per-year schedule, allowing students to complete their degrees faster—up to a year ahead of peers at traditional universities. ",
-          },
-          {
-            name: "High Graduate Employment Rates",
-            description:
-              "Bond boasts a full-time employment rate of 79.2% for undergraduates and 89.1% for postgraduates, surpassing the national average.",
-          },
-          {
-            name: "Exceptional Student Satisfaction",
-            description:
-              "Undergraduate students rate their overall educational experience at 89.2%, well above the national average of 76.7%.",
-          },
-          {
-            name: "Small Class Sizes",
-            description:
-              "With an average student-to-teacher ratio of 11:1, Bond ensures personalized attention and a supportive learning environment.",
-          },
-          {
-            name: "State-of-the-Art Facilities",
-            description:
-              "The campus features modern amenities, including the Bond Institute of Health and Sport, Moot Courtrooms, and extensive sports facilities.",
-          },
-        ],
-      },
-      {
-        id: "cq",
-        name: "Central Queensland University(CQ)",
-        location: "Rockhampton, Norman Gardens Australia",
-        ranking: "499",
-        acceptance: "65%",
-        tuition: "AUD 23,000",
-        image: cqUniversity,
-        courseGuid:
-          "https://drive.google.com/file/d/15bAsAW7lFi92A9k2XzJF8e8sHPVP8HkU/view?usp=sharing",
-        specialties: [
-          "Business and Accounting",
-          "Creative",
-          "Engineering",
-          "Built Environment and Aviation",
-        ],
-        topCourses: [
-          {
-            Name: "Undergraduate",
-            amount: "A$36,960–≈A$40,000/year",
-            criteria: "",
-          },
-          {
-            Name: "Postgraduate",
-            amount: "A$28,000–40,000/year",
-            criteria: "",
-          },
-          {
-            Name: "Living Expenses",
-            amount: "A$55,000 total",
-            criteria: "",
-          },
-        ],
-        description:
-          "Leading Australian university with world-class research and academic programs.",
-        students: "25,000+",
-        international: "40%",
-        founded: 1946,
-        scholarships: [
-          {
-            name: "International Merit Scholarship",
-            amount: "",
-            criteria: "",
-            coverage: "up to 25% tuition award",
-          },
-          {
-            name: "Research Training (RTP) Stipend",
-            amount: "",
-            criteria: "",
-            coverage: "up to A$36,000/year for HDR candidates ",
-          },
-          {
-            name: "Australia Awards & LPDP Scholarships",
-            amount: "",
-            criteria: "",
-            coverage: " full funding via government schemes ",
-          },
-          {
-            name: "Destination Australia Scholarship",
-            amount: "",
-            criteria: "",
-            coverage: "A$15,000/year + 25% tuition for regional campuses ",
-          },
-          {
-            name: "A$20 million annual scholarship pool",
-            amount: "",
-            criteria: "",
-            coverage: "diverse awards and auto-consideration",
-          },
-        ],
-        whyChoose: [
-          {
-            name: "Nationally Vast and Unique",
-            description:
-              "The only Australian university with campuses in every mainland state, including Rockhampton (main), Brisbane, Sydney, Melbourne, Cairns, Bundaberg, Townsville, and more",
-          },
-          {
-            name: "Growing Global Reputation",
-            description:
-              "Ranked #495 globally (QS 2025) and in the top 2% worldwide for graduate employability . Rated five stars for teaching, employability, global engagement, facilities, and student support (QS Stars 2024) ",
-          },
-          {
-            name: "Outstanding Graduate Outcomes",
-            description:
-              "Among top 4 in Australia for undergraduate employment rates and #1 for postgraduate starting salaries ",
-          },
-          {
-            name: "Work‑Integrated, Practical Teaching",
-            description:
-              "Courses co-developed with industry, offering internships, career workshops, volunteering, and the unique Graduate Guarantee—free graduate certificate if you don’t secure a job within 6 months",
-          },
-          {
-            name: "Supportive and Inclusive Community",
-            description:
-              "Welcomes ~33,500 students, including ~5,200 international from 50+ countries (16%); ranked #1 for social equity nationally. Offers robust academic support, welfare, mentoring, and career services",
-          },
-        ],
-      },
-      {
-        id: "cdu",
-        name: "Charles Darwin University",
-        location: "Casuarina, Northern Territory, Australia",
-        ranking: "436",
-        acceptance: "59%",
-        tuition: "AUD 20,000",
-        image: cduUniversity,
-        courseGuid:
-          "https://drive.google.com/file/d/1j-beQhJ6aHu_6FBweBH9cSY2ubiZYsdn/view?usp=sharing",
-        specialties: ["Health", "Engineering", "Indigenous Studies"],
-        topCourses: [
-          {
-            Name: "Undergraduate",
-            amount: "A$24,000–29,000/year",
-            criteria: "",
-          },
-          {
-            Name: "Postgraduate",
-            amount: "A$25,000–32,000/year",
-            criteria: "",
-          },
-          {
-            Name: "VET/TAFE",
-            amount: "A$8,000–15,000",
-            criteria: "(program-dependent)",
-          },
-          {
-            Name: "Living Expenses",
-            amount: "Around A$21,000/year",
-            criteria:
-              "Around A$21,000/year in Darwin, covering accommodation, food, and transport; somewhat lower in regional centres",
-          },
-        ],
-        description:
-          "Leading Australian university with world-class research and academic programs.",
-        students: "25,000+",
-        international: "40%",
-        founded: 1946,
-        scholarships: [
-          {
-            name: "Vice-Chancellor’s International High Achievers",
-            amount: "",
-            criteria: "",
-            coverage: "50% tuition waiver",
-          },
-          {
-            name: "Global Merit Scholarship",
-            amount: "",
-            criteria: "",
-            coverage: "30% off fees",
-          },
-          {
-            name: "Bachelor of Nursing Scholarship",
-            amount: "",
-            criteria: "",
-            coverage: "20% off tuition",
-          },
-          {
-            name: "International College Pathway Scholarship",
-            amount: "",
-            criteria: "",
-            coverage: "20–30% for selected pathway courses",
-          },
-          {
-            name: "Dili International School Scholarship",
-            amount: "",
-            criteria: "",
-            coverage: "A$12,900/year + accommodation support",
-          },
-          {
-            name: "Destination Australia",
-            amount: "",
-            criteria: "",
-            coverage: "A$15,000/year for regional campus study",
-          },
-          {
-            name: "General region & research scholarships",
-            amount: "",
-            criteria: "",
-            coverage: "Including RTP for HDR students",
-          },
-        ],
-        whyChoose: [
-          {
-            name: "Unique Location & Campuses",
-            description:
-              "As the only university based in Australia’s Northern Territory, CDU serves a vast region. Its main campus is in Casuarina (Darwin), with additional study sites in the Darwin Waterfront (Danala Precinct), Palmerston, Alice Springs, Tennant Creek, Katherine, Nhulunbuy, plus urban learning hubs in Sydney and Brisbane ",
-          },
-          {
-            name: "Dual-Sector Focus & Cultural Links",
-            description:
-              "Established in 2003 through a merger of university, VET, and research institutions, CDU offers everything from TAFE to PhD. It’s deeply connected with Northern Territory’s Indigenous communities and tropical savanna ecosystems .",
-          },
-          {
-            name: "Strong Graduate Outcomes & Practical Focus",
-            description:
-              "Ranked in the global top 2%, with QS putting CDU in the #621–630 band. Notably, 86% of employers rate CDU grads positively, and around 85% of students find full-time employment within 4 months post-graduation .",
-          },
-          {
-            name: "Modern Campus & Urban Expansion",
-            description:
-              "The newly opened Danala Education & Community Precinct is equipped with contemporary learning spaces and integrated with Darwin CBD, emphasizing community engagement and climate-sensitive design .",
-          },
-        ],
-      },
-    ],
-  },
+    
+    // Services
+    services: {
+      facilities: 'Studying at Arts University Bournemouth (AUB) also gives students access to excellent services and facilities focused on creative disciplines, including state-of-the-art studios, workshops, and digital labs specialised for art, design, media, and performance.',
+      support: 'The university also provides mental health support, financial advice and counselling.'
+    },
+    
+    // Student Life
+    studentLife: {
+      community: 'AUB has a friendly and creative community, where students can express themselves and collaborate together on different projects.',
+      location: 'Bournemouth is a fantastic place to study, offering a mix of city life and coastal scenery. With its beaches, green parks, and lively arts scene students can enjoy a relaxed and inspiring environment.',
+      transport: 'The town has an exciting atmosphere thanks to its large student population, and offers plenty of entertainment, including cafes, restaurants, nightlife and shops. Bournemouth\'s excellent public transport links also make it easy to explore the surrounding areas or visit nearby cities like London.',
+      activities: 'Students can choose from a wide variety of clubs and societies to join, including Animation Club, Climbing Club and Jazz House Fusion Society, making it much easier to meet new people and explore different interests.'
+    },
+    
+    // Accommodation
+    accommodation: 'The university offers several accommodation options for students. For first-year undergraduates, Madeira Road halls provide a number of rooms with great access to transport. Other options include live on-campus halls and Home Park halls, which are available for foundation and first-year undergraduate students. AUB\'s accommodation service is also available to help students find private accommodation if needed.',
+    
+    faculties: ['Art & Design', 'Media & Communication', 'Performance'],
+    studyLevels: ['Undergraduate', 'Postgraduate'],
+    intakeMonths: ['September', 'January']
+  };
 };
 
 export default function UniversityDetail() {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
-  }, []);
-  const [location] = useLocation();
+  const { id } = useParams<{ id: string }>();
+  const [activeSection, setActiveSection] = useState('overview');
+  const [isContactFormOpen, setIsContactFormOpen] = useState(false);
+  
+  // Form states for contact form
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    mobile: '',
+    countryOfResidence: '',
+    inUKNow: '',
+    typeOfStudy: '',
+    subjectInterested: '',
+    privacy: false
+  });
 
-  // Extract university and country from URL path
-  const universityData = useMemo(() => {
-    // Parse URL like /university/harvard/usa or /university/nationalUniversity/australia
-    // Parse URL like /university/harvard?country=usa
-    const [path, queryString] = location.split("?");
-    const pathParts = path.split("/");
-    if (pathParts.length >= 3 && pathParts[1] === "university") {
-      const universityId = pathParts[2];
-      // Parse query parameters
-      const urlParams = new URLSearchParams(window.location.search);
-      const countryId = urlParams.get("country");
-      console.log("Country ID:", countryId);
+  if (!id) return <div>University not found</div>;
+  
+  const university = getUniversityData(id);
+  
+  const sidebarSections = [
+    { id: 'overview', label: 'University Overview', icon: Building },
+    { id: 'programmes', label: 'University Programmes', icon: GraduationCap },
+    { id: 'rankings', label: 'University Rankings', icon: Star },
+    { id: 'services', label: 'Services', icon: Users },
+    { id: 'student-life', label: 'Student Life', icon: Users },
+    { id: 'accommodation', label: 'Accommodation', icon: Building }
+  ];
 
-      if (countryId) {
-        const country = (countryData as any)[countryId];
-        if (country && country.universities) {
-          const university = country.universities.find(
-            (u: any) => u.id === universityId,
-          );
-          if (university) {
-            console.log("Found university:", university.name);
-            return { university, country };
-          }
-        }
-      }
-    }
+  const handleInputChange = (field: string, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
 
-    // Default fallback to Harvard
-    return {
-      university: countryData.australia.universities[0],
-      country: countryData.australia,
-    };
-  }, [location]);
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Form submitted:', formData);
+    // Handle form submission
+  };
 
-  // Scroll to top on route change
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [location]);
-
-  const { university, country } = universityData;
-
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-white ">
-      <Header />
-
-      {/* Hero Section */}
-      <div className="relative pt-20 pb-20 overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <img
-            src={university.image}
-            alt={university.name}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30" />
-        </div>
-        <div className="absolute bottom-8 left-8 text-white z-10">
-          <h1 className="text-4xl font-bold">{university.name}</h1>
-          <p className="text-lg">{university.location}</p>
-        </div>
-
-        {/* Decorative Elements */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,215,0,0.15),transparent)] opacity-60"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(255,215,0,0.1),transparent)]"></div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <Link
-              href="/universities"
-              className="inline-flex items-center text-main hover:text-white transition-colors bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full"
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Universities
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+  const renderContent = () => {
+    switch (activeSection) {
+      case 'overview':
+        return (
+          <div className="space-y-6">
             <div>
-              <div className="flex items-center space-x-4 mb-6">
-                <Badge className="bg-main text-white px-4 py-2 text-lg font-bold">
-                  #{university.ranking} World Ranking
-                </Badge>
-                <Badge
-                  variant="outline"
-                  className="border-white text-white bg-white/10 backdrop-blur-sm"
-                >
-                  Founded {university.founded}
-                </Badge>
-              </div>
-
-              <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                {university.name}
-              </h1>
-
-              <p className="text-xl text-white/90 mb-8 leading-relaxed">
-                America's oldest institution of higher education, renowned for
-                academic excellence, groundbreaking research, and producing
-                world leaders across all fields.
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Overview</h2>
+              <p className="text-gray-700 leading-relaxed mb-4">
+                <Link href="#" className="text-blue-600 hover:underline">Arts University Bournemouth (AUB)</Link> in the UK is one of the top specialist universities for Art and Design in the UK. Known for its high-quality education in creative subjects, it is the perfect university for someone who wants to pursue a career in a creative industry.
               </p>
+              <p className="text-gray-700 leading-relaxed mb-4">
+                Located in the beautiful southern town of Bournemouth, students will still be able to enjoy the excitement of a famously student-friendly city in combination with the laid back lifestyle of coastal scenery.
+              </p>
+              <p className="text-gray-700 leading-relaxed mb-6">
+                Arts University Bournemouth is a fantastic choice for any creative students looking to study in a supportive, well-equipped environment. With its excellent...
+              </p>
+              <Button variant="link" className="text-blue-600 p-0">
+                Read More
+              </Button>
+            </div>
 
-              <div className="flex flex-col sm:flex-row gap-4 text-white mb-8">
-                <div className="flex items-center">
-                  <MapPin className="h-5 w-5 mr-2 text-main" />
-                  <span>{university.location}</span>
-                </div>
-                <div className="flex items-center">
-                  <Users className="h-5 w-5 mr-2 text-main" />
-                  <span>{university.students.toLocaleString()} students</span>
+            {/* Video Section */}
+            <div className="bg-gray-900 rounded-lg overflow-hidden aspect-video relative">
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="text-center text-white">
+                  <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-0 h-0 border-l-8 border-l-white border-t-4 border-t-transparent border-b-4 border-b-transparent ml-1"></div>
+                  </div>
+                  <p className="text-lg font-semibold">AUB | This is AUB</p>
                 </div>
               </div>
+            </div>
+          </div>
+        );
+      
+      case 'programmes':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Arts University Bournemouth Programmes</h2>
+            
+            {/* Filter Section */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <Select>
+                <SelectTrigger>
+                  <SelectValue placeholder="Faculties" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="art-design">Art & Design</SelectItem>
+                  <SelectItem value="media">Media & Communication</SelectItem>
+                  <SelectItem value="performance">Performance</SelectItem>
+                </SelectContent>
+              </Select>
+              
+              <Select>
+                <SelectTrigger>
+                  <SelectValue placeholder="Study Levels" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="undergraduate">Undergraduate</SelectItem>
+                  <SelectItem value="postgraduate">Postgraduate</SelectItem>
+                </SelectContent>
+              </Select>
+              
+              <Select>
+                <SelectTrigger>
+                  <SelectValue placeholder="Intakes" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="september">September</SelectItem>
+                  <SelectItem value="january">January</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
 
-              {/* Course Guide Button */}
-              <div className="flex gap-4">
-                <Button
-                  onClick={() => {
-                    const link = document.createElement("a");
-                    link.target = "_blank";
-                    link.href = `${university.courseGuid}`;
-                    link.download = `${university.name}-Course-Guide.pdf`;
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                  }}
-                  className="bg-main hover:bg-main/90 text-white px-6 py-3 text-base font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105"
-                  size="lg"
-                >
-                  <Download className="h-5 w-5 mr-2" />
-                  Download Course Guide
-                </Button>
+            {/* Programs Table - Desktop */}
+            <div className="hidden md:block bg-white rounded-lg overflow-hidden">
+              <div className="bg-gradient-to-r from-purple-600 to-purple-700 text-white px-4 py-3">
+                <div className="grid grid-cols-4 gap-4 font-semibold">
+                  <div>Course Name</div>
+                  <div>Study Level</div>
+                  <div>Intake</div>
+                  <div>Action</div>
+                </div>
+              </div>
+              
+              <div className="divide-y divide-gray-200">
+                {university.programs.map((program, index) => (
+                  <div key={index} className="grid grid-cols-4 gap-4 px-4 py-4 hover:bg-gray-50">
+                    <div className="font-medium text-gray-900">{program.name}</div>
+                    <div className="text-gray-600">{program.level}</div>
+                    <div className="text-gray-600">{program.intake}</div>
+                    <div>
+                      <Button 
+                        size="sm" 
+                        className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white rounded-full px-4"
+                      >
+                        Learn More
+                      </Button>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="lg:justify-self-end">
-              <Card className="bg-white/95 backdrop-blur-sm border-0 shadow-2xl">
-                <CardContent className="p-8">
-                  <h3 className="text-2xl font-bold text-navy mb-6">
-                    Statistics
-                  </h3>
-                  <div className="space-y-4">
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-600">Acceptance Rate</span>
-                      <span className="font-bold text-navy">
-                        {university.acceptance}
-                      </span>
+            {/* Programs Cards - Mobile */}
+            <div className="md:hidden space-y-4">
+              {university.programs.map((program, index) => (
+                <Card key={index} className="border border-gray-200">
+                  <CardContent className="p-4">
+                    <h3 className="font-semibold text-gray-900 mb-2">{program.name}</h3>
+                    <div className="space-y-2 text-sm text-gray-600">
+                      <div><span className="font-medium">Level:</span> {program.level}</div>
+                      <div><span className="font-medium">Intake:</span> {program.intake}</div>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-600">
-                        Student-Faculty Ratio
-                      </span>
-                      <span className="font-bold text-navy">
-                        {university.facultyRatio}
-                      </span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-600">
-                        International Students
-                      </span>
-                      <span className="font-bold text-navy">
-                        {university.international}
-                      </span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-600">Endowment</span>
-                      <span className="font-bold text-navy">
-                        {university.endowment}
-                      </span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                    <Button 
+                      size="sm" 
+                      className="w-full mt-4 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white rounded-full"
+                    >
+                      Learn More
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+              
+            {/* Pagination */}
+            <div className="flex justify-center py-4 space-x-2">
+              <Button variant="ghost" size="sm" className="w-8 h-8 p-0">‹</Button>
+              <Button variant="default" size="sm" className="w-8 h-8 p-0 bg-blue-600">1</Button>
+              <Button variant="ghost" size="sm" className="w-8 h-8 p-0">2</Button>
+              <Button variant="ghost" size="sm" className="w-8 h-8 p-0">3</Button>
+              <Button variant="ghost" size="sm" className="w-8 h-8 p-0">4</Button>
+              <Button variant="ghost" size="sm" className="w-8 h-8 p-0">5</Button>
+              <Button variant="ghost" size="sm" className="w-8 h-8 p-0">›</Button>
+            </div>
+          </div>
+        );
+      
+      case 'rankings':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">University Rankings</h2>
+            
+            <div className="bg-gray-50 p-4 rounded-lg">
+              <p className="text-gray-700 mb-4">
+                <strong>Guardian Ranking:</strong> #100 | The World Rankings, Year 2024 - #909009 | QS World Rankings, Year 2024 - #909009
+              </p>
+            </div>
+            
+            <div className="prose prose-gray max-w-none">
+              <p>
+                In regard to rankings, Arts University Bournemouth (AUB) is consistently recognised for its excellence in creative education. It has been ranked as one of the top specialist universities in the UK for art and design by the{' '}
+                <Link href="#" className="text-blue-600 hover:underline">Sunday Times Good University Guide 2025</Link> and is also listed in the top 100 UK universities by the{' '}
+                <Link href="#" className="text-blue-600 hover:underline">Complete University Guide</Link>.
+              </p>
+            </div>
+
+            <div className="mt-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Services</h3>
+              <div className="prose prose-gray max-w-none">
+                <p className="mb-4">{university.services.facilities}</p>
+                <p>{university.services.support}</p>
+              </div>
+              
+              <div className="mt-8 bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg text-center">
+                <p className="text-lg font-semibold">
+                  Can't find your dream university? Click here to explore more top UK universities chosen just for you!
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+      
+      case 'services':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Services</h2>
+            <div className="prose prose-gray max-w-none">
+              <p className="mb-4">{university.services.facilities}</p>
+              <p>{university.services.support}</p>
+            </div>
+          </div>
+        );
+      
+      case 'student-life':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Student Life</h2>
+            <div className="prose prose-gray max-w-none space-y-4">
+              <p>{university.studentLife.community}</p>
+              <p>{university.studentLife.location}</p>
+              <p>{university.studentLife.transport}</p>
+              <p>{university.studentLife.activities}</p>
+            </div>
+          </div>
+        );
+      
+      case 'accommodation':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Accommodation</h2>
+            <div className="prose prose-gray max-w-none">
+              <p>{university.accommodation}</p>
+            </div>
+          </div>
+        );
+      
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="bg-white shadow-sm py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center space-x-4 text-sm text-gray-500">
+            <Link href="/" className="hover:text-gray-700">🏠 Home</Link>
+            <span>›</span>
+            <Link href="/universities" className="hover:text-gray-700">Universities</Link>
+            <span>›</span>
+            <span className="text-gray-900">{university.name}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Hero Section */}
+      <div className="relative h-64 md:h-80 bg-gradient-to-r from-orange-400 to-orange-600 overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="w-full h-full bg-gradient-to-r from-black/50 to-transparent"></div>
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+          <div className="text-white">
+            <div className="flex items-center space-x-4 mb-4">
+              <Link href="/find-courses" className="inline-flex items-center text-white/90 hover:text-white transition-colors">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back to Search
+              </Link>
+            </div>
+            <div className="flex items-center space-x-4 mb-2">
+              <div className="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-lg">{university.logo}</span>
+              </div>
+              <div>
+                <h1 className="text-3xl md:text-4xl font-bold">{university.name}</h1>
+                <div className="flex items-center text-white/90 mt-2">
+                  <MapPin className="h-4 w-4 mr-1" />
+                  <span>Location: {university.location}</span>
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-4 mt-4">
+              <Button className="bg-red-600 hover:bg-red-700 text-white">
+                Enquire Now
+              </Button>
+              <Button variant="outline" className="border-white text-white hover:bg-white hover:text-gray-900">
+                <Share2 className="h-4 w-4 mr-2" />
+                Share
+              </Button>
+            </div>
+          </div>
+        </div>
+        
+        {/* Stats Cards */}
+        <div className="absolute bottom-4 right-4 hidden lg:block">
+          <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 min-w-80">
+            <div className="grid grid-cols-5 gap-4 text-white text-center">
+              <div>
+                <Building className="h-6 w-6 mx-auto mb-1" />
+                <div className="text-lg font-bold">{university.stats.foundingYear}</div>
+                <div className="text-xs opacity-90">Founding Year</div>
+              </div>
+              <div>
+                <Star className="h-6 w-6 mx-auto mb-1" />
+                <div className="text-lg font-bold">{university.stats.guardiankings}</div>
+                <div className="text-xs opacity-90">Guardian Ranking</div>
+              </div>
+              <div>
+                <Globe className="h-6 w-6 mx-auto mb-1" />
+                <div className="text-lg font-bold">{university.stats.worldRanking}</div>
+                <div className="text-xs opacity-90">QS World Ranking</div>
+              </div>
+              <div>
+                <Users className="h-6 w-6 mx-auto mb-1" />
+                <div className="text-lg font-bold">{university.stats.ukRanking}</div>
+                <div className="text-xs opacity-90">UK Ranking</div>
+              </div>
+              <div>
+                <GraduationCap className="h-6 w-6 mx-auto mb-1" />
+                <div className="text-lg font-bold">{university.stats.graduateAvailable}</div>
+                <div className="text-xs opacity-90">Graduate Available</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-16 inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,215,0,0.1),transparent)]">
-        <Tabs defaultValue="schools" className="space-y-8">
-          <TabsList className="grid w-full grid-cols-4 bg-white shadow-lg rounded-2xl p-1 md:p-2 border border-slate-200 gap-1 md:gap-2">
-            <TabsTrigger
-              value="schools"
-              className="data-[state=active]:bg-[#ffc105] data-[state=active]:text-black rounded-lg font-medium text-[10px] md:text-sm px-1 py-1 md:px-2 md:py-2"
-            >
-              <span className="block md:hidden">Schools</span>
-              <span className="hidden md:block">Scholarships & Financial</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="admissions"
-              className="data-[state=active]:bg-[#ffc105] data-[state=active]:text-black rounded-lg font-medium text-[10px] md:text-sm px-1 py-1 md:px-2 md:py-2"
-            >
-              <span className="block md:hidden">Apply</span>
-              <span className="hidden md:block">Admissions</span>
-            </TabsTrigger>
-            {/*<TabsTrigger
-              value="visa"
-              className="data-[state=active]:bg-[#ffc105] data-[state=active]:text-black rounded-lg font-medium text-[10px] md:text-sm px-1 py-1 md:px-2 md:py-2"
-            >
-              <span className="block md:hidden">Visa</span>
-              <span className="hidden md:block">Visa Process</span>
-            </TabsTrigger>*/}
-            <TabsTrigger
-              value="costs"
-              className="data-[state=active]:bg-[#ffc105] data-[state=active]:text-black rounded-lg font-medium text-[10px] md:text-sm px-1 py-1 md:px-2 md:py-2"
-            >
-              <span className="block md:hidden">Aid</span>
-              <span className="hidden md:block">Costs & Aid</span>
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="schools" className="space-y-8">
-            <div className="text-center mb-12">
-              <div className="inline-flex items-center gap-2 bg-navy/5 rounded-full px-4 py-2 mb-6">
-                <GraduationCap className="h-4 w-4 text-navy" />
-                <span className="text-sm font-medium text-navy">
-                  Academic Excellence
-                </span>
-              </div>
-              <h2 className="text-4xl md:text-5xl font-bold text-navy mb-6">
-                Scholarships & Financial Aid
-              </h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-                Harvard offers undergraduate and graduate programs across
-                multiple schools, each with specific requirements and costs.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {university.scholarships?.map(
-                (scholarship: any, index: number) => (
-                  <Card
-                    key={index}
-                    className="group overflow-hidden hover:shadow-2xl transition-all duration-500 border border-slate-100 hover:border-main/40 bg-gradient-to-br from-white via-white to-slate-50/30 hover:-translate-y-3 hover:scale-105"
-                  >
-                    <div className="relative">
-                      {/* Decorative Gradient */}
-                      <div className="absolute -top-10 -right-10 w-24 h-24 bg-gradient-to-br from-gold/30 via-gold/20 to-transparent rounded-full blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                      <div className="absolute -bottom-6 -left-6 w-20 h-20 bg-gradient-to-tr from-navy/20 via-navy/10 to-transparent rounded-full blur-xl opacity-40" />
-
-                      <CardHeader className="relative pb-4">
-                        <div className="flex items-center justify-between mb-4">
-                          <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-navy/10 via-navy/5 to-transparent rounded-2xl border border-navy/10 group-hover:border-main/30 transition-all duration-300">
-                            <Building className="h-7 w-7 text-navy group-hover:text-main transition-colors duration-300" />
-                          </div>
-                          <Badge className="bg-[#ffc105] text-navy font-bold border border-navy/20 px-3 py-1 text-xs">
-                            {/*{scholarship.duration}*/}
-                          </Badge>
-                        </div>
-                        <CardTitle className="text-lg font-bold text-navy group-hover:text-main transition-colors duration-300 leading-tight">
-                          {scholarship.name}
-                        </CardTitle>
-                      </CardHeader>
-
-                      <CardContent className="space-y-5 relative">
-                        <div className="grid grid-cols-1 gap-3">
-                          <div className="text-center p-4 bg-gradient-to-br from-emerald-50 via-green-50 to-emerald-100/80 rounded-2xl border border-emerald-200/60 hover:border-emerald-300 transition-all duration-300 group-hover:shadow-lg">
-                            <div className="text-lg font-bold text-emerald-800">
-                              {/*{school.tuition}*/}
-                            </div>
-                            <div className="text-xs text-emerald-700 font-medium">
-                              {scholarship.coverage}
-                            </div>
-                          </div>
-                          {/*<div className="text-center p-4 bg-gradient-to-br from-blue-50 via-sky-50 to-blue-100/80 rounded-2xl border border-blue-200/60 hover:border-blue-300 transition-all duration-300 group-hover:shadow-lg">
-                            <div className="text-sm font-bold text-blue-800">
-                              {/*{school.deadline}*
-                            </div>
-                            <div className="text-xs text-blue-700 font-medium">
-                              Application Deadline
-                            </div>
-                          </div>*/}
-                        </div>
-
-                        <div className="space-y-3 pt-2">
-                          <h4 className="font-bold text-navy flex items-center text-sm">
-                            <CheckCircle className="h-4 w-4 mr-2 text-main" />
-                            Requirements
-                          </h4>
-                          <p className="text-slate-600 text-xs leading-relaxed bg-slate-50/70 p-3 rounded-xl border border-slate-100">
-                            {/*{school.requirements}*/}
-                          </p>
-                        </div>
-
-                        {/*<div className="pt-2">
-                        <Button className="w-full bg-gradient-to-r from-navy via-navy to-navy/90 hover:from-navy/90 hover:via-navy/80 hover:to-navy/70 text-white font-semibold py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-sm">
-                          View Program Details
-                        </Button>
-                      </div>*/}
-                      </CardContent>
-                    </div>
-                  </Card>
-                ),
-              )}
-            </div>
-          </TabsContent>
-
-          <TabsContent value="admissions" className="space-y-8">
-            <div className="text-center mb-12">
-              <div className="inline-flex items-center gap-2 bg-navy/5 rounded-full px-4 py-2 mb-6">
-                <FileText className="h-4 w-4 text-navy" />
-                <span className="text-sm font-medium text-navy">
-                  Application Process
-                </span>
-              </div>
-              <h2 className="text-4xl md:text-5xl font-bold text-navy mb-6">
-                Admission Requirements
-              </h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-                Harvard maintains the highest academic standards with holistic
-                evaluation of candidates.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {university.topCourses?.map((topCourse: any, index: number) => (
-                <Card className="border-0 shadow-xl bg-gradient-to-br from-blue-50 via-white to-blue-50/30 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-105 group">
-                  <CardHeader className="relative">
-                    <div className="absolute -top-8 -right-8 w-20 h-20 bg-gradient-to-br from-blue-300/30 to-transparent rounded-full blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                    <div className="flex items-center mb-4">
-                      <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-blue-100 via-blue-50 to-blue-100/50 rounded-2xl mr-4 border border-blue-200/50 group-hover:border-blue-300 transition-all duration-300">
-                        <GraduationCap className="h-7 w-7 text-blue-600 group-hover:text-blue-700 transition-colors duration-300" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="lg:grid lg:grid-cols-4 lg:gap-8">
+          {/* Mobile Navigation */}
+          <div className="lg:hidden mb-6">
+            <Select value={activeSection} onValueChange={setActiveSection}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Select Section" />
+              </SelectTrigger>
+              <SelectContent>
+                {sidebarSections.map((section) => {
+                  const Icon = section.icon;
+                  return (
+                    <SelectItem key={section.id} value={section.id}>
+                      <div className="flex items-center">
+                        <Icon className="h-4 w-4 mr-2" />
+                        {section.label}
                       </div>
-                      <CardTitle className="text-xl font-bold text-navy group-hover:text-blue-700 transition-colors duration-300">
-                        {topCourse.Name}
-                      </CardTitle>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="space-y-4 relative">
-                    <div className="space-y-3">
-                      {[
-                        "Common Application or Coalition Application",
-                        "SAT or ACT scores",
-                        "High school transcript",
-                        "Teacher recommendations (2)",
-                        "Personal essays",
-                        "Extracurricular activities",
-                      ].map((requirement, index) => (
-                        <div
-                          key={index}
-                          className="flex items-center p-2 rounded-lg hover:bg-blue-50/50 transition-colors duration-200"
-                        >
-                          <CheckCircle className="h-4 w-4 text-emerald-600 mr-3 flex-shrink-0" />
-                          <span className="text-sm text-slate-700 font-medium">
-                            {requirement}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="pt-4">
-                      <Button className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-sm">
-                        Apply as {topCourse.Name}
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-
-              {/*<Card className="border-0 shadow-xl bg-gradient-to-br from-purple-50 via-white to-purple-50/30 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-105 group">
-                <CardHeader className="relative">
-                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-gradient-to-br from-purple-300/30 to-transparent rounded-full blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="flex items-center mb-4">
-                    <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-purple-100 via-purple-50 to-purple-100/50 rounded-2xl mr-4 border border-purple-200/50 group-hover:border-purple-300 transition-all duration-300">
-                      <Award className="h-7 w-7 text-purple-600 group-hover:text-purple-700 transition-colors duration-300" />
-                    </div>
-                    <CardTitle className="text-xl font-bold text-navy group-hover:text-purple-700 transition-colors duration-300">
-                      Graduate
-                    </CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-4 relative">
-                  <div className="space-y-3">
-                    {[
-                      "Bachelor's degree from accredited institution",
-                      "GRE/GMAT/LSAT/MCAT (program specific)",
-                      "Official transcripts",
-                      "Letters of recommendation (3)",
-                      "Statement of purpose",
-                      "Research experience (preferred)",
-                    ].map((requirement, index) => (
-                      <div
-                        key={index}
-                        className="flex items-center p-2 rounded-lg hover:bg-purple-50/50 transition-colors duration-200"
-                      >
-                        <CheckCircle className="h-4 w-4 text-emerald-600 mr-3 flex-shrink-0" />
-                        <span className="text-sm text-slate-700 font-medium">
-                          {requirement}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="pt-4">
-                    <Button className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-semibold py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-sm">
-                      Apply as Graduate
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-0 shadow-xl bg-gradient-to-br from-emerald-50 via-white to-emerald-50/30 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-105 group">
-                <CardHeader className="relative">
-                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-gradient-to-br from-emerald-300/30 to-transparent rounded-full blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="flex items-center mb-4">
-                    <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-emerald-100 via-emerald-50 to-emerald-100/50 rounded-2xl mr-4 border border-emerald-200/50 group-hover:border-emerald-300 transition-all duration-300">
-                      <BookOpen className="h-7 w-7 text-emerald-600 group-hover:text-emerald-700 transition-colors duration-300" />
-                    </div>
-                    <CardTitle className="text-xl font-bold text-navy group-hover:text-emerald-700 transition-colors duration-300">
-                      International
-                    </CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-4 relative">
-                  <div className="space-y-3">
-                    {[
-                      "TOEFL/IELTS English proficiency",
-                      "Financial documentation required",
-                      "Passport and visa requirements",
-                      "Academic credential evaluation",
-                      "Statement of financial support",
-                      "Additional country-specific documents",
-                    ].map((requirement, index) => (
-                      <div
-                        key={index}
-                        className="flex items-center p-2 rounded-lg hover:bg-emerald-50/50 transition-colors duration-200"
-                      >
-                        <CheckCircle className="h-4 w-4 text-emerald-600 mr-3 flex-shrink-0" />
-                        <span className="text-sm text-slate-700 font-medium">
-                          {requirement}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="pt-4">
-                    <Button className="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-semibold py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-sm">
-                      International Application
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-0 shadow-xl bg-gradient-to-br from-gold/10 via-white to-gold/5 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-105 group">
-                <CardHeader className="relative">
-                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-gradient-to-br from-gold/30 to-transparent rounded-full blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="flex items-center mb-4">
-                    <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-gold/20 via-gold/10 to-gold/20 rounded-2xl mr-4 border border-main/30 group-hover:border-main/50 transition-all duration-300">
-                      <Calendar className="h-7 w-7 text-navy group-hover:text-main transition-colors duration-300" />
-                    </div>
-                    <CardTitle className="text-xl font-bold text-navy group-hover:text-main transition-colors duration-300">
-                      Timeline
-                    </CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-4 relative">
-                  <div className="space-y-3">
-                    {admissionTimeline.slice(0, 6).map((item, index) => (
-                      <div
-                        key={index}
-                        className="flex items-center p-2 rounded-lg hover:bg-main/5 transition-colors duration-200"
-                      >
-                        <div className="w-6 h-6 bg-navy rounded-full flex items-center justify-center mr-3 flex-shrink-0">
-                          <span className="text-white text-xs font-bold">
-                            {index + 1}
-                          </span>
-                        </div>
-                        <div>
-                          <div className="text-sm font-bold text-navy">
-                            {item.date}
-                          </div>
-                          <div className="text-xs text-slate-600">
-                            {item.task}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="pt-4">
-                    <Button className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-sm">
-                      View Full Timeline
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>*/}
-            </div>
-          </TabsContent>
-
-          <TabsContent value="visa" className="space-y-8">
-            <div className="text-center mb-12">
-              <div className="inline-flex items-center gap-2 bg-navy/5 rounded-full px-4 py-2 mb-6">
-                <Globe className="h-4 w-4 text-navy" />
-                <span className="text-sm font-medium text-navy">
-                  International Students
-                </span>
-              </div>
-              <h2 className="text-4xl md:text-5xl font-bold text-navy mb-6">
-                Visa Process
-              </h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-                Complete guide to obtaining your student visa for studying at
-                Harvard University.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              <Card className="border-0 shadow-xl bg-gradient-to-br from-green-50 via-white to-green-50/30 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-105 group">
-                <CardHeader className="relative">
-                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-gradient-to-br from-green-300/30 to-transparent rounded-full blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                  <CardTitle className="text-xl font-bold text-navy flex items-center group-hover:text-green-700 transition-colors duration-300">
-                    <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-green-100 via-green-50 to-green-100/50 rounded-2xl mr-4 border border-green-200/50 group-hover:border-green-300 transition-all duration-300">
-                      <FileText className="h-7 w-7 text-green-600 group-hover:text-green-700 transition-colors duration-300" />
-                    </div>
-                    F-1 Student Visa
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6 relative">
-                  <div className="grid grid-cols-1 gap-3">
-                    <div className="p-4 bg-gradient-to-br from-green-100/80 to-green-50 rounded-2xl border border-green-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-green-800">
-                        {/*{visaRequirements.f1Visa.processing}*/}
-                      </div>
-                      <div className="text-xs text-green-700 font-medium">
-                        Processing Time
-                      </div>
-                    </div>
-                    <div className="p-4 bg-gradient-to-br from-emerald-100/80 to-emerald-50 rounded-2xl border border-emerald-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-emerald-800">
-                        {/*{visaRequirements.f1Visa.fee}*/}
-                      </div>
-                      <div className="text-xs text-emerald-700 font-medium">
-                        Visa Fee
-                      </div>
-                    </div>
-                    <div className="p-4 bg-gradient-to-br from-teal-100/80 to-teal-50 rounded-2xl border border-teal-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-teal-800">Required</div>
-                      <div className="text-xs text-teal-700 font-medium">
-                        Interview
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 className="font-bold text-navy mb-3 text-sm">
-                      Requirements:
-                    </h4>
-                    <ul className="space-y-2 max-h-40 overflow-y-auto">
-                      {/*{visaRequirements.f1Visa.requirements
-                        .slice(0, 4)
-                        .map((req, index) => (
-                          <li
-                            key={index}
-                            className="flex items-start text-xs text-slate-600 p-2 rounded-lg hover:bg-green-50/50 transition-colors duration-200"
-                          >
-                            <CheckCircle className="h-3 w-3 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                            {req}
-                          </li>
-                        ))}*/}
-                    </ul>
-                  </div>
-
-                  <Button className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-semibold py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-sm">
-                    Apply for F-1 Visa
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="border-0 shadow-xl bg-gradient-to-br from-blue-50 via-white to-blue-50/30 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-105 group">
-                <CardHeader className="relative">
-                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-gradient-to-br from-blue-300/30 to-transparent rounded-full blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                  <CardTitle className="text-xl font-bold text-navy flex items-center group-hover:text-blue-700 transition-colors duration-300">
-                    <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-blue-100 via-blue-50 to-blue-100/50 rounded-2xl mr-4 border border-blue-200/50 group-hover:border-blue-300 transition-all duration-300">
-                      <FileText className="h-7 w-7 text-blue-600 group-hover:text-blue-700 transition-colors duration-300" />
-                    </div>
-                    J-1 Exchange Visa
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6 relative">
-                  <div className="grid grid-cols-1 gap-3">
-                    <div className="p-4 bg-gradient-to-br from-blue-100/80 to-blue-50 rounded-2xl border border-blue-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-blue-800">
-                        {/*{visaRequirements.j1Visa.processing}*/}
-                      </div>
-                      <div className="text-xs text-blue-700 font-medium">
-                        Processing Time
-                      </div>
-                    </div>
-                    <div className="p-4 bg-gradient-to-br from-sky-100/80 to-sky-50 rounded-2xl border border-sky-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-sky-800">
-                        {/* {visaRequirements.j1Visa.fee}*/}
-                      </div>
-                      <div className="text-xs text-sky-700 font-medium">
-                        Visa Fee
-                      </div>
-                    </div>
-                    <div className="p-4 bg-gradient-to-br from-cyan-100/80 to-cyan-50 rounded-2xl border border-cyan-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-cyan-800">Required</div>
-                      <div className="text-xs text-cyan-700 font-medium">
-                        Interview
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 className="font-bold text-navy mb-3 text-sm">
-                      Requirements:
-                    </h4>
-                    <ul className="space-y-2 max-h-40 overflow-y-auto">
-                      {/* {visaRequirements.j1Visa.requirements.map(
-                        (req, index) => (
-                          <li
-                            key={index}
-                            className="flex items-start text-xs text-slate-600 p-2 rounded-lg hover:bg-blue-50/50 transition-colors duration-200"
-                          >
-                            <CheckCircle className="h-3 w-3 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                            {req}
-                          </li>
-                        ),
-                      )}*/}
-                    </ul>
-                  </div>
-
-                  <Button className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-sm">
-                    Apply for J-1 Visa
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="border-0 shadow-xl bg-gradient-to-br from-purple-50 via-white to-purple-50/30 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-105 group">
-                <CardHeader className="relative">
-                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-gradient-to-br from-purple-300/30 to-transparent rounded-full blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                  <CardTitle className="text-xl font-bold text-navy flex items-center group-hover:text-purple-700 transition-colors duration-300">
-                    <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-purple-100 via-purple-50 to-purple-100/50 rounded-2xl mr-4 border border-purple-200/50 group-hover:border-purple-300 transition-all duration-300">
-                      <Globe className="h-7 w-7 text-purple-600 group-hover:text-purple-700 transition-colors duration-300" />
-                    </div>
-                    Visa Documentation
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6 relative">
-                  <div className="grid grid-cols-1 gap-3">
-                    <div className="p-4 bg-gradient-to-br from-purple-100/80 to-purple-50 rounded-2xl border border-purple-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-purple-800">1-2 Weeks</div>
-                      <div className="text-xs text-purple-700 font-medium">
-                        Document Prep
-                      </div>
-                    </div>
-                    <div className="p-4 bg-gradient-to-br from-violet-100/80 to-violet-50 rounded-2xl border border-violet-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-violet-800">$350-$450</div>
-                      <div className="text-xs text-violet-700 font-medium">
-                        SEVIS Fee
-                      </div>
-                    </div>
-                    <div className="p-4 bg-gradient-to-br from-indigo-100/80 to-indigo-50 rounded-2xl border border-indigo-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-indigo-800">Required</div>
-                      <div className="text-xs text-indigo-700 font-medium">
-                        Financial Proof
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 className="font-bold text-navy mb-3 text-sm">
-                      Essential Documents:
-                    </h4>
-                    <ul className="space-y-2 max-h-40 overflow-y-auto">
-                      {[
-                        "Valid passport (6+ months)",
-                        "I-20 or DS-2019 form",
-                        "Financial statements",
-                        "Academic transcripts",
-                        "English proficiency scores",
-                      ].map((doc, index) => (
-                        <li
-                          key={index}
-                          className="flex items-start text-xs text-slate-600 p-2 rounded-lg hover:bg-purple-50/50 transition-colors duration-200"
-                        >
-                          <CheckCircle className="h-3 w-3 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                          {doc}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <Button className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-semibold py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-sm">
-                    Document Checklist
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="border-0 shadow-xl bg-gradient-to-br from-orange-50 via-white to-orange-50/30 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-105 group">
-                <CardHeader className="relative">
-                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-gradient-to-br from-orange-300/30 to-transparent rounded-full blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                  <CardTitle className="text-xl font-bold text-navy flex items-center group-hover:text-orange-700 transition-colors duration-300">
-                    <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-orange-100 via-orange-50 to-orange-100/50 rounded-2xl mr-4 border border-orange-200/50 group-hover:border-orange-300 transition-all duration-300">
-                      <Clock className="h-7 w-7 text-orange-600 group-hover:text-orange-700 transition-colors duration-300" />
-                    </div>
-                    Visa Interview
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6 relative">
-                  <div className="grid grid-cols-1 gap-3">
-                    <div className="p-4 bg-gradient-to-br from-orange-100/80 to-orange-50 rounded-2xl border border-orange-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-orange-800">15-30 Min</div>
-                      <div className="text-xs text-orange-700 font-medium">
-                        Interview Duration
-                      </div>
-                    </div>
-                    <div className="p-4 bg-gradient-to-br from-amber-100/80 to-amber-50 rounded-2xl border border-amber-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-amber-800">2-4 Weeks</div>
-                      <div className="text-xs text-amber-700 font-medium">
-                        Wait Time
-                      </div>
-                    </div>
-                    <div className="p-4 bg-gradient-to-br from-yellow-100/80 to-yellow-50 rounded-2xl border border-yellow-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-yellow-800">Embassy</div>
-                      <div className="text-xs text-yellow-700 font-medium">
-                        Location
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 className="font-bold text-navy mb-3 text-sm">
-                      Interview Tips:
-                    </h4>
-                    <ul className="space-y-2 max-h-40 overflow-y-auto">
-                      {[
-                        "Dress professionally",
-                        "Bring all required documents",
-                        "Practice common questions",
-                        "Show ties to home country",
-                        "Be honest and confident",
-                      ].map((tip, index) => (
-                        <li
-                          key={index}
-                          className="flex items-start text-xs text-slate-600 p-2 rounded-lg hover:bg-orange-50/50 transition-colors duration-200"
-                        >
-                          <CheckCircle className="h-3 w-3 text-orange-600 mr-2 mt-0.5 flex-shrink-0" />
-                          {tip}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <Button className="w-full bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white font-semibold py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-sm">
-                    Interview Preparation
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
-
-          <TabsContent value="costs" className="space-y-8">
-            <div className="text-center mb-12">
-              <div className="inline-flex items-center gap-2 bg-navy/5 rounded-full px-4 py-2 mb-6">
-                <DollarSign className="h-4 w-4 text-navy" />
-                <span className="text-sm font-medium text-navy">
-                  Financial Planning
-                </span>
-              </div>
-              <h2 className="text-4xl md:text-5xl font-bold text-navy mb-6">
-                Costs & Financial Aid
-              </h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-                Comprehensive breakdown of costs and available financial aid
-                opportunities.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {university.topCourses?.map((topCourse: any, index: number) => (
-                <Card className="border-0 shadow-xl bg-gradient-to-br from-blue-50 via-white to-blue-50/30 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-105 group">
-                  <CardHeader className="relative">
-                    <div className="absolute -top-8 -right-8 w-20 h-20 bg-gradient-to-br from-blue-300/30 to-transparent rounded-full blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                    <CardTitle className="text-xl font-bold text-navy group-hover:text-blue-700 transition-colors duration-300 flex items-center">
-                      <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-blue-100 via-blue-50 to-blue-100/50 rounded-2xl mr-4 border border-blue-200/50 group-hover:border-blue-300 transition-all duration-300">
-                        <GraduationCap className="h-7 w-7 text-blue-600 group-hover:text-blue-700 transition-colors duration-300" />
-                      </div>
-                      {topCourse.Name} Costs
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4 relative">
-                    <div
-                      className={`flex justify-between items-center py-3 px-4 rounded-xl border transition-all duration-300 `}
-                    >
-                      <span className="text-slate-700 capitalize font-medium text-sm"></span>
-                      <span className={`font-bold text-slate-800`}>
-                        {topCourse.amount}
-                      </span>
-                    </div>
-                    <div
-                      key={index}
-                      className="p-4 bg-gradient-to-r from-gold/10 to-gold/5 rounded-xl border border-main/20 hover:border-main/40 transition-all duration-300 hover:shadow-lg"
-                    >
-                      <div className="text-sm font-bold text-navy mb-1">
-                        {topCourse.criteria}
-                      </div>
-                    </div>
-                    {/*<Button className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-sm mt-4">
-                      Calculate Undergraduate Costs
-                    </Button>*/}
-                  </CardContent>
-                </Card>
-              ))}
-
-              {/*<Card className="border-0 shadow-xl bg-gradient-to-br from-purple-50 via-white to-purple-50/30 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-105 group">
-                <CardHeader className="relative">
-                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-gradient-to-br from-purple-300/30 to-transparent rounded-full blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                  <CardTitle className="text-xl font-bold text-navy group-hover:text-purple-700 transition-colors duration-300 flex items-center">
-                    <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-purple-100 via-purple-50 to-purple-100/50 rounded-2xl mr-4 border border-purple-200/50 group-hover:border-purple-300 transition-all duration-300">
-                      <Award className="h-7 w-7 text-purple-600 group-hover:text-purple-700 transition-colors duration-300" />
-                    </div>
-                    Graduate Costs
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 relative">
-                  {Object.entries(costs.graduate).map(([key, value]) => (
-                    <div
-                      key={key}
-                      className={`flex justify-between items-center py-3 px-4 rounded-xl border transition-all duration-300 ${
-                        key === "total"
-                          ? "bg-gradient-to-r from-purple-100 to-purple-50 border-purple-200 hover:shadow-lg"
-                          : "bg-slate-50/70 border-slate-100 hover:bg-purple-50/50"
-                      }`}
-                    >
-                      <span className="text-slate-700 capitalize font-medium text-sm">
-                        {key.replace(/([A-Z])/g, " $1").trim()}
-                      </span>
-                      <span
-                        className={`font-bold ${key === "total" ? "text-ls text-purple-800" : "text-slate-800"}`}
-                      >
-                        {value}
-                      </span>
-                    </div>
-                  ))}
-                  <Button className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-semibold py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-sm mt-4">
-                    Calculate Graduate Costs
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="border-0 shadow-xl bg-gradient-to-br from-gold/10 via-white to-gold/5 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-105 group">
-                <CardHeader className="relative">
-                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-gradient-to-br from-gold/30 to-transparent rounded-full blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                  <CardTitle className="text-xl font-bold text-navy group-hover:text-main transition-colors duration-300 flex items-center">
-                    <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-gold/20 via-gold/10 to-gold/20 rounded-2xl mr-4 border border-main/30 group-hover:border-main/50 transition-all duration-300">
-                      <DollarSign className="h-7 w-7 text-navy group-hover:text-main transition-colors duration-300" />
-                    </div>
-                    Financial Aid
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 relative">
-                  <div className="space-y-3">
-                    {scholarships.map((scholarship, index) => (
-                      <div
-                        key={index}
-                        className="p-4 bg-gradient-to-r from-gold/10 to-gold/5 rounded-xl border border-main/20 hover:border-main/40 transition-all duration-300 hover:shadow-lg"
-                      >
-                        <div className="text-sm font-bold text-navy mb-1">
-                          {scholarship.name}
-                        </div>
-                        <div className="text-xs font-bold text-main mb-2">
-                          {scholarship.amount}
-                        </div>
-                        <div className="text-xs text-slate-600">
-                          {scholarship.criteria}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <Button className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-sm mt-4">
-                    Apply for Financial Aid
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="border-0 shadow-xl bg-gradient-to-br from-emerald-50 via-white to-emerald-50/30 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-105 group">
-                <CardHeader className="relative">
-                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-gradient-to-br from-emerald-300/30 to-transparent rounded-full blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                  <CardTitle className="text-xl font-bold text-navy group-hover:text-emerald-700 transition-colors duration-300 flex items-center">
-                    <div className="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-emerald-100 via-emerald-50 to-emerald-100/50 rounded-2xl mr-4 border border-emerald-200/50 group-hover:border-emerald-300 transition-all duration-300">
-                      <TrendingUp className="h-7 w-7 text-emerald-600 group-hover:text-emerald-700 transition-colors duration-300" />
-                    </div>
-                    Cost Calculator
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 relative">
-                  <div className="space-y-3">
-                    <div className="p-4 bg-gradient-to-br from-emerald-100/80 to-emerald-50 rounded-2xl border border-emerald-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-emerald-800">
-                        Total 4 Years
-                      </div>
-                      <div className="text-2xl font-bold text-emerald-900">
-                        $348,580
-                      </div>
-                      <div className="text-xs text-emerald-700 font-medium">
-                        Undergraduate
-                      </div>
-                    </div>
-                    <div className="p-4 bg-gradient-to-br from-teal-100/80 to-teal-50 rounded-2xl border border-teal-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-teal-800">
-                        Total 2 Years
-                      </div>
-                      <div className="text-2xl font-bold text-teal-900">
-                        $215,280
-                      </div>
-                      <div className="text-xs text-teal-700 font-medium">
-                        Graduate
-                      </div>
-                    </div>
-                    <div className="p-4 bg-gradient-to-br from-cyan-100/80 to-cyan-50 rounded-2xl border border-cyan-200/60 text-center hover:shadow-lg transition-all duration-300">
-                      <div className="font-bold text-cyan-800">Average Aid</div>
-                      <div className="text-2xl font-bold text-cyan-900">
-                        $65,000
-                      </div>
-                      <div className="text-xs text-cyan-700 font-medium">
-                        Per Year
-                      </div>
-                    </div>
-                  </div>
-                  <Button className="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-semibold py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-sm">
-                    Personalized Calculator
-                  </Button>
-                </CardContent>
-              </Card>*/}
-            </div>
-          </TabsContent>
-        </Tabs>
-      </div>
-      {/* Why Choose Section */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-16 bg-gradient-to-br from-slate-50 to-white">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 bg-main/10 rounded-full px-6 py-3 mb-6">
-            <Award className="h-5 w-5 text-main" />
-            <span className="text-sm font-medium text-main">
-              Excellence in Education
-            </span>
+                    </SelectItem>
+                  );
+                })}
+              </SelectContent>
+            </Select>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-navy mb-6">
-            Why Choose {university.name}?
-          </h2>
-          <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            Discover what makes {university.name} a world-class destination for
-            international students seeking academic excellence and career
-            opportunities.
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {university.whyChoose?.map((choose: any, index: number) => (
-            <Card className="group hover:shadow-2xl transition-all duration-500 border border-slate-100 hover:border-main/20 bg-gradient-to-br from-white via-white to-slate-50/30">
-              <div className="relative overflow-hidden rounded-t-lg">
-                <div className="absolute inset-0 bg-gradient-to-br from-main/20 via-main/10 to-transparent" />
-                <div className="relative p-8">
-                  <div className="flex items-center justify-center w-16 h-16 bg-main/10 rounded-2xl mb-6 group-hover:bg-main/20 transition-colors">
-                    <Globe className="h-8 w-8 text-main" />
-                  </div>
-                  <h3 className="text-xl font-bold text-navy mb-4">
-                    {choose.name}
-                  </h3>
-                  <p className="text-slate-600 leading-relaxed">
-                    {choose.description}
-                  </p>
-                </div>
-              </div>
+          {/* Desktop Sidebar */}
+          <div className="hidden lg:block lg:col-span-1">
+            <Card className="sticky top-4">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-lg">Navigation</CardTitle>
+              </CardHeader>
+              <CardContent className="pt-0">
+                <nav className="space-y-1">
+                  {sidebarSections.map((section) => {
+                    const Icon = section.icon;
+                    return (
+                      <button
+                        key={section.id}
+                        onClick={() => setActiveSection(section.id)}
+                        className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
+                          activeSection === section.id
+                            ? 'bg-blue-600 text-white'
+                            : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                        }`}
+                      >
+                        <Icon className="h-4 w-4 mr-3" />
+                        {section.label}
+                      </button>
+                    );
+                  })}
+                </nav>
+              </CardContent>
             </Card>
-          ))}
-        </div>
-      </div>
-      {/* Call to Action */}
-      <div className="py-20 bg-gradient-to-br from-navy to-navy/90 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,215,0,0.1),transparent)]"></div>
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">
-            Ready to Apply to Harvard?
-          </h2>
-          <p className="text-xl text-black/90 mb-10 leading-relaxed">
-            Get expert guidance on your Harvard University application with our
-            comprehensive consultation services.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/consultation">
-              <Button className="bg-main hover:bg-main/90 text-white font-semibold px-8 py-4 text-lg rounded-lg shadow-lg">
-                Book Application Consultation
-              </Button>
-            </Link>
-            <Link href="/services">
-              <Button
-                variant="outline"
-                className="border-black text-black hover:bg-[#ffc105] hover:text-black font-semibold px-8 py-4 text-lg rounded-lg"
-              >
-                View All Services
-              </Button>
-            </Link>
+          </div>
+
+          {/* Main Content Area */}
+          <div className="lg:col-span-3 mt-8 lg:mt-0">
+            <Card>
+              <CardContent className="p-6">
+                {renderContent()}
+              </CardContent>
+            </Card>
+
+            {/* Contact Form Section */}
+            <Card className="mt-8">
+              <CardHeader>
+                <CardTitle className="text-center text-2xl text-blue-900">Talk to our Experts</CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="firstName">First Name *</Label>
+                      <Input
+                        id="firstName"
+                        placeholder="Enter the first name"
+                        value={formData.firstName}
+                        onChange={(e) => handleInputChange('firstName', e.target.value)}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="lastName">Last Name *</Label>
+                      <Input
+                        id="lastName"
+                        placeholder="Enter the last name"
+                        value={formData.lastName}
+                        onChange={(e) => handleInputChange('lastName', e.target.value)}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="email">Email *</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        placeholder="Enter email address"
+                        value={formData.email}
+                        onChange={(e) => handleInputChange('email', e.target.value)}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="mobile">Mobile *</Label>
+                      <div className="flex">
+                        <Select defaultValue="91">
+                          <SelectTrigger className="w-20">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="91">🇮🇳 +91</SelectItem>
+                            <SelectItem value="44">🇬🇧 +44</SelectItem>
+                            <SelectItem value="1">🇺🇸 +1</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <Input
+                          id="mobile"
+                          placeholder="+44"
+                          className="flex-1 ml-2"
+                          value={formData.mobile}
+                          onChange={(e) => handleInputChange('mobile', e.target.value)}
+                          required
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="country">Country Of Residence *</Label>
+                      <Select onValueChange={(value) => handleInputChange('countryOfResidence', value)}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select Country" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="india">India</SelectItem>
+                          <SelectItem value="uk">United Kingdom</SelectItem>
+                          <SelectItem value="usa">United States</SelectItem>
+                          <SelectItem value="canada">Canada</SelectItem>
+                          <SelectItem value="australia">Australia</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label>Are you in UK right now? *</Label>
+                      <div className="flex space-x-4 mt-2">
+                        <label className="flex items-center">
+                          <input
+                            type="radio"
+                            name="inUKNow"
+                            value="yes"
+                            onChange={(e) => handleInputChange('inUKNow', e.target.value)}
+                            className="mr-2"
+                          />
+                          Yes
+                        </label>
+                        <label className="flex items-center">
+                          <input
+                            type="radio"
+                            name="inUKNow"
+                            value="no"
+                            onChange={(e) => handleInputChange('inUKNow', e.target.value)}
+                            className="mr-2"
+                          />
+                          No
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="typeOfStudy">Type of Study *</Label>
+                      <Select onValueChange={(value) => handleInputChange('typeOfStudy', value)}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Please select" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="undergraduate">Undergraduate</SelectItem>
+                          <SelectItem value="postgraduate">Postgraduate</SelectItem>
+                          <SelectItem value="phd">PhD</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label htmlFor="subject">Subject Interested *</Label>
+                      <Select onValueChange={(value) => handleInputChange('subjectInterested', value)}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Please select" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="art-design">Art & Design</SelectItem>
+                          <SelectItem value="business">Business</SelectItem>
+                          <SelectItem value="engineering">Engineering</SelectItem>
+                          <SelectItem value="medicine">Medicine</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start space-x-2">
+                    <Checkbox
+                      id="privacy"
+                      checked={formData.privacy}
+                      onCheckedChange={(checked) => handleInputChange('privacy', checked.toString())}
+                    />
+                    <Label htmlFor="privacy" className="text-sm text-gray-600 leading-relaxed">
+                      I hereby certify that, to the best of my knowledge, the provided information is true and accurate. The documents provided are 
+                      genuine and the applicant named above is a genuine student and intends to fulfil their student visa in its entirety.{' '}
+                      <Link href="/privacy-policy" className="text-blue-600 hover:underline">Privacy Policy</Link> *
+                    </Label>
+                  </div>
+
+                  <div className="text-center">
+                    <Button
+                      type="submit"
+                      className="bg-gradient-to-r from-blue-900 to-purple-800 hover:from-blue-800 hover:to-purple-700 text-white px-8 py-3 text-lg"
+                      disabled={!formData.privacy}
+                    >
+                      Submit
+                    </Button>
+                  </div>
+                </form>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>
