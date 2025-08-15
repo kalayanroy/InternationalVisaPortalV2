@@ -33,6 +33,7 @@ import StudentApplication from "@/pages/student-application";
 import AddUniversity from "@/pages/add-university";
 import AttachmentSystem from "@/pages/attachment-system";
 import FindCourse from "@/pages/find-course";
+import FindCourses from "@/pages/find-courses";
 import SOPGenerator from "@/pages/sop-generator";
 import MigrationService from "@/pages/migration-service";
 import EnglishTestBook from "@/pages/english-test-book";
@@ -87,6 +88,7 @@ function Router() {
       <Route path="/add-university" component={AddUniversity} />
       <Route path="/attachment-system" component={AttachmentSystem} />
       <Route path="/find-course" component={FindCourse} />
+      <Route path="/find-courses" component={FindCourses} />
       <Route path="/courses" component={FindCourse} />
       <Route path="/courses/:level" component={FindCourse} />
       <Route path="/sop-generator" component={SOPGenerator} />
