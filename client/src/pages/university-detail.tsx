@@ -9,10 +9,22 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 
-// Mock university data - would normally come from API
-const getUniversityData = (id: string) => {
-  return {
-    id,
+// University database - matches the universities from find-courses page
+const universityDatabase = {
+  '1': {
+    id: '1',
+    name: 'Amity University London',
+    shortName: 'AMITY',
+    location: 'London, UK',
+    country: 'United Kingdom',
+    founded: 2010,
+    image: '/api/placeholder/1200/400',
+    logo: 'AMITY',
+    description: 'Amity University London offers a unique educational experience with modern facilities and expert faculty in the heart of London.',
+    fullDescription: `Located in London, Amity University provides world-class education with state-of-the-art facilities. Our programs are designed to meet international standards and prepare students for global careers. The university offers a vibrant campus life with diverse student community from around the world.`,
+  },
+  '2': {
+    id: '2',
     name: 'Arts University Bournemouth',
     shortName: 'AUB',
     location: 'Poole, England',
@@ -20,54 +32,158 @@ const getUniversityData = (id: string) => {
     founded: 1880,
     image: '/api/placeholder/1200/400',
     logo: 'AUB',
-    description: 'Arts University Bournemouth (AUB) in the UK is one of the top specialist universities for Art and Design in the UK. Known for its high-quality education in creative subjects, it is the perfect university for someone who wants to pursue a career in a creative industry.',
-    fullDescription: `Located in the beautiful southern town of Bournemouth, students will still be able to enjoy the excitement of a famously student-friendly city in combination with the laid-back lifestyle of a seaside town.
+    description: 'Arts University Bournemouth (AUB) is one of the top specialist universities for Art and Design in the UK. Known for its high-quality education in creative subjects.',
+    fullDescription: `Located in the beautiful southern town of Bournemouth, students will enjoy the excitement of a famously student-friendly city in combination with the laid-back lifestyle of a seaside town. Arts University Bournemouth is a fantastic choice for any creative students looking to study in a supportive, well-equipped environment.`,
+  },
+  '3': {
+    id: '3',
+    name: 'University of Greenwich',
+    shortName: 'GREENWICH',
+    location: 'London, UK',
+    country: 'United Kingdom',
+    founded: 1890,
+    image: '/api/placeholder/1200/400',
+    logo: 'UOG',
+    description: 'University of Greenwich is a public university located in London and Kent, United Kingdom. It has three campuses in London and Kent.',
+    fullDescription: `The University of Greenwich offers a wide range of undergraduate and postgraduate programs across various disciplines. With historic campuses and modern facilities, the university provides an excellent learning environment for students from all backgrounds.`,
+  },
+  '4': {
+    id: '4',
+    name: 'University of Westminster',
+    shortName: 'WESTMINSTER',
+    location: 'London, UK',
+    country: 'United Kingdom',
+    founded: 1838,
+    image: '/api/placeholder/1200/400',
+    logo: 'UOW',
+    description: 'University of Westminster is a public university based in London, United Kingdom. Founded in 1838, it was the first polytechnic institution in the UK.',
+    fullDescription: `As one of London's most diverse universities, Westminster offers innovative courses and world-class research opportunities. Located in the heart of London, students have access to incredible career opportunities and cultural experiences.`,
+  },
+  '5': {
+    id: '5',
+    name: 'Coventry University',
+    shortName: 'COVENTRY',
+    location: 'Coventry, UK',
+    country: 'United Kingdom',
+    founded: 1843,
+    image: '/api/placeholder/1200/400',
+    logo: 'CU',
+    description: 'Coventry University is a public research university in Coventry, England. The origins of Coventry University can be traced back to 1843.',
+    fullDescription: `Coventry University is known for its innovative approach to education and strong industry connections. The university offers a wide range of programs and has a modern campus with excellent facilities for student life and learning.`,
+  },
+  '6': {
+    id: '6',
+    name: 'University of Bradford',
+    shortName: 'BRADFORD',
+    location: 'Bradford, UK',
+    country: 'United Kingdom',
+    founded: 1966,
+    image: '/api/placeholder/1200/400',
+    logo: 'UOB',
+    description: 'University of Bradford is a public research university located in Bradford, West Yorkshire, England. It received its Royal Charter in 1966.',
+    fullDescription: `The University of Bradford is renowned for its research excellence and innovative teaching methods. With a strong focus on employability and practical learning, the university prepares students for successful careers in their chosen fields.`,
+  }
+};
 
-Arts University Bournemouth is a fantastic choice for any creative students looking to study in a supportive, well-equipped environment. With its excellent facilities, expert teaching staff, and strong industry connections, AUB provides students with the skills and knowledge they need to succeed in their chosen creative field.`,
+// Mock university data - would normally come from API
+const getUniversityData = (id: string) => {
+  const university = universityDatabase[id as keyof typeof universityDatabase];
+  
+  if (!university) {
+    // Default fallback to Arts University Bournemouth
+    return universityDatabase['2'];
+  }
+
+  // Generate dynamic data based on university
+  const generateUniversityStats = (uni: any) => {
+    const statsMap: Record<string, any> = {
+      '1': { foundingYear: '2010', guardiankings: '#983', worldRanking: 'THE: 1862', ukRanking: 'QS: #1001', graduateAvailable: '95%' },
+      '2': { foundingYear: '1880', guardiankings: '#100', worldRanking: 'Not Rated', ukRanking: 'Not Rated', graduateAvailable: 'DA' },
+      '3': { foundingYear: '1890', guardiankings: '#67', worldRanking: 'THE: 601-800', ukRanking: 'QS: #701-750', graduateAvailable: '92%' },
+      '4': { foundingYear: '1838', guardiankings: '#35', worldRanking: 'THE: 401-500', ukRanking: 'QS: #651-700', graduateAvailable: '89%' },
+      '5': { foundingYear: '1843', guardiankings: '#25', worldRanking: 'THE: 351-400', ukRanking: 'QS: #511-520', graduateAvailable: '94%' },
+      '6': { foundingYear: '1966', guardiankings: '#45', worldRanking: 'THE: 501-600', ukRanking: 'QS: #801-1000', graduateAvailable: '88%' }
+    };
+    return statsMap[uni.id] || statsMap['2'];
+  };
+
+  const generatePrograms = (uni: any) => {
+    const programsMap: Record<string, any[]> = {
+      '1': [
+        { name: 'BSc Computer Science', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'MBA Business Administration', level: 'Postgraduate', intake: 'September 2025' },
+        { name: 'MSc Data Science', level: 'Postgraduate', intake: 'January 2025' },
+        { name: 'BBA International Business', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'BSc Engineering', level: 'Undergraduate', intake: 'September 2025' }
+      ],
+      '2': [
+        { name: 'BA Acting', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'BA Animation Production', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'BA Architecture Part 1 ARB RIBA', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'BA Commercial Photography', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'BA Creative Direction', level: 'Undergraduate', intake: 'September 2025' }
+      ],
+      '3': [
+        { name: 'BSc Business Management', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'MSc Maritime Studies', level: 'Postgraduate', intake: 'September 2025' },
+        { name: 'BA Architecture', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'BSc Computing', level: 'Undergraduate', intake: 'January 2025' },
+        { name: 'MA Creative Writing', level: 'Postgraduate', intake: 'September 2025' }
+      ],
+      '4': [
+        { name: 'BA Media Communications', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'MSc Computer Science', level: 'Postgraduate', intake: 'September 2025' },
+        { name: 'BA Fashion Design', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'MBA Global Business', level: 'Postgraduate', intake: 'January 2025' },
+        { name: 'BSc Psychology', level: 'Undergraduate', intake: 'September 2025' }
+      ],
+      '5': [
+        { name: 'BEng Automotive Engineering', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'MSc International Business', level: 'Postgraduate', intake: 'September 2025' },
+        { name: 'BSc Nursing', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'BA Art and Design', level: 'Undergraduate', intake: 'January 2025' },
+        { name: 'MSc Engineering Management', level: 'Postgraduate', intake: 'September 2025' }
+      ],
+      '6': [
+        { name: 'BSc Pharmacy', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'MSc Management', level: 'Postgraduate', intake: 'September 2025' },
+        { name: 'BEng Civil Engineering', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'BSc Optometry', level: 'Undergraduate', intake: 'September 2025' },
+        { name: 'MA Peace Studies', level: 'Postgraduate', intake: 'January 2025' }
+      ]
+    };
+    return programsMap[uni.id] || programsMap['2'];
+  };
+
+  return {
+    ...university,
     
     // Rankings and stats
-    stats: {
-      foundingYear: '1880',
-      guardiankings: '#100',
-      worldRanking: 'Not Rated',
-      ukRanking: 'Not Rated',
-      graduateAvailable: 'DA'
-    },
+    stats: generateUniversityStats(university),
     
     rankings: {
-      guardian: '#100 | The World Rankings, Year 2024 - #909009 | QS World Rankings, Year 2024 - #909009'
+      guardian: `${generateUniversityStats(university).guardiankings} | The World Rankings, Year 2024 - ${generateUniversityStats(university).worldRanking} | QS World Rankings, Year 2024 - ${generateUniversityStats(university).ukRanking}`
     },
     
     // Programs
-    programs: [
-      { name: 'BA Acting', level: 'Undergraduate', intake: 'September 2025' },
-      { name: 'BA Animation Production', level: 'Undergraduate', intake: 'September 2025' },
-      { name: 'BA Architecture Part 1 ARB RIBA', level: 'Undergraduate', intake: 'September 2025' },
-      { name: 'BA Business of Games', level: 'Undergraduate', intake: 'September 2025' },
-      { name: 'BA Commercial Photography', level: 'Undergraduate', intake: 'September 2025' },
-      { name: 'BA Communication Design and Strategy', level: 'Undergraduate', intake: 'September 2025' },
-      { name: 'BA Costume', level: 'Undergraduate', intake: 'September 2025' },
-      { name: 'BA Creative Direction', level: 'Undergraduate', intake: 'September 2025' },
-      { name: 'BA Creative Writing', level: 'Undergraduate', intake: 'September 2025' },
-      { name: 'BA Creative Writing Online', level: 'Undergraduate', intake: 'September 2025' }
-    ],
+    programs: generatePrograms(university),
     
     // Services
     services: {
-      facilities: 'Studying at Arts University Bournemouth (AUB) also gives students access to excellent services and facilities focused on creative disciplines, including state-of-the-art studios, workshops, and digital labs specialised for art, design, media, and performance.',
-      support: 'The university also provides mental health support, financial advice and counselling.'
+      facilities: `Studying at ${university.name} gives students access to excellent modern facilities and services designed to support academic success. The university provides state-of-the-art learning spaces, laboratories, libraries, and specialized facilities relevant to their programs.`,
+      support: 'The university provides comprehensive student support services including mental health support, financial advice, career counselling, and academic guidance.'
     },
     
     // Student Life
     studentLife: {
-      community: 'AUB has a friendly and creative community, where students can express themselves and collaborate together on different projects.',
-      location: 'Bournemouth is a fantastic place to study, offering a mix of city life and coastal scenery. With its beaches, green parks, and lively arts scene students can enjoy a relaxed and inspiring environment.',
-      transport: 'The town has an exciting atmosphere thanks to its large student population, and offers plenty of entertainment, including cafes, restaurants, nightlife and shops. Bournemouth\'s excellent public transport links also make it easy to explore the surrounding areas or visit nearby cities like London.',
-      activities: 'Students can choose from a wide variety of clubs and societies to join, including Animation Club, Climbing Club and Jazz House Fusion Society, making it much easier to meet new people and explore different interests.'
+      community: `${university.name} has a diverse and vibrant community where students from different backgrounds come together to learn, collaborate, and grow together.`,
+      location: `Located in ${university.location}, students enjoy access to a dynamic environment that combines academic excellence with rich cultural and social opportunities.`,
+      transport: `The area offers excellent transport links making it easy to explore surrounding areas and connect with major cities. Students have access to various entertainment, dining, and recreational facilities.`,
+      activities: 'Students can participate in a wide variety of clubs, societies, and extracurricular activities, making it easy to meet new people, develop new skills, and explore diverse interests.'
     },
     
     // Accommodation
-    accommodation: 'The university offers several accommodation options for students. For first-year undergraduates, Madeira Road halls provide a number of rooms with great access to transport. Other options include live on-campus halls and Home Park halls, which are available for foundation and first-year undergraduate students. AUB\'s accommodation service is also available to help students find private accommodation if needed.',
+    accommodation: `${university.name} offers various accommodation options for students. The university provides on-campus residence halls and assists students in finding suitable private accommodation. First-year students are given priority for university-managed housing, and the accommodation services team is available to help all students find appropriate housing solutions.`,
     
     faculties: ['Art & Design', 'Media & Communication', 'Performance'],
     studyLevels: ['Undergraduate', 'Postgraduate'],
@@ -124,13 +240,13 @@ export default function UniversityDetail() {
             <div>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Overview</h2>
               <p className="text-gray-700 leading-relaxed mb-4">
-                <Link href="#" className="text-blue-600 hover:underline">Arts University Bournemouth (AUB)</Link> in the UK is one of the top specialist universities for Art and Design in the UK. Known for its high-quality education in creative subjects, it is the perfect university for someone who wants to pursue a career in a creative industry.
+                <Link href="#" className="text-blue-600 hover:underline">{university.name}</Link> {university.description}
               </p>
               <p className="text-gray-700 leading-relaxed mb-4">
-                Located in the beautiful southern town of Bournemouth, students will still be able to enjoy the excitement of a famously student-friendly city in combination with the laid back lifestyle of coastal scenery.
+                {university.fullDescription}
               </p>
               <p className="text-gray-700 leading-relaxed mb-6">
-                Arts University Bournemouth is a fantastic choice for any creative students looking to study in a supportive, well-equipped environment. With its excellent...
+                {university.name} offers excellent facilities and comprehensive programs designed to prepare students for successful careers in their chosen fields...
               </p>
               <Button variant="link" className="text-blue-600 p-0">
                 Read More
@@ -144,7 +260,7 @@ export default function UniversityDetail() {
                   <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
                     <div className="w-0 h-0 border-l-8 border-l-white border-t-4 border-t-transparent border-b-4 border-b-transparent ml-1"></div>
                   </div>
-                  <p className="text-lg font-semibold">AUB | This is AUB</p>
+                  <p className="text-lg font-semibold">{university.shortName} | This is {university.shortName}</p>
                 </div>
               </div>
             </div>
@@ -154,7 +270,7 @@ export default function UniversityDetail() {
       case 'programmes':
         return (
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Arts University Bournemouth Programmes</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">{university.name} Programmes</h2>
             
             {/* Filter Section */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
