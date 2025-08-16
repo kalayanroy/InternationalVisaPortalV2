@@ -363,6 +363,12 @@ export default function FindPerfectMatch() {
   const [showResults, setShowResults] = useState(false);
   const [, setLocation] = useLocation();
 
+  // ✅ Updated Country Click
+  const handleCountryClick = (countryName: string) => {
+    const encodedName = encodeURIComponent(countryName);
+    setLocation(`/find-courses?country=${encodedName}`);
+  };
+
   // Filter data based on search query and category
   const getFilteredData = () => {
     const query = searchQuery.toLowerCase().trim();
@@ -427,7 +433,8 @@ export default function FindPerfectMatch() {
     }
   };
 
-  const handleCountryClick = (countryName: string) => {
+  {
+    /*const handleCountryClick = (countryName: string) => {
     const country = allCountries.find((c) => c.name === countryName);
     if (country && country.route) {
       setLocation(country.route);
@@ -435,7 +442,8 @@ export default function FindPerfectMatch() {
       setSearchQuery(countryName);
       setShowResults(true);
     }
-  };
+  };*/
+  }
 
   const handleUniversityClick = (universityName: string) => {
     // Redirect to courses page with university name as parameter

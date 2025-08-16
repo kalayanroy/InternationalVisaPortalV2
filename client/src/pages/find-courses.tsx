@@ -24,7 +24,7 @@ import {
   Filter,
   ChevronDown,
 } from "lucide-react";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 
 interface University {
   id: string;
@@ -873,12 +873,13 @@ const countries = [
 
 export default function FindCourses() {
   const [location] = useLocation();
-
+  
   // Scroll to top on route change
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [location]);
 
+  // State for filters
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFaculties, setSelectedFaculties] = useState<string[]>([]);
   const [selectedStudyLevel, setSelectedStudyLevel] = useState("");
@@ -886,6 +887,20 @@ export default function FindCourses() {
   const [selectedIntakeYear, setSelectedIntakeYear] = useState("");
   const [selectedCountry, setSelectedCountry] = useState("");
   const [showFilters, setShowFilters] = useState(false);
+
+  // Handle URL parameters for automatic filtering
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const countryParam = urlParams.get('country');
+    
+    if (countryParam) {
+      const decodedCountry = decodeURIComponent(countryParam);
+      // Check if the country exists in our countries list
+      if (countries.includes(decodedCountry)) {
+        setSelectedCountry(decodedCountry);
+      }
+    }
+  }, [location]);
 
   const handleFacultyChange = (faculty: string, checked: boolean) => {
     if (checked) {
