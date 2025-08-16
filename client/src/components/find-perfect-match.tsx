@@ -53,6 +53,7 @@ const allCountries = [
     universities: "26 Universities",
     description: "Top education destination with excellent work opportunities",
     route: "/australia-universities",
+    logo: "http://upload.wikimedia.org/wikipedia/commons/b/b9/Flag_of_Australia.svg",
   },
   {
     code: "CA",
@@ -60,6 +61,7 @@ const allCountries = [
     universities: "15+ Universities",
     description: "Affordable education with immigration pathways",
     route: "/canada-university",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Flag_of_Canada_%28by_Boracasli%29.svg/1920px-Flag_of_Canada_%28by_Boracasli%29.svg.png",
   },
   {
     code: "UK",
@@ -67,6 +69,7 @@ const allCountries = [
     universities: "22 Universities",
     description: "Historic universities with world-class research",
     route: "/uk-universities",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/1920px-Flag_of_the_United_Kingdom_%281-2%29.svg.png",
   },
   {
     code: "US",
@@ -74,6 +77,7 @@ const allCountries = [
     universities: "100+ Universities",
     description: "Leading innovation and research opportunities",
     route: "/usa-university",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg",
   },
   {
     code: "CN",
@@ -81,6 +85,7 @@ const allCountries = [
     universities: "15+ Universities",
     description: "China offers affordable education with rapid economic growth",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_the_People%27s_Republic_of_China.svg",
   },
   {
     code: "DK",
@@ -89,6 +94,7 @@ const allCountries = [
     description:
       "Denmark offers high-quality education with focus on innovation",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/9/9c/Flag_of_Denmark.svg",
   },
   {
     code: "AE",
@@ -97,6 +103,7 @@ const allCountries = [
     description:
       "Dubai offers modern education in a tax-free environment with excellent business opportunities",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/c/cb/Flag_of_the_United_Arab_Emirates.svg",
   },
   {
     code: "HU",
@@ -105,6 +112,7 @@ const allCountries = [
     description:
       "Hungary offers affordable European education with strong programs in medicine and engineering",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/c/c1/Flag_of_Hungary.svg",
   },
   {
     code: "IN",
@@ -113,14 +121,15 @@ const allCountries = [
     description:
       "India offers affordable education with strong technical programs and rich cultural experiences",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/4/41/Flag_of_India.svg",
   },
-
   {
     code: "DE",
     name: "Germany",
     universities: "18+ Universities",
     description: "World-class engineering and research programs",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/b/ba/Flag_of_Germany.svg",
   },
   {
     code: "FR",
@@ -128,6 +137,7 @@ const allCountries = [
     universities: "12+ Universities",
     description: "Excellence in business and luxury management",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/en/c/c3/Flag_of_France.svg",
   },
   {
     code: "NZ",
@@ -135,6 +145,7 @@ const allCountries = [
     universities: "8+ Universities",
     description: "Beautiful landscapes with quality education",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/3/3e/Flag_of_New_Zealand.svg",
   },
   {
     code: "JP",
@@ -142,6 +153,7 @@ const allCountries = [
     universities: "10+ Universities",
     description: "Technology innovation and cultural diversity",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/en/9/9e/Flag_of_Japan.svg",
   },
   {
     code: "KR",
@@ -149,6 +161,7 @@ const allCountries = [
     universities: "8+ Universities",
     description: "Advanced technology and competitive programs",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_South_Korea.svg",
   },
   {
     code: "MY",
@@ -157,6 +170,7 @@ const allCountries = [
     description:
       "Malaysia offers affordable, quality education in English with a multicultural environment and tropical lifestyle",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/6/66/Flag_of_Malaysia.svg",
   },
   {
     code: "NO",
@@ -165,6 +179,7 @@ const allCountries = [
     description:
       "Norway offers free, high-quality education with excellent living standards and natural beauty",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Norway.svg",
   },
   {
     code: "PO",
@@ -173,6 +188,7 @@ const allCountries = [
     description:
       "Poland offers affordable European education with rich history and growing economic opportunities.",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/1/12/Flag_of_Poland.svg",
   },
   {
     code: "QA",
@@ -181,6 +197,7 @@ const allCountries = [
     description:
       "Qatar offers modern education with world-class facilities in a tax-free environment with excellent infrastructure",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/6/65/Flag_of_Qatar.svg",
   },
   {
     code: "SE",
@@ -189,6 +206,7 @@ const allCountries = [
     description:
       "Sweden offers high-quality education with focus on innovation, sustainability, and excellent quality of life.",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Flag_of_Sweden.svg",
   },
 ];
 
@@ -600,9 +618,13 @@ export default function FindPerfectMatch() {
                       {activeCategory === "countries" && (
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
-                              {(item as any).code}
-                            </div>
+                            <img
+                              src={(item as any).logo}
+                              alt={`${(item as any).logo} logo`}
+                              width={80}
+                              height={80}
+                              className="w12 h12 object-contain rounded-md"
+                            />
                             <div>
                               <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
                                 {item.name}
@@ -689,9 +711,13 @@ export default function FindPerfectMatch() {
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 bg-gradient-to-br from-teal-600 to-teal-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
-                          {country.code}
-                        </div>
+                        <img
+                          src={(country as any).logo}
+                          alt={`${(country as any).logo} logo`}
+                          width={80}
+                          height={50}
+                          className="w12 h12 object-contain rounded-md"
+                        />
                         <div>
                           <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
                             {country.name}
