@@ -179,6 +179,408 @@ Brunel University London offers a modern and supportive educational environment,
 
 With more than 130 years of combined teaching expertise, Buckinghamshire New University is committed to helping its students in acquiring the skills needed for their chosen fields of study. You’ll benefit from the university's close contacts with businesses, learning opportunities such as workshops and placements, and enthusiastic instructors with practical expertise in the field.`,
   },
+  "11": {
+    id: "11",
+    name: "Canterbury Christ Church University",
+    shortName: "Canterbury",
+    location: "Canterbury, Kent, England",
+    country: "United Kingdom",
+    founded: 1966,
+    image: "/api/placeholder/1200/400",
+    logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/canterbury-christ-church-logo.original.webp",
+    description:
+      "Canterbury Christ Church University (CCCU) is a friendly and welcoming university in the historic city of Canterbury, with additional campuses in Medway and Tunbridge Wells. ",
+    fullDescription: `Canterbury Christ Church University (CCCU) is a friendly and welcoming university in the historic city of Canterbury, with additional campuses in Medway and Tunbridge Wells. 
+
+Canterbury Christ Church University’s courses include a range of undergraduate and postgraduate programmes in areas like teaching, health, business, arts, and social sciences. It’s a great choice for international students looking for a peaceful place to study.
+
+The main campus is in Canterbury, a beautiful city known for its history and famous Canterbury Cathedral. `,
+  },
+  "12": {
+    id: "12",
+    name: "Cardiff Metropolitan University",
+    shortName: "Cardiff",
+    location: "Cardiff, Wales",
+    country: "United Kingdom",
+    founded: 1966,
+    image: "/api/placeholder/1200/400",
+    logo: "ttps://mie-global-te43fd.s3.amazonaws.com/static/images/Cardiff_Metropolitan_University-logo.original.original.webp",
+    description:
+      "Cardiff Metropolitan University, often called Cardiff Met, is a university located in Cardiff, the capital of Wales.",
+    fullDescription: `Cardiff Metropolitan University, often called Cardiff Met, is a university located in Cardiff, the capital of Wales. It offers a variety of undergraduate and postgraduate courses, including Business, Health Sciences, Art and Design, Education, and Sports Science. The university focuses on helping students gain the skills they need for successful careers, making it a popular choice for students from the UK and around the world.
+
+The university is based on two campuses, Llandaff and Cyncoed, which offer modern facilities and are close to Cardiff city center. Cardiff is a city full of friendly locals and culture, providing a lively environment with plenty of activities for students. `,
+  },
+  "13": {
+    id: "13",
+    name: "Coventry University",
+    shortName: "Coventry",
+    location: "Coventry, England",
+    country: "United Kingdom",
+    founded: 1966,
+    image: "/api/placeholder/1200/400",
+    logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/IMG-20240813-WA0027.original.original.webp",
+    description:
+      "Coventry University is a respected university in the city of Coventry, England, with additional campuses in London and Scarborough.",
+    fullDescription: `Coventry University is a respected university in the city of Coventry, England, with additional campuses in London and Scarborough. Coventry University has courses that include a wide range of undergraduate and postgraduate courses in fields like Engineering, Business, Art and Design, Health Sciences, and Media. 
+
+Known for its focus on innovation and employability, Coventry University provides students with hands-on learning and strong support services, making it a popular choice for students from around the world.`,
+  },
+  "14": {
+    id: "14",
+    name: "The University of Sydney",
+    shortName: "USyd",
+    location: "Sydney, New South Wales",
+    country: "Australia",
+    founded: 1850,
+    image: "", // apnar pasonder URL dite paren
+    logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1PT8W2hmo59_iOHyQVeLe3CxXQHt6LP4X8A&s", // logo URL
+    description:
+      "Australia’s oldest university and a member of the Group of Eight.",
+    fullDescription:
+      "Founded in 1850, the University of Sydney is the oldest university in Australia and Oceania. It is a public research institution located in Sydney, known for its sandstone campus, diverse faculties, and significant contributions to research and education.",
+  },
+  "15": {
+    id: "15",
+    name: "University of Tasmania",
+    shortName: "UTas",
+    location: "Hobart, Tasmania",
+    country: "Australia",
+    founded: 1890,
+    image: "",
+    logo: "data:image/png;base64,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",
+    description:
+      "Fourth oldest university in Australia, with strong focus on sustainability and marine research.",
+    fullDescription:
+      "Established in 1890 (with Christ College from 1846), the University of Tasmania is the fourth oldest Australian university. It has campuses in Hobart, Launceston, Burnie and Sydney, and is recognized for its leadership in sustainability, climate research, and marine studies.",
+  },
+  "16": {
+    id: "16",
+    name: "Federation University Australia",
+    shortName: "FedUni",
+    location: "Ballarat, Victoria",
+    country: "Australia",
+    founded: 1994,
+    image: "",
+    logo: "https://www.federation.edu.au/contentassets/5de6b8829b7343528c6d662a0474eb9b/federation-uni_logo_blue-2024_rgb.png",
+    description: "Dual-sector university with historic roots dating to 1870.",
+    fullDescription:
+      "Federation University Australia (formerly University of Ballarat) traces its origins to the School of Mines Ballarat established in 1870. Renamed in 2014, it offers both higher education and vocational training across multiple campuses including Ballarat, Churchill, Horsham, and Melbourne.",
+  },
+  "17": {
+    id: "17",
+    name: "University of New England",
+    shortName: "UNE",
+    location: "Armidale, New South Wales",
+    country: "Australia",
+    founded: 1938,
+    image: "",
+    logo: "https://www.une.edu.au/_design/une-corporate-website/site-name-website/logo.png",
+    description:
+      "First Australian university established outside a state capital.",
+    fullDescription:
+      "Founded in 1938, the University of New England (UNE) in Armidale was the first Australian university located outside a state capital. It is a regional research university with strong student satisfaction and offers a breadth of undergraduate and postgraduate programs.",
+  },
+  "18": {
+    id: "18",
+    name: "Australian National University",
+    shortName: "ANU",
+    location: "Canberra, Australian Capital Territory",
+    country: "Australia",
+    founded: 1946,
+    image: "",
+    logo: "https://d1blp3aor2iuhp.cloudfront.net/images/logos/logo-ANU-black.svg",
+    description:
+      "Australia's only national university, renowned for research and international rankings.",
+    fullDescription:
+      "The Australian National University (ANU) was founded in 1946 in Canberra as the country's only national university. It is a member of the Group of Eight and recognized globally for its research strength in politics, science, and humanities.",
+  },
+  "19": {
+    id: "19",
+    name: "Monash University",
+    shortName: "Monash",
+    location: "Melbourne, Victoria",
+    country: "Australia",
+    founded: 1958,
+    image: "",
+    logo: "https://www.monash.edu/__data/assets/git_bridge/0006/509343/deploy/mysource_files/monash-logo-mono.svg",
+    description:
+      "Australia’s largest university by student numbers, member of the Group of Eight.",
+    fullDescription:
+      "Established in 1958, Monash University is a leading public research institution headquartered in Melbourne. With international campuses in Malaysia and partnerships across the world, Monash is known for its innovation, medical research, and large global alumni network.",
+  },
+  "20": {
+    id: "20",
+    name: "La Trobe University",
+    shortName: "La Trobe",
+    location: "Melbourne, Victoria",
+    country: "Australia",
+    founded: 1964,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/b/be/La_Trobe_University_logo.svg/1920px-La_Trobe_University_logo.svg.png",
+    description:
+      "Public research university with a strong reputation in humanities and life sciences.",
+    fullDescription:
+      "La Trobe University, established in 1964, is based in Melbourne with multiple campuses across Victoria. It is recognized for excellence in archaeology, history, nursing, and sports-related subjects.",
+  },
+  "21": {
+    id: "21",
+    name: "The University of Western Australia",
+    shortName: "UWA",
+    location: "Perth, Western Australia",
+    country: "Australia",
+    founded: 1911,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/5e/The_University_of_Western_Australia_logo.svg/1920px-The_University_of_Western_Australia_logo.svg.png",
+    description:
+      "One of Australia’s Group of Eight universities, based in Perth.",
+    fullDescription:
+      "Founded in 1911, the University of Western Australia (UWA) is the oldest university in Western Australia. It is a prestigious member of the Group of Eight, known for high-quality research, especially in mining, earth sciences, and medical fields.",
+  },
+  "22": {
+    id: "22",
+    name: "Queensland University of Technology",
+    shortName: "QUT",
+    location: "Brisbane, Queensland",
+    country: "Australia",
+    founded: 1989,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/e/e7/Queensland_University_of_Technology_logo.svg/1920px-Queensland_University_of_Technology_logo.svg.png",
+    description:
+      "Public research university known as 'a university for the real world'.",
+    fullDescription:
+      "Queensland University of Technology (QUT), established in 1989, is based in Brisbane. QUT emphasizes practical learning and industry connections, with notable programs in engineering, business, and creative industries.",
+  },
+  "23": {
+    id: "23",
+    name: "RMIT University",
+    shortName: "RMIT",
+    location: "Melbourne, Victoria",
+    country: "Australia",
+    founded: 1887,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/RMIT_University_Logo.svg/1920px-RMIT_University_Logo.svg.png",
+    description: "Global university of technology, design and enterprise.",
+    fullDescription:
+      "RMIT University, founded in 1887 as the Working Men’s College, is a leading public research university in Melbourne. Known for strong industry links, it has campuses in Melbourne, Vietnam, and partnerships worldwide.",
+  },
+  "24": {
+    id: "24",
+    name: "Charles Sturt University",
+    shortName: "CSU",
+    location: "Regional New South Wales",
+    country: "Australia",
+    founded: 1989,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/5e/Charles_Sturt_University_2019_logo.svg/1920px-Charles_Sturt_University_2019_logo.svg.png",
+    description:
+      "Regional multi-campus public university serving inland New South Wales.",
+    fullDescription:
+      "Charles Sturt University (CSU) was established in 1989 and operates across multiple campuses in Bathurst, Wagga Wagga, Orange, Albury-Wodonga, and Dubbo. CSU is committed to serving regional communities with strong programs in agriculture, education, and policing.",
+  },
+  "25": {
+    id: "25",
+    name: "Bond University",
+    shortName: "Bond",
+    location: "Gold Coast, Queensland",
+    country: "Australia",
+    founded: 1987,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/b/b0/Logotype_of_Bond_University.svg/1920px-Logotype_of_Bond_University.svg.png",
+    description: "Australia’s first private not-for-profit university.",
+    fullDescription:
+      "Established in 1987, Bond University is located on the Gold Coast, Queensland. It is the first private, not-for-profit university in Australia, offering small-class learning, strong law and business programs, and accelerated degrees.",
+  },
+  "26": {
+    id: "26",
+    name: "Griffith University",
+    shortName: "Griffith",
+    location: "Brisbane and Gold Coast, Queensland",
+    country: "Australia",
+    founded: 1971,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/a/a9/Griffith_University_Logo_Variant_2022.svg/1024px-Griffith_University_Logo_Variant_2022.svg.png",
+    description:
+      "Public research university with a reputation for social and environmental research.",
+    fullDescription:
+      "Griffith University was founded in 1971 and has campuses in Brisbane, Logan, and the Gold Coast. It is recognized for innovation in Asian studies, environmental sciences, and social sciences.",
+  },
+  "27": {
+    id: "27",
+    name: "The University of Queensland",
+    shortName: "UQ",
+    location: "Brisbane, Queensland",
+    country: "Australia",
+    founded: 1909,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/8/8c/Logo_of_the_University_of_Queensland.svg/1920px-Logo_of_the_University_of_Queensland.svg.png",
+    description:
+      "A member of the Group of Eight and one of the world’s top-ranked universities.",
+    fullDescription:
+      "Founded in 1909, the University of Queensland (UQ) is one of Australia’s oldest and most prestigious universities. It is internationally renowned for research excellence in science, medicine, and technology, and is a member of the Group of Eight.",
+  },
+  "28": {
+    id: "28",
+    name: "The University of Melbourne",
+    shortName: "Melbourne",
+    location: "Melbourne, Victoria",
+    country: "Australia",
+    founded: 1853,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/a/ab/The_University_of_Melbourne_Logo.png",
+    description:
+      "Australia’s second-oldest university and member of the Group of Eight.",
+    fullDescription:
+      "Established in 1853, the University of Melbourne is Australia’s second-oldest university and a world-leading public research institution. It is consistently ranked among the top universities globally, known for teaching, research, and cultural contributions.",
+  },
+  "29": {
+    id: "29",
+    name: "The University of New South Wales",
+    shortName: "UNSW",
+    location: "Sydney, New South Wales",
+    country: "Australia",
+    founded: 1949,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/4/4d/University_of_New_South_Wales_Logo.png",
+    description: "Leading research university and Group of Eight member.",
+    fullDescription:
+      "The University of New South Wales (UNSW Sydney), founded in 1949, is a research-intensive university in Sydney. It is globally recognized for programs in engineering, business, law, and technology innovation.",
+  },
+  "30": {
+    id: "30",
+    name: "University of South Australia",
+    shortName: "UniSA",
+    location: "Adelaide, South Australia",
+    country: "Australia",
+    founded: 1991,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/c/c2/University_of_South_Australia_Logo.png",
+    description:
+      "Modern, innovative university focused on applied research and industry engagement.",
+    fullDescription:
+      "The University of South Australia (UniSA) was founded in 1991 through the merger of several institutions. With campuses across Adelaide, it is known for strong industry partnerships and practical approaches to education.",
+  },
+  "31": {
+    id: "31",
+    name: "University of Wollongong",
+    shortName: "UOW",
+    location: "Wollongong, New South Wales",
+    country: "Australia",
+    founded: 1975,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/3/30/University_of_Wollongong_Logo.png",
+    description:
+      "A globally recognized university in New South Wales with a strong research reputation.",
+    fullDescription:
+      "Established in 1975, the University of Wollongong (UOW) is a leading public research university in New South Wales. It is known for its focus on engineering, information sciences, and student satisfaction.",
+  },
+  "32": {
+    id: "32",
+    name: "Western Sydney University",
+    shortName: "WSU",
+    location: "Sydney, New South Wales",
+    country: "Australia",
+    founded: 1989,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/b/bd/Logo_of_Western_Sydney_University.png",
+    description: "Public university serving Greater Western Sydney region.",
+    fullDescription:
+      "Western Sydney University (WSU), established in 1989, is a major public institution serving the Greater Western Sydney area. It offers diverse undergraduate and postgraduate programs with a strong focus on accessibility and community impact.",
+  },
+  "33": {
+    id: "33",
+    name: "Australian National University",
+    shortName: "ANU",
+    location: "Canberra, Australian Capital Territory",
+    country: "Australia",
+    founded: 1946,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/4/4c/Australian_National_University_%28emblem%29.svg/1920px-Australian_National_University_%28emblem%29.svg.png",
+    description:
+      "Australia’s only national university, renowned for research excellence.",
+    fullDescription:
+      "Founded in 1946 by the Australian Parliament, ANU is a research-intensive public university located in Canberra and a prominent member of the Group of Eight.",
+  },
+  "34": {
+    id: "34",
+    name: "The University of Adelaide",
+    shortName: "Adelaide",
+    location: "Adelaide, South Australia",
+    country: "Australia",
+    founded: 1874,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/51/The_University_of_Adelaide_Logo.svg/1920px-The_University_of_Adelaide_Logo.svg.png",
+    description: "One of Australia’s oldest and Group of Eight universities.",
+    fullDescription:
+      "Established in 1874 in Adelaide, this public research university is a member of the Group of Eight and notable for its research in health and sciences.",
+  },
+  "35": {
+    id: "35",
+    name: "The University of New South Wales",
+    shortName: "UNSW",
+    location: "Sydney, New South Wales",
+    country: "Australia",
+    founded: 1949,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/4/4d/University_of_New_South_Wales_Logo.png",
+    description:
+      "Major research-intensive university and Group of Eight member.",
+    fullDescription:
+      "Founded in 1949, UNSW is a prominent public research university based in Sydney and part of the Group of Eight.",
+  },
+  "36": {
+    id: "36",
+    name: "James Cook University",
+    shortName: "JCU",
+    location: "Townsville, Queensland",
+    country: "Australia",
+    founded: 1970,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/9/9b/Logotype_of_James_Cook_University.svg/1920px-Logotype_of_James_Cook_University.svg.png",
+    description: "Leading tropical research university in northern Australia.",
+    fullDescription:
+      "Established in 1970 in Townsville, JCU focuses on tropical research and is recognised for marine and environmental sciences.",
+  },
+  "37": {
+    id: "37",
+    name: "Central Queensland University",
+    shortName: "CQU",
+    location: "Rockhampton, Queensland",
+    country: "Australia",
+    founded: 1967,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/c/cc/CQUniversity_Australia_logo.svg/1920px-CQUniversity_Australia_logo.svg.png",
+    description: "Regional multi-campus university serving Central Queensland.",
+    fullDescription:
+      "Founded in 1967, CQU operates across regional campuses and is part of the Regional Universities Network :contentReference[oaicite:1]{index=1}.",
+  },
+  "38": {
+    id: "38",
+    name: "The University of Notre Dame Australia",
+    shortName: "Notre Dame",
+    location: "Fremantle, Western Australia",
+    country: "Australia",
+    founded: 1989,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/c/c7/The_University_of_Notre_Dame_Australia_Logo.svg/1920px-The_University_of_Notre_Dame_Australia_Logo.svg.png",
+    description: "Private Catholic university with multiple campuses.",
+    fullDescription:
+      "Established in 1989, Notre Dame is a private university with campuses in Fremantle, Sydney, and Broome.",
+  },
+  "39": {
+    id: "39",
+    name: "Torrens University Australia",
+    shortName: "Torrens",
+    location: "Adelaide, South Australia",
+    country: "Australia",
+    founded: 2013,
+    image: "",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/0/08/TORRENS_UNIVERSITY_AUSTRALIA_PRIMARY_LOGO_ORANGE_GREY_RGB.png",
+    description:
+      "Private university in the international group Laureate International.",
+    fullDescription:
+      "Established in 2013, Torrens University is a private institution based in Adelaide, part of the Laureate International Universities network.",
+  },
 };
 
 // Mock university data - would normally come from API
