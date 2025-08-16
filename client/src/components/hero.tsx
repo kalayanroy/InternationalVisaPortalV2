@@ -4,11 +4,11 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 
 // Import your background images
-import successStoriesImage from "@assets/1.png";
-import visaServicesImage from "@assets/2.png";
-import studyAbroadImage from "@assets/3.png";
-import migrationServicesImage from "@assets/4.png";
-import careerCounselingImage from "@assets/5.png";
+import successStoriesImage from "@assets/Success-Stories.jpg";
+import visaServicesImage from "@assets/Visa-Services.jpg";
+import studyAbroadImage from "@assets/Study-Abroad.jpg";
+import migrationServicesImage from "@assets/Migration-Services.jpg";
+import careerCounselingImage from "@assets/Career-Counselling.jpg";
 
 import mobileScreen from "@assets/ro.png";
 
@@ -177,7 +177,7 @@ export default function Hero() {
         style={{
           backgroundImage: `linear-gradient(135deg, rgba(45, 212, 191, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%), url(${
             isMobile && currentSlideData.mobileScreenImage
-              ? currentSlideData.mobileScreenImage
+              ? currentSlideData.backgroundImage
               : currentSlideData.backgroundImage
           })`,
         }}
