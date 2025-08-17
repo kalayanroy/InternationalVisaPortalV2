@@ -26,7 +26,7 @@ import { useEffect } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import { useState } from "react";
-import heroImage from "@assets/Migration.png";
+import heroImage from "@assets/Migration-Services.jpg";
 
 export default function MigrationService() {
   useEffect(() => {
@@ -255,55 +255,30 @@ export default function MigrationService() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center h-full">
               {/* Left Side - Empty space for background image */}
-              <div className="hidden lg:block"></div>
-
-              {/* Right Side Content */}
-              <div className="text-left lg:text-right lg:ml-auto">
-                <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+              <div className="text-left">
+                <h1 className="text-4xl text-black md:text-6xl font-bold mb-6 leading-tight">
                   Professional Migration & Legal Services
                 </h1>
-                <p className="text-xl mb-8 text-white/90 leading-relaxed max-w-lg lg:ml-auto">
+
+                <p className="text-xl mb-8 text-black/90 leading-relaxed max-w-lg">
                   Expert guidance for your Australian immigration and legal
                   needs. Navigate complex visa processes with confidence.
                 </p>
 
-                <div className="flex flex-col sm:flex-row gap-4 mb-12 lg:justify-end">
+                <div className="flex flex-col sm:flex-row gap-4 mb-12">
                   <Button
                     onClick={handleClick}
                     size="lg"
-                    className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+                    className="bg-white text-black hover:bg-white-100 hover:text-teal-600 px-8 py-4 text-lg font-semibold"
                   >
                     Book Consultation
                   </Button>
-                  {/*<Button
-                    size="lg"
-                    variant="outline"
-                    className="border-white text-teal-600 hover:bg-white hover:text-teal-600 px-8 py-4 text-lg font-semibold"
-                  >
-                    View Services
-                  </Button>*/}
-                </div>
-
-                {/* Quick Stats */}
-                <div className="grid grid-cols-3 gap-6 text-center lg:text-right">
-                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                    <div className="text-2xl font-bold mb-1">500+</div>
-                    <div className="text-sm text-white/80">
-                      Successful Cases
-                    </div>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                    <div className="text-2xl font-bold mb-1">15+</div>
-                    <div className="text-sm text-white/80">
-                      Years Experience
-                    </div>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                    <div className="text-2xl font-bold mb-1">98%</div>
-                    <div className="text-sm text-white/80">Success Rate</div>
-                  </div>
                 </div>
               </div>
+              {/* Right Side - Empty space for background image */}
+              <div className="hidden lg:block"></div>
+
+              {/* Right Side Content */}
 
               {/* Right Side - Expert Profile */}
               {/*<div className="flex justify-center lg:justify-end">
@@ -750,8 +725,8 @@ export default function MigrationService() {
                 <h3 className="text-xl font-semibold mb-2">
                   Phone Consultation
                 </h3>
+                <p className="text-white/90">+ 1300 138 867</p>
                 <p className="text-white/90">+61 28553 0697</p>
-                <p className="text-white/90">+880 1814 26688</p>
               </div>
 
               <div className="text-center">

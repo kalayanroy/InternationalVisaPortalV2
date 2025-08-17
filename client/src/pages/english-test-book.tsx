@@ -15,7 +15,7 @@ import {
 import { useEffect } from "react";
 import Header from "@/components/header";
 import { Switch, Route, useLocation } from "wouter";
-import heroImage from "@assets/EnglishBook.png";
+import heroImage from "@assets/EnglishBook_1.png";
 export default function EnglishTestBook() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
@@ -27,6 +27,7 @@ export default function EnglishTestBook() {
         "International English Language Testing System for academic and general purposes worldwide",
       icon: <BookOpen className="h-8 w-8" />,
       color: "bg-cyan-500",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/IELTS_logo.svg/1920px-IELTS_logo.svg.png",
     },
     {
       name: "PTE Academic",
@@ -34,6 +35,7 @@ export default function EnglishTestBook() {
         "Pearson Test of English Academic for university admissions and visa applications",
       icon: <BarChart3 className="h-8 w-8" />,
       color: "bg-cyan-500",
+      logo: "https://edubenchmark.com/blog/wp-content/uploads/2018/08/pte-test-do.webp",
     },
     {
       name: "TOEFL",
@@ -41,6 +43,7 @@ export default function EnglishTestBook() {
         "Test of English as a Foreign Language for academic institutions worldwide",
       icon: <CheckCircle className="h-8 w-8" />,
       color: "bg-cyan-500",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/TOEFL_Logo.svg/1200px-TOEFL_Logo.svg.png?20140125030623",
     },
     {
       name: "Duolingo English Test",
@@ -48,6 +51,7 @@ export default function EnglishTestBook() {
         "Convenient online English proficiency test accepted by universities globally",
       icon: <Star className="h-8 w-8" />,
       color: "bg-cyan-500",
+      logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
     },
   ];
 
@@ -58,14 +62,16 @@ export default function EnglishTestBook() {
         "Complete practice tests, writing samples, and speaking tips for all modules",
       icon: <FileText className="h-8 w-8" />,
       sourceLink:
-        "https://educasia.org/wp-content/uploads/Other%20Stuff%20page/IELTS/General_IELTS_stuff/Prepare_for_IELTS-InsearchEnglish/Prepare_For_IELTS-Practice_tests_for_module_C_and_Gen_Training.pdf",
+        "https://drive.google.com/file/d/1CBVd92xtjDv7NTCu0oWkg_ld1vw6vFvr/view",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/IELTS_logo.svg/1920px-IELTS_logo.svg.png",
     },
     {
       title: "PTE Study Guide",
       description: "Comprehensive guide with mock tests and proven strategies",
       icon: <Star className="h-8 w-8" />,
       sourceLink:
-        "https://www.pteacademy.in/wp-content/uploads/2021/05/PTE-Practice-material.pdf",
+        "https://drive.google.com/drive/folders/1Wnzefahi81CCArvL5PJTSgRRgareyHPW?usp=sharing",
+      logo: "https://edubenchmark.com/blog/wp-content/uploads/2018/08/pte-test-do.webp",
     },
     {
       title: "TOEFL Essentials",
@@ -74,6 +80,7 @@ export default function EnglishTestBook() {
       icon: <BookOpen className="h-8 w-8" />,
       sourceLink:
         "https://bayanebartar.org/file-dl/library/TOFEL1/Essential-Words-for-the-TOEFL-7th/Essential-Words-For-The-TOEFL-th.pdf",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/TOEFL_Logo.svg/1200px-TOEFL_Logo.svg.png?20140125030623",
     },
     {
       title: "Duolingo Prep",
@@ -81,6 +88,7 @@ export default function EnglishTestBook() {
       icon: <CheckCircle className="h-8 w-8" />,
       sourceLink:
         "https://drive.google.com/file/d/1u-5kQMFgkUys07iTMSttjNPxrCQuOU2r/view",
+      logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
     },
   ];
 
@@ -91,6 +99,7 @@ export default function EnglishTestBook() {
         "Intensive 2-week course covering all four skills with personalized feedback and expert guidance",
       price: "$50",
       color: "bg-cyan-50 border-cyan-200",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/IELTS_logo.svg/1920px-IELTS_logo.svg.png",
     },
     {
       title: "PTE Academic Masterclass",
@@ -98,6 +107,7 @@ export default function EnglishTestBook() {
         "Comprehensive course with AI-powered practice sessions and expert guidance for guaranteed results",
       price: "$45",
       color: "bg-cyan-50 border-cyan-200",
+      logo: "https://edubenchmark.com/blog/wp-content/uploads/2018/08/pte-test-do.webp",
     },
     {
       title: "TOEFL iBT Intensive Prep",
@@ -105,6 +115,7 @@ export default function EnglishTestBook() {
         "Complete preparation with full-length practice tests and proven strategies for high scores",
       price: "$55",
       color: "bg-cyan-50 border-cyan-200",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/TOEFL_Logo.svg/1200px-TOEFL_Logo.svg.png?20140125030623",
     },
     {
       title: "Duolingo 7-Day Challenge",
@@ -112,6 +123,7 @@ export default function EnglishTestBook() {
         "Fast-track preparation with daily practice sessions, tips, and mock tests for quick success",
       price: "$35",
       color: "bg-cyan-50 border-cyan-200",
+      logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
     },
   ];
 
@@ -219,10 +231,12 @@ export default function EnglishTestBook() {
                 className="border-gray-200 hover:shadow-lg transition-shadow text-center"
               >
                 <CardHeader className="pb-4">
-                  <div
-                    className={`w-16 h-16 ${test.color} rounded-full flex items-center justify-center mx-auto mb-4 text-white`}
-                  >
-                    {test.icon}
+                  <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                    <img
+                      src={test.logo}
+                      alt={`${test.name} logo`}
+                      className="w-full h-full object-contain p-1"
+                    />
                   </div>
                   <CardTitle className="text-xl text-gray-900">
                     {test.name}
@@ -288,7 +302,11 @@ export default function EnglishTestBook() {
                 >
                   <CardHeader className="pb-4">
                     <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 text-white">
-                      {resource.icon}
+                      <img
+                        src={resource.logo}
+                        alt={`${resource.title} logo`}
+                        className="w-full h-full object-contain p-1 bg-white rounded-full"
+                      />
                     </div>
                     <CardTitle className="text-lg text-gray-900">
                       {resource.title}
@@ -337,6 +355,13 @@ export default function EnglishTestBook() {
                   className={`${course.color} hover:shadow-lg transition-shadow flex flex-col h-full`}
                 >
                   <CardHeader>
+                    <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                      <img
+                        src={course.logo}
+                        alt={`${course.title} logo`}
+                        className="w-full h-full object-contain p-1 bg-white rounded-full"
+                      />
+                    </div>
                     <CardTitle className="text-lg text-gray-900 text-center">
                       {course.title}
                     </CardTitle>
@@ -408,7 +433,7 @@ export default function EnglishTestBook() {
         </div>
 
         {/* CTA Section */}
-        <div className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white py-16">
+        {/*<div className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl font-bold mb-4">
               Ready to Start Your English Test Journey?
@@ -433,7 +458,7 @@ export default function EnglishTestBook() {
               </Button>
             </div>
           </div>
-        </div>
+        </div>*/}
       </div>
       <Footer />
     </>

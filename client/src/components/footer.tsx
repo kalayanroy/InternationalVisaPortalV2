@@ -60,14 +60,6 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="/migration-service"
-                  className="hover:text-white transition-colors"
-                >
-                  Our Services
-                </a>
-              </li>
-              <li>
-                <a
                   href="/english-test-book"
                   className="hover:text-white transition-colors"
                 >
@@ -97,11 +89,11 @@ export default function Footer() {
             <h4 className="text-lg font-semibold mb-6">Services</h4>
             <ul className="space-y-3 text-gray-300">
               <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Student Visa
+                <a href="/" className="hover:text-white transition-colors">
+                  Migration Services
                 </a>
               </li>
-              <li>
+              {/*<li>
                 <a href="#" className="hover:text-white transition-colors">
                   Document Preparation
                 </a>
@@ -115,7 +107,7 @@ export default function Footer() {
                 <a href="#" className="hover:text-white transition-colors">
                   University Selection
                 </a>
-              </li>
+              </li>*/}
               <li>
                 <a
                   href="/e-ticketing"
@@ -132,7 +124,7 @@ export default function Footer() {
             <div className="space-y-3 text-gray-300">
               <div className="flex items-center">
                 <span className="mr-3 text-primary">✉️</span>
-                <span>application@dtrconsultation.com</span>
+                <span>support@dtrconsultation.com</span>
               </div>
               <div className="flex items-center">
                 <span className="mr-3 text-primary">📞</span>

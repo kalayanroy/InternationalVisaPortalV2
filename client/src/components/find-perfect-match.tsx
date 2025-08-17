@@ -218,6 +218,8 @@ const allUniversities = [
     type: "Public",
     tuition: "$45,000/year",
     route: "/study-destinations",
+    logo: "https://upload.wikimedia.org/wikipedia/en/a/ab/The_University_of_Melbourne_Logo.png", // ভাইকার পাদ (Coat of arms/logo) হিসেবে ব্যবহৃত :contentReference[oaicite:1]{index=1}
+    url: "https://www.unimelb.edu.au/", // অফিসিয়াল ওয়েবসাইট :contentReference[oaicite:2]{index=2}
   },
   {
     name: "University of Sydney",
@@ -225,6 +227,8 @@ const allUniversities = [
     ranking: "#41 Globally",
     type: "Public",
     tuition: "$47,000/year",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/3/37/The_University_of_Sydney_Logo.svg/1920px-The_University_of_Sydney_Logo.svg.png", // Wikipedia–তে coat-of-arms পাওয়া যায়
+    url: "https://www.sydney.edu.au/", // অফিসিয়াল ওয়েবসাইট (Wikipedia external)
   },
   {
     name: "Harvard University",
@@ -232,6 +236,8 @@ const allUniversities = [
     ranking: "#3 Globally",
     type: "Private",
     tuition: "$54,000/year",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Harvard_University_logo.svg/1920px-Harvard_University_logo.svg.png", // Wikipedia coat-of-arms
+    url: "https://www.harvard.edu/", // অফিসিয়াল ওয়েবসাইট
   },
   {
     name: "MIT",
@@ -239,6 +245,8 @@ const allUniversities = [
     ranking: "#1 Globally",
     type: "Private",
     tuition: "$56,000/year",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/MIT_Logo_and_Wordmark.svg/1920px-MIT_Logo_and_Wordmark.svg.png", // Wikipedia logo
+    url: "https://www.mit.edu/", // অফিসিয়াল ওয়েবসাইট
   },
   {
     name: "Oxford University",
@@ -246,6 +254,8 @@ const allUniversities = [
     ranking: "#2 Globally",
     type: "Public",
     tuition: "$40,000/year",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/University_of_Oxford.svg/1920px-University_of_Oxford.svg.png", // Wikipedia
+    url: "https://www.ox.ac.uk/", // অফিসিয়াল ওয়েবসাইট
   },
   {
     name: "Cambridge University",
@@ -253,6 +263,8 @@ const allUniversities = [
     ranking: "#5 Globally",
     type: "Public",
     tuition: "$42,000/year",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/2/2b/University_of_Cambridge_logo.svg/1920px-University_of_Cambridge_logo.svg.png", // Wikipedia
+    url: "https://www.cam.ac.uk/", // অফিসিয়াল ওয়েবসাইট
   },
   {
     name: "University of Toronto",
@@ -260,6 +272,8 @@ const allUniversities = [
     ranking: "#21 Globally",
     type: "Public",
     tuition: "$35,000/year",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/0/04/Utoronto_coa.svg/1024px-Utoronto_coa.svg.png", // Wikipedia
+    url: "https://www.utoronto.ca/", // অফিসিয়াল
   },
   {
     name: "McGill University",
@@ -267,6 +281,8 @@ const allUniversities = [
     ranking: "#31 Globally",
     type: "Public",
     tuition: "$32,000/year",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/1/11/Mcgill_univ_ca_logo.png", // Wikipedia
+    url: "https://www.mcgill.ca/", // অফিসিয়াল
   },
   {
     name: "Technical University Munich",
@@ -274,6 +290,8 @@ const allUniversities = [
     ranking: "#50 Globally",
     type: "Public",
     tuition: "$15,000/year",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Logo_of_the_Technical_University_of_Munich.svg/1920px-Logo_of_the_Technical_University_of_Munich.svg.png", // Wikipedia
+    url: "https://www.tum.de/", // অফিসিয়াল
   },
   {
     name: "Sorbonne University",
@@ -281,6 +299,8 @@ const allUniversities = [
     ranking: "#72 Globally",
     type: "Public",
     tuition: "$12,000/year",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/f/fc/Sorbonne_University_Logo.svg/1920px-Sorbonne_University_Logo.svg.png", // Wikipedia
+    url: "https://www.sorbonne-universite.fr/", // অফিসিয়াল
   },
 ];
 
@@ -291,6 +311,7 @@ const allCourses = [
     duration: "4 years",
     level: "Bachelor",
     popularity: "High",
+    shortform: "CS",
   },
   {
     name: "Business Administration",
@@ -298,6 +319,7 @@ const allCourses = [
     duration: "4 years",
     level: "Bachelor",
     popularity: "High",
+    shortform: "BA",
   },
   {
     name: "Mechanical Engineering",
@@ -305,6 +327,7 @@ const allCourses = [
     duration: "4 years",
     level: "Bachelor",
     popularity: "High",
+    shortform: "ME",
   },
   {
     name: "Medicine",
@@ -312,6 +335,7 @@ const allCourses = [
     duration: "6 years",
     level: "Bachelor",
     popularity: "Very High",
+    shortform: "Med",
   },
   {
     name: "International MBA",
@@ -319,6 +343,7 @@ const allCourses = [
     duration: "2 years",
     level: "Master",
     popularity: "High",
+    shortform: "IMBA",
   },
   {
     name: "Data Science",
@@ -326,6 +351,7 @@ const allCourses = [
     duration: "2 years",
     level: "Master",
     popularity: "Very High",
+    shortform: "DS",
   },
   {
     name: "Artificial Intelligence",
@@ -333,6 +359,7 @@ const allCourses = [
     duration: "2 years",
     level: "Master",
     popularity: "Very High",
+    shortform: "AI",
   },
   {
     name: "Finance",
@@ -340,6 +367,7 @@ const allCourses = [
     duration: "4 years",
     level: "Bachelor",
     popularity: "High",
+    shortform: "Fin",
   },
   {
     name: "Civil Engineering",
@@ -347,6 +375,7 @@ const allCourses = [
     duration: "4 years",
     level: "Bachelor",
     popularity: "Medium",
+    shortform: "CE",
   },
   {
     name: "Psychology",
@@ -354,6 +383,7 @@ const allCourses = [
     duration: "4 years",
     level: "Bachelor",
     popularity: "Medium",
+    shortform: "Psy",
   },
 ];
 
@@ -652,9 +682,13 @@ export default function FindPerfectMatch() {
                       {activeCategory === "universities" && (
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 bg-gradient-to-br from-green-600 to-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">
-                              UNI
-                            </div>
+                            <img
+                              src={(item as any).logo}
+                              alt={`${(item as any).logo} logo`}
+                              width={80}
+                              height={80}
+                              className="w12 h12 object-contain rounded-md"
+                            />
                             <div>
                               <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
                                 {item.name}
@@ -676,7 +710,7 @@ export default function FindPerfectMatch() {
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-4">
                             <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">
-                              {(item as any).field.charAt(0)}
+                              {(item as any).shortform}
                             </div>
                             <div>
                               <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">

@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/header";
 import { Switch, Route, useLocation } from "wouter";
-import heroImage from "@assets/australia.png";
+import heroImage from "@assets/australia_1.png";
 import { useEffect } from "react";
 
 export default function AustraliaUniversities() {
@@ -352,26 +352,36 @@ export default function AustraliaUniversities() {
             backgroundPosition: "center center",
           }}
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <h1 className="text-4xl text-black md:text-5xl font-bold mb-6">
-                  Study in Australia with
-                  <br />
-                  DTR Consultancy
-                </h1>
-                <p className="text-xl text-black mb-8 opacity-90">
-                  Your trusted partner for international education and migration
-                  services in Australia. Turn your dreams into reality with
-                  world-class education.
-                </p>
-                <Button
-                  onClick={handleClick}
-                  size="lg"
-                  className="bg-black hover:bg-gray-800 text-white px-8 py-3 text-lg font-semibold rounded-full"
-                >
-                  🌟 Get Free Consultation
-                </Button>
+          <div className="relative z-10 h-full flex items-center">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                {/* Left Content */}
+                <div className="text-left">
+                  {/* Title */}
+                  <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-bold text-black mb-4 sm:mb-6 leading-tight">
+                    Study in Australia with
+                    <br />
+                    DTR Consultancy
+                  </h1>
+
+                  {/* Description (short on mobile) */}
+                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-black/90 mb-6 sm:mb-8 leading-relaxed max-w-xl">
+                    Your trusted partner for international education and
+                    migration services in Australia. Turn your dreams into
+                    reality with world-class education.
+                  </p>
+
+                  {/* Buttons */}
+                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
+                    <Button
+                      onClick={handleClick}
+                      size="lg"
+                      className="bg-black hover:bg-gray-800 text-white px-8 py-3 text-lg font-semibold rounded-full"
+                    >
+                      Get Free Consultation
+                    </Button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -583,35 +593,39 @@ export default function AustraliaUniversities() {
 
               {/* Education Excellence Card - Right Side */}
               <div className="flex flex-col justify-center">
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 border border-blue-200">
-                  <div className="flex items-center justify-between mb-6">
-                    <Trophy className="h-16 w-16 text-yellow-500" />
-                    <div className="text-right">
-                      <h3 className="text-2xl font-bold text-gray-900">
+                <Card className="bg-gradient-to-br from-teal-50 to-green-50 border border-teal-200 hover:shadow-lg transition-shadow duration-300">
+                  <CardHeader className="pb-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-green-500 rounded-lg flex items-center justify-center">
+                        <Trophy className="h-6 w-6 text-white" />
+                      </div>
+                      <CardTitle className="text-xl font-bold text-gray-900">
                         Education Excellence
-                      </h3>
+                      </CardTitle>
                     </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-6">
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-teal-600 mb-2">
-                        #3
+                  </CardHeader>
+                  
+                  <CardContent className="pt-0">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="text-center bg-white rounded-lg p-3 border border-teal-100">
+                        <div className="text-2xl font-bold text-teal-600 mb-1">
+                          #3
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Most Popular Study Destination
+                        </div>
                       </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Most Popular Study Destination
+                      <div className="text-center bg-white rounded-lg p-3 border border-teal-100">
+                        <div className="text-2xl font-bold text-teal-600 mb-1">
+                          8/100
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Top Universities Globally
+                        </div>
                       </div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-teal-600 mb-2">
-                        8/100
-                      </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Top Universities Globally
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>
@@ -622,37 +636,41 @@ export default function AustraliaUniversities() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
               {/* Work & Career Opportunities - Left Side */}
-              <div className="bg-gray-100 rounded-2xl p-8 text-center">
-                <div className="w-16 h-16 bg-amber-600 rounded-lg flex items-center justify-center mx-auto mb-6">
-                  <Briefcase className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-8">
-                  Work & Career Opportunities
-                </h3>
+              <Card className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 hover:shadow-lg transition-shadow duration-300">
+                <CardHeader className="text-center pb-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-500 rounded-lg flex items-center justify-center mx-auto mb-3">
+                    <Briefcase className="h-6 w-6 text-white" />
+                  </div>
+                  <CardTitle className="text-xl font-bold text-gray-900">
+                    Work & Career Opportunities
+                  </CardTitle>
+                </CardHeader>
 
-                <div className="space-y-6">
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
-                      20 hours/week
+                <CardContent className="pt-0">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-3 border border-amber-100 text-center">
+                      <div className="text-2xl font-bold text-amber-600 mb-1">
+                        20 hours/week
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        Part-time work while studying
+                      </div>
                     </div>
-                    <div className="text-gray-600">
-                      Part-time work while studying
+                    <div className="bg-white rounded-lg p-3 border border-amber-100 text-center">
+                      <div className="text-2xl font-bold text-amber-600 mb-1">
+                        2-4 years
+                      </div>
+                      <div className="text-sm text-gray-600">Post-study work visa</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border border-amber-100 text-center">
+                      <div className="text-2xl font-bold text-amber-600 mb-1">
+                        $25.41/hour
+                      </div>
+                      <div className="text-sm text-gray-600">Minimum wage rate</div>
                     </div>
                   </div>
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
-                      2-4 years
-                    </div>
-                    <div className="text-gray-600">Post-study work visa</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
-                      $25.41/hour
-                    </div>
-                    <div className="text-gray-600">Minimum wage rate</div>
-                  </div>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
 
               {/* Work Rights & Financial Benefits - Right Side */}
               <div className="bg-white rounded-2xl p-8 border border-gray-200">
@@ -758,45 +776,47 @@ export default function AustraliaUniversities() {
 
               {/* Quality of Life Card - Right Side */}
               <div className="flex flex-col justify-center">
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 border border-blue-200">
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
-                      <MapPin className="h-8 w-8 text-white" />
-                    </div>
-                    <div className="text-right">
-                      <h3 className="text-2xl font-bold text-gray-900">
+                <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 hover:shadow-lg transition-shadow duration-300">
+                  <CardHeader className="pb-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-lg flex items-center justify-center">
+                        <MapPin className="h-6 w-6 text-white" />
+                      </div>
+                      <CardTitle className="text-xl font-bold text-gray-900">
                         Quality of Life
-                      </h3>
+                      </CardTitle>
                     </div>
-                  </div>
+                  </CardHeader>
 
-                  <div className="space-y-6">
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-blue-600 mb-2">
-                        #4
+                  <CardContent className="pt-0">
+                    <div className="space-y-3">
+                      <div className="bg-white rounded-lg p-3 border border-blue-100 text-center">
+                        <div className="text-2xl font-bold text-blue-600 mb-1">
+                          #4
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Safest Country in the World
+                        </div>
                       </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Safest Country in the World
+                      <div className="bg-white rounded-lg p-3 border border-blue-100 text-center">
+                        <div className="text-2xl font-bold text-blue-600 mb-1">
+                          300+
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Days of Sunshine
+                        </div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border border-blue-100 text-center">
+                        <div className="text-2xl font-bold text-blue-600 mb-1">
+                          7/10
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Most Liveable Cities
+                        </div>
                       </div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-blue-600 mb-2">
-                        300+
-                      </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Days of Sunshine
-                      </div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-blue-600 mb-2">
-                        7/10
-                      </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Most Liveable Cities
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>

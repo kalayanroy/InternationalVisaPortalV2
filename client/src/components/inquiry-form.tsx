@@ -265,7 +265,7 @@ export default function InquiryForm() {
     <>
       <section className="min-h-[70vh] flex items-center py-6 bg-gradient-to-br from-blue-50 via-white to-purple-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid lg:grid-cols-2 gap-8 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 items-start">
             {/* Left side - Form */}
             <div className="order-2 lg:order-1">
               <Card className="shadow-lg border-0 bg-white/90 backdrop-blur-sm">
@@ -456,9 +456,9 @@ export default function InquiryForm() {
 
             {/* Right side - Image and Statistics */}
             <div className="order-1 lg:order-2">
-              <div className="relative h-full flex flex-col items-center justify-center space-y-6">
+              <div className="relative flex flex-col items-center space-y-4">
                 <img
-                  src="https://plus.unsplash.com/premium_photo-1753715478180-07bde85ac083?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                  src="https://plus.unsplash.com/premium_photo-1753715478180-07bde85ac083?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90oy1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                   alt="International Education Journey"
                   className="w-full max-w-md mx-auto rounded-xl shadow-lg object-cover h-96"
                 />
