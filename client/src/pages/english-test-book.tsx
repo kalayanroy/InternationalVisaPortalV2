@@ -80,7 +80,7 @@ export default function EnglishTestBook() {
       description: "Quick preparation guide and sample tests for fast results",
       icon: <CheckCircle className="h-8 w-8" />,
       sourceLink:
-        "https://cdn.ymaws.com/www.englishusa.org/resource/resmgr/resources/testing_resources_2021/duolingo_download1.pdf",
+        "https://drive.google.com/file/d/1u-5kQMFgkUys07iTMSttjNPxrCQuOU2r/view",
     },
   ];
 
@@ -170,9 +170,7 @@ export default function EnglishTestBook() {
                 <h1 className="text-4xl text-black md:text-6xl font-bold mb-6 leading-tight">
                   Master Your English Test
                 </h1>
-                <h2 className="text-3xl md:text-4xl font-bold text-black-300 mb-6">
-                  Achieve Your Dream Score
-                </h2>
+
                 <p className="text-xl mb-8 text-black/90 leading-relaxed max-w-lg">
                   Comprehensive preparation resources and expert guidance for
                   IELTS, TOEFL, PTE, and Duolingo English Test.
@@ -193,24 +191,6 @@ export default function EnglishTestBook() {
                   >
                     Free Resources
                   </Button>
-                </div>
-
-                {/* Quick Stats */}
-                <div className="grid grid-cols-3 gap-6 text-center lg:text-left">
-                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                    <div className="text-2xl font-bold mb-1">1000+</div>
-                    <div className="text-sm text-white/80">
-                      Students Succeeded
-                    </div>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                    <div className="text-2xl font-bold mb-1">95%</div>
-                    <div className="text-sm text-white/80">Pass Rate</div>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                    <div className="text-2xl font-bold mb-1">4.9</div>
-                    <div className="text-sm text-white/80">Average Rating</div>
-                  </div>
                 </div>
               </div>
 
@@ -304,7 +284,7 @@ export default function EnglishTestBook() {
               {freeResources.map((resource, index) => (
                 <Card
                   key={index}
-                  className="border-gray-200 hover:shadow-lg transition-shadow text-center"
+                  className="border-gray-200 hover:shadow-lg transition-shadow text-center flex flex-col h-full"
                 >
                   <CardHeader className="pb-4">
                     <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 text-white">
@@ -314,20 +294,22 @@ export default function EnglishTestBook() {
                       {resource.title}
                     </CardTitle>
                   </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-gray-600 mb-6">
+                  <CardContent className="flex-1 flex flex-col">
+                    <p className="text-sm text-gray-600 mb-6 flex-grow">
                       {resource.description}
                     </p>
-                    <a
-                      href={resource.sourceLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block"
-                    >
-                      <Button className="w-full bg-cyan-500 hover:bg-cyan-600 text-white">
-                        Download
-                      </Button>
-                    </a>
+                    <div className="mt-auto">
+                      <a
+                        href={resource.sourceLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block"
+                      >
+                        <Button className="w-full bg-cyan-500 hover:bg-cyan-600 text-white">
+                          Download
+                        </Button>
+                      </a>
+                    </div>
                   </CardContent>
                 </Card>
               ))}
@@ -352,23 +334,25 @@ export default function EnglishTestBook() {
               {paidCourses.map((course, index) => (
                 <Card
                   key={index}
-                  className={`${course.color} hover:shadow-lg transition-shadow`}
+                  className={`${course.color} hover:shadow-lg transition-shadow flex flex-col h-full`}
                 >
                   <CardHeader>
                     <CardTitle className="text-lg text-gray-900 text-center">
                       {course.title}
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-sm text-gray-600 mb-6">
+                  <CardContent className="text-center flex-1 flex flex-col">
+                    <p className="text-sm text-gray-600 mb-6 flex-grow">
                       {course.description}
                     </p>
                     <div className="text-3xl font-bold text-cyan-500 mb-4">
                       {course.price}
                     </div>
-                    <Button className="w-full bg-cyan-500 hover:bg-cyan-600 text-white">
-                      Enroll Now
-                    </Button>
+                    <div className="mt-auto">
+                      <Button className="w-full bg-cyan-500 hover:bg-cyan-600 text-white">
+                        Enroll Now
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
               ))}
