@@ -27,7 +27,7 @@ import {
 import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import heroImage from "@assets/usaHero.png";
+import heroImage from "@assets/usaHero_1.png";
 export default function USAUniversity() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
@@ -36,56 +36,56 @@ export default function USAUniversity() {
     {
       title: "Business Administration",
       duration: "1.5–2 years",
-      tuition: "$40,000–$70,000/year",
+      tuition: "$50,000–$90,000/year",
       ielts: "IELTS 6.5+",
       icon: BookOpen,
     },
     {
       title: "Computer Science & IT",
       duration: "1.5–2 years",
-      tuition: "$28,000–$55,000/year",
+      tuition: "$40,000–$80,000/year",
       ielts: "TOEFL iBT 90+",
       icon: Laptop,
     },
     {
       title: "Data Science & AI",
       duration: "1–2 years",
-      tuition: "$30,000–$60,000/year",
+      tuition: "$45,000–$85,000/year",
       ielts: "GRE 320+ (TOEFL iBT 90+ / IELTS 6.5+)",
       icon: Globe,
     },
     {
       title: "Engineering",
       duration: "1–2 years",
-      tuition: "$30,000–$60,000/year",
+      tuition: "$45,000–$85,000/year",
       ielts: "TOEFL iBT 85+ / IELTS 6.5+",
       icon: Plane,
     },
     {
       title: "Public Health",
       duration: "1–2 years",
-      tuition: "$25,000–$50,000/year",
+      tuition: "$35,000–$70,000/year",
       ielts: "IELTS 7.0+ / TOEFL iBT 100+",
       icon: Heart,
     },
     {
       title: "Finance & Accounting",
       duration: "1.5–2 years",
-      tuition: "$35,000–$65,000/year",
+      tuition: "$45,000–$85,000/year",
       ielts: "GMAT 650+ (IELTS 6.5+ / TOEFL iBT 90+)",
       icon: DollarSign,
     },
     {
       title: "Law",
       duration: "3 years (JD) / 1 year (LLM)",
-      tuition: "$45,000–$70,000/year",
+      tuition: "$60,000–$95,000/year",
       ielts: "LSAT 160+ (IELTS 7.0+ / TOEFL iBT 100+)",
       icon: Clock,
     },
     {
       title: "Film & Media Studies",
       duration: "1–2 years",
-      tuition: "$25,000–$50,000/year",
+      tuition: "$35,000–$65,000/year",
       ielts: "Portfolio Required (IELTS 6.5+)",
       icon: Camera,
     },
@@ -478,6 +478,9 @@ export default function USAUniversity() {
   const handleClick = () => {
     setLocation("/consultation");
   };
+  const handleMigrationClick = () => {
+    setLocation("/migration-service");
+  };
   const handleApplicationClick = () => {
     setLocation("/student-application");
   };
@@ -699,36 +702,38 @@ export default function USAUniversity() {
                 </div>
 
                 <p className="text-gray-700 mb-6 leading-relaxed">
-                  United States(USA) is home to 8 of the world's top 100
-                  universities and offers internationally recognized
-                  qualifications that are valued by employers worldwide.
+                  The United States is renowned for its high-quality and diverse
+                  education system, attracting students from all over the world.
                 </p>
 
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Innovative teaching methods and cutting-edge research
-                      facilities
+                      Top-Ranked Universities: Home to globally recognized
+                      institutions like Harvard, MIT, Stanford, and Yale.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Strong industry connections and practical learning
-                      opportunities
+                      Exposure to students from all cultures, enhancing global
+                      perspectives and collaboration skills.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Globally recognized degrees and qualifications
+                      Offers a wide range of courses, majors, and
+                      interdisciplinary programs, allowing students to tailor
+                      their education.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      English-speaking environment for international students
+                      Institutions constantly adapt to evolving educational
+                      standards and technological advancements.
                     </span>
                   </div>
                 </div>
@@ -736,35 +741,39 @@ export default function USAUniversity() {
 
               {/* Education Excellence Card - Right Side */}
               <div className="flex flex-col justify-center">
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 border border-blue-200">
-                  <div className="flex items-center justify-between mb-6">
-                    <Trophy className="h-16 w-16 text-yellow-500" />
-                    <div className="text-right">
-                      <h3 className="text-2xl font-bold text-gray-900">
+                <Card className="bg-gradient-to-br from-teal-50 to-green-50 border border-teal-200 hover:shadow-lg transition-shadow duration-300">
+                  <CardHeader className="pb-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-green-500 rounded-lg flex items-center justify-center">
+                        <Trophy className="h-6 w-6 text-white" />
+                      </div>
+                      <CardTitle className="text-xl font-bold text-gray-900">
                         Education Excellence
-                      </h3>
+                      </CardTitle>
                     </div>
-                  </div>
+                  </CardHeader>
 
-                  <div className="grid grid-cols-2 gap-6">
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-teal-600 mb-2">
-                        #3
+                  <CardContent className="pt-0">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="text-center bg-white rounded-lg p-3 border border-teal-100">
+                        <div className="text-2xl font-bold text-teal-600 mb-1">
+                          #3
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Most Popular Study Destination
+                        </div>
                       </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Most Popular Study Destination
+                      <div className="text-center bg-white rounded-lg p-3 border border-teal-100">
+                        <div className="text-2xl font-bold text-teal-600 mb-1">
+                          7/100
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Top Universities Globally
+                        </div>
                       </div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-teal-600 mb-2">
-                        8/100
-                      </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Top Universities Globally
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>
@@ -775,37 +784,45 @@ export default function USAUniversity() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
               {/* Work & Career Opportunities - Left Side */}
-              <div className="bg-gray-100 rounded-2xl p-8 text-center">
-                <div className="w-16 h-16 bg-amber-600 rounded-lg flex items-center justify-center mx-auto mb-6">
-                  <Briefcase className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-8">
-                  Work & Career Opportunities
-                </h3>
+              <Card className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 hover:shadow-lg transition-shadow duration-300">
+                <CardHeader className="text-center pb-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-500 rounded-lg flex items-center justify-center mx-auto mb-3">
+                    <Briefcase className="h-6 w-6 text-white" />
+                  </div>
+                  <CardTitle className="text-xl font-bold text-gray-900">
+                    Work & Career Opportunities
+                  </CardTitle>
+                </CardHeader>
 
-                <div className="space-y-6">
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
-                      20 hours/week
+                <CardContent className="pt-0">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-3 border border-amber-100 text-center">
+                      <div className="text-2xl font-bold text-amber-600 mb-1">
+                        20 hours/week
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        Part-time work while studying
+                      </div>
                     </div>
-                    <div className="text-gray-600">
-                      Part-time work while studying
+                    <div className="bg-white rounded-lg p-3 border border-amber-100 text-center">
+                      <div className="text-2xl font-bold text-amber-600 mb-1">
+                        2-4 years
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        Post-study work visa
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border border-amber-100 text-center">
+                      <div className="text-2xl font-bold text-amber-600 mb-1">
+                        $7.25/hour
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        Minimum wage rate
+                      </div>
                     </div>
                   </div>
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
-                      2-4 years
-                    </div>
-                    <div className="text-gray-600">Post-study work visa</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
-                      $25.41/hour
-                    </div>
-                    <div className="text-gray-600">Minimum wage rate</div>
-                  </div>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
 
               {/* Work Rights & Financial Benefits - Right Side */}
               <div className="bg-white rounded-2xl p-8 border border-gray-200">
@@ -821,34 +838,38 @@ export default function USAUniversity() {
                 </div>
 
                 <p className="text-gray-700 mb-6 leading-relaxed">
-                  United States(USA) offers excellent work opportunities for
-                  international students, helping you gain experience and
-                  support your studies financially.
+                  Here’s a detailed overview of Work Rights & Financial Benefits
+                  for international students and workers in the USA
                 </p>
 
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Work up to 20 hours per week during studies
+                      International students on F-1 visas can work up to 20
+                      hours per week during semesters and full-time during
+                      breaks.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Full-time work during semester breaks
+                      Jobs must generally be on campus and related to student
+                      needs.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Post-study work visa for 2-4 years after graduation
+                      H-1B Visa: For specialized jobs, valid for 3 years,
+                      renewable for up to 6 years.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Pathway to permanent residency for skilled graduates
+                      Allows up to 12 months of work in the student’s field
+                      after or during studies.
                     </span>
                   </div>
                 </div>
@@ -911,45 +932,47 @@ export default function USAUniversity() {
 
               {/* Quality of Life Card - Right Side */}
               <div className="flex flex-col justify-center">
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 border border-blue-200">
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
-                      <MapPin className="h-8 w-8 text-white" />
-                    </div>
-                    <div className="text-right">
-                      <h3 className="text-2xl font-bold text-gray-900">
+                <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 hover:shadow-lg transition-shadow duration-300">
+                  <CardHeader className="pb-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-lg flex items-center justify-center">
+                        <MapPin className="h-6 w-6 text-white" />
+                      </div>
+                      <CardTitle className="text-xl font-bold text-gray-900">
                         Quality of Life
-                      </h3>
+                      </CardTitle>
                     </div>
-                  </div>
+                  </CardHeader>
 
-                  <div className="space-y-6">
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-blue-600 mb-2">
-                        #4
+                  <CardContent className="pt-0">
+                    <div className="space-y-3">
+                      <div className="bg-white rounded-lg p-3 border border-blue-100 text-center">
+                        <div className="text-2xl font-bold text-blue-600 mb-1">
+                          #18
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Safest Country in the World
+                        </div>
                       </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Safest Country in the World
+                      <div className="bg-white rounded-lg p-3 border border-blue-100 text-center">
+                        <div className="text-2xl font-bold text-blue-600 mb-1">
+                          62.5
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Days of Sunshine
+                        </div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border border-blue-100 text-center">
+                        <div className="text-2xl font-bold text-blue-600 mb-1">
+                          8/10
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Most Liveable Cities
+                        </div>
                       </div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-blue-600 mb-2">
-                        300+
-                      </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Days of Sunshine
-                      </div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-blue-600 mb-2">
-                        7/10
-                      </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Most Liveable Cities
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>
@@ -983,7 +1006,10 @@ export default function USAUniversity() {
                         {course.decription}
                       </p>
                     </div>
-                    <Button className="w-full bg-cyan-500 hover:bg-cyan-600 text-white mt-4">
+                    <Button
+                      onClick={handleMigrationClick}
+                      className="w-full bg-cyan-500 hover:bg-cyan-600 text-white mt-4"
+                    >
                       Learn More
                     </Button>
                   </CardContent>
@@ -996,14 +1022,7 @@ export default function USAUniversity() {
         {/* Your Future Starts Here Section */}
         <div className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="flex items-center justify-center mb-6">
-              <div className="w-16 h-16 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
-                <TrendingUp className="h-8 w-8" />
-              </div>
-            </div>
-            <h2 className="text-3xl font-bold mb-4">
-              🚀 Your Future Starts Here
-            </h2>
+            <h2 className="text-3xl font-bold mb-4">Your Future Starts Here</h2>
             <p className="text-xl mb-8 opacity-90 max-w-4xl mx-auto">
               Join the thousands of successful graduates who started their
               journey in United States. With world-class education, work
@@ -1013,7 +1032,7 @@ export default function USAUniversity() {
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
               <div className="text-center">
-                <div className="text-4xl font-bold mb-2">700K+</div>
+                <div className="text-4xl font-bold mb-2">400K+</div>
                 <div className="text-lg opacity-90">International Students</div>
               </div>
               <div className="text-center">
@@ -1023,11 +1042,11 @@ export default function USAUniversity() {
                 </div>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold mb-2">200+</div>
+                <div className="text-4xl font-bold mb-2">100+</div>
                 <div className="text-lg opacity-90">Countries Represented</div>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold mb-2">$65K</div>
+                <div className="text-4xl font-bold mb-2">$60K</div>
                 <div className="text-lg opacity-90">
                   Average Graduate Salary
                 </div>

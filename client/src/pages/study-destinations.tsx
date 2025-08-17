@@ -879,28 +879,140 @@ export default function StudyDestinations() {
         </div>
       </section>
 
-      {/* Introduction Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            At DTR Consultation, we connect ambitious students with world-class
-            educational opportunities across the globe.
-          </h2>
-          <p className="text-lg text-gray-600 max-w-4xl mx-auto mb-8">
-            Every student has unique aspirations and preferences when it comes
-            to their international education journey. Whether you're seeking
-            cutting-edge research facilities, vibrant cultural experiences, or
-            specific career pathways, we're here to guide you toward the perfect
-            academic destination that aligns with your goals and dreams.
-          </p>
+      {/* Modern Introduction Section */}
+      <section className="relative bg-gradient-to-br from-slate-50 via-white to-blue-50 py-20 overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          }} />
+        </div>
 
-          <h3 className="text-2xl font-bold text-gray-900 mb-4">
-            Nineteen world-class destinations
-          </h3>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Discover exceptional educational opportunities across diverse
-            cultures and innovative learning environments!
-          </p>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Mobile-First Responsive Layout */}
+          <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
+            
+            {/* Left Content - Text Section */}
+            <div className="lg:col-span-7 mb-12 lg:mb-0">
+              {/* Badge */}
+              <div className="inline-flex items-center px-4 py-2 rounded-full bg-teal-100 text-teal-800 text-sm font-medium mb-6">
+                <Globe className="w-4 h-4 mr-2" />
+                Global Education Partners
+              </div>
+
+              {/* Main Heading - Responsive Typography */}
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-6">
+                Connect with{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-green-500">
+                  World-Class
+                </span>{" "}
+                Educational Opportunities
+              </h2>
+
+              {/* Description */}
+              <p className="text-lg sm:text-xl text-gray-600 leading-relaxed mb-8 max-w-3xl">
+                Every student has unique aspirations and preferences for their international education journey. 
+                We guide you toward the perfect academic destination that aligns with your goals and dreams.
+              </p>
+
+              {/* Stats Row - Mobile Responsive Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 mb-8 py-6 border-t border-b border-gray-200">
+                <div className="text-center">
+                  <div className="text-2xl sm:text-3xl font-bold text-teal-600">19</div>
+                  <div className="text-sm text-gray-600">Destinations</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl sm:text-3xl font-bold text-teal-600">500+</div>
+                  <div className="text-sm text-gray-600">Universities</div>
+                </div>
+                <div className="text-center col-span-2 sm:col-span-1">
+                  <div className="text-2xl sm:text-3xl font-bold text-teal-600">95%</div>
+                  <div className="text-sm text-gray-600">Success Rate</div>
+                </div>
+              </div>
+
+              {/* CTA Section */}
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button className="bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white px-8 py-3 text-base font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                  Explore Destinations
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </Button>
+                <Link href="/contact">
+                  <Button variant="outline" className="border-2 border-gray-200 hover:border-teal-300 text-gray-700 hover:text-teal-700 px-8 py-3 text-base font-semibold rounded-xl transition-all duration-300">
+                    Get Expert Guidance
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Content - Visual Elements */}
+            <div className="lg:col-span-5">
+              <div className="relative">
+                {/* Main Visual Card */}
+                <div className="bg-white rounded-3xl shadow-2xl p-8 border">
+                  <div className="text-center mb-6">
+                    <div className="w-16 h-16 bg-gradient-to-r from-teal-100 to-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                      <BookOpen className="h-8 w-8 text-teal-600" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                      World-Class Destinations
+                    </h3>
+                    <p className="text-gray-600">
+                      Discover exceptional educational opportunities across diverse cultures and innovative learning environments
+                    </p>
+                  </div>
+
+                  {/* Features List */}
+                  <div className="space-y-4">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-6 h-6 bg-teal-100 rounded-full flex items-center justify-center">
+                        <Award className="h-3 w-3 text-teal-600" />
+                      </div>
+                      <span className="text-gray-700">Top-ranked Universities</span>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                        <Users className="h-3 w-3 text-green-600" />
+                      </div>
+                      <span className="text-gray-700">Cultural Diversity</span>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
+                        <MapPin className="h-3 w-3 text-blue-600" />
+                      </div>
+                      <span className="text-gray-700">Global Career Opportunities</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating Elements - Hidden on Mobile */}
+                <div className="hidden lg:block absolute -top-4 -left-4 bg-white rounded-2xl shadow-lg p-3 border">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center">
+                      <Star className="h-4 w-4 text-amber-600" />
+                    </div>
+                    <div className="text-sm">
+                      <div className="font-semibold text-gray-900">Top Ranked</div>
+                      <div className="text-xs text-gray-600">Global Recognition</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="hidden lg:block absolute -bottom-4 -right-4 bg-white rounded-2xl shadow-lg p-3 border">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                      <Clock className="h-4 w-4 text-purple-600" />
+                    </div>
+                    <div className="text-sm">
+                      <div className="font-semibold text-gray-900">Fast Track</div>
+                      <div className="text-xs text-gray-600">Quick Processing</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
       </section>
 

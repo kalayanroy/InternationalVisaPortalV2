@@ -27,67 +27,67 @@ import { useEffect } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import heroImage from "@assets/canada.png";
+import heroImage from "@assets/australia_1.png";
 export default function CanadaUniversity() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
   }, []);
   const popularCourses = [
     {
-      title: "Business Management",
-      duration: "2–3 Years",
-      tuition: "$25,000–$40,000 CAD/year",
-      ielts: "6.5 Overall (6.0 minimum)",
+      title: "Business Administration",
+      duration: "1.5–2 years",
+      tuition: "$25,000–$50,000 CAD/year",
+      ielts: "IELTS 6.5+",
       icon: BookOpen,
     },
     {
       title: "Computer Science & IT",
-      duration: "2 Years",
-      tuition: "$30,000–$45,000 CAD/year",
-      ielts: "6.5 Overall (6.0 minimum)",
+      duration: "1.5–2 years",
+      tuition: "$20,000–$45,000 CAD/year",
+      ielts: "TOEFL iBT 88+ / IELTS 6.5+",
       icon: Laptop,
     },
     {
-      title: "Engineering",
-      duration: "4 Years (Bachelor) / 2 Years (Master)",
-      tuition: "$28,000–$50,000 CAD/year",
-      ielts: "6.5 Overall (6.0 minimum)",
-      icon: Plane,
-    },
-    {
-      title: "Healthcare & Nursing",
-      duration: "2–4 Years",
-      tuition: "$20,000–$35,000 CAD/year",
-      ielts: "7.0 Overall (6.5 minimum)",
-      icon: Heart,
-    },
-    {
-      title: "Law",
-      duration: "3 Years (JD) / 1 Year (LLM)",
-      tuition: "$30,000–$50,000 CAD/year",
-      ielts: "7.0 Overall (6.5 minimum)",
-      icon: Clock,
-    },
-    {
-      title: "Data Science",
-      duration: "1–2 Years",
-      tuition: "$28,000–$45,000 CAD/year",
-      ielts: "6.5 Overall (6.0 minimum)",
+      title: "Data Science & AI",
+      duration: "1–2 years",
+      tuition: "$25,000–$50,000 CAD/year",
+      ielts: "TOEFL iBT 90+ / IELTS 6.5+",
       icon: Globe,
     },
     {
-      title: "Media & Communication",
-      duration: "1–2 Years",
-      tuition: "$22,000–$35,000 CAD/year",
-      ielts: "6.5 Overall (6.0 minimum)",
-      icon: Camera,
+      title: "Engineering",
+      duration: "2 years",
+      tuition: "$25,000–$55,000 CAD/year",
+      ielts: "TOEFL iBT 88+ / IELTS 6.5+",
+      icon: Plane,
     },
     {
-      title: "Accounting & Finance",
-      duration: "1–2 Years",
-      tuition: "$25,000–$40,000 CAD/year",
-      ielts: "6.5 Overall (6.0 minimum)",
+      title: "Public Health",
+      duration: "1–2 years",
+      tuition: "$20,000–$45,000 CAD/year",
+      ielts: "IELTS 7.0+ / TOEFL iBT 95+",
+      icon: Heart,
+    },
+    {
+      title: "Finance & Accounting",
+      duration: "1.5–2 years",
+      tuition: "$25,000–$50,000 CAD/year",
+      ielts: "IELTS 6.5+ / TOEFL iBT 88+",
       icon: DollarSign,
+    },
+    {
+      title: "Law",
+      duration: "3 years (JD) / 1 year (LLM)",
+      tuition: "$30,000–$60,000 CAD/year",
+      ielts: "LSAT 160+ / IELTS 7.0+ / TOEFL iBT 95+",
+      icon: Clock,
+    },
+    {
+      title: "Film & Media Studies",
+      duration: "1–2 years",
+      tuition: "$20,000–$45,000 CAD/year",
+      ielts: "Portfolio Required / IELTS 6.5+",
+      icon: Camera,
     },
   ];
 
@@ -321,7 +321,7 @@ export default function CanadaUniversity() {
                   size="lg"
                   className="bg-black hover:bg-gray-800 text-white px-8 py-3 text-lg font-semibold rounded-full"
                 >
-                  🌟 Get Free Consultation
+                  Get Free Consultation
                 </Button>
               </div>
             </div>
@@ -480,7 +480,7 @@ export default function CanadaUniversity() {
           </div>
         </div>
 
-        {/* Why Choose Canada Section */}
+        {/* Why Choose United States Section */}
         <div className="bg-white py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
@@ -498,36 +498,41 @@ export default function CanadaUniversity() {
                 </div>
 
                 <p className="text-gray-700 mb-6 leading-relaxed">
-                  Canada is home to 8 of the world's top 100 universities and
-                  offers internationally recognized qualifications that are
-                  valued by employers worldwide.
+                  Canada is renowned for its high-quality education system that
+                  combines academic excellence with practical experience.
+                  Canadian universities and colleges consistently rank among the
+                  top institutions globally, offering a wide range of
+                  undergraduate, graduate, and professional programs.
                 </p>
 
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Innovative teaching methods and cutting-edge research
-                      facilities
+                      Top-Ranked Universities: Home to globally recognized
+                      institutions like Harvard, MIT, Stanford, and Yale.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Strong industry connections and practical learning
-                      opportunities
+                      Canadian qualifications are respected worldwide, opening
+                      doors to international career opportunities.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Globally recognized degrees and qualifications
+                      Institutions emphasize research, technology, and
+                      innovation, providing students with hands-on learning and
+                      cutting-edge resources.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      English-speaking environment for international students
+                      Canada promotes multiculturalism and diversity, ensuring a
+                      supportive atmosphere for international students.
                     </span>
                   </div>
                 </div>
@@ -535,35 +540,39 @@ export default function CanadaUniversity() {
 
               {/* Education Excellence Card - Right Side */}
               <div className="flex flex-col justify-center">
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 border border-blue-200">
-                  <div className="flex items-center justify-between mb-6">
-                    <Trophy className="h-16 w-16 text-yellow-500" />
-                    <div className="text-right">
-                      <h3 className="text-2xl font-bold text-gray-900">
+                <Card className="bg-gradient-to-br from-teal-50 to-green-50 border border-teal-200 hover:shadow-lg transition-shadow duration-300">
+                  <CardHeader className="pb-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-green-500 rounded-lg flex items-center justify-center">
+                        <Trophy className="h-6 w-6 text-white" />
+                      </div>
+                      <CardTitle className="text-xl font-bold text-gray-900">
                         Education Excellence
-                      </h3>
+                      </CardTitle>
                     </div>
-                  </div>
+                  </CardHeader>
 
-                  <div className="grid grid-cols-2 gap-6">
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-teal-600 mb-2">
-                        #3
+                  <CardContent className="pt-0">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="text-center bg-white rounded-lg p-3 border border-teal-100">
+                        <div className="text-2xl font-bold text-teal-600 mb-1">
+                          #5
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Most Popular Study Destination
+                        </div>
                       </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Most Popular Study Destination
+                      <div className="text-center bg-white rounded-lg p-3 border border-teal-100">
+                        <div className="text-2xl font-bold text-teal-600 mb-1">
+                          6/100
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Top Universities Globally
+                        </div>
                       </div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-teal-600 mb-2">
-                        8/100
-                      </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Top Universities Globally
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>
@@ -574,37 +583,45 @@ export default function CanadaUniversity() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
               {/* Work & Career Opportunities - Left Side */}
-              <div className="bg-gray-100 rounded-2xl p-8 text-center">
-                <div className="w-16 h-16 bg-amber-600 rounded-lg flex items-center justify-center mx-auto mb-6">
-                  <Briefcase className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-8">
-                  Work & Career Opportunities
-                </h3>
+              <Card className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 hover:shadow-lg transition-shadow duration-300">
+                <CardHeader className="text-center pb-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-500 rounded-lg flex items-center justify-center mx-auto mb-3">
+                    <Briefcase className="h-6 w-6 text-white" />
+                  </div>
+                  <CardTitle className="text-xl font-bold text-gray-900">
+                    Work & Career Opportunities
+                  </CardTitle>
+                </CardHeader>
 
-                <div className="space-y-6">
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
-                      20 hours/week
+                <CardContent className="pt-0">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-3 border border-amber-100 text-center">
+                      <div className="text-2xl font-bold text-amber-600 mb-1">
+                        20 hours/week
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        Part-time work while studying
+                      </div>
                     </div>
-                    <div className="text-gray-600">
-                      Part-time work while studying
+                    <div className="bg-white rounded-lg p-3 border border-amber-100 text-center">
+                      <div className="text-2xl font-bold text-amber-600 mb-1">
+                        1-3 years
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        Post-study work visa
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border border-amber-100 text-center">
+                      <div className="text-2xl font-bold text-amber-600 mb-1">
+                        CAD 17.75/hour
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        Minimum wage rate
+                      </div>
                     </div>
                   </div>
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
-                      2-4 years
-                    </div>
-                    <div className="text-gray-600">Post-study work visa</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
-                      $25.41/hour
-                    </div>
-                    <div className="text-gray-600">Minimum wage rate</div>
-                  </div>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
 
               {/* Work Rights & Financial Benefits - Right Side */}
               <div className="bg-white rounded-2xl p-8 border border-gray-200">
@@ -620,34 +637,36 @@ export default function CanadaUniversity() {
                 </div>
 
                 <p className="text-gray-700 mb-6 leading-relaxed">
-                  Canada offers excellent work opportunities for international
-                  students, helping you gain experience and support your studies
-                  financially.
+                  Here’s a detailed overview of Work Rights & Financial Benefits
+                  for international students and workers in the CANADA
                 </p>
 
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Work up to 20 hours per week during studies
+                      Students can work on-campus without a separate work
+                      permit.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Full-time work during semester breaks
+                      Full-time during scheduled breaks, part-time (up to 20
+                      hours/week) during academic sessions.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Post-study work visa for 2-4 years after graduation
+                      Requires a Co-op/Internship Work Permit if it’s part of
+                      the program curriculum.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Pathway to permanent residency for skilled graduates
+                      Graduates from a DLI can apply for a PGWP.
                     </span>
                   </div>
                 </div>
@@ -710,45 +729,47 @@ export default function CanadaUniversity() {
 
               {/* Quality of Life Card - Right Side */}
               <div className="flex flex-col justify-center">
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 border border-blue-200">
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
-                      <MapPin className="h-8 w-8 text-white" />
-                    </div>
-                    <div className="text-right">
-                      <h3 className="text-2xl font-bold text-gray-900">
+                <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 hover:shadow-lg transition-shadow duration-300">
+                  <CardHeader className="pb-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-lg flex items-center justify-center">
+                        <MapPin className="h-6 w-6 text-white" />
+                      </div>
+                      <CardTitle className="text-xl font-bold text-gray-900">
                         Quality of Life
-                      </h3>
+                      </CardTitle>
                     </div>
-                  </div>
+                  </CardHeader>
 
-                  <div className="space-y-6">
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-blue-600 mb-2">
-                        #4
+                  <CardContent className="pt-0">
+                    <div className="space-y-3">
+                      <div className="bg-white rounded-lg p-3 border border-blue-100 text-center">
+                        <div className="text-2xl font-bold text-blue-600 mb-1">
+                          #18
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Safest Country in the World
+                        </div>
                       </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Safest Country in the World
+                      <div className="bg-white rounded-lg p-3 border border-blue-100 text-center">
+                        <div className="text-2xl font-bold text-blue-600 mb-1">
+                          62.5
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Days of Sunshine
+                        </div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border border-blue-100 text-center">
+                        <div className="text-2xl font-bold text-blue-600 mb-1">
+                          8/10
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Most Liveable Cities
+                        </div>
                       </div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-blue-600 mb-2">
-                        300+
-                      </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Days of Sunshine
-                      </div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-blue-600 mb-2">
-                        7/10
-                      </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Most Liveable Cities
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>

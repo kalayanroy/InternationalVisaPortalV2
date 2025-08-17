@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/header";
 import { Switch, Route, useLocation } from "wouter";
-import heroImage from "@assets/ukHero.png";
+import heroImage from "@assets/ukHero_1.png";
 
 export default function UKUniversity() {
   useEffect(() => {
@@ -37,57 +37,58 @@ export default function UKUniversity() {
     {
       title: "Bachelor of Business Administration",
       duration: "3 Years",
-      tuition: "$28,000 AUD/year",
-      ielts: "6.0 Overall (5.5 minimum)",
+      tuition: "£15,000 - £18,000 GBP/year",
+      ielts: "6.0 Overall (no band less than 5.5)",
       icon: BookOpen,
     },
     {
       title: "Master of Information Technology",
-      duration: "2 Years",
-      tuition: "$32,000 AUD/year",
-      ielts: "6.5 Overall",
+      duration: "1 Year",
+      tuition: "£16,000 - £20,000 GBP/year",
+      ielts: "6.5 Overall (no band less than 6.0)",
       icon: Laptop,
+    },
+
+    {
+      title: "Diploma in Hospitality Management",
+      duration: "1 Year",
+      tuition: "£10,000 - £14,000 GBP/year",
+      ielts: "5.5 Overall (no band less than 5.0)",
+      icon: Plane,
     },
     {
       title: "Bachelor of Nursing",
       duration: "3 Years",
-      tuition: "$33,000 AUD/year",
-      ielts: "7.0 Overall (7.0 minimum)",
+      tuition: "£18,000 - £22,000 GBP/year",
+      ielts: "7.0 Overall (7.0 in Speaking, Listening, Reading & Writing)",
       icon: Heart,
     },
     {
-      title: "Diploma of Hospitality Management",
-      duration: "1-2 Years",
-      tuition: "$18,000 AUD/year",
-      ielts: "5.5 Overall",
-      icon: Plane,
-    },
-    {
-      title: "Law",
-      duration: "1-2 Years",
-      tuition: "$18,000 AUD/year",
-      ielts: "5.5 Overall",
+      title: "LLM Law",
+      duration: "1 Year",
+      tuition: "£17,000 - £21,000 GBP/year",
+      ielts: "6.5 Overall (no band less than 6.0)",
       icon: Clock,
     },
     {
-      title: "Data Science",
-      duration: "1-2 Years",
-      tuition: "$18,000 AUD/year",
-      ielts: "5.5 Overall",
+      title: "MSc Data Science",
+      duration: "1 Year",
+      tuition: "£17,000 - £22,000 GBP/year",
+      ielts: "6.5 Overall (no band less than 6.0)",
       icon: Globe,
     },
     {
       title: "Media & Communication",
-      duration: "1-2 Years",
-      tuition: "$18,000 AUD/year",
-      ielts: "5.5 Overall",
+      duration: "3 Years (BA) / 1 Year (MA)",
+      tuition: "£14,000 - £18,000 GBP/year",
+      ielts: "6.0 Overall (no band less than 5.5)",
       icon: TrendingUp,
     },
     {
       title: "Accounting & Finance",
-      duration: "1-2 Years",
-      tuition: "$18,000 AUD/year",
-      ielts: "5.5 Overall",
+      duration: "3 Years (BSc) / 1 Year (MSc)",
+      tuition: "£15,000 - £20,000 GBP/year",
+      ielts: "6.0 Overall (no band less than 5.5)",
       icon: DollarSign,
     },
   ];
@@ -245,7 +246,8 @@ export default function UKUniversity() {
       fees: "£24,800 - £48,300/year",
       color: "bg-cyan-50 border-cyan-200",
       codeColor: "bg-cyan-500 text-white",
-      universityLogo: "",
+      universityLogo:
+        "https://upload.wikimedia.org/wikipedia/en/thumb/d/d5/University_of_Bristol_logo.svg/1920px-University_of_Bristol_logo.svg.png",
     },
     {
       name: "University of Bath",
@@ -413,26 +415,36 @@ export default function UKUniversity() {
             backgroundPosition: "center center",
           }}
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <h1 className="text-4xl text-black md:text-5xl font-bold mb-6">
-                  Study in UK with
-                  <br />
-                  DTR Consultancy
-                </h1>
-                <p className="text-xl text-black mb-8 opacity-90">
-                  Your trusted partner for international education and migration
-                  services in United Kingdom. Turn your dreams into reality with
-                  world-class education.
-                </p>
-                <Button
-                  onClick={handleClick}
-                  size="lg"
-                  className="bg-black hover:bg-gray-800 text-white px-8 py-3 text-lg font-semibold rounded-full"
-                >
-                  🌟 Get Free Consultation
-                </Button>
+          <div className="relative z-10 h-full flex items-center">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                {/* Left Content */}
+                <div className="text-left">
+                  {/* Title */}
+                  <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-bold text-black mb-4 sm:mb-6 leading-tight">
+                    Study in United Kingdom with
+                    <br />
+                    DTR Consultancy
+                  </h1>
+
+                  {/* Description (short on mobile) */}
+                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-black/90 mb-6 sm:mb-8 leading-relaxed max-w-xl">
+                    Your trusted partner for international education and
+                    migration services in United Kingdom. Turn your dreams into
+                    reality with world-class education.
+                  </p>
+
+                  {/* Buttons */}
+                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
+                    <Button
+                      onClick={handleClick}
+                      size="lg"
+                      className="bg-black hover:bg-gray-800 text-white px-8 py-3 text-lg font-semibold rounded-full"
+                    >
+                      Get Free Consultation
+                    </Button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -456,15 +468,20 @@ export default function UKUniversity() {
                 return (
                   <Card
                     key={index}
-                    className="hover:shadow-lg transition-shadow duration-300"
+                    className="h-full flex flex-col hover:shadow-lg transition-shadow duration-300"
                   >
+                    {/* Top section */}
                     <CardHeader className="text-center pb-4">
                       <div className="mx-auto mb-4 p-4 bg-teal-100 rounded-full w-fit">
                         <IconComponent className="h-8 w-8 text-teal-600" />
                       </div>
-                      <CardTitle className="text-lg">{course.title}</CardTitle>
+                      <CardTitle className="text-lg min-h-[48px] flex items-center justify-center text-center">
+                        {course.title}
+                      </CardTitle>
                     </CardHeader>
-                    <CardContent className="text-center">
+
+                    {/* Bottom section */}
+                    <CardContent className="text-center mt-auto">
                       <div className="space-y-2 text-sm text-gray-600">
                         <div className="flex items-center justify-center gap-2">
                           <Clock className="h-4 w-4" />
@@ -473,7 +490,7 @@ export default function UKUniversity() {
                         <div className="font-semibold text-teal-600">
                           {course.tuition}
                         </div>
-                        <div className="text-xs bg-gray-100 px-2 py-1 rounded">
+                        <div className="text-xs bg-gray-100 px-2 py-1 rounded min-h-[40px] flex items-center justify-center">
                           IELTS: {course.ielts}
                         </div>
                       </div>
@@ -607,36 +624,41 @@ export default function UKUniversity() {
                 </div>
 
                 <p className="text-gray-700 mb-6 leading-relaxed">
-                  United Kingdom(UK) is home to 8 of the world's top 100
-                  universities and offers internationally recognized
-                  qualifications that are valued by employers worldwide.
+                  The United Kingdom is home to some of the most prestigious
+                  universities in the world, consistently ranked among the
+                  global top institutions. A UK degree is internationally
+                  recognized and respected by employers, universities, and
+                  governments worldwide.
                 </p>
 
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Innovative teaching methods and cutting-edge research
-                      facilities
+                      Global Recognition – UK qualifications open doors
+                      worldwide.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Strong industry connections and practical learning
-                      opportunities
+                      High Academic Standards – Innovative teaching methods,
+                      critical thinking, and research-led learning.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Globally recognized degrees and qualifications
+                      Wide Range of Courses – From traditional degrees to
+                      modern, industry-focused programs.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      English-speaking environment for international students
+                      Shorter Duration – Undergraduate degrees typically take 3
+                      years, and master’s programs often 1 year, saving time and
+                      money.
                     </span>
                   </div>
                 </div>
@@ -644,35 +666,39 @@ export default function UKUniversity() {
 
               {/* Education Excellence Card - Right Side */}
               <div className="flex flex-col justify-center">
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 border border-blue-200">
-                  <div className="flex items-center justify-between mb-6">
-                    <Trophy className="h-16 w-16 text-yellow-500" />
-                    <div className="text-right">
-                      <h3 className="text-2xl font-bold text-gray-900">
+                <Card className="bg-gradient-to-br from-teal-50 to-green-50 border border-teal-200 hover:shadow-lg transition-shadow duration-300">
+                  <CardHeader className="pb-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-green-500 rounded-lg flex items-center justify-center">
+                        <Trophy className="h-6 w-6 text-white" />
+                      </div>
+                      <CardTitle className="text-xl font-bold text-gray-900">
                         Education Excellence
-                      </h3>
+                      </CardTitle>
                     </div>
-                  </div>
+                  </CardHeader>
 
-                  <div className="grid grid-cols-2 gap-6">
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-teal-600 mb-2">
-                        #3
+                  <CardContent className="pt-0">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="text-center bg-white rounded-lg p-3 border border-teal-100">
+                        <div className="text-2xl font-bold text-teal-600 mb-1">
+                          #2
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Most Popular Study Destination
+                        </div>
                       </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Most Popular Study Destination
+                      <div className="text-center bg-white rounded-lg p-3 border border-teal-100">
+                        <div className="text-2xl font-bold text-teal-600 mb-1">
+                          6/100
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Top Universities Globally
+                        </div>
                       </div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-teal-600 mb-2">
-                        8/100
-                      </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Top Universities Globally
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>
@@ -683,37 +709,45 @@ export default function UKUniversity() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
               {/* Work & Career Opportunities - Left Side */}
-              <div className="bg-gray-100 rounded-2xl p-8 text-center">
-                <div className="w-16 h-16 bg-amber-600 rounded-lg flex items-center justify-center mx-auto mb-6">
-                  <Briefcase className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-8">
-                  Work & Career Opportunities
-                </h3>
+              <Card className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 hover:shadow-lg transition-shadow duration-300">
+                <CardHeader className="text-center pb-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-500 rounded-lg flex items-center justify-center mx-auto mb-3">
+                    <Briefcase className="h-6 w-6 text-white" />
+                  </div>
+                  <CardTitle className="text-xl font-bold text-gray-900">
+                    Work & Career Opportunities
+                  </CardTitle>
+                </CardHeader>
 
-                <div className="space-y-6">
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
-                      20 hours/week
+                <CardContent className="pt-0">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-3 border border-amber-100 text-center">
+                      <div className="text-2xl font-bold text-amber-600 mb-1">
+                        20 hours/week
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        Part-time work while studying
+                      </div>
                     </div>
-                    <div className="text-gray-600">
-                      Part-time work while studying
+                    <div className="bg-white rounded-lg p-3 border border-amber-100 text-center">
+                      <div className="text-2xl font-bold text-amber-600 mb-1">
+                        2-3 years
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        Post-study work visa
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border border-amber-100 text-center">
+                      <div className="text-2xl font-bold text-amber-600 mb-1">
+                        £12.21/hour
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        Minimum wage rate
+                      </div>
                     </div>
                   </div>
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
-                      2-4 years
-                    </div>
-                    <div className="text-gray-600">Post-study work visa</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
-                      $25.41/hour
-                    </div>
-                    <div className="text-gray-600">Minimum wage rate</div>
-                  </div>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
 
               {/* Work Rights & Financial Benefits - Right Side */}
               <div className="bg-white rounded-2xl p-8 border border-gray-200">
@@ -729,34 +763,37 @@ export default function UKUniversity() {
                 </div>
 
                 <p className="text-gray-700 mb-6 leading-relaxed">
-                  United Kingdom(UK) offers excellent work opportunities for
-                  international students, helping you gain experience and
-                  support your studies financially.
+                  Studying in the UK not only offers world-class education but
+                  also provides valuable work opportunities and financial
+                  advantages for international students.
                 </p>
 
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Work up to 20 hours per week during studies
+                      Up to 20 hours per week during term-time (part-time jobs).
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Full-time work during semester breaks
+                      Full-time work allowed during vacations and holidays.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Post-study work visa for 2-4 years after graduation
+                      On-campus jobs such as library assistants, research roles,
+                      or student support.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Pathway to permanent residency for skilled graduates
+                      The Graduate Route Visa allows you to stay and work in the
+                      UK for 2 years after completing your degree (3 years for
+                      PhD graduates).
                     </span>
                   </div>
                 </div>
@@ -783,81 +820,91 @@ export default function UKUniversity() {
                 </div>
 
                 <p className="text-gray-700 mb-6 leading-relaxed">
-                  Experience United Kingdom(UK)'s unique blend of stunning
-                  natural beauty, vibrant cities, and multicultural society that
-                  welcomes students from around the world.
+                  Studying in the UK offers more than just world-class
+                  education—it’s an immersive experience in a rich cultural
+                  landscape. Students enjoy a vibrant mix of history, modernity,
+                  and diversity that makes daily life exciting and fulfilling.
                 </p>
 
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Safe and welcoming environment for international students
+                      Students can explore iconic landmarks like the Tower of
+                      London, Edinburgh Castle, Stonehenge, and Buckingham
+                      Palace.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Multicultural society with students from 200+ countries
+                      Vibrant nightlife, live music, theater, and art galleries
+                      are available in major cities such as London, Manchester,
+                      Edinburgh, and Glasgow.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Beautiful beaches, national parks, and outdoor activities
+                      The UK boasts beautiful parks, countryside, and coastal
+                      areas, ideal for hiking, cycling, and weekend trips.
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">
-                      Modern cities with excellent public transport and
-                      healthcare
+                      Students gain exposure to British literature, music, art,
+                      and theater, enriching both academic and personal
+                      experiences.
                     </span>
                   </div>
                 </div>
               </div>
 
               {/* Quality of Life Card - Right Side */}
+              {/* Quality of Life Card - Right Side */}
               <div className="flex flex-col justify-center">
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 border border-blue-200">
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
-                      <MapPin className="h-8 w-8 text-white" />
-                    </div>
-                    <div className="text-right">
-                      <h3 className="text-2xl font-bold text-gray-900">
+                <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 hover:shadow-lg transition-shadow duration-300">
+                  <CardHeader className="pb-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-lg flex items-center justify-center">
+                        <MapPin className="h-6 w-6 text-white" />
+                      </div>
+                      <CardTitle className="text-xl font-bold text-gray-900">
                         Quality of Life
-                      </h3>
+                      </CardTitle>
                     </div>
-                  </div>
+                  </CardHeader>
 
-                  <div className="space-y-6">
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-blue-600 mb-2">
-                        #4
+                  <CardContent className="pt-0">
+                    <div className="space-y-3">
+                      <div className="bg-white rounded-lg p-3 border border-blue-100 text-center">
+                        <div className="text-2xl font-bold text-blue-600 mb-1">
+                          #20
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Safest Country in the World
+                        </div>
                       </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Safest Country in the World
+                      <div className="bg-white rounded-lg p-3 border border-blue-100 text-center">
+                        <div className="text-2xl font-bold text-blue-600 mb-1">
+                          62.5
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Days of Sunshine
+                        </div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border border-blue-100 text-center">
+                        <div className="text-2xl font-bold text-blue-600 mb-1">
+                          9/10
+                        </div>
+                        <div className="text-xs text-gray-600 leading-tight">
+                          Most Liveable Cities
+                        </div>
                       </div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-blue-600 mb-2">
-                        300+
-                      </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Days of Sunshine
-                      </div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-blue-600 mb-2">
-                        7/10
-                      </div>
-                      <div className="text-sm text-gray-600 leading-tight">
-                        Most Liveable Cities
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>
@@ -866,14 +913,7 @@ export default function UKUniversity() {
         {/* Your Future Starts Here Section */}
         <div className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="flex items-center justify-center mb-6">
-              <div className="w-16 h-16 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
-                <TrendingUp className="h-8 w-8" />
-              </div>
-            </div>
-            <h2 className="text-3xl font-bold mb-4">
-              🚀 Your Future Starts Here
-            </h2>
+            <h2 className="text-3xl font-bold mb-4">Your Future Starts Here</h2>
             <p className="text-xl mb-8 opacity-90 max-w-4xl mx-auto">
               Join the thousands of successful graduates who started their
               journey in United Kingdom(UK). With world-class education, work

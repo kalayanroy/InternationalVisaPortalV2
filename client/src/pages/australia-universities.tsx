@@ -343,116 +343,43 @@ export default function AustraliaUniversities() {
     <>
       <Header />
       <div className="min-h-screen bg-gray-50">
-        {/* Modern Hero Section */}
-        <div className="relative min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50 overflow-hidden">
-          {/* Background Pattern */}
-          <div className="absolute inset-0 opacity-5">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }} />
-          </div>
-          
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="lg:grid lg:grid-cols-12 lg:gap-8 items-center min-h-screen py-20">
-              {/* Left Content */}
-              <div className="lg:col-span-6">
-                <div className="max-w-xl">
-                  {/* Badge */}
-                  <div className="inline-flex items-center px-4 py-2 rounded-full bg-teal-100 text-teal-800 text-sm font-medium mb-6">
-                    <Globe className="w-4 h-4 mr-2" />
-                    World's 3rd Most Popular Study Destination
-                  </div>
-                  
-                  {/* Main Heading */}
-                  <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
-                    Study in{" "}
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-green-500">
-                      Australia
-                    </span>
+        {/* Hero Section */}
+        <div
+          className="relative h-[70vh] overflow-hidden text-white py-20 mt-02 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${heroImage})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center center",
+          }}
+        >
+          <div className="relative z-10 h-full flex items-center">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                {/* Left Content */}
+                <div className="text-left">
+                  {/* Title */}
+                  <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-bold text-black mb-4 sm:mb-6 leading-tight">
+                    Study in Australia with
+                    <br />
+                    DTR Consultancy
                   </h1>
-                  
-                  {/* Description */}
-                  <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                    Experience world-class education in a country that combines academic excellence 
-                    with stunning natural beauty. Join 700,000+ international students who chose 
-                    Australia for their educational journey.
+
+                  {/* Description (short on mobile) */}
+                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-black/90 mb-6 sm:mb-8 leading-relaxed max-w-xl">
+                    Your trusted partner for international education and
+                    migration services in Australia. Turn your dreams into
+                    reality with world-class education.
                   </p>
-                  
-                  {/* Stats Row */}
-                  <div className="grid grid-cols-3 gap-6 mb-8 py-6 border-t border-b border-gray-200">
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-teal-600">#3</div>
-                      <div className="text-sm text-gray-600">Global Ranking</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-teal-600">43</div>
-                      <div className="text-sm text-gray-600">Universities</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-teal-600">700K+</div>
-                      <div className="text-sm text-gray-600">Students</div>
-                    </div>
-                  </div>
-                  
-                  {/* CTA Buttons */}
-                  <div className="flex flex-col sm:flex-row gap-4">
-                    <Button
-                      onClick={handleApplicationClick}
-                      size="lg"
-                      className="bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white px-8 py-4 text-base font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
-                    >
-                      Start Your Application
-                      <TrendingUp className="ml-2 h-5 w-5" />
-                    </Button>
+
+                  {/* Buttons */}
+                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
                     <Button
                       onClick={handleClick}
                       size="lg"
-                      variant="outline"
-                      className="border-2 border-gray-200 hover:border-teal-300 text-gray-700 hover:text-teal-700 px-8 py-4 text-base font-semibold rounded-xl transition-all duration-300"
+                      className="bg-black hover:bg-gray-800 text-white px-8 py-3 text-lg font-semibold rounded-full"
                     >
-                      Free Consultation
+                      Get Free Consultation
                     </Button>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Right Visual */}
-              <div className="lg:col-span-6 mt-12 lg:mt-0">
-                <div className="relative">
-                  {/* Main Image */}
-                  <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                    <img
-                      src={heroImage}
-                      alt="Study in Australia"
-                      className="w-full h-[500px] object-cover"
-                    />
-                    {/* Overlay gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-                  </div>
-                  
-                  {/* Floating Elements */}
-                  <div className="absolute -top-6 -left-6 bg-white rounded-2xl shadow-lg p-4 border">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center">
-                        <Award className="h-5 w-5 text-teal-600" />
-                      </div>
-                      <div>
-                        <div className="font-semibold text-gray-900">Top Ranked</div>
-                        <div className="text-sm text-gray-600">8 in Top 100</div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-lg p-4 border">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-                        <Briefcase className="h-5 w-5 text-green-600" />
-                      </div>
-                      <div>
-                        <div className="font-semibold text-gray-900">Work Rights</div>
-                        <div className="text-sm text-gray-600">20 hrs/week</div>
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -461,46 +388,41 @@ export default function AustraliaUniversities() {
         </div>
 
         {/* Popular Courses Section */}
-        <div className="bg-white py-20">
+        <div className="bg-white py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-sm font-medium mb-4">
-                <GraduationCap className="w-4 h-4 mr-2" />
-                Top Programs
-              </div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">
                 Popular Courses in Australia
               </h2>
-              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                Discover the most sought-after programs that lead to successful careers and immigration opportunities
+              <p className="text-lg text-gray-600">
+                Discover the most sought-after programs for international
+                students
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {popularCourses.map((course, index) => {
                 const IconComponent = course.icon;
                 return (
                   <Card
                     key={index}
-                    className="group hover:shadow-xl transition-all duration-300 border-0 bg-gradient-to-br from-white to-gray-50 hover:from-gray-50 hover:to-white"
+                    className="hover:shadow-lg transition-shadow duration-300"
                   >
                     <CardHeader className="text-center pb-4">
-                      <div className="mx-auto mb-4 p-4 bg-gradient-to-r from-teal-100 to-green-100 rounded-2xl w-fit group-hover:scale-110 transition-transform duration-300">
+                      <div className="mx-auto mb-4 p-4 bg-teal-100 rounded-full w-fit">
                         <IconComponent className="h-8 w-8 text-teal-600" />
                       </div>
-                      <CardTitle className="text-xl font-semibold text-gray-900 group-hover:text-teal-700 transition-colors">
-                        {course.title}
-                      </CardTitle>
+                      <CardTitle className="text-lg">{course.title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="text-center pt-0">
-                      <div className="space-y-3 text-sm text-gray-600">
-                        <div className="flex items-center justify-center gap-2 bg-gray-100 rounded-lg py-2">
-                          <Clock className="h-4 w-4 text-teal-600" />
-                          <span className="font-medium">{course.duration}</span>
+                    <CardContent className="text-center">
+                      <div className="space-y-2 text-sm text-gray-600">
+                        <div className="flex items-center justify-center gap-2">
+                          <Clock className="h-4 w-4" />
+                          <span>{course.duration}</span>
                         </div>
-                        <div className="font-bold text-lg text-teal-600">
+                        <div className="font-semibold text-teal-600">
                           {course.tuition}
                         </div>
-                        <div className="text-xs bg-teal-50 text-teal-700 px-3 py-2 rounded-lg border border-teal-200">
+                        <div className="text-xs bg-gray-100 px-2 py-1 rounded">
                           IELTS: {course.ielts}
                         </div>
                       </div>
@@ -513,37 +435,33 @@ export default function AustraliaUniversities() {
         </div>
 
         {/* Admission Requirements Section */}
-        <div className="bg-gradient-to-br from-white to-gray-50 py-20">
+        <div className="bg-gray-50 py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-sm font-medium mb-4">
-                <FileText className="w-4 h-4 mr-2" />
-                Application Process
-              </div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">
                 Admission Requirements
               </h2>
-              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                Complete guide to documents and requirements needed for your Australian university application
+              <p className="text-lg text-gray-600">
+                Everything you need to know for your application
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {admissionRequirements.map((requirement, index) => (
                 <Card
                   key={index}
-                  className="group border-0 bg-white hover:shadow-xl transition-all duration-300 text-center"
+                  className="border-gray-200 hover:shadow-lg transition-shadow text-center"
                 >
                   <CardHeader className="pb-4">
-                    <div className="w-16 h-16 bg-gradient-to-r from-purple-100 to-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-4 text-purple-600 group-hover:scale-110 transition-transform duration-300">
+                    <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4 text-gray-600">
                       {requirement.icon}
                     </div>
-                    <CardTitle className="text-xl font-semibold text-gray-900 group-hover:text-purple-700 transition-colors">
+                    <CardTitle className="text-lg text-gray-900">
                       {requirement.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-base text-gray-600 leading-relaxed">
+                    <p className="text-sm text-gray-600">
                       {requirement.description}
                     </p>
                   </CardContent>
@@ -554,18 +472,14 @@ export default function AustraliaUniversities() {
         </div>
 
         {/* Top Universities Section */}
-        <div className="bg-gradient-to-br from-gray-50 to-white py-20">
+        <div className="bg-white py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-sm font-medium mb-4">
-                <Star className="w-4 h-4 mr-2" />
-                World Class Institutions
-              </div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">
                 Top Australian Universities
               </h2>
-              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                Study at globally recognized institutions that consistently rank among the world's best universities
+              <p className="text-lg text-gray-600">
+                Partner with world-renowned institutions
               </p>
             </div>
 
@@ -913,46 +827,43 @@ export default function AustraliaUniversities() {
         </div>
 
         {/* Your Future Starts Here Section */}
-        <div className="relative bg-gradient-to-br from-teal-600 via-green-600 to-blue-600 text-white py-24 overflow-hidden">
-          {/* Background Pattern */}
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M50 0a50 50 0 0 1 0 100 50 50 0 0 1 0-100z'/%3E%3C/g%3E%3C/svg%3E")`,
-            }} />
-          </div>
-          
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-medium mb-6">
-                <TrendingUp className="w-4 h-4 mr-2" />
-                Success Stories
+        <div className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="flex items-center justify-center mb-6">
+              <div className="w-16 h-16 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
+                <TrendingUp className="h-8 w-8" />
               </div>
-              <h2 className="text-5xl font-bold mb-6">
-                Your Future Starts Here
-              </h2>
-              <p className="text-xl mb-12 opacity-90 max-w-4xl mx-auto leading-relaxed">
-                Join thousands of successful graduates who transformed their dreams into reality. 
-                Australia offers the perfect combination of world-class education, career opportunities, 
-                and an extraordinary lifestyle.
-              </p>
             </div>
+            <h2 className="text-3xl font-bold mb-4">
+              🚀 Your Future Starts Here
+            </h2>
+            <p className="text-xl mb-8 opacity-90 max-w-4xl mx-auto">
+              Join the thousands of successful graduates who started their
+              journey in Australia. With world-class education, work
+              opportunities, and an incredible lifestyle, Australia is your
+              gateway to a bright future.
+            </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-              <div className="text-center bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+              <div className="text-center">
                 <div className="text-4xl font-bold mb-2">700K+</div>
                 <div className="text-lg opacity-90">International Students</div>
               </div>
-              <div className="text-center bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300">
+              <div className="text-center">
                 <div className="text-4xl font-bold mb-2">95%</div>
-                <div className="text-lg opacity-90">Graduate Employment Rate</div>
+                <div className="text-lg opacity-90">
+                  Graduate Employment Rate
+                </div>
               </div>
-              <div className="text-center bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300">
+              <div className="text-center">
                 <div className="text-4xl font-bold mb-2">200+</div>
                 <div className="text-lg opacity-90">Countries Represented</div>
               </div>
-              <div className="text-center bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300">
+              <div className="text-center">
                 <div className="text-4xl font-bold mb-2">$65K</div>
-                <div className="text-lg opacity-90">Average Graduate Salary</div>
+                <div className="text-lg opacity-90">
+                  Average Graduate Salary
+                </div>
               </div>
             </div>
 
