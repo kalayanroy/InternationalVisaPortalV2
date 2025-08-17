@@ -106,7 +106,7 @@ const countries = [
   {
     code: "DK",
     name: "Denmark",
-    tuitionFee: "Free for EU students, $15,000-20,000 EUR/year for non-EU",
+    tuitionFee: "Free for EU students, $15,000-20,000 EUR/year",
     englishRequirement: "IELTS 6.5+ or TOEFL 83+",
     logo: "https://upload.wikimedia.org/wikipedia/commons/9/9c/Flag_of_Denmark.svg",
     keyBenefits: [
@@ -208,7 +208,7 @@ const countries = [
   {
     code: "DE",
     name: "Germany",
-    tuitionFee: "Free for public universities, $20,000 EUR/year for private",
+    tuitionFee: "Free for public universities, $20,000 EUR/year",
     englishRequirement: "IELTS 6.5+ or TOEFL 87+",
     logo: "https://upload.wikimedia.org/wikipedia/commons/b/ba/Flag_of_Germany.svg",
     keyBenefits: [
@@ -542,7 +542,7 @@ const countries = [
   {
     code: "SE",
     name: "Sweden",
-    tuitionFee: "Free for EU students, $15,000-20,000 EUR/year for non-EU",
+    tuitionFee: "Free for EU students, $15,000-20,000 EUR/year",
     englishRequirement: "IELTS 6.5+ or TOEFL 90+",
     logo: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Flag_of_Sweden.svg",
     keyBenefits: [
@@ -614,8 +614,8 @@ const countries = [
     englishRequirement: "IELTS 6.5+ or TOEFL 100+",
     logo: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg",
     keyBenefits: [
-      "World's top universities and research opportunities",
-      "Diverse academic programs and career prospects",
+      "World's top universities opportunities",
+      "Diverse academic programs prospects",
     ],
     backgroundImage:
       "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?q=80&w=1200&auto=format&fit=crop",
@@ -624,12 +624,13 @@ const countries = [
         "The USA offers unparalleled educational opportunities with world-leading universities, cutting-edge research facilities, and diverse academic programs.",
       topUniversities: [
         "Harvard University (#3 World)",
-        "Stanford University (#5 World)", 
+        "Stanford University (#5 World)",
         "MIT (#1 World)",
         "University of California Berkeley (#7 World)",
       ],
       livingCost: "$15,000 - $30,000 USD/year",
-      workRights: "Limited on-campus work, Optional Practical Training (OPT) after graduation",
+      workRights:
+        "Limited on-campus work, Optional Practical Training (OPT) after graduation",
       visaProcessingTime: "2-8 weeks",
       intakeSeasons: ["August", "January"],
       popularPrograms: [
@@ -741,7 +742,7 @@ export default function StudyDestinations() {
         <div className="bg-white border border-gray-200 p-6 rounded-lg">
           <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
             <Star className="w-5 h-5 text-yellow-500" />
-            Key Benefits
+            Benefits
           </h3>
           <ul className="space-y-2">
             {country.keyBenefits.map((benefit: string, index: number) => (
@@ -1071,7 +1072,8 @@ export default function StudyDestinations() {
               Choose Your Perfect Study Destination
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Explore world-class educational opportunities across diverse cultures and innovative learning environments
+              Explore world-class educational opportunities across diverse
+              cultures and innovative learning environments
             </p>
           </div>
 
@@ -1101,14 +1103,8 @@ export default function StudyDestinations() {
                           src={(country as any).logo}
                           alt={`${country.name} flag`}
                           className="w-12 h-8 object-cover rounded-md"
-                          style={{ aspectRatio: '3/2' }}
+                          style={{ aspectRatio: "3/2" }}
                         />
-                      </div>
-                      {/* Country Code Badge */}
-                      <div className="bg-white/20 backdrop-blur-sm rounded-lg px-3 py-1.5">
-                        <span className="text-sm font-bold tracking-wider">
-                          {country.code}
-                        </span>
                       </div>
                     </div>
                     <h3 className="text-2xl font-bold mb-2">{country.name}</h3>
@@ -1138,10 +1134,7 @@ export default function StudyDestinations() {
 
                     <div>
                       <div className="flex items-center mb-2">
-                        <span className="text-yellow-400 mr-2">⭐</span>
-                        <span className="text-sm font-medium">
-                          Key Benefits
-                        </span>
+                        <span className="text-sm font-medium">Benefits</span>
                       </div>
                       <ul className="space-y-1">
                         {country.keyBenefits.map((benefit, index) => (
@@ -1215,8 +1208,8 @@ export default function StudyDestinations() {
                 variant={activeNewsTab === tab.code ? "default" : "outline"}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   activeNewsTab === tab.code
-                    ? "bg-teal-500 text-white hover:bg-teal-600 shadow-md"
-                    : "border-gray-300 text-gray-600 hover:bg-gray-100"
+                    ? "bg-teal-500 text-white hover:bg-teal-600 hover:text-black shadow-md"
+                    : "border-gray-300 text-teal-600 hover:bg-teal-100 hover:text-black"
                 }`}
               >
                 {tab.name}
@@ -1502,20 +1495,15 @@ export default function StudyDestinations() {
                         Your preferred study destination{" "}
                         <span className="text-red-500">*</span>
                       </Label>
-                      <Select>
-                        <SelectTrigger className="mt-1">
-                          <SelectValue placeholder="Select destination" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="australia">Australia</SelectItem>
-                          <SelectItem value="canada">Canada</SelectItem>
-                          <SelectItem value="uk">United Kingdom</SelectItem>
-                          <SelectItem value="usa">United States</SelectItem>
-                          <SelectItem value="germany">Germany</SelectItem>
-                          <SelectItem value="france">France</SelectItem>
-                          <SelectItem value="other">Other</SelectItem>
-                        </SelectContent>
-                      </Select>
+                      <select className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm">
+                        <option value="australia">Australia</option>
+                        <option value="canada">Canada</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="usa">United States</option>
+                        <option value="germany">Germany</option>
+                        <option value="france">France</option>
+                        <option value="other">Other</option>
+                      </select>
                     </div>
                     <div>
                       <Label
@@ -1525,21 +1513,12 @@ export default function StudyDestinations() {
                         When would you like to start?{" "}
                         <span className="text-red-500">*</span>
                       </Label>
-                      <Select>
-                        <SelectTrigger className="mt-1">
-                          <SelectValue placeholder="Select intake" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="2024-fall">Fall 2024</SelectItem>
-                          <SelectItem value="2025-spring">
-                            Spring 2025
-                          </SelectItem>
-                          <SelectItem value="2025-fall">Fall 2025</SelectItem>
-                          <SelectItem value="2026-spring">
-                            Spring 2026
-                          </SelectItem>
-                        </SelectContent>
-                      </Select>
+                      <select className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm">
+                        <option value="2024-fall">Fall 2024</option>
+                        <option value="2025-spring">Spring 2025</option>
+                        <option value="2025-fall">Fall 2025</option>
+                        <option value="2026-spring">Spring 2026</option>
+                      </select>
                     </div>
                   </div>
 
@@ -1553,38 +1532,26 @@ export default function StudyDestinations() {
                         Preferred mode of counselling{" "}
                         <span className="text-red-500">*</span>
                       </Label>
-                      <Select>
-                        <SelectTrigger className="mt-1">
-                          <SelectValue placeholder="Select mode" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="online">Online</SelectItem>
-                          <SelectItem value="in-person">In Person</SelectItem>
-                          <SelectItem value="phone">Phone Call</SelectItem>
-                        </SelectContent>
-                      </Select>
+                      <select className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm">
+                        <option value="online">Online</option>
+                        <option value="in-person">In Person</option>
+                        <option value="phone">Phone Call</option>
+                      </select>
                     </div>
                     <div>
                       <Label
                         htmlFor="funding"
                         className="text-sm font-medium text-gray-700"
                       >
-                        How would you fund your education?{" "}
+                        fund your education?{" "}
                         <span className="text-red-500">*</span>
                       </Label>
-                      <Select>
-                        <SelectTrigger className="mt-1">
-                          <SelectValue placeholder="Select funding" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="self">Self Funded</SelectItem>
-                          <SelectItem value="scholarship">
-                            Scholarship
-                          </SelectItem>
-                          <SelectItem value="loan">Education Loan</SelectItem>
-                          <SelectItem value="family">Family Support</SelectItem>
-                        </SelectContent>
-                      </Select>
+                      <select className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm">
+                        <option value="self">Self Funded</option>
+                        <option value="scholarship">Scholarship</option>
+                        <option value="loan">Education Loan</option>
+                        <option value="family">Family Support</option>
+                      </select>
                     </div>
                   </div>
 
@@ -1598,21 +1565,15 @@ export default function StudyDestinations() {
                         Preferred study level{" "}
                         <span className="text-red-500">*</span>
                       </Label>
-                      <Select>
-                        <SelectTrigger className="mt-1">
-                          <SelectValue placeholder="Select level" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="bachelor">
-                            Bachelor's Degree
-                          </SelectItem>
-                          <SelectItem value="master">
-                            Master's Degree
-                          </SelectItem>
-                          <SelectItem value="phd">PhD</SelectItem>
-                          <SelectItem value="diploma">Diploma</SelectItem>
-                        </SelectContent>
-                      </Select>
+                      <select className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm">
+                        <option value="undergraduate">Undergraduate</option>
+                        <option value="graduate">Graduate</option>
+                        <option value="postgraduate">Postgraduate</option>
+                        <option value="doctorate">Doctorate</option>
+                        <option value="diploma">Diploma</option>
+                        <option value="certificate">Certificate</option>
+                        <option value="vocational">Vocational</option>
+                      </select>
                     </div>
                     <div>
                       <Label
@@ -1622,23 +1583,10 @@ export default function StudyDestinations() {
                         Nearest DTR Office{" "}
                         <span className="text-red-500">*</span>
                       </Label>
-                      <Select>
-                        <SelectTrigger className="mt-1">
-                          <SelectValue placeholder="Select office" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="dhaka">
-                            Dhaka, Bangladesh
-                          </SelectItem>
-                          <SelectItem value="sydney">
-                            Sydney, Australia
-                          </SelectItem>
-                          <SelectItem value="toronto">
-                            Toronto, Canada
-                          </SelectItem>
-                          <SelectItem value="london">London, UK</SelectItem>
-                        </SelectContent>
-                      </Select>
+                      <select className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm">
+                        <option value="dhaka">Dhaka, Bangladesh</option>
+                        <option value="sydney">Sydney, Australia</option>
+                      </select>
                     </div>
                   </div>
 
@@ -1687,7 +1635,6 @@ export default function StudyDestinations() {
 
                   {/* Submit Button */}
                   <Button className="w-full bg-teal-500 hover:bg-teal-600 text-white py-3 rounded-lg font-medium">
-                    <Phone className="w-4 h-4 mr-2" />
                     Enquire now
                   </Button>
                 </form>
@@ -1702,19 +1649,6 @@ export default function StudyDestinations() {
                     alt="DTR Consultant"
                     className="w-full max-w-lg h-auto rounded-lg shadow-lg object-cover"
                   />
-                  {/* Floating Elements */}
-                  <div className="absolute top-4 right-4 w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center text-white font-bold">
-                    🎓
-                  </div>
-                  <div className="absolute bottom-4 left-4 w-8 h-8 bg-green-400 rounded-full flex items-center justify-center text-white font-bold">
-                    ✓
-                  </div>
-                  <div className="absolute top-1/2 right-0 w-6 h-6 bg-purple-400 rounded-full flex items-center justify-center text-white font-bold">
-                    💜
-                  </div>
-                  <div className="absolute bottom-1/3 left-0 w-6 h-6 bg-blue-400 rounded-full flex items-center justify-center text-white font-bold">
-                    ⭐
-                  </div>
                 </div>
               </div>
             </div>

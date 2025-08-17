@@ -892,12 +892,21 @@ export default function FindCourses() {
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const countryParam = urlParams.get('country');
+    const levelParam = urlParams.get('level');
     
     if (countryParam) {
       const decodedCountry = decodeURIComponent(countryParam);
       // Check if the country exists in our countries list
       if (countries.includes(decodedCountry)) {
         setSelectedCountry(decodedCountry);
+      }
+    }
+    
+    if (levelParam) {
+      const decodedLevel = decodeURIComponent(levelParam);
+      // Check if the study level exists in our study levels list
+      if (studyLevels.includes(decodedLevel)) {
+        setSelectedStudyLevel(decodedLevel);
       }
     }
   }, [location]);

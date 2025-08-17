@@ -450,21 +450,11 @@ export default function FindPerfectMatch() {
   };
 
   const handleCourseLevelClick = (level: string) => {
-    if (level === "Undergraduate") {
-      setLocation("/courses/undergraduate");
-    } else if (level === "Postgraduate") {
-      setLocation("/courses/postgraduate");
-    } else if (level === "PhD") {
-      setLocation("/courses/phd");
-    } else if (level === "Diploma") {
-      setLocation("/courses/diploma");
-    } else {
-      setLocation(`/courses/${level.toLowerCase()}`);
-    }
+    // Redirect to find-courses page with level parameter
+    setLocation(`/find-courses?level=${encodeURIComponent(level)}`);
   };
 
-  {
-    /*const handleCountryClick = (countryName: string) => {
+  /*const handleCountryClick = (countryName: string) => {
     const country = allCountries.find((c) => c.name === countryName);
     if (country && country.route) {
       setLocation(country.route);
@@ -473,7 +463,6 @@ export default function FindPerfectMatch() {
       setShowResults(true);
     }
   };*/
-  }
 
   const handleUniversityClick = (universityName: string) => {
     // Redirect to courses page with university name as parameter
