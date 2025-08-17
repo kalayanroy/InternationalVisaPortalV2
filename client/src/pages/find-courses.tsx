@@ -1241,78 +1241,77 @@ export default function FindCourses() {
                   {filteredUniversities.map((university) => (
                     <Card
                       key={university.id}
-                      className="overflow-hidden hover:shadow-lg transition-shadow duration-300 border-l-4 border-l-teal-500"
+                      className="overflow-hidden hover:shadow-lg transition-shadow duration-300 border-l-4 border-l-teal-500 flex flex-col h-full"
                     >
                       <CardHeader className="pb-4">
-                        <div className="flex items-start justify-between">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-3 mb-2">
+                        <div className="flex items-start gap-4">
+                          {/* Fixed Logo Container */}
+                          <div className="flex-shrink-0">
+                            <div className="w-16 h-16 bg-gray-50 rounded-lg border border-gray-200 flex items-center justify-center overflow-hidden">
                               <img
                                 src={university.logo}
                                 alt={`${university.name} logo`}
-                                width={200}
-                                height={100}
-                                className="object-contain rounded-md"
+                                className="w-full h-full object-contain p-1"
                               />
-                              <div>
-                                <CardTitle className="text-lg font-semibold text-gray-900 leading-tight">
-                                  {university.name}
-                                </CardTitle>
-                                <div className="flex items-center text-sm text-gray-500 mt-1">
-                                  <MapPin className="h-3 w-3 mr-1" />
-                                  {university.location}
-                                  {university.country && (
-                                    <span className="ml-2 px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-full border border-blue-200">
-                                      {university.country}
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
                             </div>
+                          </div>
+                          
+                          {/* University Info */}
+                          <div className="flex-1 min-w-0">
+                            <CardTitle className="text-lg font-semibold text-gray-900 leading-tight mb-2 line-clamp-2">
+                              {university.name}
+                            </CardTitle>
+                            <div className="flex items-center text-sm text-gray-500 mb-2">
+                              <MapPin className="h-3 w-3 mr-1 flex-shrink-0" />
+                              <span className="truncate">{university.location}</span>
+                            </div>
+                            {university.country && (
+                              <span className="inline-block px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-full border border-blue-200">
+                                {university.country}
+                              </span>
+                            )}
                           </div>
                         </div>
                       </CardHeader>
 
-                      <CardContent className="pt-0">
-                        <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+                      <CardContent className="pt-0 flex-1 flex flex-col">
+                        <p className="text-sm text-gray-600 mb-4 line-clamp-3 flex-grow">
                           {university.description}
                         </p>
 
                         {/* University Stats */}
                         <div className="grid grid-cols-2 gap-3 mb-4">
                           <div className="flex items-center text-xs text-gray-500">
-                            <Calendar className="h-3 w-3 mr-1 text-teal-600" />
-                            <span>Founded in {university.founded}</span>
+                            <Calendar className="h-3 w-3 mr-1 text-teal-600 flex-shrink-0" />
+                            <span className="truncate">Founded {university.founded}</span>
                           </div>
-                          {university.guardianRank && (
+                          {university.guardianRank && university.guardianRank !== "Not Ranked" && (
                             <div className="flex items-center text-xs text-gray-500">
-                              <Star className="h-3 w-3 mr-1 text-yellow-500" />
-                              <span>Guardian: {university.guardianRank}</span>
+                              <Star className="h-3 w-3 mr-1 text-yellow-500 flex-shrink-0" />
+                              <span className="truncate">Guardian: {university.guardianRank}</span>
                             </div>
                           )}
                         </div>
 
                         {/* Rankings */}
-                        <div className="space-y-1 mb-4">
-                          {university.ranking && (
-                            <div className="flex items-center justify-between text-xs">
-                              <span className="text-gray-600">
+                        {(university.ranking || university.studentsRank) && (
+                          <div className="space-y-1 mb-4">
+                            {university.ranking && university.ranking !== "THE: Not Ranked" && (
+                              <div className="text-xs text-gray-600 truncate">
                                 {university.ranking}
-                              </span>
-                            </div>
-                          )}
-                          {university.studentsRank && (
-                            <div className="flex items-center justify-between text-xs">
-                              <span className="text-gray-600">
+                              </div>
+                            )}
+                            {university.studentsRank && university.studentsRank !== "QS: #701" && (
+                              <div className="text-xs text-gray-600 truncate">
                                 {university.studentsRank}
-                              </span>
-                            </div>
-                          )}
-                        </div>
+                              </div>
+                            )}
+                          </div>
+                        )}
 
                         {/* Tags */}
-                        <div className="flex flex-wrap gap-1 mb-4">
-                          {university.tags.slice(0, 3).map((tag) => (
+                        <div className="flex flex-wrap gap-1 mb-6">
+                          {university.tags.slice(0, 2).map((tag) => (
                             <Badge
                               key={tag}
                               variant="outline"
@@ -1323,14 +1322,17 @@ export default function FindCourses() {
                           ))}
                         </div>
 
-                        <Link href={`/university/${university.id}`}>
-                          <Button
-                            className="w-full bg-gradient-to-r from-teal-600 to-green-600 hover:from-teal-700 hover:to-green-700 text-white"
-                            size="sm"
-                          >
-                            View Details
-                          </Button>
-                        </Link>
+                        {/* Button at bottom */}
+                        <div className="mt-auto">
+                          <Link href={`/university/${university.id}`}>
+                            <Button
+                              className="w-full bg-gradient-to-r from-teal-600 to-green-600 hover:from-teal-700 hover:to-green-700 text-white"
+                              size="sm"
+                            >
+                              View Details
+                            </Button>
+                          </Link>
+                        </div>
                       </CardContent>
                     </Card>
                   ))}
