@@ -46,6 +46,7 @@ const countries = [
     name: "Australia",
     tuitionFee: "$25,000 - $45,000 AUD/year",
     englishRequirement: "IELTS 6.5+ or TOEFL 79+",
+    logo: "http://upload.wikimedia.org/wikipedia/commons/b/b9/Flag_of_Australia.svg",
     keyBenefits: [
       "Post-study work visa up to 4 years",
       "High quality of life and safety",
@@ -69,43 +70,11 @@ const countries = [
     },
   },
   {
-    code: "CA",
-    name: "Canada",
-    tuitionFee: "$15,000 - $35,000 CAD/year",
-    englishRequirement: "IELTS 6.5+ or TOEFL 86+",
-    keyBenefits: [
-      "Pathway to permanent residency",
-      "Affordable tuition compared to US/UK",
-    ],
-    backgroundImage:
-      "https://images.unsplash.com/photo-1517935706615-2717063c2225?w=500&h=300&fit=crop&auto=format",
-    detailedInfo: {
-      description:
-        "Canada provides excellent education opportunities with a clear pathway to permanent residency and affordable tuition fees.",
-      topUniversities: [
-        "University of Toronto (#18 World)",
-        "McGill University (#31 World)",
-        "University of British Columbia (#46 World)",
-        "University of Waterloo (Top for Engineering)",
-      ],
-      livingCost: "$12,000 - $20,000 CAD/year",
-      workRights: "20 hours/week during studies, unlimited during breaks",
-      visaProcessingTime: "4-12 weeks",
-      intakeSeasons: ["September", "January", "May"],
-      popularPrograms: [
-        "Engineering",
-        "Computer Science",
-        "Business",
-        "Healthcare",
-        "Natural Resources",
-      ],
-    },
-  },
-  {
     code: "CN",
     name: "China",
     tuitionFee: "$3,000 - $10,000 USD/year",
     englishRequirement: "IELTS 6.0+ or TOEFL 80+ (for English programs)",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_the_People%27s_Republic_of_China.svg",
     keyBenefits: [
       "Very affordable tuition and living costs",
       "World's second largest economy",
@@ -139,6 +108,7 @@ const countries = [
     name: "Denmark",
     tuitionFee: "Free for EU students, $15,000-20,000 EUR/year for non-EU",
     englishRequirement: "IELTS 6.5+ or TOEFL 83+",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/9/9c/Flag_of_Denmark.svg",
     keyBenefits: [
       "High quality of life and happiness index",
       "Strong focus on sustainability and innovation",
@@ -172,6 +142,7 @@ const countries = [
     name: "Dubai",
     tuitionFee: "$15,000 - $25,000 USD/year",
     englishRequirement: "IELTS 6.0+ or TOEFL 79+",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/c/cb/Flag_of_the_United_Arab_Emirates.svg",
     keyBenefits: [
       "Tax-free income and lifestyle",
       "Gateway between East and West",
@@ -205,6 +176,7 @@ const countries = [
     name: "France",
     tuitionFee: "$3,000 - $15,000 EUR/year",
     englishRequirement: "IELTS 6.0+ or TOEFL 79+ (for English programs)",
+    logo: "https://upload.wikimedia.org/wikipedia/en/c/c3/Flag_of_France.svg",
     keyBenefits: [
       "Rich cultural heritage and arts",
       "Affordable education with excellent quality",
@@ -238,6 +210,7 @@ const countries = [
     name: "Germany",
     tuitionFee: "Free for public universities, $20,000 EUR/year for private",
     englishRequirement: "IELTS 6.5+ or TOEFL 87+",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/b/ba/Flag_of_Germany.svg",
     keyBenefits: [
       "Free education at public universities",
       "Europe's strongest economy",
@@ -271,6 +244,7 @@ const countries = [
     name: "Hungary",
     tuitionFee: "$4,000 - $12,000 EUR/year",
     englishRequirement: "IELTS 5.5+ or TOEFL 72+",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/c/c1/Flag_of_Hungary.svg",
     keyBenefits: [
       "Affordable tuition and living costs",
       "Gateway to European Union",
@@ -304,6 +278,7 @@ const countries = [
     name: "India",
     tuitionFee: "$2,000 - $8,000 USD/year",
     englishRequirement: "IELTS 6.0+ or TOEFL 79+ (varies by institution)",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/4/41/Flag_of_India.svg",
     keyBenefits: [
       "Very affordable education costs",
       "Strong IT and engineering programs",
@@ -337,6 +312,7 @@ const countries = [
     name: "Japan",
     tuitionFee: "$8,000 - $15,000 USD/year",
     englishRequirement: "IELTS 6.0+ or TOEFL 79+ (for English programs)",
+    logo: "https://upload.wikimedia.org/wikipedia/en/9/9e/Flag_of_Japan.svg",
     keyBenefits: [
       "World leader in technology and innovation",
       "Unique blend of traditional and modern culture",
@@ -370,6 +346,7 @@ const countries = [
     name: "Malaysia",
     tuitionFee: "$3,000 - $8,000 USD/year",
     englishRequirement: "IELTS 5.5+ or TOEFL 72+",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/6/66/Flag_of_Malaysia.svg",
     keyBenefits: [
       "Very affordable tuition and living costs",
       "English-taught programs widely available",
@@ -403,6 +380,7 @@ const countries = [
     name: "New Zealand",
     tuitionFee: "$20,000 - $45,000 NZD/year",
     englishRequirement: "IELTS 6.0+ or TOEFL 79+",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/3/3e/Flag_of_New_Zealand.svg",
     keyBenefits: [
       "Stunning natural beauty and outdoor lifestyle",
       "High quality of life and safety",
@@ -436,6 +414,7 @@ const countries = [
     name: "Norway",
     tuitionFee: "Free for all students at public universities",
     englishRequirement: "IELTS 6.0+ or TOEFL 79+",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Norway.svg",
     keyBenefits: [
       "Completely free education for all",
       "World's highest living standards",
@@ -469,6 +448,7 @@ const countries = [
     name: "Poland",
     tuitionFee: "$2,000 - $8,000 EUR/year",
     englishRequirement: "IELTS 6.0+ or TOEFL 79+",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/1/12/Flag_of_Poland.svg",
     keyBenefits: [
       "Very affordable tuition and living costs",
       "Rich history and cultural heritage",
@@ -496,6 +476,7 @@ const countries = [
     name: "Qatar",
     tuitionFee: "$15,000 - $30,000 USD/year",
     englishRequirement: "IELTS 6.0+ or TOEFL 79+",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/6/65/Flag_of_Qatar.svg",
     keyBenefits: [
       "Tax-free income and top salaries",
       "World-class facilities and infrastructure",
@@ -529,6 +510,7 @@ const countries = [
     name: "South Korea",
     tuitionFee: "$6,000 - $12,000 USD/year",
     englishRequirement: "IELTS 6.0+ or TOEFL 79+",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_South_Korea.svg",
     keyBenefits: [
       "Advanced technology and innovation hub",
       "Rich cultural heritage and K-culture",
@@ -562,6 +544,7 @@ const countries = [
     name: "Sweden",
     tuitionFee: "Free for EU students, $15,000-20,000 EUR/year for non-EU",
     englishRequirement: "IELTS 6.5+ or TOEFL 90+",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Flag_of_Sweden.svg",
     keyBenefits: [
       "High quality of life and innovation",
       "Strong focus on sustainability",
@@ -591,10 +574,11 @@ const countries = [
     },
   },
   {
-    code: "GB",
-    name: "UK",
+    code: "UK",
+    name: "United Kingdom",
     tuitionFee: "$25,000 - $45,000 GBP/year",
     englishRequirement: "IELTS 6.5+ or TOEFL 87+",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/1920px-Flag_of_the_United_Kingdom_%281-2%29.svg.png",
     keyBenefits: [
       "World's most prestigious universities",
       "Rich academic and cultural heritage",
@@ -620,6 +604,40 @@ const countries = [
         "Medicine",
         "Law",
         "Arts & Humanities",
+      ],
+    },
+  },
+  {
+    code: "US",
+    name: "United States",
+    tuitionFee: "$30,000 - $60,000 USD/year",
+    englishRequirement: "IELTS 6.5+ or TOEFL 100+",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg",
+    keyBenefits: [
+      "World's top universities and research opportunities",
+      "Diverse academic programs and career prospects",
+    ],
+    backgroundImage:
+      "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?q=80&w=1200&auto=format&fit=crop",
+    detailedInfo: {
+      description:
+        "The USA offers unparalleled educational opportunities with world-leading universities, cutting-edge research facilities, and diverse academic programs.",
+      topUniversities: [
+        "Harvard University (#3 World)",
+        "Stanford University (#5 World)", 
+        "MIT (#1 World)",
+        "University of California Berkeley (#7 World)",
+      ],
+      livingCost: "$15,000 - $30,000 USD/year",
+      workRights: "Limited on-campus work, Optional Practical Training (OPT) after graduation",
+      visaProcessingTime: "2-8 weeks",
+      intakeSeasons: ["August", "January"],
+      popularPrograms: [
+        "Computer Science",
+        "Business Administration",
+        "Engineering",
+        "Medicine",
+        "Liberal Arts",
       ],
     },
   },
@@ -883,15 +901,17 @@ export default function StudyDestinations() {
       <section className="relative bg-gradient-to-br from-slate-50 via-white to-blue-50 py-20 overflow-hidden">
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }} />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+            }}
+          />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Mobile-First Responsive Layout */}
           <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
-            
             {/* Left Content - Text Section */}
             <div className="lg:col-span-7 mb-12 lg:mb-0">
               {/* Badge */}
@@ -911,22 +931,29 @@ export default function StudyDestinations() {
 
               {/* Description */}
               <p className="text-lg sm:text-xl text-gray-600 leading-relaxed mb-8 max-w-3xl">
-                Every student has unique aspirations and preferences for their international education journey. 
-                We guide you toward the perfect academic destination that aligns with your goals and dreams.
+                Every student has unique aspirations and preferences for their
+                international education journey. We guide you toward the perfect
+                academic destination that aligns with your goals and dreams.
               </p>
 
               {/* Stats Row - Mobile Responsive Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 mb-8 py-6 border-t border-b border-gray-200">
                 <div className="text-center">
-                  <div className="text-2xl sm:text-3xl font-bold text-teal-600">19</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-teal-600">
+                    19
+                  </div>
                   <div className="text-sm text-gray-600">Destinations</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl sm:text-3xl font-bold text-teal-600">500+</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-teal-600">
+                    500+
+                  </div>
                   <div className="text-sm text-gray-600">Universities</div>
                 </div>
                 <div className="text-center col-span-2 sm:col-span-1">
-                  <div className="text-2xl sm:text-3xl font-bold text-teal-600">95%</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-teal-600">
+                    95%
+                  </div>
                   <div className="text-sm text-gray-600">Success Rate</div>
                 </div>
               </div>
@@ -938,7 +965,10 @@ export default function StudyDestinations() {
                   <ExternalLink className="ml-2 h-4 w-4" />
                 </Button>
                 <Link href="/contact">
-                  <Button variant="outline" className="border-2 border-gray-200 hover:border-teal-300 text-gray-700 hover:text-teal-700 px-8 py-3 text-base font-semibold rounded-xl transition-all duration-300">
+                  <Button
+                    variant="outline"
+                    className="border-2 border-gray-200 hover:border-teal-300 text-gray-700 hover:text-teal-700 px-8 py-3 text-base font-semibold rounded-xl transition-all duration-300"
+                  >
                     Get Expert Guidance
                   </Button>
                 </Link>
@@ -958,7 +988,8 @@ export default function StudyDestinations() {
                       World-Class Destinations
                     </h3>
                     <p className="text-gray-600">
-                      Discover exceptional educational opportunities across diverse cultures and innovative learning environments
+                      Discover exceptional educational opportunities across
+                      diverse cultures and innovative learning environments
                     </p>
                   </div>
 
@@ -968,7 +999,9 @@ export default function StudyDestinations() {
                       <div className="w-6 h-6 bg-teal-100 rounded-full flex items-center justify-center">
                         <Award className="h-3 w-3 text-teal-600" />
                       </div>
-                      <span className="text-gray-700">Top-ranked Universities</span>
+                      <span className="text-gray-700">
+                        Top-ranked Universities
+                      </span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
@@ -980,7 +1013,9 @@ export default function StudyDestinations() {
                       <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
                         <MapPin className="h-3 w-3 text-blue-600" />
                       </div>
-                      <span className="text-gray-700">Global Career Opportunities</span>
+                      <span className="text-gray-700">
+                        Global Career Opportunities
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -992,8 +1027,12 @@ export default function StudyDestinations() {
                       <Star className="h-4 w-4 text-amber-600" />
                     </div>
                     <div className="text-sm">
-                      <div className="font-semibold text-gray-900">Top Ranked</div>
-                      <div className="text-xs text-gray-600">Global Recognition</div>
+                      <div className="font-semibold text-gray-900">
+                        Top Ranked
+                      </div>
+                      <div className="text-xs text-gray-600">
+                        Global Recognition
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1004,26 +1043,43 @@ export default function StudyDestinations() {
                       <Clock className="h-4 w-4 text-purple-600" />
                     </div>
                     <div className="text-sm">
-                      <div className="font-semibold text-gray-900">Fast Track</div>
-                      <div className="text-xs text-gray-600">Quick Processing</div>
+                      <div className="font-semibold text-gray-900">
+                        Fast Track
+                      </div>
+                      <div className="text-xs text-gray-600">
+                        Quick Processing
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
       {/* Countries Grid */}
-      <section className="py-16 bg-white">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Section Header */}
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-100 text-blue-800 text-sm font-medium mb-6">
+              <Globe className="w-4 h-4 mr-2" />
+              Study Destinations
+            </div>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Choose Your Perfect Study Destination
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Explore world-class educational opportunities across diverse cultures and innovative learning environments
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {countries.map((country) => (
               <Card
                 key={country.code}
-                className="group relative overflow-hidden rounded-xl border-0 shadow-lg hover:shadow-xl transition-all duration-300 h-100"
+                className="group relative overflow-hidden rounded-2xl border-0 shadow-lg hover:shadow-2xl transition-all duration-300 h-[420px]"
               >
                 {/* Background Image */}
                 <div
@@ -1032,20 +1088,30 @@ export default function StudyDestinations() {
                     backgroundImage: `url('${country.backgroundImage}')`,
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
 
                 {/* Content */}
                 <CardContent className="relative h-full flex flex-col justify-between p-6 text-white">
-                  {/* Top section */}
+                  {/* Top section with standardized logo */}
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="bg-white/20 backdrop-blur-sm rounded-lg px-3 py-1">
-                        <span className="text-2xl font-bold">
+                      {/* Standardized Logo Container */}
+                      <div className="w-16 h-16 bg-white/90 backdrop-blur-sm rounded-xl flex items-center justify-center p-2 shadow-lg">
+                        <img
+                          src={(country as any).logo}
+                          alt={`${country.name} flag`}
+                          className="w-12 h-8 object-cover rounded-md"
+                          style={{ aspectRatio: '3/2' }}
+                        />
+                      </div>
+                      {/* Country Code Badge */}
+                      <div className="bg-white/20 backdrop-blur-sm rounded-lg px-3 py-1.5">
+                        <span className="text-sm font-bold tracking-wider">
                           {country.code}
                         </span>
                       </div>
                     </div>
-                    <h3 className="text-2xl font-bold mb-3">{country.name}</h3>
+                    <h3 className="text-2xl font-bold mb-2">{country.name}</h3>
                   </div>
 
                   {/* Middle section - Requirements and Benefits */}
