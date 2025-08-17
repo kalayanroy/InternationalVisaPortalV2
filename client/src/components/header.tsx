@@ -263,13 +263,13 @@ export default function Header() {
                       Postgraduate
                     </Link>
                     <Link
-                      href="/find-courses?level=phd"
+                      href="/find-courses?level=PhD"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                     >
                       PhD
                     </Link>
                     <Link
-                      href="/find-courses?level=diploma"
+                      href="/find-courses?level=Diploma"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                     >
                       Diploma

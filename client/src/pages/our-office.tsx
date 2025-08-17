@@ -77,7 +77,7 @@ export default function OurOffice() {
       street: "Chittagong, Bangladesh",
       fullAddress: "2no Gate, Chittagong, Bangladesh",
       phone: "+880 1814 226688",
-      email: "bangladesh@dtrconsultation.com",
+      email: "application@dtrconsultation.com",
       hours: {
         weekdays: "9:00 AM - 6:00 PM",
         saturday: "10:00 AM - 2:00 PM",
