@@ -40,9 +40,8 @@ const popularFields = [
 
 const popularCourseLevels = [
   "Undergraduate",
-  "Postgraduate",
+  "Postgraduate", 
   "PhD",
-  "Certificate",
   "Diploma",
 ];
 

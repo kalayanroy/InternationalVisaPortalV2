@@ -839,10 +839,14 @@ const faculties = [
 
 const studyLevels = [
   "Undergraduate",
+  "Postgraduate",
   "Masters",
   "Foundation",
   "Top-up Degree",
+  "PhD",
   "PhD Doctorate",
+  "Certificate",
+  "Diploma",
 ];
 
 const intakeMonths = [
@@ -873,7 +877,7 @@ const countries = [
 
 export default function FindCourses() {
   const [location] = useLocation();
-  
+
   // Scroll to top on route change
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -891,9 +895,9 @@ export default function FindCourses() {
   // Handle URL parameters for automatic filtering
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
-    const countryParam = urlParams.get('country');
-    const levelParam = urlParams.get('level');
-    
+    const countryParam = urlParams.get("country");
+    const levelParam = urlParams.get("level");
+
     if (countryParam) {
       const decodedCountry = decodeURIComponent(countryParam);
       // Check if the country exists in our countries list
@@ -901,7 +905,7 @@ export default function FindCourses() {
         setSelectedCountry(decodedCountry);
       }
     }
-    
+
     if (levelParam) {
       const decodedLevel = decodeURIComponent(levelParam);
       // Check if the study level exists in our study levels list
@@ -1141,19 +1145,16 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Intake Year
                     </label>
-                    <Select
+                    <select
+                      className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm"
                       value={selectedIntakeYear}
                       onValueChange={setSelectedIntakeYear}
                     >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select Intake Year" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="2024">2024</SelectItem>
-                        <SelectItem value="2025">2025</SelectItem>
-                        <SelectItem value="2026">2026</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      <option value="">Select Intake Year</option>
+                      <option value="2024">2024</option>
+                      <option value="2025">2025</option>
+                      <option value="2026">2026</option>
+                    </select>
                   </div>
                 </div>
               </div>
@@ -1264,7 +1265,7 @@ export default function FindCourses() {
                               />
                             </div>
                           </div>
-                          
+
                           {/* University Info */}
                           <div className="flex-1 min-w-0">
                             <CardTitle className="text-lg font-semibold text-gray-900 leading-tight mb-2 line-clamp-2">
@@ -1272,7 +1273,9 @@ export default function FindCourses() {
                             </CardTitle>
                             <div className="flex items-center text-sm text-gray-500 mb-2">
                               <MapPin className="h-3 w-3 mr-1 flex-shrink-0" />
-                              <span className="truncate">{university.location}</span>
+                              <span className="truncate">
+                                {university.location}
+                              </span>
                             </div>
                             {university.country && (
                               <span className="inline-block px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-full border border-blue-200">
@@ -1292,29 +1295,36 @@ export default function FindCourses() {
                         <div className="grid grid-cols-2 gap-3 mb-4">
                           <div className="flex items-center text-xs text-gray-500">
                             <Calendar className="h-3 w-3 mr-1 text-teal-600 flex-shrink-0" />
-                            <span className="truncate">Founded {university.founded}</span>
+                            <span className="truncate">
+                              Founded {university.founded}
+                            </span>
                           </div>
-                          {university.guardianRank && university.guardianRank !== "Not Ranked" && (
-                            <div className="flex items-center text-xs text-gray-500">
-                              <Star className="h-3 w-3 mr-1 text-yellow-500 flex-shrink-0" />
-                              <span className="truncate">Guardian: {university.guardianRank}</span>
-                            </div>
-                          )}
+                          {university.guardianRank &&
+                            university.guardianRank !== "Not Ranked" && (
+                              <div className="flex items-center text-xs text-gray-500">
+                                <Star className="h-3 w-3 mr-1 text-yellow-500 flex-shrink-0" />
+                                <span className="truncate">
+                                  Guardian: {university.guardianRank}
+                                </span>
+                              </div>
+                            )}
                         </div>
 
                         {/* Rankings */}
                         {(university.ranking || university.studentsRank) && (
                           <div className="space-y-1 mb-4">
-                            {university.ranking && university.ranking !== "THE: Not Ranked" && (
-                              <div className="text-xs text-gray-600 truncate">
-                                {university.ranking}
-                              </div>
-                            )}
-                            {university.studentsRank && university.studentsRank !== "QS: #701" && (
-                              <div className="text-xs text-gray-600 truncate">
-                                {university.studentsRank}
-                              </div>
-                            )}
+                            {university.ranking &&
+                              university.ranking !== "THE: Not Ranked" && (
+                                <div className="text-xs text-gray-600 truncate">
+                                  {university.ranking}
+                                </div>
+                              )}
+                            {university.studentsRank &&
+                              university.studentsRank !== "QS: #701" && (
+                                <div className="text-xs text-gray-600 truncate">
+                                  {university.studentsRank}
+                                </div>
+                              )}
                           </div>
                         )}
 

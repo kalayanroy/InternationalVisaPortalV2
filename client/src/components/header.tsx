@@ -251,25 +251,25 @@ export default function Header() {
                       🎯 Explore Universities
                     </Link>
                     <Link
-                      href="/courses/undergraduate"
+                      href="/find-courses?level=Undergraduate"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                     >
                       Undergraduate
                     </Link>
                     <Link
-                      href="/courses/postgraduate"
+                      href="/find-courses?level=Postgraduate"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                     >
                       Postgraduate
                     </Link>
                     <Link
-                      href="/courses/phd"
+                      href="/find-courses?level=phd"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                     >
                       PhD
                     </Link>
                     <Link
-                      href="/courses/diploma"
+                      href="/find-courses?level=diploma"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                     >
                       Diploma
@@ -406,15 +406,15 @@ export default function Header() {
             <div className="lg:hidden flex items-center space-x-1">
               {/* Mobile Contact Info - Only for larger mobile screens */}
               <div className="hidden sm:flex items-center space-x-3 mr-2">
-                <a 
-                  href="tel:+1300138867" 
+                <a
+                  href="tel:+1300138867"
                   className="flex items-center text-xs text-gray-600 hover:text-teal-600"
                 >
                   <Phone className="h-3 w-3 mr-1" />
                   <span className="hidden md:inline">Call</span>
                 </a>
-                <a 
-                  href="mailto:application@dtrconsultation.com" 
+                <a
+                  href="mailto:application@dtrconsultation.com"
                   className="flex items-center text-xs text-gray-600 hover:text-teal-600"
                 >
                   <Mail className="h-3 w-3 mr-1" />
@@ -508,13 +508,21 @@ export default function Header() {
             {/* Mobile Contact Info - Compact */}
             <div className="border-b border-gray-100 pb-3 mb-3 sm:hidden">
               <div className="grid grid-cols-1 gap-2 text-xs text-gray-600">
-                <a href="tel:+1300138867" className="flex items-center space-x-2 hover:text-teal-600 p-2 hover:bg-gray-50 rounded">
+                <a
+                  href="tel:+1300138867"
+                  className="flex items-center space-x-2 hover:text-teal-600 p-2 hover:bg-gray-50 rounded"
+                >
                   <Phone className="h-3 w-3 text-teal-600" />
                   <span>+ 1300 138 867</span>
                 </a>
-                <a href="mailto:application@dtrconsultation.com" className="flex items-center space-x-2 hover:text-teal-600 p-2 hover:bg-gray-50 rounded">
+                <a
+                  href="mailto:application@dtrconsultation.com"
+                  className="flex items-center space-x-2 hover:text-teal-600 p-2 hover:bg-gray-50 rounded"
+                >
                   <Mail className="h-3 w-3 text-teal-600" />
-                  <span className="text-xs">application@dtrconsultation.com</span>
+                  <span className="text-xs">
+                    application@dtrconsultation.com
+                  </span>
                 </a>
               </div>
             </div>
