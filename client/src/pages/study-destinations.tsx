@@ -1245,9 +1245,9 @@ export default function StudyDestinations() {
               {educationNews.articles.map((article: any) => (
                 <Card
                   key={article.id}
-                  className="group overflow-hidden hover:shadow-lg transition-all duration-300 border-0 shadow-md"
+                  className="group overflow-hidden hover:shadow-lg transition-all duration-300 border-0 shadow-md h-[380px] flex flex-col"
                 >
-                  <div className="relative">
+                  <div className="relative flex-shrink-0">
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 flex">
                       <Badge className="bg-teal-500/90 text-white text-xs px-2 py-1 backdrop-blur-sm">
                         {article.country}
@@ -1259,35 +1259,40 @@ export default function StudyDestinations() {
                       </div>
                     </div>
                   </div>
-                  <CardContent className="p-6">
-                    <Badge className="mb-3 text-xs px-3 py-1 bg-blue-50 text-blue-700 border border-blue-200">
-                      {article.category}
-                    </Badge>
-                    <h3 className="font-bold text-lg mb-3 text-gray-900 line-clamp-2 group-hover:text-teal-600 transition-colors">
-                      {article.title}
-                    </h3>
-                    <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed">
-                      {article.description}
-                    </p>
-                    <div className="flex justify-between items-center text-xs text-gray-500 mb-4">
-                      <span className="flex items-center gap-1">
-                        <Eye className="w-3 h-3" />
-                        {article.source}
-                      </span>
-                      <span>
-                        {new Date(article.publishedAt).toLocaleDateString()}
-                      </span>
+                  <CardContent className="p-6 flex flex-col flex-grow">
+                    <div className="flex-shrink-0">
+                      <Badge className="mb-3 text-xs px-3 py-1 bg-blue-50 text-blue-700 border border-blue-200">
+                        {article.category}
+                      </Badge>
+                      <h3 className="font-bold text-lg mb-3 text-gray-900 line-clamp-2 group-hover:text-teal-600 transition-colors">
+                        {article.title}
+                      </h3>
                     </div>
-                    <Dialog>
-                      <DialogTrigger asChild>
-                        <Button
-                          className="w-full bg-gradient-to-r from-teal-500 to-blue-500 text-white hover:from-teal-600 hover:to-blue-600 transition-all duration-300"
-                          onClick={() => setSelectedArticle(article)}
-                        >
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          Read Full Article
-                        </Button>
-                      </DialogTrigger>
+                    <div className="flex-grow">
+                      <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed">
+                        {article.description}
+                      </p>
+                      <div className="flex justify-between items-center text-xs text-gray-500 mb-4">
+                        <span className="flex items-center gap-1">
+                          <Eye className="w-3 h-3" />
+                          {article.source}
+                        </span>
+                        <span>
+                          {new Date(article.publishedAt).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex-shrink-0">
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button
+                            className="w-full bg-gradient-to-r from-teal-500 to-blue-500 text-white hover:from-teal-600 hover:to-blue-600 transition-all duration-300"
+                            onClick={() => setSelectedArticle(article)}
+                          >
+                            <ExternalLink className="w-4 h-4 mr-2" />
+                            Read Full Article
+                          </Button>
+                        </DialogTrigger>
                       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
                         <DialogHeader>
                           <div className="flex items-start gap-4">
@@ -1350,6 +1355,7 @@ export default function StudyDestinations() {
                         </div>
                       </DialogContent>
                     </Dialog>
+                    </div>
                   </CardContent>
                 </Card>
               ))}
