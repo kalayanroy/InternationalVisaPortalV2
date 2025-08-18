@@ -12,6 +12,7 @@ import {
   notices,
   userNoticeReads,
   generalInquiries,
+  englishBookApplications,
   type User,
   type InsertUser,
   type ContactInquiry,
@@ -55,6 +56,8 @@ import {
   type InsertUserNoticeRead,
   type GeneralInquiry,
   type InsertGeneralInquiry,
+  type EnglishBookApplication,
+  type InsertEnglishBookApplication,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, not, sql, and, isNull, ne } from "drizzle-orm";
@@ -225,6 +228,11 @@ export interface IStorage {
   getGeneralInquiry(id: number): Promise<GeneralInquiry | undefined>;
   updateGeneralInquiryStatus(id: number, status: string, notes?: string, assignedTo?: number): Promise<GeneralInquiry | undefined>;
   deleteGeneralInquiry(id: number): Promise<GeneralInquiry | undefined>;
+
+  // English Book Applications
+  createEnglishBookApplication(application: InsertEnglishBookApplication): Promise<EnglishBookApplication>;
+  getEnglishBookApplications(): Promise<EnglishBookApplication[]>;
+  updateEnglishBookApplicationStatus(id: number, status: string): Promise<EnglishBookApplication | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1392,6 +1400,34 @@ export class DatabaseStorage implements IStorage {
       .where(eq(generalInquiries.id, id))
       .returning();
     return inquiry;
+  }
+
+  // English Book Applications
+  async createEnglishBookApplication(application: InsertEnglishBookApplication): Promise<EnglishBookApplication> {
+    const [result] = await db
+      .insert(englishBookApplications)
+      .values(application)
+      .returning();
+    return result;
+  }
+
+  async getEnglishBookApplications(): Promise<EnglishBookApplication[]> {
+    return await db
+      .select()
+      .from(englishBookApplications)
+      .orderBy(desc(englishBookApplications.createdAt));
+  }
+
+  async updateEnglishBookApplicationStatus(id: number, status: string): Promise<EnglishBookApplication | undefined> {
+    const [application] = await db
+      .update(englishBookApplications)
+      .set({ 
+        status, 
+        updatedAt: new Date() 
+      })
+      .where(eq(englishBookApplications.id, id))
+      .returning();
+    return application;
   }
 }
 

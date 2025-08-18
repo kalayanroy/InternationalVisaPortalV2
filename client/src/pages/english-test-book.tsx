@@ -11,15 +11,114 @@ import {
   FileText,
   Award,
   Clock,
+  Calendar,
+  User,
+  Mail,
+  Phone,
+  Target,
+  MessageSquare,
 } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Header from "@/components/header";
 import { Switch, Route, useLocation } from "wouter";
 import heroImage from "@assets/EnglishBook_1.png";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+
+// Form validation schema
+const bookingFormSchema = z.object({
+  applicantName: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Please enter a valid email address"),
+  phone: z.string().min(10, "Please enter a valid phone number"),
+  preferredDate: z.string().min(1, "Please select a preferred date"),
+  studyLevel: z.string().min(1, "Please select your study level"),
+  targetScore: z.string().optional(),
+  message: z.string().optional(),
+});
+
+type BookingFormData = z.infer<typeof bookingFormSchema>;
+
 export default function EnglishTestBook() {
+  const [selectedTest, setSelectedTest] = useState<any>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
   }, []);
+
+  const form = useForm<BookingFormData>({
+    resolver: zodResolver(bookingFormSchema),
+    defaultValues: {
+      applicantName: "",
+      email: "",
+      phone: "",
+      preferredDate: "",
+      studyLevel: "",
+      targetScore: "",
+      message: "",
+    },
+  });
+
+  const bookingMutation = useMutation({
+    mutationFn: async (data: BookingFormData) => {
+      return await apiRequest("/api/english-book-applications", {
+        method: "POST",
+        body: JSON.stringify({
+          ...data,
+          bookTitle: selectedTest.name,
+          testType: selectedTest.name,
+        }),
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success!",
+        description: "Your English test book application has been submitted successfully.",
+      });
+      form.reset();
+      setIsModalOpen(false);
+      queryClient.invalidateQueries({ queryKey: ["/api/english-book-applications"] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to submit application. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const onSubmit = (data: BookingFormData) => {
+    bookingMutation.mutate(data);
+  };
+
+  const handleBookNow = (test: any) => {
+    setSelectedTest(test);
+    setIsModalOpen(true);
+  };
   const availableTests = [
     {
       name: "IELTS",
@@ -246,7 +345,10 @@ export default function EnglishTestBook() {
                   <p className="text-sm text-gray-600 mb-6">
                     {test.description}
                   </p>
-                  <Button className="w-full bg-cyan-500 hover:bg-cyan-600 text-white">
+                  <Button 
+                    className="w-full bg-cyan-500 hover:bg-cyan-600 text-white"
+                    onClick={() => handleBookNow(test)}
+                  >
                     Book Now
                   </Button>
                 </CardContent>
@@ -461,6 +563,199 @@ export default function EnglishTestBook() {
         </div>*/}
       </div>
       <Footer />
+
+      {/* Booking Modal */}
+      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+        {selectedTest && (
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold text-gray-900 flex items-center gap-3">
+                <div className="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center">
+                  <BookOpen className="w-6 h-6 text-cyan-600" />
+                </div>
+                Book {selectedTest.name} Test
+              </DialogTitle>
+              <p className="text-gray-600 mt-2">
+                Fill out the form below to book your {selectedTest.name} English proficiency test.
+              </p>
+            </DialogHeader>
+
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 mt-6">
+              {/* Personal Information */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                  <User className="w-5 h-5 text-cyan-600" />
+                  Personal Information
+                </h3>
+                
+                <div>
+                  <Label htmlFor="applicantName" className="text-sm font-medium text-gray-700">
+                    Full Name *
+                  </Label>
+                  <Input
+                    id="applicantName"
+                    {...form.register("applicantName")}
+                    placeholder="Enter your full name"
+                    className="mt-1"
+                  />
+                  {form.formState.errors.applicantName && (
+                    <p className="text-sm text-red-600 mt-1">
+                      {form.formState.errors.applicantName.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="email" className="text-sm font-medium text-gray-700">
+                      Email Address *
+                    </Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      {...form.register("email")}
+                      placeholder="your.email@example.com"
+                      className="mt-1"
+                    />
+                    {form.formState.errors.email && (
+                      <p className="text-sm text-red-600 mt-1">
+                        {form.formState.errors.email.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label htmlFor="phone" className="text-sm font-medium text-gray-700">
+                      Phone Number *
+                    </Label>
+                    <Input
+                      id="phone"
+                      {...form.register("phone")}
+                      placeholder="+1 (555) 123-4567"
+                      className="mt-1"
+                    />
+                    {form.formState.errors.phone && (
+                      <p className="text-sm text-red-600 mt-1">
+                        {form.formState.errors.phone.message}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Test Details */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-cyan-600" />
+                  Test Details
+                </h3>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="preferredDate" className="text-sm font-medium text-gray-700">
+                      Preferred Test Date *
+                    </Label>
+                    <Input
+                      id="preferredDate"
+                      type="date"
+                      {...form.register("preferredDate")}
+                      className="mt-1"
+                      min={new Date().toISOString().split('T')[0]}
+                    />
+                    {form.formState.errors.preferredDate && (
+                      <p className="text-sm text-red-600 mt-1">
+                        {form.formState.errors.preferredDate.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label htmlFor="studyLevel" className="text-sm font-medium text-gray-700">
+                      Study Level *
+                    </Label>
+                    <Select onValueChange={(value) => form.setValue("studyLevel", value)}>
+                      <SelectTrigger className="mt-1">
+                        <SelectValue placeholder="Select your study level" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="undergraduate">Undergraduate</SelectItem>
+                        <SelectItem value="postgraduate">Postgraduate</SelectItem>
+                        <SelectItem value="masters">Masters</SelectItem>
+                        <SelectItem value="phd">PhD</SelectItem>
+                        <SelectItem value="diploma">Diploma</SelectItem>
+                        <SelectItem value="foundation">Foundation</SelectItem>
+                        <SelectItem value="other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    {form.formState.errors.studyLevel && (
+                      <p className="text-sm text-red-600 mt-1">
+                        {form.formState.errors.studyLevel.message}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <Label htmlFor="targetScore" className="text-sm font-medium text-gray-700">
+                    Target Score (Optional)
+                  </Label>
+                  <Input
+                    id="targetScore"
+                    {...form.register("targetScore")}
+                    placeholder="e.g., 7.0 for IELTS, 65 for PTE"
+                    className="mt-1"
+                  />
+                </div>
+              </div>
+
+              {/* Additional Information */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                  <MessageSquare className="w-5 h-5 text-cyan-600" />
+                  Additional Information
+                </h3>
+                
+                <div>
+                  <Label htmlFor="message" className="text-sm font-medium text-gray-700">
+                    Special Requirements or Notes (Optional)
+                  </Label>
+                  <Textarea
+                    id="message"
+                    {...form.register("message")}
+                    placeholder="Any special requirements, accessibility needs, or additional information..."
+                    className="mt-1 min-h-[100px]"
+                  />
+                </div>
+              </div>
+
+              {/* Test Information Summary */}
+              <div className="bg-cyan-50 p-4 rounded-lg border border-cyan-200">
+                <h4 className="font-semibold text-cyan-900 mb-2">Selected Test: {selectedTest.name}</h4>
+                <p className="text-sm text-cyan-700">{selectedTest.description}</p>
+              </div>
+
+              {/* Submit Button */}
+              <div className="flex gap-3 pt-4">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setIsModalOpen(false)}
+                  className="flex-1"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  className="flex-1 bg-cyan-500 hover:bg-cyan-600 text-white"
+                  disabled={bookingMutation.isPending}
+                >
+                  {bookingMutation.isPending ? "Submitting..." : "Submit Application"}
+                </Button>
+              </div>
+            </form>
+          </DialogContent>
+        )}
+      </Dialog>
     </>
   );
 }

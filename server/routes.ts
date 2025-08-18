@@ -15,6 +15,7 @@ import {
   insertApplicationSchema,
   insertConsultationSchema,
   insertGeneralInquirySchema,
+  insertEnglishBookApplicationSchema,
 } from "@shared/schema";
 import { z } from "zod";
 import { upload, uploadApplicationDocuments, handleUploadError, getFileUrl } from "./uploads";
@@ -2962,6 +2963,48 @@ Generated on: ${new Date().toLocaleString()}
     } catch (error: any) {
       console.error("Error updating email:", error);
       res.status(400).json({ message: error.message || "Failed to update email" });
+    }
+  });
+
+  // English Book Applications Routes
+  app.post("/api/english-book-applications", async (req, res) => {
+    try {
+      const validatedData = insertEnglishBookApplicationSchema.parse(req.body);
+      const application = await storage.createEnglishBookApplication(validatedData);
+      res.json(application);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Validation error", errors: error.errors });
+      }
+      console.error("Error creating English book application:", error);
+      res.status(500).json({ message: "Failed to create application" });
+    }
+  });
+
+  app.get("/api/english-book-applications", authenticateToken, requireAdmin, async (req, res) => {
+    try {
+      const applications = await storage.getEnglishBookApplications();
+      res.json(applications);
+    } catch (error) {
+      console.error("Error fetching English book applications:", error);
+      res.status(500).json({ message: "Failed to fetch applications" });
+    }
+  });
+
+  app.patch("/api/english-book-applications/:id/status", authenticateToken, requireAdmin, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { status } = req.body;
+      
+      if (!["pending", "confirmed", "completed", "cancelled"].includes(status)) {
+        return res.status(400).json({ message: "Invalid status value" });
+      }
+
+      const updatedApplication = await storage.updateEnglishBookApplicationStatus(parseInt(id), status);
+      res.json(updatedApplication);
+    } catch (error) {
+      console.error("Error updating English book application status:", error);
+      res.status(500).json({ message: "Failed to update application status" });
     }
   });
 

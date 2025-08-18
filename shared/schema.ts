@@ -490,6 +490,32 @@ export const insertUserNoticeReadSchema = createInsertSchema(userNoticeReads).om
 export type InsertUserNoticeRead = z.infer<typeof insertUserNoticeReadSchema>;
 export type UserNoticeRead = typeof userNoticeReads.$inferSelect;
 
+// English Book Applications table
+export const englishBookApplications = pgTable("english_book_applications", {
+  id: serial("id").primaryKey(),
+  bookTitle: varchar("book_title").notNull(),
+  testType: varchar("test_type").notNull(), // IELTS, PTE, TOEFL, Duolingo
+  applicantName: varchar("applicant_name").notNull(),
+  email: varchar("email").notNull(),
+  phone: varchar("phone").notNull(),
+  preferredDate: varchar("preferred_date").notNull(),
+  studyLevel: varchar("study_level").notNull(),
+  targetScore: varchar("target_score"),
+  message: text("message"),
+  status: varchar("status").default("pending"), // pending, confirmed, completed, cancelled
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertEnglishBookApplicationSchema = createInsertSchema(englishBookApplications).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertEnglishBookApplication = z.infer<typeof insertEnglishBookApplicationSchema>;
+export type EnglishBookApplication = typeof englishBookApplications.$inferSelect;
+
 // General Inquiries table for "Send Inquiry" form with auto-generated credentials
 export const generalInquiries = pgTable("general_inquiries", {
   id: serial("id").primaryKey(),
