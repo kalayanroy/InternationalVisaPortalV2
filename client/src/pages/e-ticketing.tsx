@@ -111,22 +111,6 @@ const ETicketingHero = () => {
               ▶ Watch Demo
             </Button>
           </div>
-
-          {/* Statistics */}
-          <div className="grid grid-cols-3 gap-8">
-            <div>
-              <div className="text-3xl font-bold mb-1">50K+</div>
-              <div className="text-sm opacity-90">Happy Travelers</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold mb-1">200+</div>
-              <div className="text-sm opacity-90">Destinations</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold mb-1">24/7</div>
-              <div className="text-sm opacity-90">Support</div>
-            </div>
-          </div>
         </div>
 
         {/* Right Content - Feature Cards */}
@@ -372,19 +356,16 @@ const BookingForm = () => {
                       <Users className="w-4 h-4 inline mr-2" />
                       Gender *
                     </Label>
-                    <Select
+                    <select
+                      className="pl-10 py-2 border border-gray-300 rounded w-full focus:border-blue-500 focus:ring-blue-500"
                       value={formData.gender}
-                      onValueChange={(value) => updateFormData("gender", value)}
+                      //onValueChange={(value) => updateFormData("gender", value)}
                     >
-                      <SelectTrigger className="h-12">
-                        <SelectValue placeholder="Select Gender" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="male">Male</SelectItem>
-                        <SelectItem value="female">Female</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      <option value="">Select Gender</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
+                    </select>
                   </div>
 
                   <div>
@@ -501,19 +482,16 @@ const BookingForm = () => {
                       <Plane className="w-4 h-4 inline mr-2" />
                       From *
                     </Label>
-                    <Select
+                    <select
+                      className="pl-10 py-2 border border-gray-300 rounded w-full focus:border-blue-500 focus:ring-blue-500"
                       value={formData.from}
-                      onValueChange={(value) => updateFormData("from", value)}
+                      // onValueChange={(value) => updateFormData("from", value)}
                     >
-                      <SelectTrigger className="h-12">
-                        <SelectValue placeholder="Select Departure City" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="dhc">Dhaka (DAC)</SelectItem>
-                        <SelectItem value="cgp">Chittagong (CGP)</SelectItem>
-                        <SelectItem value="syl">Sylhet (ZYL)</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      <option value="">Select Departure City</option>
+                      <option value="dhc">Dhaka (DAC)</option>
+                      <option value="cgp">Chittagong (CGP)</option>
+                      <option value="syl">Sylhet (ZYL)</option>
+                    </select>
                   </div>
 
                   <div>
@@ -521,20 +499,17 @@ const BookingForm = () => {
                       <MapPin className="w-4 h-4 inline mr-2" />
                       To *
                     </Label>
-                    <Select
+                    <select
+                      className="pl-10 py-2 border border-gray-300 rounded w-full focus:border-blue-500 focus:ring-blue-500"
                       value={formData.to}
-                      onValueChange={(value) => updateFormData("to", value)}
+                      //onValueChange={(value) => updateFormData("to", value)}
                     >
-                      <SelectTrigger className="h-12">
-                        <SelectValue placeholder="Select Destination City" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="syd">Sydney (SYD)</SelectItem>
-                        <SelectItem value="mel">Melbourne (MEL)</SelectItem>
-                        <SelectItem value="bne">Brisbane (BNE)</SelectItem>
-                        <SelectItem value="per">Perth (PER)</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      <option value="">Select Destination City</option>
+                      <option value="syd">Sydney (SYD)</option>
+                      <option value="mel">Melbourne (MEL)</option>
+                      <option value="bne">Brisbane (BNE)</option>
+                      <option value="per">Perth (PER)</option>
+                    </select>
                   </div>
 
                   <div>
@@ -575,22 +550,19 @@ const BookingForm = () => {
                       <Plane className="w-4 h-4 inline mr-2" />
                       Travel Class *
                     </Label>
-                    <Select
+                    <select
+                      className="pl-10 py-2 border border-gray-300 rounded w-full focus:border-blue-500 focus:ring-blue-500"
                       value={formData.travelClass}
-                      onValueChange={(value) =>
-                        updateFormData("travelClass", value)
-                      }
+                      //onValueChange={(value) =>
+                      //  updateFormData("travelClass", value)
+                      // }
                     >
-                      <SelectTrigger className="h-12">
-                        <SelectValue placeholder="Select Class" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="economy">Economy</SelectItem>
-                        <SelectItem value="premium">Premium Economy</SelectItem>
-                        <SelectItem value="business">Business</SelectItem>
-                        <SelectItem value="first">First Class</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      <option value="">Select Class</option>
+                      <option value="economy">Economy</option>
+                      <option value="premium">Premium Economy</option>
+                      <option value="business">Business</option>
+                      <option value="first">First Class</option>
+                    </select>
                   </div>
                 </div>
 
@@ -600,20 +572,18 @@ const BookingForm = () => {
                       <User className="w-4 h-4 inline mr-2" />
                       Adults (12+ years) *
                     </Label>
-                    <Select
+                    <select
+                      className="pl-10 py-2 border border-gray-300 rounded w-full focus:border-blue-500 focus:ring-blue-500"
                       value={formData.adults}
-                      onValueChange={(value) => updateFormData("adults", value)}
+                      //onValueChange={(value) => updateFormData("adults", value)}
                     >
-                      <SelectTrigger className="h-12">
-                        <SelectValue placeholder="1 Adult" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="1">1 Adult</SelectItem>
-                        <SelectItem value="2">2 Adults</SelectItem>
-                        <SelectItem value="3">3 Adults</SelectItem>
-                        <SelectItem value="4">4 Adults</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      <option value="">Select Adults</option>
+                      <option value="1">1 Adult</option>
+                      <option value="2">2 Adults</option>
+                      <option value="3">3 Adults</option>
+                      <option value="4">4 Adults</option>
+                      <option value="5">5 Adults</option>
+                    </select>
                   </div>
 
                   <div>
@@ -621,22 +591,21 @@ const BookingForm = () => {
                       <Users className="w-4 h-4 inline mr-2" />
                       Children (2-11 years)
                     </Label>
-                    <Select
+                    <select
+                      className="pl-10 py-2 border border-gray-300 rounded w-full focus:border-blue-500 focus:ring-blue-500"
                       value={formData.children}
-                      onValueChange={(value) =>
-                        updateFormData("children", value)
-                      }
+                      //onValueChange={(value) =>
+                      //  updateFormData("children", value)
+                      //}
                     >
-                      <SelectTrigger className="h-12">
-                        <SelectValue placeholder="0 Children" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="0">0 Children</SelectItem>
-                        <SelectItem value="1">1 Child</SelectItem>
-                        <SelectItem value="2">2 Children</SelectItem>
-                        <SelectItem value="3">3 Children</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      <option value="">Select Children</option>
+                      <option value="0">0 Children</option>
+                      <option value="1">1 Child</option>
+                      <option value="2">2 Children</option>
+                      <option value="3">3 Children</option>
+                      <option value="4">4 Children</option>
+                      <option value="5">5 Children</option>
+                    </select>
                   </div>
 
                   <div>
@@ -644,21 +613,20 @@ const BookingForm = () => {
                       <Users className="w-4 h-4 inline mr-2" />
                       Infants (0-2 years)
                     </Label>
-                    <Select
+                    <select
+                      className="pl-10 py-2 border border-gray-300 rounded w-full focus:border-blue-500 focus:ring-blue-500"
                       value={formData.infants}
-                      onValueChange={(value) =>
-                        updateFormData("infants", value)
-                      }
+                      //onValueChange={(value) =>
+                      //  updateFormData("infants", value)
+                      //}
                     >
-                      <SelectTrigger className="h-12">
-                        <SelectValue placeholder="0 Infants" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="0">0 Infants</SelectItem>
-                        <SelectItem value="1">1 Infant</SelectItem>
-                        <SelectItem value="2">2 Infants</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      <option value="">Select Infants</option>
+                      <option value="0">0 Infants</option>
+                      <option value="1">1 Infant</option>
+                      <option value="2">2 Infants</option>
+                      <option value="3">3 Infants</option>
+                      <option value="4">4 Infants</option>
+                    </select>
                   </div>
                 </div>
 
@@ -715,22 +683,19 @@ const BookingForm = () => {
                       <MapPin className="w-4 h-4 inline mr-2" />
                       Issuing Country *
                     </Label>
-                    <Select
+                    <select
+                      className="pl-10 py-2 border border-gray-300 rounded w-full focus:border-blue-500 focus:ring-blue-500"
                       value={formData.issuingCountry}
-                      onValueChange={(value) =>
-                        updateFormData("issuingCountry", value)
-                      }
+                      //onValueChange={(value) =>
+                      //  updateFormData("issuingCountry", value)
+                      // }
                     >
-                      <SelectTrigger className="h-12">
-                        <SelectValue placeholder="🇧🇩 Bangladesh" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="bd">🇧🇩 Bangladesh</SelectItem>
-                        <SelectItem value="in">🇮🇳 India</SelectItem>
-                        <SelectItem value="pk">🇵🇰 Pakistan</SelectItem>
-                        <SelectItem value="lk">🇱🇰 Sri Lanka</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      <option value="">Select Issuing Country</option>
+                      <option value="bd">🇧🇩 Bangladesh</option>
+                      <option value="in">🇮🇳 India</option>
+                      <option value="pk">🇵🇰 Pakistan</option>
+                      <option value="lk">🇱🇰 Sri Lanka</option>
+                    </select>
                   </div>
 
                   <div>
@@ -2223,7 +2188,16 @@ const PremiumServices = () => {
                     ))}
                   </div>
 
-                  <Button className="w-full bg-gradient-to-r from-teal-600 to-green-600 hover:from-teal-700 hover:to-green-700 text-white font-semibold shadow-md">
+                  <Button
+                    onClick={() => {
+                      document
+                        .getElementById("contact-section")
+                        ?.scrollIntoView({
+                          behavior: "smooth",
+                        });
+                    }}
+                    className="w-full bg-gradient-to-r from-teal-600 to-green-600 hover:from-teal-700 hover:to-green-700 text-white font-semibold shadow-md"
+                  >
                     {service.buttonText}
                   </Button>
                 </CardContent>
@@ -2239,7 +2213,7 @@ const PremiumServices = () => {
 // Get In Touch Section
 const GetInTouch = () => {
   return (
-    <section className="py-16 bg-gray-50">
+    <section id="contact-section" className="py-16 bg-gray-50">
       <div className="max-w-6xl mx-auto px-4">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
@@ -2392,19 +2366,13 @@ const GetInTouch = () => {
 
                 <div>
                   <Label htmlFor="subject">Subject</Label>
-                  <Select>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select a subject" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="booking">Flight Booking</SelectItem>
-                      <SelectItem value="visa">Visa Assistance</SelectItem>
-                      <SelectItem value="insurance">
-                        Travel Insurance
-                      </SelectItem>
-                      <SelectItem value="support">General Support</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <select className="pl-10 py-2 border border-gray-300 rounded w-full focus:border-blue-500 focus:ring-blue-500">
+                    <option value="">Select a subject</option>
+                    <option value="booking">Flight Booking</option>
+                    <option value="visa">Visa Assistance</option>
+                    <option value="insurance">Travel Insurance</option>
+                    <option value="support">General Support</option>
+                  </select>
                 </div>
 
                 <div>

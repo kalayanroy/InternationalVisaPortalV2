@@ -96,16 +96,20 @@ export default function EnglishTestBook() {
     onSuccess: () => {
       toast({
         title: "Success!",
-        description: "Your English test book application has been submitted successfully.",
+        description:
+          "Your English test book application has been submitted successfully.",
       });
       form.reset();
       setIsModalOpen(false);
-      queryClient.invalidateQueries({ queryKey: ["/api/english-book-applications"] });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/english-book-applications"],
+      });
     },
     onError: (error: any) => {
       toast({
         title: "Error",
-        description: error.message || "Failed to submit application. Please try again.",
+        description:
+          error.message || "Failed to submit application. Please try again.",
         variant: "destructive",
       });
     },
@@ -289,6 +293,13 @@ export default function EnglishTestBook() {
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-12">
                   <Button
+                    onClick={() => {
+                      document
+                        .getElementById("available-tests")
+                        ?.scrollIntoView({
+                          behavior: "smooth",
+                        });
+                    }}
                     size="lg"
                     className="bg-white text-black hover:bg-white-100 hover:text-teal-600 px-8 py-4 text-lg font-semibold"
                   >
@@ -312,7 +323,10 @@ export default function EnglishTestBook() {
         </div>
 
         {/* Available English Tests Section */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div
+          id="available-tests"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"
+        >
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
               Available English Tests
@@ -345,7 +359,7 @@ export default function EnglishTestBook() {
                   <p className="text-sm text-gray-600 mb-6">
                     {test.description}
                   </p>
-                  <Button 
+                  <Button
                     className="w-full bg-cyan-500 hover:bg-cyan-600 text-white"
                     onClick={() => handleBookNow(test)}
                   >
@@ -476,7 +490,10 @@ export default function EnglishTestBook() {
                       {course.price}
                     </div>
                     <div className="mt-auto">
-                      <Button className="w-full bg-cyan-500 hover:bg-cyan-600 text-white">
+                      <Button
+                        onClick={() => handleBookNow(course)}
+                        className="w-full bg-cyan-500 hover:bg-cyan-600 text-white"
+                      >
                         Enroll Now
                       </Button>
                     </div>
@@ -571,25 +588,36 @@ export default function EnglishTestBook() {
             <DialogHeader>
               <DialogTitle className="text-2xl font-bold text-gray-900 flex items-center gap-3">
                 <div className="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center">
-                  <BookOpen className="w-6 h-6 text-cyan-600" />
+                  <img
+                    src={selectedTest.logo}
+                    alt={`${selectedTest.name} logo`}
+                    className="w-full h-full object-contain p-1"
+                  />
                 </div>
                 Book {selectedTest.name} Test
               </DialogTitle>
               <p className="text-gray-600 mt-2">
-                Fill out the form below to book your {selectedTest.name} English proficiency test.
+                Fill out the form below to book your {selectedTest.name} English
+                proficiency test.
               </p>
             </DialogHeader>
 
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 mt-6">
+            <form
+              onSubmit={form.handleSubmit(onSubmit)}
+              className="space-y-6 mt-6"
+            >
               {/* Personal Information */}
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
                   <User className="w-5 h-5 text-cyan-600" />
                   Personal Information
                 </h3>
-                
+
                 <div>
-                  <Label htmlFor="applicantName" className="text-sm font-medium text-gray-700">
+                  <Label
+                    htmlFor="applicantName"
+                    className="text-sm font-medium text-gray-700"
+                  >
                     Full Name *
                   </Label>
                   <Input
@@ -607,7 +635,10 @@ export default function EnglishTestBook() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="email" className="text-sm font-medium text-gray-700">
+                    <Label
+                      htmlFor="email"
+                      className="text-sm font-medium text-gray-700"
+                    >
                       Email Address *
                     </Label>
                     <Input
@@ -625,7 +656,10 @@ export default function EnglishTestBook() {
                   </div>
 
                   <div>
-                    <Label htmlFor="phone" className="text-sm font-medium text-gray-700">
+                    <Label
+                      htmlFor="phone"
+                      className="text-sm font-medium text-gray-700"
+                    >
                       Phone Number *
                     </Label>
                     <Input
@@ -652,7 +686,10 @@ export default function EnglishTestBook() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="preferredDate" className="text-sm font-medium text-gray-700">
+                    <Label
+                      htmlFor="preferredDate"
+                      className="text-sm font-medium text-gray-700"
+                    >
                       Preferred Test Date *
                     </Label>
                     <Input
@@ -660,7 +697,7 @@ export default function EnglishTestBook() {
                       type="date"
                       {...form.register("preferredDate")}
                       className="mt-1"
-                      min={new Date().toISOString().split('T')[0]}
+                      min={new Date().toISOString().split("T")[0]}
                     />
                     {form.formState.errors.preferredDate && (
                       <p className="text-sm text-red-600 mt-1">
@@ -670,16 +707,27 @@ export default function EnglishTestBook() {
                   </div>
 
                   <div>
-                    <Label htmlFor="studyLevel" className="text-sm font-medium text-gray-700">
+                    <Label
+                      htmlFor="studyLevel"
+                      className="text-sm font-medium text-gray-700"
+                    >
                       Study Level *
                     </Label>
-                    <Select onValueChange={(value) => form.setValue("studyLevel", value)}>
+                    <Select
+                      onValueChange={(value) =>
+                        form.setValue("studyLevel", value)
+                      }
+                    >
                       <SelectTrigger className="mt-1">
                         <SelectValue placeholder="Select your study level" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="undergraduate">Undergraduate</SelectItem>
-                        <SelectItem value="postgraduate">Postgraduate</SelectItem>
+                        <SelectItem value="undergraduate">
+                          Undergraduate
+                        </SelectItem>
+                        <SelectItem value="postgraduate">
+                          Postgraduate
+                        </SelectItem>
                         <SelectItem value="masters">Masters</SelectItem>
                         <SelectItem value="phd">PhD</SelectItem>
                         <SelectItem value="diploma">Diploma</SelectItem>
@@ -696,7 +744,10 @@ export default function EnglishTestBook() {
                 </div>
 
                 <div>
-                  <Label htmlFor="targetScore" className="text-sm font-medium text-gray-700">
+                  <Label
+                    htmlFor="targetScore"
+                    className="text-sm font-medium text-gray-700"
+                  >
                     Target Score (Optional)
                   </Label>
                   <Input
@@ -714,9 +765,12 @@ export default function EnglishTestBook() {
                   <MessageSquare className="w-5 h-5 text-cyan-600" />
                   Additional Information
                 </h3>
-                
+
                 <div>
-                  <Label htmlFor="message" className="text-sm font-medium text-gray-700">
+                  <Label
+                    htmlFor="message"
+                    className="text-sm font-medium text-gray-700"
+                  >
                     Special Requirements or Notes (Optional)
                   </Label>
                   <Textarea
@@ -730,8 +784,12 @@ export default function EnglishTestBook() {
 
               {/* Test Information Summary */}
               <div className="bg-cyan-50 p-4 rounded-lg border border-cyan-200">
-                <h4 className="font-semibold text-cyan-900 mb-2">Selected Test: {selectedTest.name}</h4>
-                <p className="text-sm text-cyan-700">{selectedTest.description}</p>
+                <h4 className="font-semibold text-cyan-900 mb-2">
+                  Selected Test: {selectedTest.name}
+                </h4>
+                <p className="text-sm text-cyan-700">
+                  {selectedTest.description}
+                </p>
               </div>
 
               {/* Submit Button */}
@@ -749,7 +807,7 @@ export default function EnglishTestBook() {
                   className="flex-1 bg-cyan-500 hover:bg-cyan-600 text-white"
                   disabled={bookingMutation.isPending}
                 >
-                  {bookingMutation.isPending ? "Submitting..." : "Submit Application"}
+                  {bookingMutation.isPending ? "Submitting..." : "Book Now"}
                 </Button>
               </div>
             </form>

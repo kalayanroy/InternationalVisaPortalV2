@@ -47,7 +47,7 @@ export default function Resources() {
       icon: BookOpen,
       title: "Complete IELTS Preparation Package",
       description:
-        "Comprehensive IELTS study guide with 500+ practice questions, speaking templates, and writing samples from band 9 students.",
+        "IELTS study guide with questions, speaking templates, and writing samples from band 9 students.",
       category: "tests",
       level: "Beginner to Advanced",
       duration: "6-8 weeks",
@@ -55,10 +55,11 @@ export default function Resources() {
       downloads: "25,341",
       actionText: "Download Free",
       actionLink:
-        "https://www.ielts.idp.co.th/download/IELTS-Preparation-Guide.pdf",
+        "https://drive.google.com/file/d/1CBVd92xtjDv7NTCu0oWkg_ld1vw6vFvr/view",
       isPremium: false,
       badge: "Most Popular",
       gradientColor: "from-teal-500 to-green-500",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/IELTS_logo.svg/1920px-IELTS_logo.svg.png",
     },
     {
       icon: BarChart3,
@@ -69,8 +70,9 @@ export default function Resources() {
       type: "Study Materials",
       duration: "4-6 weeks",
       actionLink:
-        "https://www.pteacademy.in/wp-content/uploads/2021/05/PTE-Practice-material.pdf",
+        "https://drive.google.com/drive/folders/1Wnzefahi81CCArvL5PJTSgRRgareyHPW?usp=sharing",
       gradientColor: "from-green-400 to-teal-400",
+      logo: "https://edubenchmark.com/blog/wp-content/uploads/2018/08/pte-test-do.webp",
     },
     {
       icon: Trophy,
@@ -94,6 +96,25 @@ export default function Resources() {
   const allResources = [
     // Language Tests
     {
+      icon: BookOpen,
+      title: "Complete IELTS Preparation Package",
+      description:
+        "IELTS study guide with questions, speaking templates, and writing",
+      category: "tests",
+      level: "Beginner to Advanced",
+      duration: "6-8 weeks",
+      rating: 4.8,
+      downloads: "25,341",
+      actionText: "Download Free",
+      actionLink:
+        "https://drive.google.com/file/d/1CBVd92xtjDv7NTCu0oWkg_ld1vw6vFvr/view",
+      isPremium: false,
+      badge: "Most Popular",
+      gradientColor: "from-teal-500 to-green-500",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/IELTS_logo.svg/1920px-IELTS_logo.svg.png",
+    },
+
+    {
       icon: FileText,
       title: "TOEFL iBT Practice Tests",
       description:
@@ -102,8 +123,9 @@ export default function Resources() {
       type: "Practice Test",
       duration: "3 hours",
       actionLink:
-        "https://www.ets.org/s/toefl-itp/l1v3_ebook/itp-practice-test-level-1-volume-3-ebook.pdf",
+        "https://bayanebartar.org/file-dl/library/TOFEL1/Essential-Words-for-the-TOEFL-7th/Essential-Words-For-The-TOEFL-th.pdf",
       gradientColor: "from-teal-400 to-green-400",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/TOEFL_Logo.svg/1200px-TOEFL_Logo.svg.png?20140125030623",
     },
     {
       icon: BarChart3,
@@ -114,8 +136,9 @@ export default function Resources() {
       type: "Study Materials",
       duration: "4-6 weeks",
       actionLink:
-        "https://www.pteacademy.in/wp-content/uploads/2021/05/PTE-Practice-material.pdf",
+        "https://drive.google.com/drive/folders/1Wnzefahi81CCArvL5PJTSgRRgareyHPW?usp=sharing",
       gradientColor: "from-green-400 to-teal-400",
+      logo: "https://edubenchmark.com/blog/wp-content/uploads/2018/08/pte-test-do.webp",
     },
     {
       icon: BookMarked,
@@ -126,8 +149,9 @@ export default function Resources() {
       type: "Study Guide",
       duration: "2-3 weeks",
       actionLink:
-        "https://englishtest-static.duolingo.com/media/resources/test-taker-guide/DET%20Official%20Guide%202024%20English.pdf",
+        "https://drive.google.com/file/d/1u-5kQMFgkUys07iTMSttjNPxrCQuOU2r/view",
       gradientColor: "from-teal-500 to-green-500",
+      logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
     },
 
     // University Resources
@@ -420,9 +444,13 @@ export default function Resources() {
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between mb-4">
                       <div
-                        className={`p-2 rounded-lg bg-gradient-to-r ${resource.gradientColor} shadow-sm`}
+                        className={`w-16 h-16 p-2 rounded-lg bg-gradient-to-r ${resource.gradientColor} shadow-sm`}
                       >
-                        <resource.icon className="h-5 w-5 text-white" />
+                        <img
+                          src={resource.logo}
+                          alt={`${resource.title} logo`}
+                          className="w-full h-full object-contain p-1"
+                        />
                       </div>
                       <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs font-medium">
                         {resource.type}
