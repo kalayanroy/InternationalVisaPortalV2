@@ -1093,9 +1093,9 @@ export default function StudyDestinations() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
 
                 {/* Content */}
-                <CardContent className="relative h-full flex flex-col justify-between p-6 text-white">
+                <CardContent className="relative h-full flex flex-col p-6 text-white">
                   {/* Top section with standardized logo */}
-                  <div>
+                  <div className="flex-shrink-0">
                     <div className="flex items-center justify-between mb-4">
                       {/* Standardized Logo Container */}
                       <div className="w-16 h-16 bg-white/90 backdrop-blur-sm rounded-xl flex items-center justify-center p-2 shadow-lg">
@@ -1111,7 +1111,7 @@ export default function StudyDestinations() {
                   </div>
 
                   {/* Middle section - Requirements and Benefits */}
-                  <div className="space-y-3">
+                  <div className="flex-grow space-y-3 mb-4">
                     <div>
                       <div className="flex items-center mb-1">
                         <span className="text-yellow-400 mr-2">💰</span>
@@ -1150,29 +1150,31 @@ export default function StudyDestinations() {
                     </div>
                   </div>
 
-                  {/* Bottom section - Action buttons */}
-                  <div className="flex gap-3 mt-4">
-                    <Dialog>
-                      <DialogTrigger asChild>
+                  {/* Bottom section - Action buttons aligned at bottom */}
+                  <div className="flex-shrink-0">
+                    <div className="flex gap-3">
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button
+                            className="flex-1 bg-teal-500 hover:bg-teal-600 text-white text-sm py-2"
+                            onClick={() => setSelectedCountry(country)}
+                          >
+                            Learn More
+                          </Button>
+                        </DialogTrigger>
+                        {selectedCountry?.code === country.code && (
+                          <CountryModal country={selectedCountry} />
+                        )}
+                      </Dialog>
+                      <Link href="/student-application" className="flex-1">
                         <Button
-                          className="flex-1 bg-teal-500 hover:bg-teal-600 text-white text-sm py-2"
-                          onClick={() => setSelectedCountry(country)}
+                          variant="outline"
+                          className="w-full border-white text-black hover:bg-white hover:text-gray-900 text-sm py-2"
                         >
-                          Learn More
+                          Apply Now
                         </Button>
-                      </DialogTrigger>
-                      {selectedCountry?.code === country.code && (
-                        <CountryModal country={selectedCountry} />
-                      )}
-                    </Dialog>
-                    <Link href="/student-application" className="flex-1">
-                      <Button
-                        variant="outline"
-                        className="w-full border-white text-black hover:bg-white hover:text-gray-900 text-sm py-2"
-                      >
-                        Apply Now
-                      </Button>
-                    </Link>
+                      </Link>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
