@@ -16,6 +16,7 @@ import {
   insertConsultationSchema,
   insertGeneralInquirySchema,
   insertEnglishBookApplicationSchema,
+  insertDestinationBookingSchema,
 } from "@shared/schema";
 import { z } from "zod";
 import { upload, uploadApplicationDocuments, handleUploadError, getFileUrl } from "./uploads";
@@ -3005,6 +3006,62 @@ Generated on: ${new Date().toLocaleString()}
     } catch (error) {
       console.error("Error updating English book application status:", error);
       res.status(500).json({ message: "Failed to update application status" });
+    }
+  });
+
+  // Destination booking endpoint
+  app.post("/api/destination-bookings", async (req, res) => {
+    try {
+      const { destination, name, email, phone, travelDate, passengers, message } = req.body;
+      
+      const bookingData = {
+        destinationCity: destination.city,
+        destinationCountry: destination.country,
+        destinationPrice: destination.price,
+        name,
+        email,
+        phone,
+        travelDate,
+        passengers,
+        message,
+      };
+
+      const validatedData = insertDestinationBookingSchema.parse(bookingData);
+      const booking = await storage.createDestinationBooking(validatedData);
+
+      res.json({
+        success: true,
+        message: "Destination booking submitted successfully! Our team will contact you soon.",
+        booking,
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({
+          success: false,
+          message: "Invalid booking data",
+          errors: error.errors,
+        });
+      } else {
+        console.error("Destination booking error:", error);
+        res.status(500).json({
+          success: false,
+          message: "Internal server error",
+        });
+      }
+    }
+  });
+
+  // Get all destination bookings (admin only)
+  app.get("/api/admin/destination-bookings", authenticateToken, requireAdmin, async (req, res) => {
+    try {
+      const bookings = await storage.getAllDestinationBookings();
+      res.json({ success: true, bookings });
+    } catch (error) {
+      console.error("Failed to fetch destination bookings:", error);
+      res.status(500).json({
+        success: false,
+        message: "Failed to fetch destination bookings",
+      });
     }
   });
 

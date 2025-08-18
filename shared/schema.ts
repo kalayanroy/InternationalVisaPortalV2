@@ -553,3 +553,26 @@ export const insertGeneralInquirySchema = createInsertSchema(generalInquiries).o
 
 export type InsertGeneralInquiry = z.infer<typeof insertGeneralInquirySchema>;
 export type GeneralInquiry = typeof generalInquiries.$inferSelect;
+
+// Destination Booking Table
+export const destinationBookings = pgTable("destination_bookings", {
+  id: serial("id").primaryKey(),
+  destinationCity: varchar("destination_city", { length: 100 }).notNull(),
+  destinationCountry: varchar("destination_country", { length: 100 }).notNull(),
+  destinationPrice: varchar("destination_price", { length: 50 }),
+  name: varchar("name", { length: 255 }).notNull(),
+  email: varchar("email", { length: 255 }).notNull(),
+  phone: varchar("phone", { length: 50 }).notNull(),
+  travelDate: varchar("travel_date", { length: 20 }).notNull(),
+  passengers: varchar("passengers", { length: 10 }).notNull(),
+  message: text("message"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertDestinationBookingSchema = createInsertSchema(destinationBookings).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertDestinationBooking = z.infer<typeof insertDestinationBookingSchema>;
+export type DestinationBooking = typeof destinationBookings.$inferSelect;

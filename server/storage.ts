@@ -58,6 +58,9 @@ import {
   type InsertGeneralInquiry,
   type EnglishBookApplication,
   type InsertEnglishBookApplication,
+  destinationBookings,
+  type DestinationBooking,
+  type InsertDestinationBooking,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, not, sql, and, isNull, ne } from "drizzle-orm";
@@ -233,6 +236,10 @@ export interface IStorage {
   createEnglishBookApplication(application: InsertEnglishBookApplication): Promise<EnglishBookApplication>;
   getEnglishBookApplications(): Promise<EnglishBookApplication[]>;
   updateEnglishBookApplicationStatus(id: number, status: string): Promise<EnglishBookApplication | undefined>;
+
+  // Destination booking operations
+  createDestinationBooking(booking: InsertDestinationBooking): Promise<DestinationBooking>;
+  getAllDestinationBookings(): Promise<DestinationBooking[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1428,6 +1435,22 @@ export class DatabaseStorage implements IStorage {
       .where(eq(englishBookApplications.id, id))
       .returning();
     return application;
+  }
+
+  // Destination booking operations
+  async createDestinationBooking(booking: InsertDestinationBooking): Promise<DestinationBooking> {
+    const [newBooking] = await db
+      .insert(destinationBookings)
+      .values(booking)
+      .returning();
+    return newBooking;
+  }
+
+  async getAllDestinationBookings(): Promise<DestinationBooking[]> {
+    return await db
+      .select()
+      .from(destinationBookings)
+      .orderBy(desc(destinationBookings.createdAt));
   }
 }
 

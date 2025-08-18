@@ -63,8 +63,8 @@ const ETicketingHero = () => {
     <section className="relative h-[70vh] text-white px-4 overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
-        <img 
-          src="/api/placeholder/1920/800" 
+        <img
+          src="/api/placeholder/1920/800"
           alt="Aircraft taking off from runway"
           className="w-full h-full object-cover"
         />
@@ -98,11 +98,6 @@ const ETicketingHero = () => {
           <p className="text-xl mb-8 leading-relaxed">
             Experience seamless flight booking with our premium e-ticketing
             service.
-            <span className="text-yellow-400 font-semibold">
-              {" "}
-              From Bangladesh to Australia
-            </span>{" "}
-            and beyond -{" "}
             <span className="text-pink-300">
               we make travel dreams come true.
             </span>
@@ -183,7 +178,7 @@ const ETicketingHero = () => {
 // Multi-Step Booking Form Component
 const BookingForm = () => {
   const [currentStep, setCurrentStep] = useState(1);
-  const [formErrors, setFormErrors] = useState<{[key: string]: string}>({});
+  const [formErrors, setFormErrors] = useState<{ [key: string]: string }>({});
   const [formData, setFormData] = useState({
     // Personal Info
     firstName: "",
@@ -235,12 +230,13 @@ const BookingForm = () => {
   };
 
   const validateStep = (step: number) => {
-    const errors: {[key: string]: string} = {};
-    
+    const errors: { [key: string]: string } = {};
+
     if (step === 1) {
       if (!formData.firstName) errors.firstName = "First name is required";
       if (!formData.lastName) errors.lastName = "Last name is required";
-      if (!formData.dateOfBirth) errors.dateOfBirth = "Date of birth is required";
+      if (!formData.dateOfBirth)
+        errors.dateOfBirth = "Date of birth is required";
       if (!formData.gender) errors.gender = "Gender is required";
       if (!formData.email) errors.email = "Email is required";
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
@@ -252,14 +248,16 @@ const BookingForm = () => {
       if (!formData.tripType) errors.tripType = "Trip type is required";
       if (!formData.from) errors.from = "Departure city is required";
       if (!formData.to) errors.to = "Destination city is required";
-      if (!formData.departureDate) errors.departureDate = "Departure date is required";
+      if (!formData.departureDate)
+        errors.departureDate = "Departure date is required";
       if (formData.tripType === "roundtrip" && !formData.returnDate) {
         errors.returnDate = "Return date is required for round trip";
       }
-      if (!formData.travelClass) errors.travelClass = "Travel class is required";
+      if (!formData.travelClass)
+        errors.travelClass = "Travel class is required";
       if (!formData.adults) errors.adults = "Number of adults is required";
     }
-    
+
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -362,10 +360,12 @@ const BookingForm = () => {
                       onChange={(e) =>
                         updateFormData("firstName", e.target.value)
                       }
-                      className={`h-12 ${formErrors.firstName ? 'border-red-500' : ''}`}
+                      className={`h-12 ${formErrors.firstName ? "border-red-500" : ""}`}
                     />
                     {formErrors.firstName && (
-                      <p className="text-red-500 text-sm mt-1">{formErrors.firstName}</p>
+                      <p className="text-red-500 text-sm mt-1">
+                        {formErrors.firstName}
+                      </p>
                     )}
                   </div>
 
@@ -380,10 +380,12 @@ const BookingForm = () => {
                       onChange={(e) =>
                         updateFormData("lastName", e.target.value)
                       }
-                      className={`h-12 ${formErrors.lastName ? 'border-red-500' : ''}`}
+                      className={`h-12 ${formErrors.lastName ? "border-red-500" : ""}`}
                     />
                     {formErrors.lastName && (
-                      <p className="text-red-500 text-sm mt-1">{formErrors.lastName}</p>
+                      <p className="text-red-500 text-sm mt-1">
+                        {formErrors.lastName}
+                      </p>
                     )}
                   </div>
 
@@ -399,10 +401,12 @@ const BookingForm = () => {
                       onChange={(e) =>
                         updateFormData("dateOfBirth", e.target.value)
                       }
-                      className={`h-12 ${formErrors.dateOfBirth ? 'border-red-500' : ''}`}
+                      className={`h-12 ${formErrors.dateOfBirth ? "border-red-500" : ""}`}
                     />
                     {formErrors.dateOfBirth && (
-                      <p className="text-red-500 text-sm mt-1">{formErrors.dateOfBirth}</p>
+                      <p className="text-red-500 text-sm mt-1">
+                        {formErrors.dateOfBirth}
+                      </p>
                     )}
                   </div>
 
@@ -412,7 +416,7 @@ const BookingForm = () => {
                       Gender *
                     </Label>
                     <select
-                      className={`px-3 py-3 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500 ${formErrors.gender ? 'border-red-500' : ''}`}
+                      className={`px-3 py-3 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500 ${formErrors.gender ? "border-red-500" : ""}`}
                       value={formData.gender}
                       onChange={(e) => updateFormData("gender", e.target.value)}
                     >
@@ -422,7 +426,9 @@ const BookingForm = () => {
                       <option value="other">Other</option>
                     </select>
                     {formErrors.gender && (
-                      <p className="text-red-500 text-sm mt-1">{formErrors.gender}</p>
+                      <p className="text-red-500 text-sm mt-1">
+                        {formErrors.gender}
+                      </p>
                     )}
                   </div>
 
@@ -436,10 +442,12 @@ const BookingForm = () => {
                       placeholder="your.email@example.com"
                       value={formData.email}
                       onChange={(e) => updateFormData("email", e.target.value)}
-                      className={`h-12 ${formErrors.email ? 'border-red-500' : ''}`}
+                      className={`h-12 ${formErrors.email ? "border-red-500" : ""}`}
                     />
                     {formErrors.email && (
-                      <p className="text-red-500 text-sm mt-1">{formErrors.email}</p>
+                      <p className="text-red-500 text-sm mt-1">
+                        {formErrors.email}
+                      </p>
                     )}
                   </div>
 
@@ -452,10 +460,12 @@ const BookingForm = () => {
                       placeholder="+880 1700-000000"
                       value={formData.phone}
                       onChange={(e) => updateFormData("phone", e.target.value)}
-                      className={`h-12 ${formErrors.phone ? 'border-red-500' : ''}`}
+                      className={`h-12 ${formErrors.phone ? "border-red-500" : ""}`}
                     />
                     {formErrors.phone && (
-                      <p className="text-red-500 text-sm mt-1">{formErrors.phone}</p>
+                      <p className="text-red-500 text-sm mt-1">
+                        {formErrors.phone}
+                      </p>
                     )}
                   </div>
                 </div>
@@ -469,10 +479,12 @@ const BookingForm = () => {
                     placeholder="Enter your complete address"
                     value={formData.address}
                     onChange={(e) => updateFormData("address", e.target.value)}
-                    className={`min-h-24 ${formErrors.address ? 'border-red-500' : ''}`}
+                    className={`min-h-24 ${formErrors.address ? "border-red-500" : ""}`}
                   />
                   {formErrors.address && (
-                    <p className="text-red-500 text-sm mt-1">{formErrors.address}</p>
+                    <p className="text-red-500 text-sm mt-1">
+                      {formErrors.address}
+                    </p>
                   )}
                 </div>
 
@@ -550,7 +562,7 @@ const BookingForm = () => {
                       From *
                     </Label>
                     <select
-                      className={`px-3 py-3 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500 ${formErrors.from ? 'border-red-500' : ''}`}
+                      className={`px-3 py-3 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500 ${formErrors.from ? "border-red-500" : ""}`}
                       value={formData.from}
                       onChange={(e) => updateFormData("from", e.target.value)}
                     >
@@ -560,7 +572,9 @@ const BookingForm = () => {
                       <option value="syl">Sylhet (ZYL)</option>
                     </select>
                     {formErrors.from && (
-                      <p className="text-red-500 text-sm mt-1">{formErrors.from}</p>
+                      <p className="text-red-500 text-sm mt-1">
+                        {formErrors.from}
+                      </p>
                     )}
                   </div>
 
@@ -570,7 +584,7 @@ const BookingForm = () => {
                       To *
                     </Label>
                     <select
-                      className={`px-3 py-3 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500 ${formErrors.to ? 'border-red-500' : ''}`}
+                      className={`px-3 py-3 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500 ${formErrors.to ? "border-red-500" : ""}`}
                       value={formData.to}
                       onChange={(e) => updateFormData("to", e.target.value)}
                     >
@@ -581,7 +595,9 @@ const BookingForm = () => {
                       <option value="per">Perth (PER)</option>
                     </select>
                     {formErrors.to && (
-                      <p className="text-red-500 text-sm mt-1">{formErrors.to}</p>
+                      <p className="text-red-500 text-sm mt-1">
+                        {formErrors.to}
+                      </p>
                     )}
                   </div>
 
@@ -1587,6 +1603,59 @@ const LiveDataSection = () => {
 // Popular Destinations Section
 const PopularDestinations = () => {
   const [showAllDestinations, setShowAllDestinations] = useState(false);
+  const [selectedDestination, setSelectedDestination] = useState(null);
+  const [showBookingModal, setShowBookingModal] = useState(false);
+  const [bookingForm, setBookingForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    travelDate: '',
+    passengers: '1',
+    message: ''
+  });
+
+  const handleBookNow = (destination) => {
+    setSelectedDestination(destination);
+    setShowBookingModal(true);
+  };
+
+  const updateBookingForm = (field, value) => {
+    setBookingForm(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const submitBooking = async () => {
+    try {
+      await apiRequest('/api/destination-bookings', {
+        method: 'POST',
+        body: JSON.stringify({
+          destination: selectedDestination,
+          ...bookingForm
+        }),
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      
+      setShowBookingModal(false);
+      setBookingForm({
+        name: '',
+        email: '',
+        phone: '',
+        travelDate: '',
+        passengers: '1',
+        message: ''
+      });
+      
+      // Show success message
+      alert('Booking request submitted successfully!');
+    } catch (error) {
+      console.error('Error submitting booking:', error);
+      alert('Failed to submit booking. Please try again.');
+    }
+  };
 
   const destinations = [
     {
@@ -1600,7 +1669,7 @@ const PopularDestinations = () => {
       stops: "Direct",
       gradient: "from-blue-400 to-blue-600",
       icon: "🏙️",
-      backgroundImage: "/api/placeholder/400/200?text=Sydney+Opera+House"
+      backgroundImage: "/api/placeholder/400/200?text=Sydney+Opera+House",
     },
     {
       city: "Melbourne",
@@ -1613,7 +1682,7 @@ const PopularDestinations = () => {
       stops: "1 Stop",
       gradient: "from-purple-400 to-purple-600",
       icon: "☕",
-      backgroundImage: "/api/placeholder/400/200?text=Melbourne+Street+Art"
+      backgroundImage: "/api/placeholder/400/200?text=Melbourne+Street+Art",
     },
     {
       city: "Brisbane",
@@ -1626,7 +1695,7 @@ const PopularDestinations = () => {
       stops: "1 Stop",
       gradient: "from-green-400 to-green-600",
       icon: "🌴",
-      backgroundImage: "/api/placeholder/400/200?text=Brisbane+River"
+      backgroundImage: "/api/placeholder/400/200?text=Brisbane+River",
     },
     {
       city: "Perth",
@@ -1639,7 +1708,7 @@ const PopularDestinations = () => {
       stops: "2 Stops",
       gradient: "from-orange-400 to-red-500",
       icon: "🏖️",
-      backgroundImage: "/api/placeholder/400/200?text=Perth+Beach+Sunset"
+      backgroundImage: "/api/placeholder/400/200?text=Perth+Beach+Sunset",
     },
   ];
 
@@ -1673,19 +1742,19 @@ const PopularDestinations = () => {
           {destinations.map((destination, index) => (
             <Card
               key={index}
-              className="overflow-hidden hover:shadow-lg transition-all duration-300 group cursor-pointer"
+              className="overflow-hidden hover:shadow-lg transition-all duration-300 group cursor-pointer flex flex-col"
             >
-              <div
-                className="h-32 relative overflow-hidden"
-              >
+              <div className="h-32 relative overflow-hidden">
                 {destination.backgroundImage && (
-                  <img 
+                  <img
                     src={destination.backgroundImage}
                     alt={`${destination.city} destination`}
                     className="w-full h-full object-cover"
                   />
                 )}
-                <div className={`absolute inset-0 bg-gradient-to-br ${destination.gradient} opacity-80`}></div>
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${destination.gradient} opacity-80`}
+                ></div>
                 <div className="absolute top-2 left-2">
                   <span className="text-xs bg-white bg-opacity-90 text-gray-800 px-2 py-1 rounded-full font-medium">
                     AU {destination.country}
@@ -1706,11 +1775,11 @@ const PopularDestinations = () => {
                 )}
               </div>
 
-              <CardContent className="p-4">
+              <CardContent className="p-4 flex flex-col h-full">
                 <h3 className="font-bold text-lg text-gray-900 mb-2">
                   {destination.city}, {destination.country}
                 </h3>
-                <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+                <p className="text-sm text-gray-600 mb-4 line-clamp-2 flex-grow">
                   {destination.description}
                 </p>
 
@@ -1730,7 +1799,7 @@ const PopularDestinations = () => {
 
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <div className="text-2xl font-bold text-teal-600">From</div>
+                    <div className="text-lg text-gray-600">From</div>
                     <div className="text-2xl font-bold text-teal-600">
                       {destination.price}
                     </div>
@@ -1747,6 +1816,13 @@ const PopularDestinations = () => {
                     {destination.stops}
                   </div>
                 </div>
+
+                <Button 
+                  onClick={() => handleBookNow(destination)}
+                  className="w-full bg-teal-600 hover:bg-teal-700 mt-auto"
+                >
+                  Book Now
+                </Button>
               </CardContent>
             </Card>
           ))}
@@ -1795,7 +1871,10 @@ const PopularDestinations = () => {
                         <div className="text-xs text-gray-500">from</div>
                       </div>
                     </div>
-                    <Button className="w-full bg-teal-600 hover:bg-teal-700">
+                    <Button 
+                      onClick={() => handleBookNow(dest)}
+                      className="w-full bg-teal-600 hover:bg-teal-700"
+                    >
                       Book Now
                     </Button>
                   </Card>
@@ -1813,6 +1892,123 @@ const PopularDestinations = () => {
             </DialogContent>
           </Dialog>
         </div>
+
+        {/* Destination Booking Modal */}
+        <Dialog open={showBookingModal} onOpenChange={setShowBookingModal}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold text-teal-600">
+                Book {selectedDestination?.city}, {selectedDestination?.country}
+              </DialogTitle>
+              <p className="text-gray-600">
+                Complete your booking request for this amazing destination
+              </p>
+            </DialogHeader>
+
+            <div className="space-y-4 mt-6">
+              <div>
+                <Label className="text-teal-600 font-medium mb-2 block">
+                  <User className="w-4 h-4 inline mr-2" />
+                  Full Name *
+                </Label>
+                <Input
+                  placeholder="Enter your full name"
+                  value={bookingForm.name}
+                  onChange={(e) => updateBookingForm('name', e.target.value)}
+                  className="h-12"
+                />
+              </div>
+
+              <div>
+                <Label className="text-teal-600 font-medium mb-2 block">
+                  <Mail className="w-4 h-4 inline mr-2" />
+                  Email Address *
+                </Label>
+                <Input
+                  type="email"
+                  placeholder="your.email@example.com"
+                  value={bookingForm.email}
+                  onChange={(e) => updateBookingForm('email', e.target.value)}
+                  className="h-12"
+                />
+              </div>
+
+              <div>
+                <Label className="text-teal-600 font-medium mb-2 block">
+                  <Phone className="w-4 h-4 inline mr-2" />
+                  Phone Number *
+                </Label>
+                <Input
+                  placeholder="+880 1700-000000"
+                  value={bookingForm.phone}
+                  onChange={(e) => updateBookingForm('phone', e.target.value)}
+                  className="h-12"
+                />
+              </div>
+
+              <div>
+                <Label className="text-teal-600 font-medium mb-2 block">
+                  <Calendar className="w-4 h-4 inline mr-2" />
+                  Travel Date *
+                </Label>
+                <Input
+                  type="date"
+                  value={bookingForm.travelDate}
+                  onChange={(e) => updateBookingForm('travelDate', e.target.value)}
+                  className="h-12"
+                />
+              </div>
+
+              <div>
+                <Label className="text-teal-600 font-medium mb-2 block">
+                  <Users className="w-4 h-4 inline mr-2" />
+                  Number of Passengers *
+                </Label>
+                <select
+                  className="px-3 py-3 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500"
+                  value={bookingForm.passengers}
+                  onChange={(e) => updateBookingForm('passengers', e.target.value)}
+                >
+                  <option value="1">1 Passenger</option>
+                  <option value="2">2 Passengers</option>
+                  <option value="3">3 Passengers</option>
+                  <option value="4">4 Passengers</option>
+                  <option value="5">5 Passengers</option>
+                  <option value="6">6+ Passengers</option>
+                </select>
+              </div>
+
+              <div>
+                <Label className="text-teal-600 font-medium mb-2 block">
+                  <MessageCircle className="w-4 h-4 inline mr-2" />
+                  Special Requirements
+                </Label>
+                <Textarea
+                  placeholder="Any special requirements or notes..."
+                  value={bookingForm.message}
+                  onChange={(e) => updateBookingForm('message', e.target.value)}
+                  className="min-h-20"
+                />
+              </div>
+
+              <div className="flex gap-3 pt-4">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowBookingModal(false)}
+                  className="flex-1"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={submitBooking}
+                  className="flex-1 bg-teal-600 hover:bg-teal-700"
+                >
+                  Submit Booking
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </section>
   );
