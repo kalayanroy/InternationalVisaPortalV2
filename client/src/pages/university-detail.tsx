@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams, Link } from "wouter";
+import { useParams, Link, useLocation } from "wouter";
 import { useEffect } from "react";
 import {
   ArrowLeft,
@@ -648,49 +648,73 @@ const getUniversityData = (id: string) => {
           name: "BSc Computer Science",
           level: "Undergraduate",
           intake: "September 2025",
+          annualFee: "£15,500",
+          faculty: "Computer Science"
         },
         {
           name: "MBA Business Administration",
           level: "Postgraduate",
           intake: "September 2025",
+          annualFee: "£18,500",
+          faculty: "Business"
         },
         {
           name: "MSc Data Science",
           level: "Postgraduate",
           intake: "January 2025",
+          annualFee: "£16,800",
+          faculty: "Computer Science"
         },
         {
           name: "BBA International Business",
           level: "Undergraduate",
           intake: "September 2025",
+          annualFee: "£14,200",
+          faculty: "Business"
         },
         {
           name: "BSc Engineering",
           level: "Undergraduate",
           intake: "September 2025",
+          annualFee: "£16,200",
+          faculty: "Engineering"
         },
       ],
       "2": [
-        { name: "BA Acting", level: "Undergraduate", intake: "September 2025" },
+        { 
+          name: "BA Acting", 
+          level: "Undergraduate", 
+          intake: "September 2025",
+          annualFee: "£15,950",
+          faculty: "Performance"
+        },
         {
           name: "BA Animation Production",
           level: "Undergraduate",
           intake: "September 2025",
+          annualFee: "£15,950",
+          faculty: "Art & Design"
         },
         {
           name: "BA Architecture Part 1 ARB RIBA",
           level: "Undergraduate",
           intake: "September 2025",
+          annualFee: "£15,950",
+          faculty: "Art & Design"
         },
         {
           name: "BA Commercial Photography",
           level: "Undergraduate",
           intake: "September 2025",
+          annualFee: "£15,950",
+          faculty: "Media & Communication"
         },
         {
           name: "BA Creative Direction",
           level: "Undergraduate",
           intake: "September 2025",
+          annualFee: "£15,950",
+          faculty: "Art & Design"
         },
       ],
       "3": [
@@ -852,6 +876,11 @@ export default function UniversityDetail() {
   const { id } = useParams<{ id: string }>();
   const [activeSection, setActiveSection] = useState("overview");
   const [isContactFormOpen, setIsContactFormOpen] = useState(false);
+  
+  // Filter states for programmes
+  const [selectedFaculty, setSelectedFaculty] = useState("");
+  const [selectedLevel, setSelectedLevel] = useState("");
+  const [selectedIntake, setSelectedIntake] = useState("");
 
   // Form states for contact form
   const [formData, setFormData] = useState({
@@ -887,6 +916,11 @@ export default function UniversityDetail() {
     e.preventDefault();
     console.log("Form submitted:", formData);
     // Handle form submission
+  };
+  const [, setLocation] = useLocation();
+
+  const handleLearnMoreClick = () => {
+    setLocation("/consultation");
   };
 
   const renderContent = () => {
@@ -942,100 +976,130 @@ export default function UniversityDetail() {
 
             {/* Filter Section */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              <Select>
-                <SelectTrigger>
-                  <SelectValue placeholder="Faculties" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="art-design">Art & Design</SelectItem>
-                  <SelectItem value="media">Media & Communication</SelectItem>
-                  <SelectItem value="performance">Performance</SelectItem>
-                </SelectContent>
-              </Select>
+              <select 
+                className="px-3 py-2 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500"
+                value={selectedFaculty}
+                onChange={(e) => setSelectedFaculty(e.target.value)}
+              >
+                <option value="">All Faculties</option>
+                <option value="Art & Design">Art & Design</option>
+                <option value="Media & Communication">Media & Communication</option>
+                <option value="Performance">Performance</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Business">Business</option>
+                <option value="Engineering">Engineering</option>
+              </select>
 
-              <Select>
-                <SelectTrigger>
-                  <SelectValue placeholder="Study Levels" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="undergraduate">Undergraduate</SelectItem>
-                  <SelectItem value="postgraduate">Postgraduate</SelectItem>
-                </SelectContent>
-              </Select>
+              <select 
+                className="px-3 py-2 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500"
+                value={selectedLevel}
+                onChange={(e) => setSelectedLevel(e.target.value)}
+              >
+                <option value="">All Study Levels</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Postgraduate">Postgraduate</option>
+                <option value="PhD">PhD</option>
+                <option value="Doctorate">Doctorate</option>
+                <option value="Diploma">Diploma</option>
+              </select>
 
-              <Select>
-                <SelectTrigger>
-                  <SelectValue placeholder="Intakes" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="september">September</SelectItem>
-                  <SelectItem value="january">January</SelectItem>
-                </SelectContent>
-              </Select>
+              <select 
+                className="px-3 py-2 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500"
+                value={selectedIntake}
+                onChange={(e) => setSelectedIntake(e.target.value)}
+              >
+                <option value="">All Intakes</option>
+                <option value="September 2025">September 2025</option>
+                <option value="January 2025">January 2025</option>
+              </select>
             </div>
 
             {/* Programs Table - Desktop */}
             <div className="hidden md:block bg-white rounded-lg overflow-hidden">
-              <div className="bg-gradient-to-r from-purple-600 to-purple-700 text-white px-4 py-3">
-                <div className="grid grid-cols-4 gap-4 font-semibold">
+              <div className="bg-gradient-to-r from-teal-600 to-teal-700 text-white px-4 py-3">
+                <div className="grid grid-cols-5 gap-4 font-semibold">
                   <div>Course Name</div>
                   <div>Study Level</div>
+                  <div>Annual Fee</div>
                   <div>Intake</div>
                   <div>Action</div>
                 </div>
               </div>
 
               <div className="divide-y divide-gray-200">
-                {university.programs.map((program, index) => (
-                  <div
-                    key={index}
-                    className="grid grid-cols-4 gap-4 px-4 py-4 hover:bg-gray-50"
-                  >
-                    <div className="font-medium text-gray-900">
-                      {program.name}
+                {university.programs
+                  .filter((program) => {
+                    return (
+                      (!selectedFaculty || program.faculty === selectedFaculty) &&
+                      (!selectedLevel || program.level === selectedLevel) &&
+                      (!selectedIntake || program.intake === selectedIntake)
+                    );
+                  })
+                  .map((program, index) => (
+                    <div
+                      key={index}
+                      className="grid grid-cols-5 gap-4 px-4 py-4 hover:bg-gray-50"
+                    >
+                      <div className="font-medium text-gray-900">
+                        {program.name}
+                      </div>
+                      <div className="text-gray-600">{program.level}</div>
+                      <div className="text-teal-600 font-semibold">{program.annualFee}</div>
+                      <div className="text-gray-600">{program.intake}</div>
+                      <div>
+                        <Button
+                          onClick={handleLearnMoreClick}
+                          size="sm"
+                          className="bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 text-white rounded-full px-4"
+                        >
+                          Learn More
+                        </Button>
+                      </div>
                     </div>
-                    <div className="text-gray-600">{program.level}</div>
-                    <div className="text-gray-600">{program.intake}</div>
-                    <div>
-                      <Button
-                        size="sm"
-                        className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white rounded-full px-4"
-                      >
-                        Learn More
-                      </Button>
-                    </div>
-                  </div>
-                ))}
+                  ))}
               </div>
             </div>
 
             {/* Programs Cards - Mobile */}
             <div className="md:hidden space-y-4">
-              {university.programs.map((program, index) => (
-                <Card key={index} className="border border-gray-200">
-                  <CardContent className="p-4">
-                    <h3 className="font-semibold text-gray-900 mb-2">
-                      {program.name}
-                    </h3>
-                    <div className="space-y-2 text-sm text-gray-600">
-                      <div>
-                        <span className="font-medium">Level:</span>{" "}
-                        {program.level}
+              {university.programs
+                .filter((program) => {
+                  return (
+                    (!selectedFaculty || program.faculty === selectedFaculty) &&
+                    (!selectedLevel || program.level === selectedLevel) &&
+                    (!selectedIntake || program.intake === selectedIntake)
+                  );
+                })
+                .map((program, index) => (
+                  <Card key={index} className="border border-gray-200">
+                    <CardContent className="p-4">
+                      <h3 className="font-semibold text-gray-900 mb-2">
+                        {program.name}
+                      </h3>
+                      <div className="space-y-2 text-sm text-gray-600">
+                        <div>
+                          <span className="font-medium">Level:</span>{" "}
+                          {program.level}
+                        </div>
+                        <div>
+                          <span className="font-medium">Annual Fee:</span>{" "}
+                          <span className="text-teal-600 font-semibold">{program.annualFee}</span>
+                        </div>
+                        <div>
+                          <span className="font-medium">Intake:</span>{" "}
+                          {program.intake}
+                        </div>
                       </div>
-                      <div>
-                        <span className="font-medium">Intake:</span>{" "}
-                        {program.intake}
-                      </div>
-                    </div>
-                    <Button
-                      size="sm"
-                      className="w-full mt-4 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white rounded-full"
-                    >
-                      Learn More
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
+                      <Button
+                        onClick={handleLearnMoreClick}
+                        size="sm"
+                        className="w-full mt-4 bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 text-white rounded-full"
+                      >
+                        Learn More
+                      </Button>
+                    </CardContent>
+                  </Card>
+                ))}
             </div>
 
             {/* Pagination */}
@@ -1106,13 +1170,6 @@ export default function UniversityDetail() {
                 <p className="mb-4">{university.services.facilities}</p>
                 <p>{university.services.support}</p>
               </div>
-
-              <div className="mt-8 bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg text-center">
-                <p className="text-lg font-semibold">
-                  Can't find your dream university? Click here to explore more
-                  top UK universities chosen just for you!
-                </p>
-              </div>
             </div>
           </div>
         );
@@ -1182,9 +1239,14 @@ export default function UniversityDetail() {
         </div>
 
         {/* Hero Section */}
-        <div className="relative h-64 md:h-80 bg-gradient-to-r from-orange-400 to-orange-600 overflow-hidden">
+        <div className="relative h-64 md:h-80 bg-gradient-to-r from-teal-500 to-teal-600 overflow-hidden">
           <div className="absolute inset-0">
-            <div className="w-full h-full bg-gradient-to-r from-black/50 to-transparent"></div>
+            <img 
+              src={university.image || "/api/placeholder/1200/400"}
+              alt={`${university.name} campus`}
+              className="w-full h-full object-cover"
+            />
+            <div className="w-full h-full bg-gradient-to-r from-black/60 to-black/30"></div>
           </div>
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
             <div className="text-white">

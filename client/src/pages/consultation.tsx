@@ -684,8 +684,8 @@ export default function Consultation() {
               <Phone className="h-8 w-8 text-teal-400 mx-auto mb-4" />
               <h3 className="text-lg font-semibold text-white mb-2">Call Us</h3>
               <div className="space-y-1 text-gray-300">
-                <p className="text-sm">Australia: +61 2 8553 0697</p>
-                <p className="text-sm">Toll Free: 1300 138 867</p>
+                <p className="text-sm">+61 2 8553 0697</p>
+                <p className="text-sm">+1300 138 867</p>
               </div>
               <Button className="mt-4 bg-teal-600 hover:bg-teal-700 text-white w-full">
                 <Phone className="h-4 w-4 mr-2" />

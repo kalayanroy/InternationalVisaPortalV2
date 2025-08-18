@@ -683,7 +683,12 @@ export default function StudyDestinations() {
       <DialogHeader>
         <DialogTitle className="flex items-center gap-3 text-2xl">
           <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-teal-600 rounded-lg flex items-center justify-center text-white font-bold">
-            {country.code}
+            <img
+              src={(country as any).logo}
+              alt={`${country.name} flag`}
+              className="w-12 h-8 object-cover rounded-md"
+              style={{ aspectRatio: "3/2" }}
+            />
           </div>
           Study in {country.name}
         </DialogTitle>
@@ -818,11 +823,11 @@ export default function StudyDestinations() {
 
         {/* Action Buttons */}
         <div className="flex gap-4 pt-4">
-          <Link href={getCountryRoute(country.code)} className="flex-1">
+          {/*<Link href={getCountryRoute(country.code)} className="flex-1">
             <Button className="w-full bg-teal-500 hover:bg-teal-600 text-white">
               View Universities
             </Button>
-          </Link>
+          </Link>*/}
           <Link href="/student-application" className="flex-1">
             <Button
               variant="outline"
@@ -1293,68 +1298,69 @@ export default function StudyDestinations() {
                             Read Full Article
                           </Button>
                         </DialogTrigger>
-                      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-                        <DialogHeader>
-                          <div className="flex items-start gap-4">
-                            <div className="flex-1">
-                              <DialogTitle className="text-2xl font-bold text-gray-900 mb-2 leading-tight">
-                                {article.title}
-                              </DialogTitle>
-                              <div className="flex items-center gap-4 text-sm text-gray-600">
-                                <span className="flex items-center gap-1">
-                                  <Calendar className="w-4 h-4" />
-                                  {new Date(
-                                    article.publishedAt,
-                                  ).toLocaleDateString("en-US", {
-                                    year: "numeric",
-                                    month: "long",
-                                    day: "numeric",
-                                  })}
-                                </span>
-                                <span className="flex items-center gap-1">
-                                  <Globe className="w-4 h-4" />
-                                  {article.source}
-                                </span>
-                                <Badge className="bg-teal-100 text-teal-700">
-                                  {article.country}
-                                </Badge>
-                              </div>
-                            </div>
-                          </div>
-                        </DialogHeader>
-
-                        <div className="mt-6">
-                          <div className="prose max-w-none">
-                            <div className="bg-gradient-to-r from-blue-50 to-teal-50 p-6 rounded-lg mb-6">
-                              <p className="text-lg text-gray-700 font-medium leading-relaxed">
-                                {article.description}
-                              </p>
-                            </div>
-
-                            <div className="text-gray-700 leading-relaxed space-y-4">
-                              {article.fullArticle
-                                .split("\n\n")
-                                .map((paragraph: string, index: number) => (
-                                  <p key={index} className="text-base">
-                                    {paragraph}
-                                  </p>
-                                ))}
-                            </div>
-
-                            <div className="mt-8 pt-6 border-t border-gray-200">
-                              <div className="flex items-center justify-between">
-                                <div className="text-sm text-gray-500">
-                                  Published by <strong>{article.source}</strong>
+                        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+                          <DialogHeader>
+                            <div className="flex items-start gap-4">
+                              <div className="flex-1">
+                                <DialogTitle className="text-2xl font-bold text-gray-900 mb-2 leading-tight">
+                                  {article.title}
+                                </DialogTitle>
+                                <div className="flex items-center gap-4 text-sm text-gray-600">
+                                  <span className="flex items-center gap-1">
+                                    <Calendar className="w-4 h-4" />
+                                    {new Date(
+                                      article.publishedAt,
+                                    ).toLocaleDateString("en-US", {
+                                      year: "numeric",
+                                      month: "long",
+                                      day: "numeric",
+                                    })}
+                                  </span>
+                                  <span className="flex items-center gap-1">
+                                    <Globe className="w-4 h-4" />
+                                    {article.source}
+                                  </span>
+                                  <Badge className="bg-teal-100 text-teal-700">
+                                    {article.country}
+                                  </Badge>
                                 </div>
-                                <Badge className="bg-green-100 text-green-700">
-                                  Latest Update
-                                </Badge>
+                              </div>
+                            </div>
+                          </DialogHeader>
+
+                          <div className="mt-6">
+                            <div className="prose max-w-none">
+                              <div className="bg-gradient-to-r from-blue-50 to-teal-50 p-6 rounded-lg mb-6">
+                                <p className="text-lg text-gray-700 font-medium leading-relaxed">
+                                  {article.description}
+                                </p>
+                              </div>
+
+                              <div className="text-gray-700 leading-relaxed space-y-4">
+                                {article.fullArticle
+                                  .split("\n\n")
+                                  .map((paragraph: string, index: number) => (
+                                    <p key={index} className="text-base">
+                                      {paragraph}
+                                    </p>
+                                  ))}
+                              </div>
+
+                              <div className="mt-8 pt-6 border-t border-gray-200">
+                                <div className="flex items-center justify-between">
+                                  <div className="text-sm text-gray-500">
+                                    Published by{" "}
+                                    <strong>{article.source}</strong>
+                                  </div>
+                                  <Badge className="bg-green-100 text-green-700">
+                                    Latest Update
+                                  </Badge>
+                                </div>
                               </div>
                             </div>
                           </div>
-                        </div>
-                      </DialogContent>
-                    </Dialog>
+                        </DialogContent>
+                      </Dialog>
                     </div>
                   </CardContent>
                 </Card>

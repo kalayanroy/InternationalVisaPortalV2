@@ -877,6 +877,7 @@ const countries = [
 
 export default function FindCourses() {
   const [location] = useLocation();
+  const search = useSearch(); // 👈 query string part
 
   // Scroll to top on route change
   useEffect(() => {
@@ -894,7 +895,8 @@ export default function FindCourses() {
 
   // Handle URL parameters for automatic filtering
   useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
+    //const urlParams = new URLSearchParams(window.location.search);
+    const urlParams = new URLSearchParams(search);
     const countryParam = urlParams.get("country");
     const levelParam = urlParams.get("level");
 
@@ -908,12 +910,12 @@ export default function FindCourses() {
 
     if (levelParam) {
       const decodedLevel = decodeURIComponent(levelParam);
-      // Check if the study level exists in our study levels list
+      // Check if the study level exists in ours study levels list
       if (studyLevels.includes(decodedLevel)) {
         setSelectedStudyLevel(decodedLevel);
       }
     }
-  }, [location]);
+  }, [search]);
 
   const handleFacultyChange = (faculty: string, checked: boolean) => {
     if (checked) {
