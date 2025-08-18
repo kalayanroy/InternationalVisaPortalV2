@@ -38,7 +38,8 @@ const universityDatabase = {
     location: "London, UK",
     country: "United Kingdom",
     founded: 2010,
-    image: "/api/placeholder/1200/400",
+    image:
+      "https://amity.uz/uploads/2118d8d7-27a6-7abe-c76d-370f478766b9_widget_122.webp",
     logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/amity-london-logo.original.jpg",
     description:
       "Amity University London offers a unique educational experience with modern facilities and expert faculty in the heart of London.",
@@ -51,7 +52,8 @@ const universityDatabase = {
     location: "Poole, England",
     country: "United Kingdom",
     founded: 1880,
-    image: "/api/placeholder/1200/400",
+    image:
+      "https://appmsmunifyprod.blob.core.windows.net/docs/files/institution/107c2b67-f4d0-484a-a885-d93d067c5147.png",
     logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/Arts_University_Bournemouth-logo.original.jpg",
     description:
       "Arts University Bournemouth (AUB) is one of the top specialist universities for Art and Design in the UK. Known for its high-quality education in creative subjects.",
@@ -65,7 +67,8 @@ const universityDatabase = {
     location: "Birmingham, England",
     country: "United Kingdom",
     founded: 1890,
-    image: "/api/placeholder/1200/400",
+    image:
+      "https://valcan.co.uk/wp-content/uploads/2023/05/aston-university-unite-students-1.jpg",
     logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/aston-university-logo.original.jpg",
     description:
       "Aston University, located in the bustling city of Birmingham, is known for its focus on employability and real-world learning.",
@@ -79,7 +82,8 @@ Smaller class sizes and interactive learning environments allow students to enga
     location: "Bangor, Gwynedd, Wales",
     country: "United Kingdom",
     founded: 1838,
-    image: "/api/placeholder/1200/400",
+    image:
+      "https://www.bangor.ac.uk/sites/default/files/styles/16x9_1920w/public/2020-05/CB%202018%20May%20%2837%29.webp?h=41ef3158&itok=1i3uMQON",
     logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/bangor-logo.original.jpg",
     description:
       "Bangor University, located in the beautiful region of North West Wales, is known for its welcoming community and strong academic reputation. Founded in 1884, Bangor offers a wide variety of courses across subjects such as Law, Business, Environmental Science, Arts, and Health Sciences.",
@@ -92,10 +96,11 @@ Smaller class sizes and interactive learning environments allow students to enga
     location: "London, England, United Kingdom",
     country: "United Kingdom",
     founded: 1843,
-    image: "/api/placeholder/1200/400",
-    logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/Birkbeck-logo.original.original.webp",
+    image:
+      "https://static.sliit.lk/wp-content/uploads/2024/10/28075735/Birkbeck-University-of-London.jpg",
+    logo: "https://upload.wikimedia.org/wikipedia/en/1/13/Birkbeck%2C_University_of_London_logo.svg",
     description:
-      "Coventry University is a public research university in Coventry, England. The origins of Coventry University can be traced back to 1843.",
+      "Birkbeck University London is a public research university in Coventry, England. The origins of Birkbeck University London can be traced back to 1843.",
     fullDescription: `Birkbeck, University of London, found in the centre of London, is known for its distinctive approach to higher education. As part of the prestigious University of London, Birkbeck offers a combination of flexibility and excellent tuition, especially in subjects such as Philosophy, English, Communications and Media, Arts and Humanities and Psychology.
 
 Founded in 1823, Birkbeck is well known as a brilliant choice for evening and part-time students. Its commitment to accessible and flexible learning makes it an fantastic option for students who want to balance their learning with their professional and personal lives. Birkbeck's research-intensive teaching also makes sure that students benefit from the latest knowledge in their chosen fields.
@@ -110,8 +115,9 @@ Its Central London location provides students access to one of the most exciting
     location: "Lincoln, Lincolnshire, England.",
     country: "United Kingdom",
     founded: 1966,
-    image: "/api/placeholder/1200/400",
-    logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/Bishop_Groseteste_University-logo.original.original.webp",
+    image:
+      "https://assets.simpleviewinc.com/simpleview/image/fetch/c_fill,h_1010,q_85,w_1500/https://midlandsdmsmedia.newmindmedia.com/wsimgs/campus_3__1631533709.JPG",
+    logo: "https://upload.wikimedia.org/wikipedia/en/c/c7/Bishop_Grosseteste_University.svg",
     description:
       "Bishop Grosseteste University (BGU) is located in the historic city of Lincoln. Established in 1862, BGU has a long tradition of providing excellent education, with a focus on creating a close-knit, supportive community",
     fullDescription: `Bishop Grosseteste University (BGU) is located in the historic city of Lincoln. Established in 1862, BGU has a long tradition of providing excellent education, with a focus on creating a close-knit, supportive community. It offers a range of undergraduate and postgraduate courses, including Education, Psychology, Business, History, and Health and Social Care, and prides itself on its commitment to student wellbeing and personal development.
@@ -126,7 +132,8 @@ The university’s commitment to inclusion and diversity means it supports stude
     location: "Birmingham B4 7BD, United Kingdom.",
     country: "United Kingdom",
     founded: 1966,
-    image: "/api/placeholder/1200/400",
+    image:
+      "https://www.unialliance.ac.uk/wp-content/uploads/2024/03/Birmingham-p48.jpg",
     logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/birmingham-city-logo.original.original.webp",
     description:
       "Birmingham City University (BCU) is located in Birmingham, the UK’s second-largest city. Established in 1843, BCU focuses on preparing students for careers by building strong connections with relevant industries.",
@@ -142,7 +149,8 @@ Birmingham City University offers a fantastic educational experience, combining 
     location: "London W12 8AA, United Kingdom",
     country: "United Kingdom",
     founded: 1966,
-    image: "/api/placeholder/1200/400",
+    image:
+      "https://images.shiksha.com/mediadata/images/1411040730phpL3WRkg_g.jpg",
     logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/BPP_University_-logo.original.jpg",
     description:
       "Founded in 1976 by Alan Brierley, Richard Price, and Charles Prior, BPP University started as a training ground for accountancy students under the name Brierley Price Prior. It earned degree-awarding powers in 2007 and became a university in 2013.",
@@ -219,7 +227,7 @@ The university is based on two campuses, Llandaff and Cyncoed, which offer moder
     country: "United Kingdom",
     founded: 1966,
     image: "/api/placeholder/1200/400",
-    logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/IMG-20240813-WA0027.original.original.webp",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Coventry_University_Primary_HEX_Blue_Large_%281%29.png",
     description:
       "Coventry University is a respected university in the city of Coventry, England, with additional campuses in London and Scarborough.",
     fullDescription: `Coventry University is a respected university in the city of Coventry, England, with additional campuses in London and Scarborough. Coventry University has courses that include a wide range of undergraduate and postgraduate courses in fields like Engineering, Business, Art and Design, Health Sciences, and Media. 
@@ -649,72 +657,72 @@ const getUniversityData = (id: string) => {
           level: "Undergraduate",
           intake: "September 2025",
           annualFee: "£15,500",
-          faculty: "Computer Science"
+          faculty: "Computer Science",
         },
         {
           name: "MBA Business Administration",
           level: "Postgraduate",
           intake: "September 2025",
           annualFee: "£18,500",
-          faculty: "Business"
+          faculty: "Business",
         },
         {
           name: "MSc Data Science",
           level: "Postgraduate",
           intake: "January 2025",
           annualFee: "£16,800",
-          faculty: "Computer Science"
+          faculty: "Computer Science",
         },
         {
           name: "BBA International Business",
           level: "Undergraduate",
           intake: "September 2025",
           annualFee: "£14,200",
-          faculty: "Business"
+          faculty: "Business",
         },
         {
           name: "BSc Engineering",
           level: "Undergraduate",
           intake: "September 2025",
           annualFee: "£16,200",
-          faculty: "Engineering"
+          faculty: "Engineering",
         },
       ],
       "2": [
-        { 
-          name: "BA Acting", 
-          level: "Undergraduate", 
+        {
+          name: "BA Acting",
+          level: "Undergraduate",
           intake: "September 2025",
           annualFee: "£15,950",
-          faculty: "Performance"
+          faculty: "Performance",
         },
         {
           name: "BA Animation Production",
           level: "Undergraduate",
           intake: "September 2025",
           annualFee: "£15,950",
-          faculty: "Art & Design"
+          faculty: "Art & Design",
         },
         {
           name: "BA Architecture Part 1 ARB RIBA",
           level: "Undergraduate",
           intake: "September 2025",
           annualFee: "£15,950",
-          faculty: "Art & Design"
+          faculty: "Art & Design",
         },
         {
           name: "BA Commercial Photography",
           level: "Undergraduate",
           intake: "September 2025",
           annualFee: "£15,950",
-          faculty: "Media & Communication"
+          faculty: "Media & Communication",
         },
         {
           name: "BA Creative Direction",
           level: "Undergraduate",
           intake: "September 2025",
           annualFee: "£15,950",
-          faculty: "Art & Design"
+          faculty: "Art & Design",
         },
       ],
       "3": [
@@ -876,7 +884,7 @@ export default function UniversityDetail() {
   const { id } = useParams<{ id: string }>();
   const [activeSection, setActiveSection] = useState("overview");
   const [isContactFormOpen, setIsContactFormOpen] = useState(false);
-  
+
   // Filter states for programmes
   const [selectedFaculty, setSelectedFaculty] = useState("");
   const [selectedLevel, setSelectedLevel] = useState("");
@@ -976,21 +984,23 @@ export default function UniversityDetail() {
 
             {/* Filter Section */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              <select 
+              <select
                 className="px-3 py-2 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500"
                 value={selectedFaculty}
                 onChange={(e) => setSelectedFaculty(e.target.value)}
               >
                 <option value="">All Faculties</option>
                 <option value="Art & Design">Art & Design</option>
-                <option value="Media & Communication">Media & Communication</option>
+                <option value="Media & Communication">
+                  Media & Communication
+                </option>
                 <option value="Performance">Performance</option>
                 <option value="Computer Science">Computer Science</option>
                 <option value="Business">Business</option>
                 <option value="Engineering">Engineering</option>
               </select>
 
-              <select 
+              <select
                 className="px-3 py-2 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500"
                 value={selectedLevel}
                 onChange={(e) => setSelectedLevel(e.target.value)}
@@ -1003,7 +1013,7 @@ export default function UniversityDetail() {
                 <option value="Diploma">Diploma</option>
               </select>
 
-              <select 
+              <select
                 className="px-3 py-2 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500"
                 value={selectedIntake}
                 onChange={(e) => setSelectedIntake(e.target.value)}
@@ -1017,11 +1027,11 @@ export default function UniversityDetail() {
             {/* Programs Table - Desktop */}
             <div className="hidden md:block bg-white rounded-lg overflow-hidden">
               <div className="bg-gradient-to-r from-teal-600 to-teal-700 text-white px-4 py-3">
-                <div className="grid grid-cols-5 gap-4 font-semibold">
+                <div className="grid grid-cols-4 gap-4 font-semibold">
                   <div>Course Name</div>
                   <div>Study Level</div>
                   <div>Annual Fee</div>
-                  <div>Intake</div>
+                  {/*<div>Intake</div>*/}
                   <div>Action</div>
                 </div>
               </div>
@@ -1030,7 +1040,8 @@ export default function UniversityDetail() {
                 {university.programs
                   .filter((program) => {
                     return (
-                      (!selectedFaculty || program.faculty === selectedFaculty) &&
+                      (!selectedFaculty ||
+                        program.faculty === selectedFaculty) &&
                       (!selectedLevel || program.level === selectedLevel) &&
                       (!selectedIntake || program.intake === selectedIntake)
                     );
@@ -1038,14 +1049,16 @@ export default function UniversityDetail() {
                   .map((program, index) => (
                     <div
                       key={index}
-                      className="grid grid-cols-5 gap-4 px-4 py-4 hover:bg-gray-50"
+                      className="grid grid-cols-4 gap-4 px-4 py-4 hover:bg-gray-50"
                     >
                       <div className="font-medium text-gray-900">
                         {program.name}
                       </div>
                       <div className="text-gray-600">{program.level}</div>
-                      <div className="text-teal-600 font-semibold">{program.annualFee}</div>
-                      <div className="text-gray-600">{program.intake}</div>
+                      <div className="text-teal-600 font-semibold">
+                        {program.annualFee}
+                      </div>
+                      {/*<div className="text-gray-600">{program.intake}</div>*/}
                       <div>
                         <Button
                           onClick={handleLearnMoreClick}
@@ -1083,7 +1096,9 @@ export default function UniversityDetail() {
                         </div>
                         <div>
                           <span className="font-medium">Annual Fee:</span>{" "}
-                          <span className="text-teal-600 font-semibold">{program.annualFee}</span>
+                          <span className="text-teal-600 font-semibold">
+                            {program.annualFee}
+                          </span>
                         </div>
                         <div>
                           <span className="font-medium">Intake:</span>{" "}
@@ -1241,7 +1256,7 @@ export default function UniversityDetail() {
         {/* Hero Section */}
         <div className="relative h-64 md:h-80 bg-gradient-to-r from-teal-500 to-teal-600 overflow-hidden">
           <div className="absolute inset-0">
-            <img 
+            <img
               src={university.image || "/api/placeholder/1200/400"}
               alt={`${university.name} campus`}
               className="w-full h-full object-cover"
@@ -1254,7 +1269,7 @@ export default function UniversityDetail() {
                 <img
                   src={university.logo}
                   alt={`${university.name} logo`}
-                  className="w-18 h-18 object-contain rounded-md"
+                  className="w-17 h-17 object-contain rounded-md"
                 />
                 <div>
                   <h1 className="text-3xl md:text-4xl font-bold">

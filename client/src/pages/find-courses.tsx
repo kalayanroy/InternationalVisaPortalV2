@@ -119,16 +119,16 @@ const universities: University[] = [
   },
   {
     id: "5",
-    name: "Coventry University",
-    location: "Coventry, UK",
+    name: "Birkbeck University London",
+    location: "London, England, United Kingdom",
     country: "United Kingdom",
-    logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/Birkbeck-logo.original.original.webp",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/1/13/Birkbeck%2C_University_of_London_logo.svg/1920px-Birkbeck%2C_University_of_London_logo.svg.png",
     founded: "1843",
     guardianRank: "25",
     ranking: "THE: #351-400",
     studentsRank: "QS: #511-520",
     description:
-      "Coventry University is a public research university in Coventry, England.",
+      "Birkbeck University London is a public research university in Coventry, England.",
     tags: ["Engineering", "Business", "Health"],
     faculties: ["Law", "Business and Management", "Computing"],
     studyLevels: ["Masters", "PhD Doctorate", "Top-up Degree"],
@@ -1052,21 +1052,19 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Country
                     </label>
-                    <Select
+                    <select
                       value={selectedCountry}
-                      onValueChange={setSelectedCountry}
+                      //onValueChange={setSelectedCountry}
+                      onChange={(e) => setSelectedCountry(e.target.value)}
+                      className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm"
                     >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select Country" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {countries.map((country) => (
-                          <SelectItem key={country} value={country}>
-                            {country}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      <option value="">Select Country</option>
+                      {countries.map((country) => (
+                        <option key={country} value={country}>
+                          {country}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   {/* Faculty Selection */}
@@ -1103,21 +1101,18 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Study Level
                     </label>
-                    <Select
+                    <select
+                      className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm"
                       value={selectedStudyLevel}
-                      onValueChange={setSelectedStudyLevel}
+                      onChange={(e) => setSelectedStudyLevel(e.target.value)}
                     >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select Study Level" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {studyLevels.map((level) => (
-                          <SelectItem key={level} value={level}>
-                            {level}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      <option value="">Select Study Level</option>
+                      {studyLevels.map((level) => (
+                        <option key={level} value={level}>
+                          {level}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   {/* Intake Month */}
@@ -1125,21 +1120,17 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Intake Month
                     </label>
-                    <Select
+                    <select
                       value={selectedIntakeMonth}
-                      onValueChange={setSelectedIntakeMonth}
+                      onChange={(e) => setSelectedIntakeMonth(e.target.value)}
                     >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select Intake Month" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {intakeMonths.map((month) => (
-                          <SelectItem key={month} value={month}>
-                            {month}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      <option value="">Select Intake Month</option>
+                      {intakeMonths.map((month) => (
+                        <option key={month} value={month}>
+                          {month}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   {/* Intake Year */}
@@ -1150,7 +1141,7 @@ export default function FindCourses() {
                     <select
                       className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm"
                       value={selectedIntakeYear}
-                      onValueChange={setSelectedIntakeYear}
+                      onChange={(e) => setSelectedIntakeYear(e.target.value)}
                     >
                       <option value="">Select Intake Year</option>
                       <option value="2024">2024</option>
