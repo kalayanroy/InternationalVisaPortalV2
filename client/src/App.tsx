@@ -130,7 +130,11 @@ function FloatingButton() {
     <div className="fixed left-0 top-1/2 transform -translate-y-1/2 z-50">
       <div
         onClick={handleClick}
-        className="bg-teal-600 hover:bg-teal-700 text-white px-2 py-6 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 font-semibold text-sm border-2 border-white/20 backdrop-blur-sm cursor-pointer group"
+        className="bg-teal-600 hover:bg-teal-700 text-white
+          px-1 py-3 sm:px-2 sm:py-6
+          rounded-full shadow-2xl transition-all duration-300 hover:scale-105
+          font-semibold text-[10px] sm:text-sm
+          border-2 border-white/20 backdrop-blur-sm cursor-pointer group"
       >
         <div className="writing-mode-vertical-rl text-orientation-mixed transform">
           <span className="whitespace-nowrap tracking-wider">

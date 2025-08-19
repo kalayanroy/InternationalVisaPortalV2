@@ -347,34 +347,23 @@ export default function Contact() {
                   >
                     Subject *
                   </Label>
-                  <Select
+                  <select
+                    className="border mt-2 border-gray-300 rounded-md px-3 py-2 w-full"
                     value={formData.subject}
-                    onValueChange={(value) =>
-                      handleInputChange("subject", value)
+                    onChange={(e) =>
+                      handleInputChange("subject", e.target.value)
                     }
                   >
-                    <SelectTrigger className="mt-2 border-gray-300">
-                      <SelectValue placeholder="Select a subject" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="student-visa">
-                        Student Visa Inquiry
-                      </SelectItem>
-                      <SelectItem value="university-application">
-                        University Application
-                      </SelectItem>
-                      <SelectItem value="course-selection">
-                        Course Selection
-                      </SelectItem>
-                      <SelectItem value="documentation">
-                        Documentation Help
-                      </SelectItem>
-                      <SelectItem value="consultation">
-                        Consultation Booking
-                      </SelectItem>
-                      <SelectItem value="other">Other</SelectItem>
-                    </SelectContent>
-                  </Select>
+                    <option value="">Select a subject</option>
+                    <option value="student-visa">Student Visa Inquiry</option>
+                    <option value="university-application">
+                      University Application
+                    </option>
+                    <option value="course-selection">Course Selection</option>
+                    <option value="documentation">Documentation Help</option>
+                    <option value="consultation">Consultation Booking</option>
+                    <option value="other">Other</option>
+                  </select>
                 </div>
 
                 {/* Message */}

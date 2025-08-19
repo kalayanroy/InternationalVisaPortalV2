@@ -4,7 +4,10 @@
 EduVisa Global is a comprehensive full-stack web application designed to assist international students with university applications and the visa process. It provides information on universities worldwide, application guidance, and expert consultation services for student visas. The platform aims to streamline the complex process of studying abroad for international students, offering a clear business vision to simplify international education access and tap into a significant market of aspiring global students.
 
 ## User Preferences
-Preferred communication style: Simple, everyday language.
+- Preferred communication style: Simple, everyday language
+- Dropdown UI Requirements: Always use scrollable dropdowns with fixed height constraints 
+- Design Consistency: Ultra-compact professional spacing with minimal padding (py-8 maximum)
+- Scrollbar Behavior: Hover-based scrollbar visibility - only show on mouse scroll/hover, never always visible
 
 ## System Architecture
 

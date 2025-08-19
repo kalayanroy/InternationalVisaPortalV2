@@ -136,8 +136,8 @@ const universities: University[] = [
   },
   {
     id: "6",
-    name: "University of Bradford",
-    location: "Bradford, UK",
+    name: "Bishop Grosseteste University",
+    location: "Lincoln, Lincolnshire, England.",
     country: "United Kingdom",
     logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/Bishop_Groseteste_University-logo.original.original.webp",
     founded: "1966",
@@ -145,7 +145,7 @@ const universities: University[] = [
     ranking: "THE: #501-600",
     studentsRank: "QS: #801-1000",
     description:
-      "University of Bradford is a public research university located in Bradford, West Yorkshire, England.",
+      "Bishop Grosseteste University (BGU) is located in the historic city of Lincoln.",
     tags: ["Engineering", "Management", "Health"],
     faculties: ["Nursing and Midwifery", "Allied Health"],
     studyLevels: ["Undergraduate", "Foundation", "Top-up Degree"],
@@ -153,16 +153,16 @@ const universities: University[] = [
   },
   {
     id: "7",
-    name: "University of Toronto",
-    location: "Toronto, Canada",
-    country: "Canada",
+    name: "Birmingham City University",
+    location: "Birmingham B4 7BD, United Kingdom.",
+    country: "United Kingdom",
     logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/birmingham-city-logo.original.original.webp",
     founded: "1827",
     guardianRank: "18",
     ranking: "THE: #21",
     studentsRank: "QS: #21",
     description:
-      "University of Toronto is a public research university and one of the top universities in Canada.",
+      "Birmingham City University (BCU) is located in Birmingham, the UK’s second-largest city.",
     tags: ["Research", "Medicine", "Engineering"],
     faculties: [
       "Medicine and Dentistry",
@@ -174,16 +174,16 @@ const universities: University[] = [
   },
   {
     id: "8",
-    name: "University of Melbourne",
-    location: "Melbourne, Australia",
-    country: "Australia",
+    name: "BPP University",
+    location: "London W12 8AA, United Kingdom",
+    country: "United Kingdom",
     logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/BPP_University_-logo.original.jpg",
     founded: "1853",
     guardianRank: "14",
     ranking: "THE: #37",
     studentsRank: "QS: #13",
     description:
-      "University of Melbourne is a leading public research university located in Melbourne, Australia.",
+      "BPP University started as a training ground for accountancy students under the name Brierley Price Prior.",
     tags: ["Research", "Medicine", "Sciences"],
     faculties: ["Medicine and Dentistry", "Engineering", "Law"],
     studyLevels: ["Undergraduate", "Masters", "PhD Doctorate"],
@@ -1063,19 +1063,19 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Country
                     </label>
-                    <select
-                      value={selectedCountry}
-                      //onValueChange={setSelectedCountry}
-                      onChange={(e) => setSelectedCountry(e.target.value)}
-                      className="border border-gray-300 rounded w-full px-3 py-2.5 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                    >
-                      <option value="">Select Country</option>
-                      {countries.map((country) => (
-                        <option key={country} value={country}>
-                          {country}
-                        </option>
-                      ))}
-                    </select>
+                    <Select value={selectedCountry} onValueChange={setSelectedCountry}>
+                      <SelectTrigger className="border border-gray-300 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                        <SelectValue placeholder="Select Country" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-[300px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
+                        <SelectItem value="">All Countries</SelectItem>
+                        {countries.map((country) => (
+                          <SelectItem key={country} value={country}>
+                            {country}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
 
                   {/* Faculty Selection */}
@@ -1112,18 +1112,19 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Study Level
                     </label>
-                    <select
-                      className="border border-gray-300 rounded w-full px-3 py-2.5 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                      value={selectedStudyLevel}
-                      onChange={(e) => setSelectedStudyLevel(e.target.value)}
-                    >
-                      <option value="">Select Study Level</option>
-                      {studyLevels.map((level) => (
-                        <option key={level} value={level}>
-                          {level}
-                        </option>
-                      ))}
-                    </select>
+                    <Select value={selectedStudyLevel} onValueChange={setSelectedStudyLevel}>
+                      <SelectTrigger className="border border-gray-300 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                        <SelectValue placeholder="Select Study Level" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-[200px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
+                        <SelectItem value="">All Study Levels</SelectItem>
+                        {studyLevels.map((level) => (
+                          <SelectItem key={level} value={level}>
+                            {level}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
 
                   {/* Intake Month */}
@@ -1131,18 +1132,19 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Intake Month
                     </label>
-                    <select
-                      className="border border-gray-300 rounded w-full px-3 py-2.5 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                      value={selectedIntakeMonth}
-                      onChange={(e) => setSelectedIntakeMonth(e.target.value)}
-                    >
-                      <option value="">Select Intake Month</option>
-                      {intakeMonths.map((month) => (
-                        <option key={month} value={month}>
-                          {month}
-                        </option>
-                      ))}
-                    </select>
+                    <Select value={selectedIntakeMonth} onValueChange={setSelectedIntakeMonth}>
+                      <SelectTrigger className="border border-gray-300 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                        <SelectValue placeholder="Select Intake Month" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-[200px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
+                        <SelectItem value="">All Intake Months</SelectItem>
+                        {intakeMonths.map((month) => (
+                          <SelectItem key={month} value={month}>
+                            {month}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
 
                   {/* Intake Year */}
@@ -1150,16 +1152,17 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Intake Year
                     </label>
-                    <select
-                      className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm"
-                      value={selectedIntakeYear}
-                      onChange={(e) => setSelectedIntakeYear(e.target.value)}
-                    >
-                      <option value="">Select Intake Year</option>
-                      <option value="2024">2024</option>
-                      <option value="2025">2025</option>
-                      <option value="2026">2026</option>
-                    </select>
+                    <Select value={selectedIntakeYear} onValueChange={setSelectedIntakeYear}>
+                      <SelectTrigger className="border border-gray-300 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                        <SelectValue placeholder="Select Intake Year" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-[200px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
+                        <SelectItem value="">All Intake Years</SelectItem>
+                        <SelectItem value="2024">2024</SelectItem>
+                        <SelectItem value="2025">2025</SelectItem>
+                        <SelectItem value="2026">2026</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
               </div>

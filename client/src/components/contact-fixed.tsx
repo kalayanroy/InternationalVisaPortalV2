@@ -163,23 +163,20 @@ export default function Contact() {
 
                 <div>
                   <Label htmlFor="destination">Preferred Destination</Label>
-                  <Select
-                    onValueChange={(value) =>
-                      handleInputChange("destination", value)
+                  <select
+                    className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm"
+                    onChange={(e) =>
+                      handleInputChange("destination", e.target.value)
                     }
                   >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select a country" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="usa">United States</SelectItem>
-                      <SelectItem value="uk">United Kingdom</SelectItem>
-                      <SelectItem value="canada">Canada</SelectItem>
-                      <SelectItem value="australia">Australia</SelectItem>
-                      <SelectItem value="germany">Germany</SelectItem>
-                      <SelectItem value="singapore">Singapore</SelectItem>
-                    </SelectContent>
-                  </Select>
+                    <option value="">Select country</option>
+                    <option value="usa">United States</option>
+                    <option value="uk">United Kingdom</option>
+                    <option value="canada">Canada</option>
+                    <option value="australia">Australia</option>
+                    <option value="germany">Germany</option>
+                    <option value="singapore">Singapore</option>
+                  </select>
                 </div>
 
                 <div>

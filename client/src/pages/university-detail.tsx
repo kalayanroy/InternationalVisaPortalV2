@@ -53,7 +53,7 @@ const universityDatabase = {
     country: "United Kingdom",
     founded: 1880,
     image:
-      "https://appmsmunifyprod.blob.core.windows.net/docs/files/institution/107c2b67-f4d0-484a-a885-d93d067c5147.png",
+      "https://images.aubcdn.com/aub/images/Openday%E2%80%94June2024_4.jpg?auto=compress&crop=focalpoint&fit=crop&fm=jpg&fp-x=0.4738&fp-y=0.4417&h=1067&q=80&w=1600",
     logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/Arts_University_Bournemouth-logo.original.jpg",
     description:
       "Arts University Bournemouth (AUB) is one of the top specialist universities for Art and Design in the UK. Known for its high-quality education in creative subjects.",
@@ -165,7 +165,9 @@ BPP's campuses are well equipped with modern resources and technology. The Unive
     location: "Uxbridge area of London, England",
     country: "United Kingdom",
     founded: 1966,
-    image: "/api/placeholder/1200/400",
+    image:
+      "https://faithoverseas.com/wp-content/uploads/2024/03/brunel-university-london-1.jpg",
+    //https://faithoverseas.com/wp-content/uploads/2024/03/Brunel-University-London.jpg
     logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/brunel-logo.original.original.webp",
     description:
       "Brunel University London, located in Uxbridge, West London, is an established university with a strong emphasis on research and practical learning.",
@@ -179,7 +181,8 @@ Brunel University London offers a modern and supportive educational environment,
     location: "Buckinghamshire, England",
     country: "United Kingdom",
     founded: 1966,
-    image: "/api/placeholder/1200/400",
+    image:
+      "https://keystoneacademic-res.cloudinary.com/image/upload/c_fill,w_1920,h_636,g_auto/dpr_auto/f_auto/q_auto/v1/element/14/144176_144097_BF0958imagesGateway-banner.jpg",
     logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/Buckinghamshire_New_University-logo.original.jpg",
     description:
       "Founded in 1891, Buckinghamshire New University is an excellent university, with a speciality in Aviation. Since obtaining university status in 2007, it has continued to expand, now enrolling over 8,000 students",
@@ -194,7 +197,8 @@ With more than 130 years of combined teaching expertise, Buckinghamshire New Uni
     location: "Canterbury, Kent, England",
     country: "United Kingdom",
     founded: 1966,
-    image: "/api/placeholder/1200/400",
+    image:
+      "https://www.canterbury.ac.uk/image-library/maps/north-holmes-road/north-holmes-road.jpg",
     logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/canterbury-christ-church-logo.original.webp",
     description:
       "Canterbury Christ Church University (CCCU) is a friendly and welcoming university in the historic city of Canterbury, with additional campuses in Medway and Tunbridge Wells. ",
@@ -211,8 +215,9 @@ The main campus is in Canterbury, a beautiful city known for its history and fam
     location: "Cardiff, Wales",
     country: "United Kingdom",
     founded: 1966,
-    image: "/api/placeholder/1200/400",
-    logo: "ttps://mie-global-te43fd.s3.amazonaws.com/static/images/Cardiff_Metropolitan_University-logo.original.original.webp",
+    image:
+      "https://appmsmunifyprod.blob.core.windows.net/docs/files/institution/dd7b2fea-9916-4639-88d9-b9f1d75709b6.jpg",
+    logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/Cardiff_Metropolitan_University-logo.original.original.webp",
     description:
       "Cardiff Metropolitan University, often called Cardiff Met, is a university located in Cardiff, the capital of Wales.",
     fullDescription: `Cardiff Metropolitan University, often called Cardiff Met, is a university located in Cardiff, the capital of Wales. It offers a variety of undergraduate and postgraduate courses, including Business, Health Sciences, Art and Design, Education, and Sports Science. The university focuses on helping students gain the skills they need for successful careers, making it a popular choice for students from the UK and around the world.
@@ -226,8 +231,9 @@ The university is based on two campuses, Llandaff and Cyncoed, which offer moder
     location: "Coventry, England",
     country: "United Kingdom",
     founded: 1966,
-    image: "/api/placeholder/1200/400",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Coventry_University_Primary_HEX_Blue_Large_%281%29.png",
+    image:
+      "https://axostudent.co.uk/wp-content/uploads/2024/09/axo-Blog-thumbnails-1024x1024.png.webp",
+    logo: "https://mie-global-te43fd.s3.amazonaws.com/static/images/IMG-20240813-WA0027.original.original.webp",
     description:
       "Coventry University is a respected university in the city of Coventry, England, with additional campuses in London and Scarborough.",
     fullDescription: `Coventry University is a respected university in the city of Coventry, England, with additional campuses in London and Scarborough. Coventry University has courses that include a wide range of undergraduate and postgraduate courses in fields like Engineering, Business, Art and Design, Health Sciences, and Media. 
@@ -241,7 +247,8 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Sydney, New South Wales",
     country: "Australia",
     founded: 1850,
-    image: "", // apnar pasonder URL dite paren
+    image:
+      "https://keystoneacademic-res.cloudinary.com/image/upload/c_fill,w_1920,h_636,g_auto/dpr_auto/f_auto/q_auto/v1/element/18/181958_181668_Main_Quadrangle_University_of_Sydney_1.jpg", // apnar pasonder URL dite paren
     logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1PT8W2hmo59_iOHyQVeLe3CxXQHt6LP4X8A&s", // logo URL
     description:
       "Australia’s oldest university and a member of the Group of Eight.",
@@ -255,7 +262,8 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Hobart, Tasmania",
     country: "Australia",
     founded: 1890,
-    image: "",
+    image:
+      "https://universityreviews.com.au/students/wp-content/uploads/2015/10/University-of-Tasmania.jpg",
     logo: "data:image/png;base64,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",
     description:
       "Fourth oldest university in Australia, with strong focus on sustainability and marine research.",
@@ -269,7 +277,8 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Ballarat, Victoria",
     country: "Australia",
     founded: 1994,
-    image: "",
+    image:
+      "https://www.federation.edu.au/globalassets/ballaratbuilding.jpg?width=600&height=396&rxy=0.51%2C0.46&quality=85&version=19&format=webp&hmac=a864376ad10a32b5ac1e6874ecafc213eebc48069824a0f7f1662c16c7523132",
     logo: "https://www.federation.edu.au/contentassets/5de6b8829b7343528c6d662a0474eb9b/federation-uni_logo_blue-2024_rgb.png",
     description: "Dual-sector university with historic roots dating to 1870.",
     fullDescription:
@@ -282,7 +291,8 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Armidale, New South Wales",
     country: "Australia",
     founded: 1938,
-    image: "",
+    image:
+      "https://www.une.edu.au/about-une/news-and-events/news/files/2024/07/Mailchimp-banner.png",
     logo: "https://www.une.edu.au/_design/une-corporate-website/site-name-website/logo.png",
     description:
       "First Australian university established outside a state capital.",
@@ -296,8 +306,9 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Canberra, Australian Capital Territory",
     country: "Australia",
     founded: 1946,
-    image: "",
-    logo: "https://d1blp3aor2iuhp.cloudfront.net/images/logos/logo-ANU-black.svg",
+    image:
+      "https://www.anu.edu.au/files/styles/anu_full_1180_660/public/2024-10/Aerial%20of%20Kambri.jpg?h=c3635fa2&itok=OQFEK3Mk",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/5f/Australian_National_University_coat_of_arms.svg/177px-Australian_National_University_coat_of_arms.svg.png",
     description:
       "Australia's only national university, renowned for research and international rankings.",
     fullDescription:
@@ -310,7 +321,8 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Melbourne, Victoria",
     country: "Australia",
     founded: 1958,
-    image: "",
+    image:
+      "https://www.usnews.com/object/image/00000153-ec2c-d802-ab7f-feacb9230000/160406-monashu-submitted.jpg?update-time=1459956316556&size=responsiveFlow970",
     logo: "https://www.monash.edu/__data/assets/git_bridge/0006/509343/deploy/mysource_files/monash-logo-mono.svg",
     description:
       "Australia’s largest university by student numbers, member of the Group of Eight.",
@@ -324,8 +336,9 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Melbourne, Victoria",
     country: "Australia",
     founded: 1964,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/b/be/La_Trobe_University_logo.svg/1920px-La_Trobe_University_logo.svg.png",
+    image:
+      "https://onlinecourses.latrobe.edu.au/wp-content/uploads/2020/12/ltu_about_image1.jpg",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/b/be/La_Trobe_University_logo.svg/320px-La_Trobe_University_logo.svg.png",
     description:
       "Public research university with a strong reputation in humanities and life sciences.",
     fullDescription:
@@ -338,8 +351,9 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Perth, Western Australia",
     country: "Australia",
     founded: 1911,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/5e/The_University_of_Western_Australia_logo.svg/1920px-The_University_of_Western_Australia_logo.svg.png",
+    image:
+      "https://universitiesaustralia.edu.au/wp-content/uploads/2019/06/UWA-3-web-1333x1000.jpg",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/5e/The_University_of_Western_Australia_logo.svg/330px-The_University_of_Western_Australia_logo.svg.png",
     description:
       "One of Australia’s Group of Eight universities, based in Perth.",
     fullDescription:
@@ -352,8 +366,8 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Brisbane, Queensland",
     country: "Australia",
     founded: 1989,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/e/e7/Queensland_University_of_Technology_logo.svg/1920px-Queensland_University_of_Technology_logo.svg.png",
+    image: "https://cms.qut.edu.au/__data/assets/image/0005/842270/why-qut.jpg",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/e/e7/Queensland_University_of_Technology_logo.svg/330px-Queensland_University_of_Technology_logo.svg.png",
     description:
       "Public research university known as 'a university for the real world'.",
     fullDescription:
@@ -366,8 +380,9 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Melbourne, Victoria",
     country: "Australia",
     founded: 1887,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/RMIT_University_Logo.svg/1920px-RMIT_University_Logo.svg.png",
+    image:
+      "https://www.rmit.edu.vn/content/dam/rmit/vn/en/assets-for-production/images/rmit-sgs-campus-facilities/2015-campus-photos/rmit-sgs-b2-14.jpg",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/RMIT_University_Logo.svg/330px-RMIT_University_Logo.svg.png",
     description: "Global university of technology, design and enterprise.",
     fullDescription:
       "RMIT University, founded in 1887 as the Working Men’s College, is a leading public research university in Melbourne. Known for strong industry links, it has campuses in Melbourne, Vietnam, and partnerships worldwide.",
@@ -379,8 +394,9 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Regional New South Wales",
     country: "Australia",
     founded: 1989,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/5e/Charles_Sturt_University_2019_logo.svg/1920px-Charles_Sturt_University_2019_logo.svg.png",
+    image:
+      "https://www.online-mba.com.au/wp-content/uploads/2018/11/Charles-Sturt-University.jpg",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/5e/Charles_Sturt_University_2019_logo.svg/247px-Charles_Sturt_University_2019_logo.svg.png",
     description:
       "Regional multi-campus public university serving inland New South Wales.",
     fullDescription:
@@ -393,8 +409,9 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Gold Coast, Queensland",
     country: "Australia",
     founded: 1987,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/b/b0/Logotype_of_Bond_University.svg/1920px-Logotype_of_Bond_University.svg.png",
+    image:
+      "https://assets.isu.pub/document-structure/240301052034-a682ec84131d9ab9df35c3fe80a6a8bd/v1/ae3e75668d257e30a5150b35d89f1de0.jpeg",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/b/b0/Logotype_of_Bond_University.svg/189px-Logotype_of_Bond_University.svg.png",
     description: "Australia’s first private not-for-profit university.",
     fullDescription:
       "Established in 1987, Bond University is located on the Gold Coast, Queensland. It is the first private, not-for-profit university in Australia, offering small-class learning, strong law and business programs, and accelerated degrees.",
@@ -406,8 +423,9 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Brisbane and Gold Coast, Queensland",
     country: "Australia",
     founded: 1971,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/a/a9/Griffith_University_Logo_Variant_2022.svg/1024px-Griffith_University_Logo_Variant_2022.svg.png",
+    image:
+      "https://images.accommodationforstudents.com/website/university-guides/au/griffith-university/uni.jpg",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/b/bf/Griffith_University_Logo_Variant_2023.svg/330px-Griffith_University_Logo_Variant_2023.svg.png",
     description:
       "Public research university with a reputation for social and environmental research.",
     fullDescription:
@@ -420,8 +438,9 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Brisbane, Queensland",
     country: "Australia",
     founded: 1909,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/8/8c/Logo_of_the_University_of_Queensland.svg/1920px-Logo_of_the_University_of_Queensland.svg.png",
+    image:
+      "https://assets.isu.pub/document-structure/241028040003-67c1a006e6ea92d947fe0c7ddb8f6059/v1/fe11874d893185e2a44adc660d0035bc.jpeg",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/8/8c/Logo_of_the_University_of_Queensland.svg/381px-Logo_of_the_University_of_Queensland.svg.png",
     description:
       "A member of the Group of Eight and one of the world’s top-ranked universities.",
     fullDescription:
@@ -434,7 +453,8 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Melbourne, Victoria",
     country: "Australia",
     founded: 1853,
-    image: "",
+    image:
+      "https://gatewayeduconnect.com/images/university/banner/University-of-Melbourne.webp",
     logo: "https://upload.wikimedia.org/wikipedia/en/a/ab/The_University_of_Melbourne_Logo.png",
     description:
       "Australia’s second-oldest university and member of the Group of Eight.",
@@ -448,7 +468,8 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Sydney, New South Wales",
     country: "Australia",
     founded: 1949,
-    image: "",
+    image:
+      "https://images.shiksha.com/mediadata/images/1534232683phphBWBji.jpeg",
     logo: "https://upload.wikimedia.org/wikipedia/en/4/4d/University_of_New_South_Wales_Logo.png",
     description: "Leading research university and Group of Eight member.",
     fullDescription:
@@ -461,7 +482,8 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Adelaide, South Australia",
     country: "Australia",
     founded: 1991,
-    image: "",
+    image:
+      "https://studyenglishinaustralia.com/db/files/images/content/aa_uni344-4074029.webp",
     logo: "https://upload.wikimedia.org/wikipedia/en/c/c2/University_of_South_Australia_Logo.png",
     description:
       "Modern, innovative university focused on applied research and industry engagement.",
@@ -475,7 +497,7 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Wollongong, New South Wales",
     country: "Australia",
     founded: 1975,
-    image: "",
+    image: "https://set-edu.com/wp-content/uploads/2023/07/UOW_1.jpg",
     logo: "https://upload.wikimedia.org/wikipedia/en/3/30/University_of_Wollongong_Logo.png",
     description:
       "A globally recognized university in New South Wales with a strong research reputation.",
@@ -489,26 +511,14 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Sydney, New South Wales",
     country: "Australia",
     founded: 1989,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/b/bd/Logo_of_Western_Sydney_University.png",
+    image:
+      "https://i0.wp.com/thecustodianau.com/wp-content/uploads/2023/04/Western-Sydney-University-2.jpg?resize=1536%2C1024&ssl=1",
+    logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSd0Fl8zsfT18FlOtb7I8wT_H5x1puTcYi86w&s",
     description: "Public university serving Greater Western Sydney region.",
     fullDescription:
       "Western Sydney University (WSU), established in 1989, is a major public institution serving the Greater Western Sydney area. It offers diverse undergraduate and postgraduate programs with a strong focus on accessibility and community impact.",
   },
-  "33": {
-    id: "33",
-    name: "Australian National University",
-    shortName: "ANU",
-    location: "Canberra, Australian Capital Territory",
-    country: "Australia",
-    founded: 1946,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/4/4c/Australian_National_University_%28emblem%29.svg/1920px-Australian_National_University_%28emblem%29.svg.png",
-    description:
-      "Australia’s only national university, renowned for research excellence.",
-    fullDescription:
-      "Founded in 1946 by the Australian Parliament, ANU is a research-intensive public university located in Canberra and a prominent member of the Group of Eight.",
-  },
+
   "34": {
     id: "34",
     name: "The University of Adelaide",
@@ -516,26 +526,14 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Adelaide, South Australia",
     country: "Australia",
     founded: 1874,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/51/The_University_of_Adelaide_Logo.svg/1920px-The_University_of_Adelaide_Logo.svg.png",
+    image:
+      "https://images.shiksha.com/mediadata/images/1507613211phpOfXXhe.jpeg",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/51/The_University_of_Adelaide_Logo.svg/330px-The_University_of_Adelaide_Logo.svg.png",
     description: "One of Australia’s oldest and Group of Eight universities.",
     fullDescription:
       "Established in 1874 in Adelaide, this public research university is a member of the Group of Eight and notable for its research in health and sciences.",
   },
-  "35": {
-    id: "35",
-    name: "The University of New South Wales",
-    shortName: "UNSW",
-    location: "Sydney, New South Wales",
-    country: "Australia",
-    founded: 1949,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/4/4d/University_of_New_South_Wales_Logo.png",
-    description:
-      "Major research-intensive university and Group of Eight member.",
-    fullDescription:
-      "Founded in 1949, UNSW is a prominent public research university based in Sydney and part of the Group of Eight.",
-  },
+
   "36": {
     id: "36",
     name: "James Cook University",
@@ -543,8 +541,9 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Townsville, Queensland",
     country: "Australia",
     founded: 1970,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/9/9b/Logotype_of_James_Cook_University.svg/1920px-Logotype_of_James_Cook_University.svg.png",
+    image:
+      "https://universitiesaustralia.edu.au/wp-content/uploads/2019/05/JCU2_web-1333x1000.jpg",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/9/9b/Logotype_of_James_Cook_University.svg/234px-Logotype_of_James_Cook_University.svg.png",
     description: "Leading tropical research university in northern Australia.",
     fullDescription:
       "Established in 1970 in Townsville, JCU focuses on tropical research and is recognised for marine and environmental sciences.",
@@ -556,8 +555,9 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Rockhampton, Queensland",
     country: "Australia",
     founded: 1967,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/c/cc/CQUniversity_Australia_logo.svg/1920px-CQUniversity_Australia_logo.svg.png",
+    image:
+      "https://cqu.co.id/wp-content/uploads/2024/06/TSV-Building-21_029-2-1024x655.jpg",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/c/cc/CQUniversity_Australia_logo.svg/330px-CQUniversity_Australia_logo.svg.png",
     description: "Regional multi-campus university serving Central Queensland.",
     fullDescription:
       "Founded in 1967, CQU operates across regional campuses and is part of the Regional Universities Network :contentReference[oaicite:1]{index=1}.",
@@ -569,8 +569,9 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Fremantle, Western Australia",
     country: "Australia",
     founded: 1989,
-    image: "",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/c/c7/The_University_of_Notre_Dame_Australia_Logo.svg/1920px-The_University_of_Notre_Dame_Australia_Logo.svg.png",
+    image:
+      "http://vnis.edu.vn/wp-content/uploads/2021/04/University-of-Notre-Dame-5.jpg",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/c/c7/The_University_of_Notre_Dame_Australia_Logo.svg/330px-The_University_of_Notre_Dame_Australia_Logo.svg.png",
     description: "Private Catholic university with multiple campuses.",
     fullDescription:
       "Established in 1989, Notre Dame is a private university with campuses in Fremantle, Sydney, and Broome.",
@@ -582,7 +583,8 @@ Known for its focus on innovation and employability, Coventry University provide
     location: "Adelaide, South Australia",
     country: "Australia",
     founded: 2013,
-    image: "",
+    image:
+      "https://images.shiksha.com/mediadata/images/1585549140php6U7GU0_g.jpg",
     logo: "https://upload.wikimedia.org/wikipedia/commons/0/08/TORRENS_UNIVERSITY_AUSTRALIA_PRIMARY_LOGO_ORANGE_GREY_RGB.png",
     description:
       "Private university in the international group Laureate International.",
