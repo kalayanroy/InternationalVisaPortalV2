@@ -252,7 +252,7 @@ export default function Resources() {
       <Header />
       <main>
         {/* Hero Section with Gradient */}
-        <section className="bg-gradient-to-br from-teal-600 via-teal-500 to-green-500 py-8">
+        <section className="bg-gradient-to-br from-teal-600 via-teal-500 to-green-500 py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center text-white">
               <div className="flex items-center justify-center mb-4">
@@ -443,15 +443,14 @@ export default function Resources() {
                   ></div>
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between mb-4">
-                      <div
-                        className={`w-16 h-16 p-2 rounded-lg bg-gradient-to-r ${resource.gradientColor} shadow-sm`}
-                      >
+                      <div className="w-16 h-16 bg-cyan-500 rounded-full flex mb-4 text-white">
                         <img
                           src={resource.logo}
                           alt={`${resource.title} logo`}
-                          className="w-full h-full object-contain p-1"
+                          className="w-full h-full object-contain p-1 bg-white rounded-full"
                         />
                       </div>
+
                       <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs font-medium">
                         {resource.type}
                       </span>

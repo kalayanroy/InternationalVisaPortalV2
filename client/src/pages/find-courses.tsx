@@ -865,14 +865,25 @@ const intakeMonths = [
 ];
 
 const countries = [
-  "United Kingdom",
   "Australia",
+  "China",
   "Canada",
-  "United States",
-  "Germany",
+  "Denmark",
+  "Dubai",
   "France",
-  "Netherlands",
+  "Germany",
+  "Hungary",
+  "India",
+  "Japan",
+  "Malaysia",
   "New Zealand",
+  "Norway",
+  "Poland",
+  "Qatar",
+  "South Korea",
+  "Sweden",
+  "United Kingdom",
+  "United States",
 ];
 
 export default function FindCourses() {
@@ -1072,7 +1083,7 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-3">
                       Faculty
                     </label>
-                    <div className="space-y-2 max-h-40 lg:max-h-48 overflow-y-auto scrollbar-thin scrollbar-thumb-teal-300 scrollbar-track-gray-100 hover:scrollbar-thumb-teal-400 pr-2">
+                    <div className="space-y-2 overflow-y-auto scrollbar-thin scrollbar-thumb-teal-300 scrollbar-track-gray-100 hover:scrollbar-thumb-teal-400 pr-2">
                       {faculties.map((faculty) => (
                         <div
                           key={faculty}

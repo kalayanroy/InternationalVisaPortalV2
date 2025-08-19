@@ -152,6 +152,23 @@ export default function Consultation() {
     setTimeout(() => {
       console.log("Consultation booked:", formData);
       setIsSubmitting(false);
+      // Reset form
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        currentEducation: "",
+        interestedCountries: [] as string[],
+        preferredProgram: "",
+        consultationType: "",
+        preferredDate: "",
+        preferredTime: "",
+        consultationMode: "",
+        preferredConsultant: "",
+        message: "",
+        agreeToTerms: false,
+      });
       alert(
         "Consultation booked successfully! We'll send you a confirmation email shortly.",
       );
@@ -687,10 +704,10 @@ export default function Consultation() {
                 <p className="text-sm">+61 2 8553 0697</p>
                 <p className="text-sm">+1300 138 867</p>
               </div>
-              <Button className="mt-4 bg-teal-600 hover:bg-teal-700 text-white w-full">
+              {/*<Button className="mt-4 bg-teal-600 hover:bg-teal-700 text-white w-full">
                 <Phone className="h-4 w-4 mr-2" />
                 Call Now
-              </Button>
+              </Button>*/}
             </div>
 
             {/* Email Support */}
@@ -702,10 +719,10 @@ export default function Consultation() {
               <p className="text-gray-300 text-sm mb-4">
                 application@dtrconsultation.com
               </p>
-              <Button className="mt-4 bg-green-600 hover:bg-green-700 text-white w-full">
+              {/*<Button className="mt-4 bg-green-600 hover:bg-green-700 text-white w-full">
                 <Mail className="h-4 w-4 mr-2" />
                 Send Email
-              </Button>
+              </Button>*/}
             </div>
 
             {/* Office Visit */}
@@ -717,10 +734,10 @@ export default function Consultation() {
               <p className="text-gray-300 text-sm mb-4">
                 Level 35, International Tower One, Barangaroo, Sydney
               </p>
-              <Button className="mt-4 bg-blue-600 hover:bg-blue-700 text-white w-full">
+              {/*<Button className="mt-4 bg-blue-600 hover:bg-blue-700 text-white w-full">
                 <MapPin className="h-4 w-4 mr-2" />
                 Get Directions
-              </Button>
+              </Button>*/}
             </div>
           </div>
 

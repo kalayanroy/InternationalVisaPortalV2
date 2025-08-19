@@ -84,13 +84,10 @@ export default function EnglishTestBook() {
 
   const bookingMutation = useMutation({
     mutationFn: async (data: BookingFormData) => {
-      return await apiRequest("/api/english-book-applications", {
-        method: "POST",
-        body: JSON.stringify({
-          ...data,
-          bookTitle: selectedTest.name,
-          testType: selectedTest.name,
-        }),
+      return await apiRequest("/api/english-book-applications", "POST", {
+        ...data,
+        bookTitle: selectedTest.name,
+        testType: selectedTest.name,
       });
     },
     onSuccess: () => {

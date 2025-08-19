@@ -9,6 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { useLocation } from "wouter";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -662,7 +663,13 @@ export default function StudyDestinations() {
   const [activeNewsTab, setActiveNewsTab] = useState("all");
   const [selectedCountry, setSelectedCountry] = useState<any>(null);
   const [selectedArticle, setSelectedArticle] = useState<any>(null);
+  const [, setLocation] = useLocation();
 
+  // ✅ Updated Country Click
+  const handleCountryClick = (countryName: string) => {
+    const encodedName = encodeURIComponent(countryName);
+    setLocation(`/find-courses?country=${encodedName}`);
+  };
   // Education news API query with country filtering
   const { data: educationNews, isLoading: newsLoading } = useQuery({
     queryKey: ["/api/education/news", activeNewsTab],
@@ -823,11 +830,17 @@ export default function StudyDestinations() {
 
         {/* Action Buttons */}
         <div className="flex gap-4 pt-4">
-          {/*<Link href={getCountryRoute(country.code)} className="flex-1">
-            <Button className="w-full bg-teal-500 hover:bg-teal-600 text-white">
+          <Link
+            href="#" //{getCountryRoute(country.code)}
+            className="flex-1"
+          >
+            <Button
+              onClick={() => handleCountryClick(country.name)}
+              className="w-full bg-teal-500 hover:bg-teal-600 text-white"
+            >
               View Universities
             </Button>
-          </Link>*/}
+          </Link>
           <Link href="/student-application" className="flex-1">
             <Button
               variant="outline"

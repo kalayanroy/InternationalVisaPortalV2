@@ -5,7 +5,7 @@ import { Link } from "wouter";
 
 // Import your background images
 import successStoriesImage from "@assets/Success-Stories.jpg";
-import visaServicesImage from "@assets/Visa-Services.jpg";
+import visaServicesImage from "@assets/Visa-Services-1.jpg";
 import studyAbroadImage from "@assets/Study-Abroad.jpg";
 import migrationServicesImage from "@assets/Migration-Services.jpg";
 import careerCounselingImage from "@assets/Career-Counselling.jpg";

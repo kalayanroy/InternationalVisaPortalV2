@@ -65,6 +65,7 @@ import type {
   User as UserType,
   Notification,
   DocumentMessage,
+  EnglishBookApplication,
 } from "@shared/schema";
 
 export default function AdminDashboard() {
@@ -193,6 +194,12 @@ export default function AdminDashboard() {
   // Fetch notification history for admin management
   const { data: notificationHistory = [] } = useQuery<Notification[]>({
     queryKey: ["/api/admin/notifications"],
+    enabled: isAuthenticated && isAdmin,
+  });
+
+  // Fetch English book applications for admin management
+  const { data: englishBookApplications = [] } = useQuery<any[]>({
+    queryKey: ["/api/english-book-applications"],
     enabled: isAuthenticated && isAdmin,
   });
 
@@ -818,6 +825,53 @@ export default function AdminDashboard() {
     },
   });
 
+  // Update English book application status mutation
+  const updateEnglishBookStatusMutation = useMutation({
+    mutationFn: async ({
+      applicationId,
+      status,
+    }: {
+      applicationId: number;
+      status: string;
+    }) => {
+      const token = localStorage.getItem("token");
+      const response = await fetch(
+        `/api/english-book-applications/${applicationId}/status`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ status }),
+        },
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to update status");
+      }
+
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success",
+        description: "English book application status updated successfully",
+      });
+      queryClient.invalidateQueries({ 
+        queryKey: ["/api/english-book-applications"] 
+      });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
   // Helper function to get status badge variant
   const getStatusVariant = (status: string) => {
     switch (status) {
@@ -1118,6 +1172,7 @@ export default function AdminDashboard() {
                   Student Applications
                 </TabsTrigger>
                 <TabsTrigger value="inquiries">General Inquiries</TabsTrigger>
+                <TabsTrigger value="english-books">English Test Books</TabsTrigger>
                 <TabsTrigger value="consultations">Consultations</TabsTrigger>
                 <TabsTrigger value="documents">Document Management</TabsTrigger>
                 <TabsTrigger value="users">User Management</TabsTrigger>
@@ -1618,6 +1673,119 @@ export default function AdminDashboard() {
                                       </DialogContent>
                                     </Dialog>
                                   </div>
+                                </TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="english-books" className="space-y-4">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>English Test Book Applications</CardTitle>
+                    <CardDescription>
+                      Manage English test book applications and update booking status
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    {englishBookApplications.length === 0 ? (
+                      <div className="text-center py-8">
+                        <GraduationCap className="mx-auto h-12 w-12 text-gray-400" />
+                        <h3 className="mt-2 text-sm font-medium text-gray-900">
+                          No English book applications
+                        </h3>
+                        <p className="mt-1 text-sm text-gray-500">
+                          No English test book applications have been submitted yet.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="overflow-x-auto">
+                        <Table>
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead>Applicant Name</TableHead>
+                              <TableHead>Email</TableHead>
+                              <TableHead>Test Type</TableHead>
+                              <TableHead>Preferred Date</TableHead>
+                              <TableHead>Study Level</TableHead>
+                              <TableHead>Status</TableHead>
+                              <TableHead>Submitted</TableHead>
+                              <TableHead>Actions</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {englishBookApplications.map((application: any) => (
+                              <TableRow key={application.id}>
+                                <TableCell className="font-medium">
+                                  {application.applicantName}
+                                </TableCell>
+                                <TableCell>{application.email}</TableCell>
+                                <TableCell>
+                                  <Badge variant="outline">
+                                    {application.testType}
+                                  </Badge>
+                                </TableCell>
+                                <TableCell>{application.preferredDate}</TableCell>
+                                <TableCell>{application.studyLevel}</TableCell>
+                                <TableCell>
+                                  <Badge
+                                    variant={
+                                      application.status === "confirmed"
+                                        ? "default"
+                                        : application.status === "completed"
+                                        ? "default"
+                                        : application.status === "cancelled"
+                                        ? "destructive"
+                                        : "secondary"
+                                    }
+                                  >
+                                    <div className="flex items-center gap-1">
+                                      {application.status === "confirmed" ? (
+                                        <CheckCircle className="h-3 w-3" />
+                                      ) : application.status === "completed" ? (
+                                        <CheckCircle className="h-3 w-3" />
+                                      ) : application.status === "cancelled" ? (
+                                        <XCircle className="h-3 w-3" />
+                                      ) : (
+                                        <Clock className="h-3 w-3" />
+                                      )}
+                                      {application.status?.toUpperCase()}
+                                    </div>
+                                  </Badge>
+                                </TableCell>
+                                <TableCell>
+                                  {application.createdAt
+                                    ? format(
+                                        new Date(application.createdAt),
+                                        "MMM dd, yyyy",
+                                      )
+                                    : "N/A"}
+                                </TableCell>
+                                <TableCell>
+                                  <Select
+                                    value={application.status}
+                                    onValueChange={(status) =>
+                                      updateEnglishBookStatusMutation.mutate({
+                                        applicationId: application.id,
+                                        status,
+                                      })
+                                    }
+                                  >
+                                    <SelectTrigger className="w-32">
+                                      <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      <SelectItem value="pending">Pending</SelectItem>
+                                      <SelectItem value="confirmed">Confirmed</SelectItem>
+                                      <SelectItem value="completed">Completed</SelectItem>
+                                      <SelectItem value="cancelled">Cancelled</SelectItem>
+                                    </SelectContent>
+                                  </Select>
                                 </TableCell>
                               </TableRow>
                             ))}
