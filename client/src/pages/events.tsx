@@ -354,14 +354,6 @@ export default function Events() {
                               <span>By {news.author}</span>
                               <span>•</span>
                               <span>{news.readTime}</span>
-                              <div className="flex items-center space-x-2 ml-auto">
-                                <Button variant="ghost" size="sm">
-                                  <Share2 className="h-4 w-4" />
-                                </Button>
-                                <Button variant="ghost" size="sm">
-                                  <ExternalLink className="h-4 w-4" />
-                                </Button>
-                              </div>
                             </div>
                           </DialogHeader>
                           <div
