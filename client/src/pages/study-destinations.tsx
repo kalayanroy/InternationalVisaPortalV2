@@ -1383,7 +1383,7 @@ export default function StudyDestinations() {
           )}
 
           {/* News Summary Footer */}
-          {!newsLoading && educationNews && (
+          {/*{!newsLoading && educationNews && (
             <div className="mt-12 text-center">
               <div className="bg-white rounded-lg p-6 shadow-md inline-block">
                 <div className="flex items-center gap-4 text-sm text-gray-600">
@@ -1400,7 +1400,7 @@ export default function StudyDestinations() {
                 </div>
               </div>
             </div>
-          )}
+          )}*/}
         </div>
       </section>
 
@@ -1477,25 +1477,12 @@ export default function StudyDestinations() {
                       >
                         Mobile number <span className="text-red-500">*</span>
                       </Label>
-                      <div className="flex mt-1">
-                        <select className="border border-gray-300 rounded-l-md px-3 py-2 bg-gray-50 text-sm">
-                          <option value="+61">+61</option>
-                          <option value="+1">+1</option>
-                          <option value="+44">+44</option>
-                          <option value="+91">+91</option>
-                          <option value="+86">+86</option>
-                          <option value="+880">+880</option>
-                          <option value="+49">+49</option>
-                          <option value="+55">+55</option>
-                          <option value="+93">+93</option>
-                        </select>
-                        <Input
-                          id="mobile"
-                          placeholder="Enter your mobile number"
-                          className="rounded-l-none border-l-0"
-                          required
-                        />
-                      </div>
+                      <Input
+                        id="mobile"
+                        placeholder="+61"
+                        className="mt-1"
+                        required
+                      />
                     </div>
                   </div>
 

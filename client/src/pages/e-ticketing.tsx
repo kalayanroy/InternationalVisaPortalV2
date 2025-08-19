@@ -115,12 +115,12 @@ const ETicketingHero = () => {
               <Plane className="w-5 h-5 mr-2" />
               Book Now
             </Button>
-            <Button
+            {/*<Button
               variant="outline"
               className="border-white text-teal-600 hover:bg-white hover:text-teal-600 px-8 py-3 text-lg"
             >
               ▶ Watch Demo
-            </Button>
+            </Button>*/}
           </div>
         </div>
 
@@ -1668,6 +1668,7 @@ const PopularDestinations = () => {
     {
       city: "Sydney",
       country: "Australia",
+      logo: "http://upload.wikimedia.org/wikipedia/commons/b/b9/Flag_of_Australia.svg",
       description:
         "Iconic Opera House, Harbour Bridge, and stunning beaches await in this vibrant city.",
       price: "$1,299",
@@ -1676,11 +1677,13 @@ const PopularDestinations = () => {
       stops: "Direct",
       gradient: "from-blue-400 to-blue-600",
       icon: "🏙️",
-      backgroundImage: "/api/placeholder/400/200?text=Sydney+Opera+House",
+      backgroundImage:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/1920px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg",
     },
     {
       city: "Melbourne",
       country: "Australia",
+      logo: "http://upload.wikimedia.org/wikipedia/commons/b/b9/Flag_of_Australia.svg",
       description:
         "Cultural capital with amazing coffee culture, street art, and world-class dining scene.",
       price: "$1,399",
@@ -1689,11 +1692,13 @@ const PopularDestinations = () => {
       stops: "1 Stop",
       gradient: "from-purple-400 to-purple-600",
       icon: "☕",
-      backgroundImage: "/api/placeholder/400/200?text=Melbourne+Street+Art",
+      backgroundImage:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Melburnian_Skyline_b.jpg/1280px-Melburnian_Skyline_b.jpg",
     },
     {
       city: "Brisbane",
       country: "Australia",
+      logo: "http://upload.wikimedia.org/wikipedia/commons/b/b9/Flag_of_Australia.svg",
       description:
         "Gateway to Gold Coast and Great Barrier Reef with perfect subtropical climate.",
       price: "$1,199",
@@ -1702,11 +1707,13 @@ const PopularDestinations = () => {
       stops: "1 Stop",
       gradient: "from-green-400 to-green-600",
       icon: "🌴",
-      backgroundImage: "/api/placeholder/400/200?text=Brisbane+River",
+      backgroundImage:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Brisbane_CBD_seen_from_Kangaroo_Point%2C_2024%2C_01_%282%29.jpg/1920px-Brisbane_CBD_seen_from_Kangaroo_Point%2C_2024%2C_01_%282%29.jpg",
     },
     {
       city: "Perth",
       country: "Australia",
+      logo: "http://upload.wikimedia.org/wikipedia/commons/b/b9/Flag_of_Australia.svg",
       description:
         "Beautiful beaches, wine regions, and one of the world's most isolated major cities.",
       price: "$1,599",
@@ -1715,17 +1722,42 @@ const PopularDestinations = () => {
       stops: "2 Stops",
       gradient: "from-orange-400 to-red-500",
       icon: "🏖️",
-      backgroundImage: "/api/placeholder/400/200?text=Perth+Beach+Sunset",
+      backgroundImage:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Perth_CBD_skyline_from_State_War_Memorial_Lookout%2C_2023%2C_04_b.jpg/1920px-Perth_CBD_skyline_from_State_War_Memorial_Lookout%2C_2023%2C_04_b.jpg",
     },
   ];
 
   const allDestinations = [
     ...destinations,
-    { city: "Adelaide", country: "Australia", price: "$1,449", icon: "🍷" },
-    { city: "Gold Coast", country: "Australia", price: "$1,249", icon: "🏄" },
-    { city: "Dubai", country: "UAE", price: "$899", icon: "🏗️" },
-    { city: "Singapore", country: "Singapore", price: "$699", icon: "🏙️" },
-    { city: "Kuala Lumpur", country: "Malaysia", price: "$599", icon: "🏢" },
+    {
+      city: "Adelaide",
+      country: "Australia",
+      price: "$1,449",
+      icon: "🍷",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Adelaide_skyline%2C_December_2022_b.jpg/1920px-Adelaide_skyline%2C_December_2022_b.jpg",
+    },
+    {
+      city: "Gold Coast",
+      country: "Australia",
+      price: "$1,249",
+      icon: "🏄",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Gold_Coast_skyline_%28Unsplash%29.jpg/1280px-Gold_Coast_skyline_%28Unsplash%29.jpg",
+    },
+    { city: "Dubai", country: "UAE", price: "$899", icon: "🏗️", logo: "" },
+    {
+      city: "Singapore",
+      country: "Singapore",
+      price: "$699",
+      icon: "🏙️",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Dubai_Marina_Skyline.jpg/1280px-Dubai_Marina_Skyline.jpg",
+    },
+    {
+      city: "Kuala Lumpur",
+      country: "Malaysia",
+      price: "$599",
+      icon: "🏢",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Kl-skyline-at-night-2022.jpg/1920px-Kl-skyline-at-night-2022.jpg",
+    },
   ];
 
   return (
@@ -1760,15 +1792,19 @@ const PopularDestinations = () => {
                   />
                 )}
                 <div
-                  className={`absolute inset-0 bg-gradient-to-br ${destination.gradient} opacity-80`}
+                  className={`absolute inset-0 bg-gradient-to-br ${destination.gradient} opacity-10`}
                 ></div>
                 <div className="absolute top-2 left-2">
-                  <span className="text-xs bg-white bg-opacity-90 text-gray-800 px-2 py-1 rounded-full font-medium">
-                    AU {destination.country}
-                  </span>
+                  <img
+                    src={(destination as any).logo}
+                    alt={`${(destination as any).logo} logo`}
+                    width={40}
+                    height={40}
+                    className="w12 h12 object-contain rounded-md"
+                  />
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-4xl opacity-80">{destination.icon}</div>
+                  {/*<div className="text-4xl opacity-80">{destination.icon}</div>*/}
                 </div>
                 <div className="absolute bottom-2 right-2">
                   <div className="text-white font-bold text-lg">
@@ -1847,7 +1883,7 @@ const PopularDestinations = () => {
           >
             <DialogTrigger asChild>
               <Button className="bg-teal-600 hover:bg-teal-700 px-8 py-3 text-lg">
-                🌍 View All Destinations (50+ Cities)
+                🌍 View All Destinations
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
@@ -1884,7 +1920,12 @@ const PopularDestinations = () => {
                       </div>
                     </div>
                     <Button
-                      onClick={() => handleBookNow(dest)}
+                      //onClick={() => handleBookNow(dest)}
+                      onClick={() => {
+                        document.getElementById("book-now")?.scrollIntoView({
+                          behavior: "smooth",
+                        });
+                      }}
                       className="w-full bg-teal-600 hover:bg-teal-700"
                     >
                       Book Now
@@ -2376,7 +2417,14 @@ const BookingTimeline = () => {
 
             {/* CTA Button */}
             <div className="mt-8 text-center">
-              <Button className="bg-gradient-to-r from-teal-500 to-purple-600 hover:from-teal-600 hover:to-purple-700 px-8 py-4 text-lg font-semibold">
+              <Button
+                onClick={() => {
+                  document.getElementById("book-now")?.scrollIntoView({
+                    behavior: "smooth",
+                  });
+                }}
+                className="bg-gradient-to-r from-teal-500 to-purple-600 hover:from-teal-600 hover:to-purple-700 px-8 py-4 text-lg font-semibold"
+              >
                 <Plane className="w-5 h-5 mr-2" />
                 Start Booking Now
                 <span className="block text-sm font-normal">

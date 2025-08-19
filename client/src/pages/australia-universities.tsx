@@ -405,15 +405,20 @@ export default function AustraliaUniversities() {
                 return (
                   <Card
                     key={index}
-                    className="hover:shadow-lg transition-shadow duration-300"
+                    className="h-full flex flex-col hover:shadow-lg transition-shadow duration-300"
                   >
+                    {/* Top section */}
                     <CardHeader className="text-center pb-4">
                       <div className="mx-auto mb-4 p-4 bg-teal-100 rounded-full w-fit">
                         <IconComponent className="h-8 w-8 text-teal-600" />
                       </div>
-                      <CardTitle className="text-lg">{course.title}</CardTitle>
+                      <CardTitle className="text-lg min-h-[48px] flex items-center justify-center text-center">
+                        {course.title}
+                      </CardTitle>
                     </CardHeader>
-                    <CardContent className="text-center">
+
+                    {/* Bottom section */}
+                    <CardContent className="text-center mt-auto">
                       <div className="space-y-2 text-sm text-gray-600">
                         <div className="flex items-center justify-center gap-2">
                           <Clock className="h-4 w-4" />
@@ -422,7 +427,7 @@ export default function AustraliaUniversities() {
                         <div className="font-semibold text-teal-600">
                           {course.tuition}
                         </div>
-                        <div className="text-xs bg-gray-100 px-2 py-1 rounded">
+                        <div className="text-xs bg-gray-100 px-2 py-1 rounded min-h-[40px] flex items-center justify-center">
                           IELTS: {course.ielts}
                         </div>
                       </div>

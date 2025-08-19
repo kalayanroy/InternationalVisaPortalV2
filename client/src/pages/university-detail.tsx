@@ -1129,7 +1129,7 @@ export default function UniversityDetail() {
               >
                 1
               </Button>
-              <Button variant="ghost" size="sm" className="w-8 h-8 p-0">
+              {/*<Button variant="ghost" size="sm" className="w-8 h-8 p-0">
                 2
               </Button>
               <Button variant="ghost" size="sm" className="w-8 h-8 p-0">
@@ -1140,7 +1140,7 @@ export default function UniversityDetail() {
               </Button>
               <Button variant="ghost" size="sm" className="w-8 h-8 p-0">
                 5
-              </Button>
+              </Button>*/}
               <Button variant="ghost" size="sm" className="w-8 h-8 p-0">
                 ›
               </Button>

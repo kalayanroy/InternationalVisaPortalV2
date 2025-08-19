@@ -1353,7 +1353,7 @@ export default function FindCourses() {
               )}
 
               {/* Load More Button */}
-              {filteredUniversities.length > 6 && (
+              {/*{filteredUniversities.length > 6 && (
                 <div className="text-center mt-8">
                   <Button
                     variant="outline"
@@ -1363,7 +1363,7 @@ export default function FindCourses() {
                     Load More Universities
                   </Button>
                 </div>
-              )}
+              )}*/}
             </div>
           </div>
         </div>
