@@ -5,14 +5,9 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { useEffect } from "react";
 
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import Select from "react-select";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -904,6 +899,29 @@ export default function FindCourses() {
   const [selectedCountry, setSelectedCountry] = useState("");
   const [showFilters, setShowFilters] = useState(false);
 
+  // Options for react-select dropdowns
+  const countryOptions = [
+    { value: "all", label: "All Countries" },
+    ...countries.map(country => ({ value: country, label: country }))
+  ];
+
+  const studyLevelOptions = [
+    { value: "all", label: "All Study Levels" },
+    ...studyLevels.map(level => ({ value: level, label: level }))
+  ];
+
+  const intakeMonthOptions = [
+    { value: "all", label: "All Intake Months" },
+    ...intakeMonths.map(month => ({ value: month, label: month }))
+  ];
+
+  const intakeYearOptions = [
+    { value: "all", label: "All Intake Years" },
+    { value: "2024", label: "2024" },
+    { value: "2025", label: "2025" },
+    { value: "2026", label: "2026" }
+  ];
+
   // Handle URL parameters for automatic filtering
   useEffect(() => {
     //const urlParams = new URLSearchParams(window.location.search);
@@ -962,15 +980,21 @@ export default function FindCourses() {
 
     // Study level filter
     const matchesStudyLevel =
-      !selectedStudyLevel || selectedStudyLevel === "all" || uni.studyLevels.includes(selectedStudyLevel);
+      !selectedStudyLevel ||
+      selectedStudyLevel === "all" ||
+      uni.studyLevels.includes(selectedStudyLevel);
 
     // Intake month filter
     const matchesIntakeMonth =
-      !selectedIntakeMonth || selectedIntakeMonth === "all" || uni.intakeMonths.includes(selectedIntakeMonth);
+      !selectedIntakeMonth ||
+      selectedIntakeMonth === "all" ||
+      uni.intakeMonths.includes(selectedIntakeMonth);
 
     // Country filter
     const matchesCountry =
-      !selectedCountry || selectedCountry === "all" || (uni.country && uni.country === selectedCountry);
+      !selectedCountry ||
+      selectedCountry === "all" ||
+      (uni.country && uni.country === selectedCountry);
 
     return (
       matchesSearch &&
@@ -1063,19 +1087,36 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Country
                     </label>
-                    <Select value={selectedCountry} onValueChange={setSelectedCountry}>
-                      <SelectTrigger className="border border-gray-300 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
-                        <SelectValue placeholder="Select Country" />
-                      </SelectTrigger>
-                      <SelectContent className="max-h-[300px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
-                        <SelectItem value="all">All Countries</SelectItem>
-                        {countries.map((country) => (
-                          <SelectItem key={country} value={country}>
-                            {country}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <Select
+                      value={countryOptions.find(option => option.value === selectedCountry) || null}
+                      onChange={(selectedOption) => setSelectedCountry(selectedOption?.value || "all")}
+                      options={countryOptions}
+                      placeholder="Select Country"
+                      isClearable
+                      isSearchable
+                      maxMenuHeight={300}
+                      styles={{
+                        control: (provided, state) => ({
+                          ...provided,
+                          backgroundColor: '#f9fafb',
+                          borderColor: state.isFocused ? '#14b8a6' : '#d1d5db',
+                          boxShadow: state.isFocused ? '0 0 0 2px rgba(20, 184, 166, 0.2)' : 'none',
+                          '&:hover': {
+                            borderColor: '#14b8a6',
+                          },
+                          fontSize: '14px',
+                          minHeight: '42px'
+                        }),
+                        menu: (provided) => ({
+                          ...provided,
+                          zIndex: 9999
+                        }),
+                        menuList: (provided) => ({
+                          ...provided,
+                          maxHeight: '300px'
+                        })
+                      }}
+                    />
                   </div>
 
                   {/* Faculty Selection */}
@@ -1112,19 +1153,36 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Study Level
                     </label>
-                    <Select value={selectedStudyLevel} onValueChange={setSelectedStudyLevel}>
-                      <SelectTrigger className="border border-gray-300 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
-                        <SelectValue placeholder="Select Study Level" />
-                      </SelectTrigger>
-                      <SelectContent className="max-h-[200px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
-                        <SelectItem value="all">All Study Levels</SelectItem>
-                        {studyLevels.map((level) => (
-                          <SelectItem key={level} value={level}>
-                            {level}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <Select
+                      value={studyLevelOptions.find(option => option.value === selectedStudyLevel) || null}
+                      onChange={(selectedOption) => setSelectedStudyLevel(selectedOption?.value || "all")}
+                      options={studyLevelOptions}
+                      placeholder="Select Study Level"
+                      isClearable
+                      isSearchable
+                      maxMenuHeight={200}
+                      styles={{
+                        control: (provided, state) => ({
+                          ...provided,
+                          backgroundColor: '#f9fafb',
+                          borderColor: state.isFocused ? '#14b8a6' : '#d1d5db',
+                          boxShadow: state.isFocused ? '0 0 0 2px rgba(20, 184, 166, 0.2)' : 'none',
+                          '&:hover': {
+                            borderColor: '#14b8a6',
+                          },
+                          fontSize: '14px',
+                          minHeight: '42px'
+                        }),
+                        menu: (provided) => ({
+                          ...provided,
+                          zIndex: 9999
+                        }),
+                        menuList: (provided) => ({
+                          ...provided,
+                          maxHeight: '200px'
+                        })
+                      }}
+                    />
                   </div>
 
                   {/* Intake Month */}
@@ -1132,19 +1190,36 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Intake Month
                     </label>
-                    <Select value={selectedIntakeMonth} onValueChange={setSelectedIntakeMonth}>
-                      <SelectTrigger className="border border-gray-300 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
-                        <SelectValue placeholder="Select Intake Month" />
-                      </SelectTrigger>
-                      <SelectContent className="max-h-[200px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
-                        <SelectItem value="all">All Intake Months</SelectItem>
-                        {intakeMonths.map((month) => (
-                          <SelectItem key={month} value={month}>
-                            {month}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <Select
+                      value={intakeMonthOptions.find(option => option.value === selectedIntakeMonth) || null}
+                      onChange={(selectedOption) => setSelectedIntakeMonth(selectedOption?.value || "all")}
+                      options={intakeMonthOptions}
+                      placeholder="Select Intake Month"
+                      isClearable
+                      isSearchable
+                      maxMenuHeight={200}
+                      styles={{
+                        control: (provided, state) => ({
+                          ...provided,
+                          backgroundColor: '#f9fafb',
+                          borderColor: state.isFocused ? '#14b8a6' : '#d1d5db',
+                          boxShadow: state.isFocused ? '0 0 0 2px rgba(20, 184, 166, 0.2)' : 'none',
+                          '&:hover': {
+                            borderColor: '#14b8a6',
+                          },
+                          fontSize: '14px',
+                          minHeight: '42px'
+                        }),
+                        menu: (provided) => ({
+                          ...provided,
+                          zIndex: 9999
+                        }),
+                        menuList: (provided) => ({
+                          ...provided,
+                          maxHeight: '200px'
+                        })
+                      }}
+                    />
                   </div>
 
                   {/* Intake Year */}
@@ -1152,17 +1227,36 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Intake Year
                     </label>
-                    <Select value={selectedIntakeYear} onValueChange={setSelectedIntakeYear}>
-                      <SelectTrigger className="border border-gray-300 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
-                        <SelectValue placeholder="Select Intake Year" />
-                      </SelectTrigger>
-                      <SelectContent className="max-h-[200px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
-                        <SelectItem value="all">All Intake Years</SelectItem>
-                        <SelectItem value="2024">2024</SelectItem>
-                        <SelectItem value="2025">2025</SelectItem>
-                        <SelectItem value="2026">2026</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <Select
+                      value={intakeYearOptions.find(option => option.value === selectedIntakeYear) || null}
+                      onChange={(selectedOption) => setSelectedIntakeYear(selectedOption?.value || "all")}
+                      options={intakeYearOptions}
+                      placeholder="Select Intake Year"
+                      isClearable
+                      isSearchable={false}
+                      maxMenuHeight={200}
+                      styles={{
+                        control: (provided, state) => ({
+                          ...provided,
+                          backgroundColor: '#f9fafb',
+                          borderColor: state.isFocused ? '#14b8a6' : '#d1d5db',
+                          boxShadow: state.isFocused ? '0 0 0 2px rgba(20, 184, 166, 0.2)' : 'none',
+                          '&:hover': {
+                            borderColor: '#14b8a6',
+                          },
+                          fontSize: '14px',
+                          minHeight: '42px'
+                        }),
+                        menu: (provided) => ({
+                          ...provided,
+                          zIndex: 9999
+                        }),
+                        menuList: (provided) => ({
+                          ...provided,
+                          maxHeight: '200px'
+                        })
+                      }}
+                    />
                   </div>
                 </div>
               </div>
