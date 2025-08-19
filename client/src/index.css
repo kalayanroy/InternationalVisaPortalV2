@@ -273,7 +273,7 @@
     background: hsl(var(--muted-foreground));
   }
 
-  /* Thin scrollbar utility classes */
+  /* Thin scrollbar utility classes - Hidden by default, visible on hover */
   .scrollbar-thin::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -284,43 +284,66 @@
   }
 
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: hsl(var(--border));
+    background: transparent;
     border-radius: 3px;
+    transition: background-color 0.3s ease;
   }
 
-  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  /* Show scrollbar thumb only on hover */
+  .scrollbar-thin:hover::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+  }
+
+  .scrollbar-thin:hover::-webkit-scrollbar-thumb:hover {
     background: hsl(var(--muted-foreground));
   }
 
-  /* Teal scrollbar styling */
+  /* Teal scrollbar styling - Hidden by default */
   .scrollbar-thumb-teal-300::-webkit-scrollbar-thumb {
-    background: hsl(188 59% 49% / 0.5);
+    background: transparent;
+    transition: background-color 0.3s ease;
   }
 
   .scrollbar-thumb-teal-400::-webkit-scrollbar-thumb {
-    background: hsl(188 59% 49% / 0.7);
+    background: transparent;
+    transition: background-color 0.3s ease;
   }
 
-  .scrollbar-thumb-teal-300:hover::-webkit-scrollbar-thumb,
+  /* Show teal scrollbar on hover */
+  .scrollbar-thumb-teal-300:hover::-webkit-scrollbar-thumb {
+    background: hsl(188 59% 49% / 0.5);
+  }
+
   .hover\:scrollbar-thumb-teal-400:hover::-webkit-scrollbar-thumb {
     background: hsl(188 59% 49% / 0.8);
   }
 
-  /* Gray scrollbar styling */
+  /* Gray scrollbar styling - Hidden by default */
   .scrollbar-thumb-gray-300::-webkit-scrollbar-thumb {
-    background: hsl(210 16% 82%);
+    background: transparent;
+    transition: background-color 0.3s ease;
   }
 
   .scrollbar-thumb-gray-400::-webkit-scrollbar-thumb {
-    background: hsl(210 14% 71%);
+    background: transparent;
+    transition: background-color 0.3s ease;
   }
 
   .scrollbar-track-gray-100::-webkit-scrollbar-track {
-    background: hsl(210 20% 98%);
+    background: transparent;
+  }
+
+  /* Show gray scrollbar on hover */
+  .scrollbar-thumb-gray-300:hover::-webkit-scrollbar-thumb {
+    background: hsl(210 16% 82% / 0.6);
   }
 
   .hover\:scrollbar-thumb-gray-400:hover::-webkit-scrollbar-thumb {
-    background: hsl(210 14% 71%);
+    background: hsl(210 14% 71% / 0.8);
+  }
+
+  .scrollbar-track-gray-100:hover::-webkit-scrollbar-track {
+    background: hsl(210 20% 98% / 0.3);
   }
 
   /* Partner Icons Sliding Animations */
