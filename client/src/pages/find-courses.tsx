@@ -998,8 +998,8 @@ export default function FindCourses() {
         <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="flex flex-col lg:flex-row gap-6">
             {/* Filters Sidebar */}
-            <div className="lg:w-80">
-              <div className="bg-white rounded-lg shadow-sm border p-6 sticky top-24">
+            <div className="lg:w-80 flex-shrink-0">
+              <div className="bg-white rounded-lg shadow-sm border p-4 lg:p-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] overflow-hidden">
                 {/* Mobile Filter Toggle */}
                 <div className="lg:hidden mb-4">
                   <Button
@@ -1018,7 +1018,7 @@ export default function FindCourses() {
                 </div>
 
                 <div
-                  className={`${showFilters ? "block" : "hidden"} lg:block space-y-6`}
+                  className={`${showFilters ? "block" : "hidden"} lg:block space-y-4 lg:space-y-6 overflow-y-auto max-h-[60vh] lg:max-h-[calc(100vh-12rem)] scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400 pr-1`}
                 >
                   <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-200 pb-2">
                     Filters
@@ -1056,7 +1056,7 @@ export default function FindCourses() {
                       value={selectedCountry}
                       //onValueChange={setSelectedCountry}
                       onChange={(e) => setSelectedCountry(e.target.value)}
-                      className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm"
+                      className="border border-gray-300 rounded w-full px-3 py-2.5 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
                     >
                       <option value="">Select Country</option>
                       {countries.map((country) => (
@@ -1072,11 +1072,11 @@ export default function FindCourses() {
                     <label className="block text-sm font-medium text-gray-700 mb-3">
                       Faculty
                     </label>
-                    <div className="space-y-2 max-h-48 overflow-y-auto">
+                    <div className="space-y-2 max-h-40 lg:max-h-48 overflow-y-auto scrollbar-thin scrollbar-thumb-teal-300 scrollbar-track-gray-100 hover:scrollbar-thumb-teal-400 pr-2">
                       {faculties.map((faculty) => (
                         <div
                           key={faculty}
-                          className="flex items-center space-x-2"
+                          className="flex items-center space-x-3 py-1"
                         >
                           <Checkbox
                             id={faculty}
@@ -1087,7 +1087,7 @@ export default function FindCourses() {
                           />
                           <label
                             htmlFor={faculty}
-                            className="text-sm text-gray-600 cursor-pointer"
+                            className="text-sm text-gray-600 cursor-pointer flex-1 select-none"
                           >
                             {faculty}
                           </label>
@@ -1102,7 +1102,7 @@ export default function FindCourses() {
                       Study Level
                     </label>
                     <select
-                      className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm"
+                      className="border border-gray-300 rounded w-full px-3 py-2.5 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
                       value={selectedStudyLevel}
                       onChange={(e) => setSelectedStudyLevel(e.target.value)}
                     >
@@ -1121,6 +1121,7 @@ export default function FindCourses() {
                       Intake Month
                     </label>
                     <select
+                      className="border border-gray-300 rounded w-full px-3 py-2.5 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
                       value={selectedIntakeMonth}
                       onChange={(e) => setSelectedIntakeMonth(e.target.value)}
                     >

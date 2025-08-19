@@ -104,7 +104,14 @@ const ETicketingHero = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 mb-12">
-            <Button className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold">
+            <Button
+              onClick={() => {
+                document.getElementById("book-now")?.scrollIntoView({
+                  behavior: "smooth",
+                });
+              }}
+              className="bg-white text-teal-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold"
+            >
               <Plane className="w-5 h-5 mr-2" />
               Book Now
             </Button>
@@ -273,7 +280,7 @@ const BookingForm = () => {
   };
 
   return (
-    <section className="py-16 bg-gray-50">
+    <section id="book-now" className="py-16 bg-gray-50">
       <div className="max-w-6xl mx-auto px-4">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
@@ -1606,12 +1613,12 @@ const PopularDestinations = () => {
   const [selectedDestination, setSelectedDestination] = useState(null);
   const [showBookingModal, setShowBookingModal] = useState(false);
   const [bookingForm, setBookingForm] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    travelDate: '',
-    passengers: '1',
-    message: ''
+    name: "",
+    email: "",
+    phone: "",
+    travelDate: "",
+    passengers: "1",
+    message: "",
   });
 
   const handleBookNow = (destination) => {
@@ -1620,40 +1627,40 @@ const PopularDestinations = () => {
   };
 
   const updateBookingForm = (field, value) => {
-    setBookingForm(prev => ({
+    setBookingForm((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   };
 
   const submitBooking = async () => {
     try {
-      await apiRequest('/api/destination-bookings', {
-        method: 'POST',
+      await apiRequest("/api/destination-bookings", {
+        method: "POST",
         body: JSON.stringify({
           destination: selectedDestination,
-          ...bookingForm
+          ...bookingForm,
         }),
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
       });
-      
+
       setShowBookingModal(false);
       setBookingForm({
-        name: '',
-        email: '',
-        phone: '',
-        travelDate: '',
-        passengers: '1',
-        message: ''
+        name: "",
+        email: "",
+        phone: "",
+        travelDate: "",
+        passengers: "1",
+        message: "",
       });
-      
+
       // Show success message
-      alert('Booking request submitted successfully!');
+      alert("Booking request submitted successfully!");
     } catch (error) {
-      console.error('Error submitting booking:', error);
-      alert('Failed to submit booking. Please try again.');
+      console.error("Error submitting booking:", error);
+      alert("Failed to submit booking. Please try again.");
     }
   };
 
@@ -1817,8 +1824,13 @@ const PopularDestinations = () => {
                   </div>
                 </div>
 
-                <Button 
-                  onClick={() => handleBookNow(destination)}
+                <Button
+                  //onClick={() => handleBookNow(destination)}
+                  onClick={() => {
+                    document.getElementById("book-now")?.scrollIntoView({
+                      behavior: "smooth",
+                    });
+                  }}
                   className="w-full bg-teal-600 hover:bg-teal-700 mt-auto"
                 >
                   Book Now
@@ -1871,7 +1883,7 @@ const PopularDestinations = () => {
                         <div className="text-xs text-gray-500">from</div>
                       </div>
                     </div>
-                    <Button 
+                    <Button
                       onClick={() => handleBookNow(dest)}
                       className="w-full bg-teal-600 hover:bg-teal-700"
                     >
@@ -1914,7 +1926,7 @@ const PopularDestinations = () => {
                 <Input
                   placeholder="Enter your full name"
                   value={bookingForm.name}
-                  onChange={(e) => updateBookingForm('name', e.target.value)}
+                  onChange={(e) => updateBookingForm("name", e.target.value)}
                   className="h-12"
                 />
               </div>
@@ -1928,7 +1940,7 @@ const PopularDestinations = () => {
                   type="email"
                   placeholder="your.email@example.com"
                   value={bookingForm.email}
-                  onChange={(e) => updateBookingForm('email', e.target.value)}
+                  onChange={(e) => updateBookingForm("email", e.target.value)}
                   className="h-12"
                 />
               </div>
@@ -1941,7 +1953,7 @@ const PopularDestinations = () => {
                 <Input
                   placeholder="+880 1700-000000"
                   value={bookingForm.phone}
-                  onChange={(e) => updateBookingForm('phone', e.target.value)}
+                  onChange={(e) => updateBookingForm("phone", e.target.value)}
                   className="h-12"
                 />
               </div>
@@ -1954,7 +1966,9 @@ const PopularDestinations = () => {
                 <Input
                   type="date"
                   value={bookingForm.travelDate}
-                  onChange={(e) => updateBookingForm('travelDate', e.target.value)}
+                  onChange={(e) =>
+                    updateBookingForm("travelDate", e.target.value)
+                  }
                   className="h-12"
                 />
               </div>
@@ -1967,7 +1981,9 @@ const PopularDestinations = () => {
                 <select
                   className="px-3 py-3 border border-gray-300 rounded w-full focus:border-teal-500 focus:ring-teal-500"
                   value={bookingForm.passengers}
-                  onChange={(e) => updateBookingForm('passengers', e.target.value)}
+                  onChange={(e) =>
+                    updateBookingForm("passengers", e.target.value)
+                  }
                 >
                   <option value="1">1 Passenger</option>
                   <option value="2">2 Passengers</option>
@@ -1986,7 +2002,7 @@ const PopularDestinations = () => {
                 <Textarea
                   placeholder="Any special requirements or notes..."
                   value={bookingForm.message}
-                  onChange={(e) => updateBookingForm('message', e.target.value)}
+                  onChange={(e) => updateBookingForm("message", e.target.value)}
                   className="min-h-20"
                 />
               </div>
