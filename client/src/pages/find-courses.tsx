@@ -962,15 +962,15 @@ export default function FindCourses() {
 
     // Study level filter
     const matchesStudyLevel =
-      !selectedStudyLevel || uni.studyLevels.includes(selectedStudyLevel);
+      !selectedStudyLevel || selectedStudyLevel === "all" || uni.studyLevels.includes(selectedStudyLevel);
 
     // Intake month filter
     const matchesIntakeMonth =
-      !selectedIntakeMonth || uni.intakeMonths.includes(selectedIntakeMonth);
+      !selectedIntakeMonth || selectedIntakeMonth === "all" || uni.intakeMonths.includes(selectedIntakeMonth);
 
     // Country filter
     const matchesCountry =
-      !selectedCountry || (uni.country && uni.country === selectedCountry);
+      !selectedCountry || selectedCountry === "all" || (uni.country && uni.country === selectedCountry);
 
     return (
       matchesSearch &&
@@ -1068,7 +1068,7 @@ export default function FindCourses() {
                         <SelectValue placeholder="Select Country" />
                       </SelectTrigger>
                       <SelectContent className="max-h-[300px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
-                        <SelectItem value="">All Countries</SelectItem>
+                        <SelectItem value="all">All Countries</SelectItem>
                         {countries.map((country) => (
                           <SelectItem key={country} value={country}>
                             {country}
@@ -1117,7 +1117,7 @@ export default function FindCourses() {
                         <SelectValue placeholder="Select Study Level" />
                       </SelectTrigger>
                       <SelectContent className="max-h-[200px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
-                        <SelectItem value="">All Study Levels</SelectItem>
+                        <SelectItem value="all">All Study Levels</SelectItem>
                         {studyLevels.map((level) => (
                           <SelectItem key={level} value={level}>
                             {level}
@@ -1137,7 +1137,7 @@ export default function FindCourses() {
                         <SelectValue placeholder="Select Intake Month" />
                       </SelectTrigger>
                       <SelectContent className="max-h-[200px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
-                        <SelectItem value="">All Intake Months</SelectItem>
+                        <SelectItem value="all">All Intake Months</SelectItem>
                         {intakeMonths.map((month) => (
                           <SelectItem key={month} value={month}>
                             {month}
@@ -1157,7 +1157,7 @@ export default function FindCourses() {
                         <SelectValue placeholder="Select Intake Year" />
                       </SelectTrigger>
                       <SelectContent className="max-h-[200px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
-                        <SelectItem value="">All Intake Years</SelectItem>
+                        <SelectItem value="all">All Intake Years</SelectItem>
                         <SelectItem value="2024">2024</SelectItem>
                         <SelectItem value="2025">2025</SelectItem>
                         <SelectItem value="2026">2026</SelectItem>
@@ -1183,8 +1183,9 @@ export default function FindCourses() {
                 {/* Active Filters Display */}
                 {(searchQuery ||
                   selectedFaculties.length > 0 ||
-                  selectedStudyLevel ||
-                  selectedIntakeMonth) && (
+                  (selectedStudyLevel && selectedStudyLevel !== "all") ||
+                  (selectedIntakeMonth && selectedIntakeMonth !== "all") ||
+                  (selectedCountry && selectedCountry !== "all")) && (
                   <div className="flex flex-wrap gap-2">
                     <span className="text-sm text-gray-600">
                       Active filters:
@@ -1206,7 +1207,7 @@ export default function FindCourses() {
                         Faculty: {faculty}
                       </Badge>
                     ))}
-                    {selectedStudyLevel && (
+                    {selectedStudyLevel && selectedStudyLevel !== "all" && (
                       <Badge
                         variant="secondary"
                         className="bg-purple-50 text-purple-700 border-purple-200"
@@ -1214,7 +1215,7 @@ export default function FindCourses() {
                         Level: {selectedStudyLevel}
                       </Badge>
                     )}
-                    {selectedIntakeMonth && (
+                    {selectedIntakeMonth && selectedIntakeMonth !== "all" && (
                       <Badge
                         variant="secondary"
                         className="bg-orange-50 text-orange-700 border-orange-200"
@@ -1222,7 +1223,7 @@ export default function FindCourses() {
                         Intake: {selectedIntakeMonth}
                       </Badge>
                     )}
-                    {selectedCountry && (
+                    {selectedCountry && selectedCountry !== "all" && (
                       <Badge
                         variant="secondary"
                         className="bg-blue-50 text-blue-700 border-blue-200"
