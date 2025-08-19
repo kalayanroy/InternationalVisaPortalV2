@@ -56,7 +56,7 @@ export default function OurTeams() {
     {
       name: "Xavier Lefebvre",
       position: "Director of Sales & Marketing",
-      department: "Director of Sales & Marketing",
+      department: "International Sales & Marketing",
       image:
         "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop&crop=face",
       bio: "Xavier brings a wealth of international experience in sales and marketing within the education sector. He develops strategic initiatives that expand DTR Consultation’s reach, build strong institutional partnerships, and connect students with opportunities worldwide.",
@@ -77,7 +77,7 @@ export default function OurTeams() {
     {
       name: "Arafat Hossain",
       position: "Accounts Manager",
-      department: "Accounts Manager",
+      department: "Student Accounts & Application Management",
       image: arafat,
       bio: " Arafat oversees student accounts, ensuring a smooth and professional application process from start to finish, while maintaining strong communication with both students and institutions.",
       expertise: [
@@ -101,7 +101,7 @@ export default function OurTeams() {
     {
       name: "Mohammed Rafi",
       position: "Marketing Manager",
-      department: "Marketing & Communications",
+      department: "Educational Marketing & Student Outreach",
       image: rafi,
       bio: "Rafi specializes in educational marketing strategies and has guided countless students toward the right academic pathways through innovative campaigns and targeted outreach.",
       expertise: [
@@ -126,7 +126,7 @@ export default function OurTeams() {
     {
       name: "Maruful Islam",
       position: "Social Media Manager",
-      department: "Social Media Manager",
+      department: "Digital Engagement & Content Strateg",
       image: maruf,
       bio: "Maruful manages DTR Consultation’s digital presence, creating engaging content and campaigns that inspire students and promote our partner institutions across various platforms.",
       expertise: [

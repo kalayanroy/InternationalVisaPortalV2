@@ -268,21 +268,23 @@ export default function Events() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      <main className="pt-20">
+      <main>
         {/* Hero Section */}
-        <div className="bg-white py-16">
+        <section className="bg-gradient-to-br from-teal-600 via-teal-500 to-green-500 py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h1 className="text-4xl font-bold text-gray-900 mb-6">
-                Events & News
-              </h1>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <div className="text-center text-white">
+              <div className="flex items-center justify-center mb-4">
+                <h1 className="text-4xl md:text-5xl font-bold">
+                  Events & News
+                </h1>
+              </div>
+              <p className="text-xl text-teal-50 max-w-3xl mx-auto mb-8">
                 Stay updated with the latest education news and join our
                 seminars and workshops for study abroad guidance.
               </p>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Today's Education News */}
         <div className="py-8 bg-gray-50">
@@ -327,7 +329,7 @@ export default function Events() {
                           <Button
                             variant="outline"
                             size="sm"
-                            className="text-teal-600 border-teal-200 hover:bg-teal-50 hover:border-teal-300"
+                            className="text-teal-600 border-teal-200 hover:bg-teal-50 hover:text-black hover:border-teal-300"
                             onClick={() => setSelectedArticle(news)}
                           >
                             Read More
