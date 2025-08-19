@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useAuthState } from "@/hooks/useAuth";
-import { Eye, EyeOff, LogIn, User, Lock } from "lucide-react";
+import { Eye, EyeOff, User, Lock, GraduationCap } from "lucide-react";
 import Header from "@/components/header";
 
 export default function Login() {
@@ -59,33 +59,45 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-white">
+    <div className="min-h-screen bg-gradient-to-br from-teal-50 via-white to-green-50">
       <Header />
 
-      <div className="pt-24 pb-20">
+      <div className="pt-20 pb-12">
         <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-navy to-navy/80 rounded-2xl mb-6">
-              <LogIn className="h-8 w-8 text-white" />
+            {/* Company Logo */}
+            <div className="inline-flex items-center justify-center mb-6">
+              <div className="flex items-center space-x-3">
+                <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-green-600 rounded-xl flex items-center justify-center">
+                  <GraduationCap className="h-7 w-7 text-white" />
+                </div>
+                <div className="text-left">
+                  <h2 className="text-2xl font-bold bg-gradient-to-r from-teal-600 to-green-600 bg-clip-text text-transparent">
+                    DTR
+                  </h2>
+                  <p className="text-xs text-gray-600 font-medium">CONSULTATION</p>
+                </div>
+              </div>
             </div>
-            <h1 className="text-3xl font-bold text-navy mb-2">Welcome Back</h1>
-            <p className="text-slate-600">Sign in to access your account</p>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
+            <p className="text-gray-600">Sign in to access your account</p>
           </div>
 
-          <Card className="border-0 shadow-2xl bg-white/95 backdrop-blur-sm">
+          <Card className="border-0 shadow-2xl bg-white backdrop-blur-sm">
             <CardHeader className="text-center pb-4">
-              <CardTitle className="text-2xl font-bold text-navy">
-                Login
+              <CardTitle className="text-2xl font-bold text-gray-900">
+                Sign In
               </CardTitle>
+              <p className="text-gray-600 text-sm">Access your DTR account</p>
             </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
+            <CardContent className="px-6 pb-6">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="username" className="text-navy font-semibold">
+                  <Label htmlFor="username" className="text-gray-700 font-medium">
                     Username
                   </Label>
                   <div className="relative">
-                    <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
+                    <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                     <Input
                       id="username"
                       name="username"
@@ -94,17 +106,17 @@ export default function Login() {
                       onChange={handleChange}
                       placeholder="Enter your username"
                       required
-                      className="pl-10 border-slate-200 focus:border-gold focus:ring-gold"
+                      className="pl-10 border-gray-200 focus:border-teal-500 focus:ring-teal-500/20 h-11"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="password" className="text-navy font-semibold">
+                  <Label htmlFor="password" className="text-gray-700 font-medium">
                     Password
                   </Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
+                    <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                     <Input
                       id="password"
                       name="password"
@@ -113,17 +125,17 @@ export default function Login() {
                       onChange={handleChange}
                       placeholder="Enter your password"
                       required
-                      className="pl-10 pr-10 border-slate-200 focus:border-gold focus:ring-gold"
+                      className="pl-10 pr-10 border-gray-200 focus:border-teal-500 focus:ring-teal-500/20 h-11"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
                     >
                       {showPassword ? (
-                        <EyeOff className="h-5 w-5" />
+                        <EyeOff className="h-4 w-4" />
                       ) : (
-                        <Eye className="h-5 w-5" />
+                        <Eye className="h-4 w-4" />
                       )}
                     </button>
                   </div>
@@ -132,7 +144,7 @@ export default function Login() {
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-[#FFD700] to-navy/90 hover:from-navy/90 hover:to-navy/80 text-[#001F3F] font-semibold py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="w-full bg-gradient-to-r from-teal-500 to-green-600 hover:from-teal-600 hover:to-green-700 text-white font-medium py-3 h-11 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
                 >
                   {isLoading ? (
                     <div className="flex items-center">
@@ -146,22 +158,22 @@ export default function Login() {
               </form>
 
               <div className="mt-6 text-center">
-                <p className="text-slate-600">
+                <p className="text-gray-600">
                   Don't have an account?{" "}
                   <Link
                     href="/register"
-                    className="text-gold hover:text-gold/80 font-semibold"
+                    className="text-teal-600 hover:text-teal-700 font-medium"
                   >
                     Sign up
                   </Link>
                 </p>
               </div>
 
-              <div className="mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200">
-                <p className="text-sm text-slate-600 mb-2 font-medium">
+              <div className="mt-6 p-4 bg-teal-50 rounded-lg border border-teal-100">
+                <p className="text-sm text-teal-800 mb-2 font-medium">
                   Demo Credentials:
                 </p>
-                <div className="text-xs text-slate-500 space-y-1">
+                <div className="text-xs text-teal-700 space-y-1">
                   <div>
                     <strong>Admin:</strong> username: admin, password: admin123
                   </div>

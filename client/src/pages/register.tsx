@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useAuthState } from "@/hooks/useAuth";
-import { Eye, EyeOff, UserPlus, User, Mail, Lock } from "lucide-react";
+import { Eye, EyeOff, User, Mail, Lock, GraduationCap } from "lucide-react";
 import Header from "@/components/header";
 
 export default function Register() {
@@ -54,39 +54,51 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-white">
+    <div className="min-h-screen bg-gradient-to-br from-teal-50 via-white to-green-50">
       <Header />
 
-      <div className="pt-24 pb-20">
+      <div className="pt-20 pb-12">
         <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-navy to-navy/80 rounded-2xl mb-6">
-              <UserPlus className="h-8 w-8 text-white" />
+            {/* Company Logo */}
+            <div className="inline-flex items-center justify-center mb-6">
+              <div className="flex items-center space-x-3">
+                <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-green-600 rounded-xl flex items-center justify-center">
+                  <GraduationCap className="h-7 w-7 text-white" />
+                </div>
+                <div className="text-left">
+                  <h2 className="text-2xl font-bold bg-gradient-to-r from-teal-600 to-green-600 bg-clip-text text-transparent">
+                    DTR
+                  </h2>
+                  <p className="text-xs text-gray-600 font-medium">CONSULTATION</p>
+                </div>
+              </div>
             </div>
-            <h1 className="text-3xl font-bold text-navy mb-2">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">
               Create Account
             </h1>
-            <p className="text-slate-600">Join DTR today</p>
+            <p className="text-gray-600">Join DTR today</p>
           </div>
 
-          <Card className="border-0 shadow-2xl bg-white/95 backdrop-blur-sm">
+          <Card className="border-0 shadow-2xl bg-white backdrop-blur-sm">
             <CardHeader className="text-center pb-4">
-              <CardTitle className="text-2xl font-bold text-navy">
-                Register
+              <CardTitle className="text-2xl font-bold text-gray-900">
+                Create Account
               </CardTitle>
+              <p className="text-gray-600 text-sm">Join DTR Consultation</p>
             </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-2 gap-4">
+            <CardContent className="px-6 pb-6">
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-2">
                     <Label
                       htmlFor="firstName"
-                      className="text-navy font-semibold"
+                      className="text-gray-700 font-medium"
                     >
                       First Name
                     </Label>
                     <div className="relative">
-                      <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
+                      <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                       <Input
                         id="firstName"
                         name="firstName"
@@ -95,7 +107,7 @@ export default function Register() {
                         onChange={handleChange}
                         placeholder="First name"
                         required
-                        className="pl-10 border-slate-200 focus:border-gold focus:ring-gold"
+                        className="pl-10 border-gray-200 focus:border-teal-500 focus:ring-teal-500/20 h-11"
                       />
                     </div>
                   </div>
@@ -103,12 +115,12 @@ export default function Register() {
                   <div className="space-y-2">
                     <Label
                       htmlFor="lastName"
-                      className="text-navy font-semibold"
+                      className="text-gray-700 font-medium"
                     >
                       Last Name
                     </Label>
                     <div className="relative">
-                      <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
+                      <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                       <Input
                         id="lastName"
                         name="lastName"
@@ -117,18 +129,18 @@ export default function Register() {
                         onChange={handleChange}
                         placeholder="Last name"
                         required
-                        className="pl-10 border-slate-200 focus:border-gold focus:ring-gold"
+                        className="pl-10 border-gray-200 focus:border-teal-500 focus:ring-teal-500/20 h-11"
                       />
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="username" className="text-navy font-semibold">
+                  <Label htmlFor="username" className="text-gray-700 font-medium">
                     Username
                   </Label>
                   <div className="relative">
-                    <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
+                    <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                     <Input
                       id="username"
                       name="username"
@@ -137,17 +149,17 @@ export default function Register() {
                       onChange={handleChange}
                       placeholder="Choose a username"
                       required
-                      className="pl-10 border-slate-200 focus:border-gold focus:ring-gold"
+                      className="pl-10 border-gray-200 focus:border-teal-500 focus:ring-teal-500/20 h-11"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-navy font-semibold">
+                  <Label htmlFor="email" className="text-gray-700 font-medium">
                     Email
                   </Label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
+                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                     <Input
                       id="email"
                       name="email"
@@ -156,17 +168,17 @@ export default function Register() {
                       onChange={handleChange}
                       placeholder="Enter your email"
                       required
-                      className="pl-10 border-slate-200 focus:border-gold focus:ring-gold"
+                      className="pl-10 border-gray-200 focus:border-teal-500 focus:ring-teal-500/20 h-11"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="password" className="text-navy font-semibold">
+                  <Label htmlFor="password" className="text-gray-700 font-medium">
                     Password
                   </Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
+                    <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                     <Input
                       id="password"
                       name="password"
@@ -175,21 +187,21 @@ export default function Register() {
                       onChange={handleChange}
                       placeholder="Create a password"
                       required
-                      className="pl-10 pr-10 border-slate-200 focus:border-gold focus:ring-gold"
+                      className="pl-10 pr-10 border-gray-200 focus:border-teal-500 focus:ring-teal-500/20 h-11"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
                     >
                       {showPassword ? (
-                        <EyeOff className="h-5 w-5" />
+                        <EyeOff className="h-4 w-4" />
                       ) : (
-                        <Eye className="h-5 w-5" />
+                        <Eye className="h-4 w-4" />
                       )}
                     </button>
                   </div>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-gray-500">
                     Password must be at least 6 characters
                   </p>
                 </div>
@@ -197,7 +209,7 @@ export default function Register() {
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-gradient-to-r from-navy to-navy/90 hover:from-navy/90 hover:to-navy/80 text-white font-semibold py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="w-full bg-gradient-to-r from-teal-500 to-green-600 hover:from-teal-600 hover:to-green-700 text-white font-medium py-3 h-11 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
                 >
                   {isLoading ? (
                     <div className="flex items-center">
@@ -211,11 +223,11 @@ export default function Register() {
               </form>
 
               <div className="mt-6 text-center">
-                <p className="text-slate-600">
+                <p className="text-gray-600">
                   Already have an account?{" "}
                   <Link
                     href="/login"
-                    className="text-gold hover:text-gold/80 font-semibold"
+                    className="text-teal-600 hover:text-teal-700 font-medium"
                   >
                     Sign in
                   </Link>

@@ -4,8 +4,22 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Calendar, Clock, MapPin, Users, X, ExternalLink, Share2 } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Calendar,
+  Clock,
+  MapPin,
+  Users,
+  X,
+  ExternalLink,
+  Share2,
+} from "lucide-react";
 
 export default function Events() {
   useEffect(() => {
@@ -55,7 +69,7 @@ export default function Events() {
     },
     {
       id: 2,
-      category: "Visa Update", 
+      category: "Visa Update",
       categoryColor: "bg-blue-100 text-blue-600",
       time: "1 hour ago",
       title: "New Zealand Simplifies Student Visa Process",
@@ -95,7 +109,7 @@ export default function Events() {
     {
       id: 3,
       category: "Breaking News",
-      categoryColor: "bg-red-100 text-red-600", 
+      categoryColor: "bg-red-100 text-red-600",
       time: "2 hours ago",
       title: "Australia Announces New Student Visa Changes for 2024",
       description:
@@ -127,7 +141,7 @@ export default function Events() {
           </p>
         </div>
       `,
-      image: "/api/placeholder/600/300", 
+      image: "/api/placeholder/600/300",
       author: "Australia Immigration",
       readTime: "6 min read",
     },
@@ -282,7 +296,7 @@ export default function Events() {
                   key={news.id}
                   className="bg-white border-0 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group"
                 >
-                  <div className="aspect-video bg-gradient-to-br from-teal-50 to-blue-50 relative overflow-hidden">
+                  {/*<div className="aspect-video bg-gradient-to-br from-teal-50 to-blue-50 relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-br from-teal-500/10 to-blue-500/10"></div>
                     <div className="absolute top-4 left-4">
                       <Badge className={`${news.categoryColor} font-medium`}>
@@ -294,7 +308,7 @@ export default function Events() {
                         {news.time}
                       </span>
                     </div>
-                  </div>
+                  </div>*/}
                   <CardContent className="p-6">
                     <h3 className="text-lg font-semibold text-gray-900 mb-3 line-clamp-2 group-hover:text-teal-600 transition-colors">
                       {news.title}
@@ -322,10 +336,14 @@ export default function Events() {
                         <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
                           <DialogHeader>
                             <div className="flex items-center justify-between mb-4">
-                              <Badge className={`${news.categoryColor} font-medium`}>
+                              <Badge
+                                className={`${news.categoryColor} font-medium`}
+                              >
                                 {news.category}
                               </Badge>
-                              <span className="text-sm text-gray-500">{news.time}</span>
+                              <span className="text-sm text-gray-500">
+                                {news.time}
+                              </span>
                             </div>
                             <DialogTitle className="text-2xl font-bold text-gray-900 mb-4">
                               {news.title}
@@ -344,11 +362,13 @@ export default function Events() {
                               </div>
                             </div>
                           </DialogHeader>
-                          <div 
+                          <div
                             className="prose prose-lg max-w-none"
-                            dangerouslySetInnerHTML={{ __html: news.fullContent }}
+                            dangerouslySetInnerHTML={{
+                              __html: news.fullContent,
+                            }}
                           />
-                          <div className="flex justify-end space-x-2 mt-6 pt-6 border-t">
+                          {/*<div className="flex justify-end space-x-2 mt-6 pt-6 border-t">
                             <Button variant="outline">
                               <Share2 className="h-4 w-4 mr-2" />
                               Share Article
@@ -357,7 +377,7 @@ export default function Events() {
                               <ExternalLink className="h-4 w-4 mr-2" />
                               View Source
                             </Button>
-                          </div>
+                          </div>*/}
                         </DialogContent>
                       </Dialog>
                     </div>
@@ -369,7 +389,7 @@ export default function Events() {
         </div>
 
         {/* Upcoming Seminars & Workshops */}
-        <div className="py-16 bg-white">
+        {/*<div className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-8">
               Upcoming Seminars & Workshops
@@ -417,10 +437,10 @@ export default function Events() {
               ))}
             </div>
           </div>
-        </div>
+        </div>*/}
 
         {/* Past Events */}
-        <div className="py-16 bg-gray-50">
+        {/* <div className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-8">
               Past Events
@@ -449,7 +469,7 @@ export default function Events() {
               ))}
             </div>
           </div>
-        </div>
+        </div>*/}
 
         {/* Newsletter Subscription */}
         {/*<div className="py-16 bg-teal-500">
