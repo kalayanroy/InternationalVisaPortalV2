@@ -21,7 +21,7 @@ import {
 import { useEffect, useState } from "react";
 import Header from "@/components/header";
 import { Switch, Route, useLocation } from "wouter";
-import heroImage from "@assets/EnglishBook_1.png";
+import heroImage from "@assets/English-Test.jpg";
 import {
   Dialog,
   DialogContent,
@@ -84,6 +84,7 @@ export default function EnglishTestBook() {
 
   const bookingMutation = useMutation({
     mutationFn: async (data: BookingFormData) => {
+      console.log("Submitting booking data:", data);
       return await apiRequest("POST", "/api/english-book-applications", {
         ...data,
         bookTitle: selectedTest.name,
@@ -113,6 +114,7 @@ export default function EnglishTestBook() {
   });
 
   const onSubmit = (data: BookingFormData) => {
+    console.log("Form data:", data);
     bookingMutation.mutate(data);
   };
 

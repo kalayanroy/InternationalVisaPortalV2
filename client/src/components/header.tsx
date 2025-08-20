@@ -429,7 +429,7 @@ export default function Header() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-gray-600 hover:text-[#0891b2] p-1.5"
+                      className="text-gray-600 hover:text-black p-1.5 "
                     >
                       <User className="h-4 w-4" />
                     </Button>

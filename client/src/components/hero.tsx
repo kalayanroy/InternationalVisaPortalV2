@@ -177,7 +177,7 @@ export default function Hero() {
         style={{
           backgroundImage: `linear-gradient(135deg, rgba(45, 212, 191, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%), url(${
             isMobile && currentSlideData.mobileScreenImage
-              ? currentSlideData.backgroundImage
+              ? currentSlideData.mobileScreenImage
               : currentSlideData.backgroundImage
           })`,
         }}
