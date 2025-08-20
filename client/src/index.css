@@ -154,6 +154,41 @@
     text-orientation: mixed;
   }
 
+  /* Mobile-friendly vertical text for floating button */
+  .vertical-text-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .vertical-text-desktop {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  /* Mobile responsiveness for floating consultation button */
+  @media (max-width: 640px) {
+    .vertical-text-mobile span {
+      writing-mode: horizontal-tb;
+      transform: rotate(90deg);
+      white-space: nowrap;
+      display: inline-block;
+    }
+  }
+
+  @media (min-width: 641px) {
+    .vertical-text-desktop span {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: none;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
   }
