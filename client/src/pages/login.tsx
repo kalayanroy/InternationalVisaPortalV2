@@ -189,7 +189,7 @@ export default function Login() {
             </div>
 
             {/* Demo Credentials */}
-            <div className="mt-6 p-4 bg-gradient-to-r from-teal-50 to-green-50 rounded-xl border border-teal-100">
+            {/*<div className="mt-6 p-4 bg-gradient-to-r from-teal-50 to-green-50 rounded-xl border border-teal-100">
               <p className="text-sm text-teal-800 mb-2 font-medium">
                 Demo Login Credentials:
               </p>
@@ -201,7 +201,7 @@ export default function Login() {
                   <strong>User:</strong> emon / P@ssw0rd
                 </div>
               </div>
-            </div>
+            </div>*/}
           </CardContent>
         </Card>
       </div>
