@@ -3,14 +3,6 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import {
-  Search,
-  Globe,
-  GraduationCap,
-  BookOpen,
-  ChevronRight,
-} from "lucide-react";
-
 import Home from "@/pages/home";
 import Universities from "@/pages/universities";
 import Services from "@/pages/services";
@@ -57,7 +49,7 @@ import CourseDetails from "@/pages/course-details";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsConditions from "@/pages/terms-conditions";
 import CookiePolicy from "@/pages/cookie-policy";
-import ZapierChatbot from "@/components/ZapierChatbot";
+
 function Router() {
   return (
     <Switch>
@@ -135,36 +127,23 @@ function FloatingButton() {
   };
 
   return (
-    <>
-      {/* Desktop view: left vertical */}
-      <div className="hidden sm:flex fixed left-0 top-1/2 transform -translate-y-1/2 z-50">
-        <div
-          onClick={handleClick}
-          className="bg-teal-600 hover:bg-teal-700 text-white
-            px-2 py-6 rounded-full shadow-2xl transition-all duration-300 hover:scale-105
-            font-semibold text-sm border-2 border-white/20 backdrop-blur-sm cursor-pointer group"
-        >
-          <div className="writing-mode-vertical-rl text-orientation-mixed transform">
-            <span className="whitespace-nowrap tracking-wider">
-              Book Consultation
-            </span>
-          </div>
+    <div className="fixed left-0 top-1/2 transform -translate-y-1/2 z-50">
+      <div
+        onClick={handleClick}
+        className="bg-teal-600 hover:bg-teal-700 text-white
+          px-1 py-4 sm:px-2 sm:py-6
+          rounded-full shadow-2xl transition-all duration-300 hover:scale-105
+          font-semibold text-[9px] sm:text-sm
+          border-2 border-white/20 backdrop-blur-sm cursor-pointer group
+          min-h-[120px] sm:min-h-[140px] flex items-center justify-center"
+      >
+        <div className="vertical-text-mobile sm:vertical-text-desktop">
+          <span className="inline-block transform rotate-90 sm:rotate-0 whitespace-nowrap tracking-wider origin-center">
+            Book Consultation
+          </span>
         </div>
       </div>
-
-      {/* Mobile view: bottom-right */}
-      <div className="fixed bottom-[150px] right-4 z-50 sm:hidden">
-        {/* bottom-20 → নিচ থেকে আগের 2 button-এর উপরে */}
-        <button
-          onClick={handleClick}
-          className="bg-teal-600 hover:bg-teal-700 text-white
-            px-4 py-3 rounded-full shadow-2xl transition-all duration-300
-            font-semibold text-sm border-2 border-white/20 backdrop-blur-sm cursor-pointer"
-        >
-          <BookOpen className="text-lg" /> {/* Icon */}
-        </button>
-      </div>
-    </>
+    </div>
   );
 }
 
@@ -174,7 +153,6 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <FloatingButton />
-        <ZapierChatbot /> {/* এখানে বসানো হলো */}
         <Router />
       </TooltipProvider>
     </QueryClientProvider>

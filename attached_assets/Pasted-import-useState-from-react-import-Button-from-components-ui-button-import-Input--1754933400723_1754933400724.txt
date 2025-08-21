@@ -1,0 +1,680 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Search,
+  Globe,
+  GraduationCap,
+  BookOpen,
+  ChevronRight,
+} from "lucide-react";
+import { useLocation } from "wouter";
+
+const categories = [
+  { id: "countries", name: "Countries", icon: Globe, active: true },
+  {
+    id: "universities",
+    name: "Universities",
+    icon: GraduationCap,
+    active: false,
+  },
+  { id: "courses", name: "Courses", icon: BookOpen, active: false },
+];
+
+const popularFields = [
+  "Engineering",
+  "Business",
+  "Medicine",
+  "Computer Science",
+  "MBA",
+];
+
+const popularCourseLevels = [
+  "Undergraduate",
+  "Postgraduate",
+  "PhD",
+  "Certificate",
+  "Diploma",
+];
+
+const allCountries = [
+  {
+    code: "AU",
+    name: "Australia",
+    universities: "26 Universities",
+    description: "Top education destination with excellent work opportunities",
+    route: "/australia-universities",
+  },
+  {
+    code: "CA",
+    name: "Canada",
+    universities: "15+ Universities",
+    description: "Affordable education with immigration pathways",
+    route: "/canada-university",
+  },
+  {
+    code: "UK",
+    name: "United Kingdom",
+    universities: "22 Universities",
+    description: "Historic universities with world-class research",
+    route: "/uk-universities",
+  },
+  {
+    code: "US",
+    name: "United States",
+    universities: "100+ Universities",
+    description: "Leading innovation and research opportunities",
+    route: "/usa-university",
+  },
+  {
+    code: "CN",
+    name: "China",
+    universities: "15+ Universities",
+    description: "China offers affordable education with rapid economic growth",
+    route: "/study-destinations",
+  },
+  {
+    code: "DK",
+    name: "Denmark",
+    universities: "15+ Universities",
+    description:
+      "Denmark offers high-quality education with focus on innovation",
+    route: "/study-destinations",
+  },
+  {
+    code: "AE",
+    name: "Dubai",
+    universities: "15+ Universities",
+    description:
+      "Dubai offers modern education in a tax-free environment with excellent business opportunities",
+    route: "/study-destinations",
+  },
+  {
+    code: "HU",
+    name: "Hungary",
+    universities: "15+ Universities",
+    description:
+      "Hungary offers affordable European education with strong programs in medicine and engineering",
+    route: "/study-destinations",
+  },
+  {
+    code: "IN",
+    name: "India",
+    universities: "15+ Universities",
+    description:
+      "India offers affordable education with strong technical programs and rich cultural experiences",
+    route: "/study-destinations",
+  },
+
+  {
+    code: "DE",
+    name: "Germany",
+    universities: "18+ Universities",
+    description: "World-class engineering and research programs",
+    route: "/study-destinations",
+  },
+  {
+    code: "FR",
+    name: "France",
+    universities: "12+ Universities",
+    description: "Excellence in business and luxury management",
+    route: "/study-destinations",
+  },
+  {
+    code: "NZ",
+    name: "New Zealand",
+    universities: "8+ Universities",
+    description: "Beautiful landscapes with quality education",
+    route: "/study-destinations",
+  },
+  {
+    code: "JP",
+    name: "Japan",
+    universities: "10+ Universities",
+    description: "Technology innovation and cultural diversity",
+    route: "/study-destinations",
+  },
+  {
+    code: "KR",
+    name: "South Korea",
+    universities: "8+ Universities",
+    description: "Advanced technology and competitive programs",
+    route: "/study-destinations",
+  },
+  {
+    code: "MY",
+    name: "Malaysia",
+    universities: "8+ Universities",
+    description:
+      "Malaysia offers affordable, quality education in English with a multicultural environment and tropical lifestyle",
+    route: "/study-destinations",
+  },
+  {
+    code: "NO",
+    name: "Norway",
+    universities: "8+ Universities",
+    description:
+      "Norway offers free, high-quality education with excellent living standards and natural beauty",
+    route: "/study-destinations",
+  },
+  {
+    code: "PO",
+    name: "Poland",
+    universities: "8+ Universities",
+    description:
+      "Poland offers affordable European education with rich history and growing economic opportunities.",
+    route: "/study-destinations",
+  },
+  {
+    code: "QA",
+    name: "Qatar",
+    universities: "8+ Universities",
+    description:
+      "Qatar offers modern education with world-class facilities in a tax-free environment with excellent infrastructure",
+    route: "/study-destinations",
+  },
+  {
+    code: "SE",
+    name: "Sweden",
+    universities: "8+ Universities",
+    description:
+      "Sweden offers high-quality education with focus on innovation, sustainability, and excellent quality of life.",
+    route: "/study-destinations",
+  },
+];
+
+const allUniversities = [
+  {
+    name: "University of Melbourne",
+    country: "Australia",
+    ranking: "#33 Globally",
+    type: "Public",
+    tuition: "$45,000/year",
+    route: "/study-destinations",
+  },
+  {
+    name: "University of Sydney",
+    country: "Australia",
+    ranking: "#41 Globally",
+    type: "Public",
+    tuition: "$47,000/year",
+  },
+  {
+    name: "Harvard University",
+    country: "United States",
+    ranking: "#3 Globally",
+    type: "Private",
+    tuition: "$54,000/year",
+  },
+  {
+    name: "MIT",
+    country: "United States",
+    ranking: "#1 Globally",
+    type: "Private",
+    tuition: "$56,000/year",
+  },
+  {
+    name: "Oxford University",
+    country: "United Kingdom",
+    ranking: "#2 Globally",
+    type: "Public",
+    tuition: "$40,000/year",
+  },
+  {
+    name: "Cambridge University",
+    country: "United Kingdom",
+    ranking: "#5 Globally",
+    type: "Public",
+    tuition: "$42,000/year",
+  },
+  {
+    name: "University of Toronto",
+    country: "Canada",
+    ranking: "#21 Globally",
+    type: "Public",
+    tuition: "$35,000/year",
+  },
+  {
+    name: "McGill University",
+    country: "Canada",
+    ranking: "#31 Globally",
+    type: "Public",
+    tuition: "$32,000/year",
+  },
+  {
+    name: "Technical University Munich",
+    country: "Germany",
+    ranking: "#50 Globally",
+    type: "Public",
+    tuition: "$15,000/year",
+  },
+  {
+    name: "Sorbonne University",
+    country: "France",
+    ranking: "#72 Globally",
+    type: "Public",
+    tuition: "$12,000/year",
+  },
+];
+
+const allCourses = [
+  {
+    name: "Computer Science",
+    field: "Technology",
+    duration: "4 years",
+    level: "Bachelor",
+    popularity: "High",
+  },
+  {
+    name: "Business Administration",
+    field: "Business",
+    duration: "4 years",
+    level: "Bachelor",
+    popularity: "High",
+  },
+  {
+    name: "Mechanical Engineering",
+    field: "Engineering",
+    duration: "4 years",
+    level: "Bachelor",
+    popularity: "High",
+  },
+  {
+    name: "Medicine",
+    field: "Healthcare",
+    duration: "6 years",
+    level: "Bachelor",
+    popularity: "Very High",
+  },
+  {
+    name: "International MBA",
+    field: "Business",
+    duration: "2 years",
+    level: "Master",
+    popularity: "High",
+  },
+  {
+    name: "Data Science",
+    field: "Technology",
+    duration: "2 years",
+    level: "Master",
+    popularity: "Very High",
+  },
+  {
+    name: "Artificial Intelligence",
+    field: "Technology",
+    duration: "2 years",
+    level: "Master",
+    popularity: "Very High",
+  },
+  {
+    name: "Finance",
+    field: "Business",
+    duration: "4 years",
+    level: "Bachelor",
+    popularity: "High",
+  },
+  {
+    name: "Civil Engineering",
+    field: "Engineering",
+    duration: "4 years",
+    level: "Bachelor",
+    popularity: "Medium",
+  },
+  {
+    name: "Psychology",
+    field: "Social Sciences",
+    duration: "4 years",
+    level: "Bachelor",
+    popularity: "Medium",
+  },
+];
+
+export default function FindPerfectMatch() {
+  const [activeCategory, setActiveCategory] = useState("countries");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [showResults, setShowResults] = useState(false);
+  const [, setLocation] = useLocation();
+
+  // Filter data based on search query and category
+  const getFilteredData = () => {
+    const query = searchQuery.toLowerCase().trim();
+
+    switch (activeCategory) {
+      case "countries":
+        if (!query) return allCountries;
+        return allCountries.filter(
+          (country) =>
+            country.name.toLowerCase().includes(query) ||
+            country.description.toLowerCase().includes(query),
+        );
+
+      case "universities":
+        if (!query) return allUniversities;
+        return allUniversities.filter(
+          (university) =>
+            university.name.toLowerCase().includes(query) ||
+            university.country.toLowerCase().includes(query),
+        );
+
+      case "courses":
+        if (!query) return allCourses;
+        return allCourses.filter(
+          (course) =>
+            course.name.toLowerCase().includes(query) ||
+            course.field.toLowerCase().includes(query),
+        );
+
+      default:
+        return [];
+    }
+  };
+
+  const handleSearch = () => {
+    setShowResults(true);
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
+  };
+
+  const handleFieldClick = (field: string) => {
+    setSearchQuery(field);
+    setActiveCategory("courses");
+    setShowResults(true);
+  };
+
+  const handleCourseLevelClick = (level: string) => {
+    if (level === "Undergraduate") {
+      setLocation("/courses/undergraduate");
+    } else if (level === "Postgraduate") {
+      setLocation("/courses/postgraduate");
+    } else if (level === "PhD") {
+      setLocation("/courses/phd");
+    } else if (level === "Diploma") {
+      setLocation("/courses/diploma");
+    } else {
+      setLocation(`/courses/${level.toLowerCase()}`);
+    }
+  };
+
+  const handleCountryClick = (countryName: string) => {
+    const country = allCountries.find((c) => c.name === countryName);
+    if (country && country.route) {
+      setLocation(country.route);
+    } else {
+      setSearchQuery(countryName);
+      setShowResults(true);
+    }
+  };
+
+  const resetSearch = () => {
+    setSearchQuery("");
+    setShowResults(false);
+  };
+
+  const filteredData = getFilteredData();
+
+  return (
+    <section className="py-8 bg-gradient-to-br from-teal-50 via-cyan-50 to-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent mb-4">
+            Find Your Perfect Match
+          </h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Search universities, courses, and countries to discover your ideal
+            study destination
+          </p>
+        </div>
+
+        {/* Search Tabs */}
+        <div className="flex justify-center mb-6">
+          <div className="bg-white rounded-full p-1 shadow-lg border">
+            {categories.map((category) => {
+              const IconComponent = category.icon;
+              return (
+                <Button
+                  key={category.id}
+                  variant={activeCategory === category.id ? "default" : "ghost"}
+                  className={`
+                    rounded-full px-6 py-3 transition-all duration-300
+                    ${
+                      activeCategory === category.id
+                        ? "bg-teal-600 text-white shadow-md"
+                        : "text-gray-600 hover:text-teal-600 hover:bg-teal-50"
+                    }
+                  `}
+                  onClick={() => setActiveCategory(category.id)}
+                >
+                  <IconComponent className="w-4 h-4 mr-2" />
+                  {category.name}
+                </Button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Search Bar */}
+        <div className="max-w-2xl mx-auto mb-6">
+          <div className="relative">
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <Input
+              placeholder={`Search ${activeCategory}...`}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyPress={handleKeyPress}
+              className="pl-12 pr-20 py-4 text-lg rounded-full border-gray-200 focus:border-teal-500 focus:ring-teal-500 shadow-lg"
+            />
+            <Button
+              onClick={handleSearch}
+              className="absolute right-2 top-1/2 transform -translate-y-1/2 rounded-full px-6 bg-teal-600 hover:bg-teal-700"
+            >
+              Search
+            </Button>
+          </div>
+        </div>
+
+        {/* Popular Fields or Course Levels */}
+        <div className="text-center mb-6">
+          <div className="flex flex-wrap justify-center gap-3">
+            {activeCategory === "courses"
+              ? popularCourseLevels.map((level) => (
+                  <Badge
+                    key={level}
+                    variant="outline"
+                    className="px-4 py-2 text-sm bg-white hover:bg-teal-50 hover:border-teal-300 cursor-pointer transition-colors"
+                    onClick={() => handleCourseLevelClick(level)}
+                  >
+                    {level}
+                  </Badge>
+                ))
+              : popularFields.map((field) => (
+                  <Badge
+                    key={field}
+                    variant="outline"
+                    className="px-4 py-2 text-sm bg-white hover:bg-teal-50 hover:border-teal-300 cursor-pointer transition-colors"
+                    onClick={() => handleFieldClick(field)}
+                  >
+                    {field}
+                  </Badge>
+                ))}
+          </div>
+        </div>
+
+        {/* Search Results or Popular Content */}
+        {showResults && searchQuery ? (
+          <div className="mb-4">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                {activeCategory === "countries" && (
+                  <Globe className="w-5 h-5 text-teal-600" />
+                )}
+                {activeCategory === "universities" && (
+                  <GraduationCap className="w-5 h-5 text-teal-600" />
+                )}
+                {activeCategory === "courses" && (
+                  <BookOpen className="w-5 h-5 text-teal-600" />
+                )}
+                <h3 className="text-xl font-semibold text-gray-900">
+                  Search Results for "{searchQuery}" ({filteredData.length}{" "}
+                  results)
+                </h3>
+              </div>
+              <Button
+                variant="outline"
+                onClick={resetSearch}
+                className="text-gray-600 hover:text-teal-600"
+              >
+                Clear Search
+              </Button>
+            </div>
+
+            {filteredData.length === 0 ? (
+              <div className="text-center py-8 text-gray-500">
+                <p>
+                  No {activeCategory} found matching "{searchQuery}"
+                </p>
+                <Button
+                  variant="outline"
+                  onClick={resetSearch}
+                  className="mt-4"
+                >
+                  View All {activeCategory}
+                </Button>
+              </div>
+            ) : (
+              <div className="grid md:grid-cols-2 gap-4">
+                {filteredData.map((item, index) => (
+                  <Card
+                    key={index}
+                    className="hover:shadow-lg transition-all duration-300 cursor-pointer group border-gray-200 hover:border-teal-300"
+                    onClick={() => {
+                      if (activeCategory === "countries") {
+                        handleCountryClick(item.name);
+                      }
+                    }}
+                  >
+                    <CardContent className="p-6">
+                      {activeCategory === "countries" && (
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-4">
+                            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
+                              {item.code}
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                                {item.name}
+                              </h4>
+                              <p className="text-sm text-blue-600 font-medium">
+                                {item.universities}
+                              </p>
+                              <p className="text-sm text-gray-600 mt-1">
+                                {item.description}
+                              </p>
+                            </div>
+                          </div>
+                          <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
+                        </div>
+                      )}
+
+                      {activeCategory === "universities" && (
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-4">
+                            <div className="w-12 h-12 bg-gradient-to-br from-green-600 to-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">
+                              UNI
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                                {item.name}
+                              </h4>
+                              <p className="text-sm text-blue-600 font-medium">
+                                {item.ranking} • {item.country}
+                              </p>
+                              <p className="text-sm text-gray-600 mt-1">
+                                {item.type} • {item.tuition}
+                              </p>
+                            </div>
+                          </div>
+                          <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
+                        </div>
+                      )}
+
+                      {activeCategory === "courses" && (
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-4">
+                            <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">
+                              {item.field.charAt(0)}
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                                {item.name}
+                              </h4>
+                              <p className="text-sm text-blue-600 font-medium">
+                                {item.level} • {item.duration}
+                              </p>
+                              <p className="text-sm text-gray-600 mt-1">
+                                {item.field} • Popularity: {item.popularity}
+                              </p>
+                            </div>
+                          </div>
+                          <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="mb-4">
+            <div className="flex items-center gap-2 mb-4">
+              <Globe className="w-5 h-5 text-blue-600" />
+              <h3 className="text-xl font-semibold text-gray-900">
+                Popular Countries
+              </h3>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-4">
+              {allCountries.slice(0, 4).map((country) => (
+                <Card
+                  key={country.code}
+                  className="hover:shadow-lg transition-all duration-300 cursor-pointer group border-gray-200 hover:border-blue-300"
+                  onClick={() => handleCountryClick(country.name)}
+                >
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 bg-gradient-to-br from-teal-600 to-teal-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
+                          {country.code}
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                            {country.name}
+                          </h4>
+                          <p className="text-sm text-blue-600 font-medium">
+                            {country.universities}
+                          </p>
+                          <p className="text-sm text-gray-600 mt-1">
+                            {country.description}
+                          </p>
+                        </div>
+                      </div>
+                      <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

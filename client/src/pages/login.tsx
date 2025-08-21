@@ -59,28 +59,30 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-500 via-green-500 to-emerald-600 flex items-center justify-center p-2">
+    <div className="min-h-screen bg-gradient-to-br from-teal-500 via-green-500 to-emerald-600 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <Header />
         {/* Main Login Card */}
-        <Card className="border-0 shadow-xl bg-white/95 backdrop-blur-sm rounded-xl overflow-hidden">
+        <Card className="border-0 shadow-2xl bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden">
           {/* Header Section */}
-          <div className="bg-gradient-to-r from-teal-500 to-green-600 px-6 py-6 text-center">
+          <div className="bg-gradient-to-r from-teal-500 to-green-600 px-8 py-8 text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-white rounded-2xl mb-4">
               <img
                 src={websiteLogo}
                 alt="DTR Consultation Logo"
-                className="h-16 sm:h-10 md:h-12 lg:h-16 w-auto"
+                className="h-12 sm:h-10 md:h-12 lg:h-16 w-auto"
               />
             </div>
             <h1 className="text-2xl font-bold text-white mb-2">
               DTR Consultation
             </h1>
-            <p className="text-teal-100 text-sm">Education & Migration</p>
+            <p className="text-teal-100 text-sm">
+              Your Gateway to Global Education
+            </p>
           </div>
 
           {/* Form Section */}
-          <CardContent className="px-6 py-6">
+          <CardContent className="px-8 py-8">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <Label
