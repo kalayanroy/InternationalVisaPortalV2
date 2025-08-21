@@ -72,6 +72,41 @@
     padding-top: 96px; /* Account for header height on desktop */
   }
 
+  /* Hide scrollbars by default, show only on hover/scroll */
+  * {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+  }
+  
+  *::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+  
+  /* Show scrollbar only on hover for specific containers */
+  .hover-scrollbar:hover {
+    scrollbar-width: thin; /* Firefox */
+    -ms-overflow-style: auto; /* IE and Edge */
+  }
+  
+  .hover-scrollbar:hover::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+  }
+  
+  .hover-scrollbar:hover::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+  }
+  
+  .hover-scrollbar:hover::-webkit-scrollbar-thumb {
+    background: #14b8a6;
+    border-radius: 3px;
+  }
+  
+  .hover-scrollbar:hover::-webkit-scrollbar-thumb:hover {
+    background: #0d9488;
+  }
+
   /* Mobile-specific padding adjustment */
   @media (max-width: 768px) {
     body {

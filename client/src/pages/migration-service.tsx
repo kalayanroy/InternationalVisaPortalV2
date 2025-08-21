@@ -94,8 +94,7 @@ export default function MigrationService() {
       tag: "",
       color: "",
     },
-    { name: "Skilled Independent Visa (Subclass 189)", tag: "", color: "" },
-    ,
+    { name: "Skilled Independent Visa (Subclass 189)", tag: "", color: "" }
   ];
 
   const legalAssistanceServices = [
@@ -241,9 +240,9 @@ export default function MigrationService() {
     <>
       <Header />
       <div className="min-h-screen bg-gray-50">
-        {/* Hero Section */}
+        {/* Hero Section - Responsive Design */}
         <div
-          className="relative h-[70vh] overflow-hidden text-white py-24 mt-0 bg-cover bg-center bg-no-repeat"
+          className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh] text-white py-8 sm:py-16 lg:py-24 mt-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
             backgroundSize: "cover",
@@ -253,29 +252,29 @@ export default function MigrationService() {
           }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center h-full">
-              {/* Left Side - Empty space for background image */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center h-full">
+              {/* Content Section - Fully Responsive */}
               <div className="text-left">
-                <h1 className="text-4xl text-black md:text-6xl font-bold mb-6 leading-tight">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-black font-bold mb-4 sm:mb-6 leading-tight">
                   Professional Migration & Legal Services
                 </h1>
 
-                <p className="text-xl mb-8 text-black/90 leading-relaxed max-w-lg">
+                <p className="text-base sm:text-lg lg:text-xl mb-6 sm:mb-8 text-black/90 leading-relaxed max-w-lg">
                   Expert guidance for your Australian immigration and legal
                   needs. Navigate complex visa processes with confidence.
                 </p>
 
-                <div className="flex flex-col sm:flex-row gap-4 mb-12">
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                   <Button
                     onClick={handleClick}
                     size="lg"
-                    className="bg-white text-black hover:bg-white-100 hover:text-teal-600 px-8 py-4 text-lg font-semibold"
+                    className="bg-white text-black hover:bg-white/90 hover:text-teal-600 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-semibold w-full sm:w-auto"
                   >
                     Book Consultation
                   </Button>
                 </div>
               </div>
-              {/* Right Side - Empty space for background image */}
+              {/* Right Side - Hidden on mobile, visible on desktop */}
               <div className="hidden lg:block"></div>
 
               {/* Right Side Content */}
@@ -317,32 +316,32 @@ export default function MigrationService() {
           </div>
         </div>
 
-        {/* Immigration Law Services */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+        {/* Immigration Law Services - Ultra Compact & Responsive */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
               Immigration Law Services
             </h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto px-2">
               Comprehensive immigration solutions for individuals and employers
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             {/* Employers */}
             <Card className="border-teal-200 hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <CardTitle className="text-xl text-teal-700 flex items-center">
-                  <Users className="h-6 w-6 mr-2" />
+              <CardHeader className="py-3 sm:py-4">
+                <CardTitle className="text-lg sm:text-xl text-teal-700 flex items-center">
+                  <Users className="h-5 w-5 sm:h-6 sm:w-6 mr-2" />
                   Employers
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
+              <CardContent className="py-3 sm:py-4">
+                <div className="space-y-2 sm:space-y-3">
                   {employerServices.map((service, index) => (
                     <div
                       key={index}
-                      className={`flex items-center justify-between  ${
+                      className={`flex items-center justify-between ${
                         service.name === "Employer Nomination Scheme" ||
                         service.name === "National Innovation Visa 858" ||
                         service.name === "Labour Agreement" ||
@@ -386,14 +385,14 @@ export default function MigrationService() {
                         }
                       }}
                     >
-                      <div className="flex items-center">
+                      <div className="flex items-center flex-1 pr-2">
                         <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700 underline">
+                        <span className="text-xs sm:text-sm text-gray-700 underline leading-tight">
                           {service.name}
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color}`}>
+                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
                           {service.tag}
                         </Badge>
                       )}
@@ -405,14 +404,14 @@ export default function MigrationService() {
 
             {/* Skilled Migration */}
             <Card className="border-teal-200 hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <CardTitle className="text-xl text-teal-700 flex items-center">
-                  <Shield className="h-6 w-6 mr-2" />
+              <CardHeader className="py-3 sm:py-4">
+                <CardTitle className="text-lg sm:text-xl text-teal-700 flex items-center">
+                  <Shield className="h-5 w-5 sm:h-6 sm:w-6 mr-2" />
                   Skilled Migration
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
+              <CardContent className="py-3 sm:py-4">
+                <div className="space-y-2 sm:space-y-3">
                   {skilledMigrationServices.map((service, index) => (
                     <div
                       key={index}
@@ -448,14 +447,14 @@ export default function MigrationService() {
                         }
                       }}
                     >
-                      <div className="flex items-center">
+                      <div className="flex items-center flex-1 pr-2">
                         <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-teal-700 underline">
+                        <span className="text-xs sm:text-sm text-teal-700 underline leading-tight">
                           {service.name}
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color}`}>
+                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
                           {service.tag}
                         </Badge>
                       )}
@@ -467,27 +466,27 @@ export default function MigrationService() {
 
             {/* Legal Assistance */}
             <Card className="border-teal-200 hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <CardTitle className="text-xl text-teal-700 flex items-center">
-                  <Scale className="h-6 w-6 mr-2" />
+              <CardHeader className="py-3 sm:py-4">
+                <CardTitle className="text-lg sm:text-xl text-teal-700 flex items-center">
+                  <Scale className="h-5 w-5 sm:h-6 sm:w-6 mr-2" />
                   Legal Assistance
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
+              <CardContent className="py-3 sm:py-4">
+                <div className="space-y-2 sm:space-y-3">
                   {legalAssistanceServices.map((service, index) => (
                     <div
                       key={index}
                       className="flex items-center justify-between"
                     >
-                      <div className="flex items-center">
+                      <div className="flex items-center flex-1 pr-2">
                         <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-teal-700">
+                        <span className="text-xs sm:text-sm text-teal-700 leading-tight">
                           {service.name}
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color}`}>
+                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
                           {service.tag}
                         </Badge>
                       )}
@@ -499,27 +498,27 @@ export default function MigrationService() {
 
             {/* Children Visa */}
             <Card className="border-purple-200 hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <CardTitle className="text-xl text-teal-700 flex items-center">
-                  <Users className="h-6 w-6 mr-2" />
+              <CardHeader className="py-3 sm:py-4">
+                <CardTitle className="text-lg sm:text-xl text-teal-700 flex items-center">
+                  <Users className="h-5 w-5 sm:h-6 sm:w-6 mr-2" />
                   Children Visa
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
+              <CardContent className="py-3 sm:py-4">
+                <div className="space-y-2 sm:space-y-3">
                   {childrenVisaServices.map((service, index) => (
                     <div
                       key={index}
                       className="flex items-center justify-between"
                     >
-                      <div className="flex items-center">
+                      <div className="flex items-center flex-1 pr-2">
                         <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">
+                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">
                           {service.name}
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color}`}>
+                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
                           {service.tag}
                         </Badge>
                       )}
@@ -531,27 +530,27 @@ export default function MigrationService() {
 
             {/* Parents/Partners */}
             <Card className="border-indigo-200 hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <CardTitle className="text-xl text-teal-700 flex items-center">
-                  <Users className="h-6 w-6 mr-2" />
+              <CardHeader className="py-3 sm:py-4">
+                <CardTitle className="text-lg sm:text-xl text-teal-700 flex items-center">
+                  <Users className="h-5 w-5 sm:h-6 sm:w-6 mr-2" />
                   Parents / Partners
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
+              <CardContent className="py-3 sm:py-4">
+                <div className="space-y-2 sm:space-y-3">
                   {parentPartnerServices.map((service, index) => (
                     <div
                       key={index}
                       className="flex items-center justify-between"
                     >
-                      <div className="flex items-center">
+                      <div className="flex items-center flex-1 pr-2">
                         <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">
+                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">
                           {service.name}
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color}`}>
+                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
                           {service.tag}
                         </Badge>
                       )}
@@ -563,27 +562,27 @@ export default function MigrationService() {
 
             {/* Other Services */}
             <Card className="border-green-200 hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <CardTitle className="text-xl text-teal-700 flex items-center">
-                  <FileText className="h-6 w-6 mr-2" />
+              <CardHeader className="py-3 sm:py-4">
+                <CardTitle className="text-lg sm:text-xl text-teal-700 flex items-center">
+                  <FileText className="h-5 w-5 sm:h-6 sm:w-6 mr-2" />
                   Other Services
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
+              <CardContent className="py-3 sm:py-4">
+                <div className="space-y-2 sm:space-y-3">
                   {otherServices.map((service, index) => (
                     <div
                       key={index}
                       className="flex items-center justify-between"
                     >
-                      <div className="flex items-center">
+                      <div className="flex items-center flex-1 pr-2">
                         <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">
+                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">
                           {service.name}
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color}`}>
+                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
                           {service.tag}
                         </Badge>
                       )}
@@ -594,28 +593,28 @@ export default function MigrationService() {
             </Card>
 
             {/* Visitor Visa */}
-            <Card className="border-cyan-200 hover:shadow-lg transition-shadow md:col-span-2 lg:col-span-1">
-              <CardHeader>
-                <CardTitle className="text-xl text-teal-700 flex items-center">
-                  <Globe className="h-6 w-6 mr-2" />
+            <Card className="border-cyan-200 hover:shadow-lg transition-shadow sm:col-span-2 lg:col-span-1">
+              <CardHeader className="py-3 sm:py-4">
+                <CardTitle className="text-lg sm:text-xl text-teal-700 flex items-center">
+                  <Globe className="h-5 w-5 sm:h-6 sm:w-6 mr-2" />
                   Visitor Visa
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
+              <CardContent className="py-3 sm:py-4">
+                <div className="space-y-2 sm:space-y-3">
                   {visitorVisaServices.map((service, index) => (
                     <div
                       key={index}
                       className="flex items-center justify-between"
                     >
-                      <div className="flex items-center">
+                      <div className="flex items-center flex-1 pr-2">
                         <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">
+                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">
                           {service.name}
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color}`}>
+                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
                           {service.tag}
                         </Badge>
                       )}
@@ -627,34 +626,34 @@ export default function MigrationService() {
           </div>
         </div>
 
-        {/* Legal Services */}
-        <div className="bg-white py-16">
+        {/* Legal Services - Ultra Compact & Responsive */}
+        <div className="bg-white py-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-teal-900 mb-4">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold text-teal-900 mb-4">
                 Legal Services
               </h2>
-              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto px-2">
                 Comprehensive legal representation across multiple practice
                 areas
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
               {/* Family Law */}
               <Card className="border-teal-200 hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <CardTitle className="text-xl text-teal-700 flex items-center">
-                    <Users className="h-6 w-6 mr-2" />
+                <CardHeader className="py-3 sm:py-4">
+                  <CardTitle className="text-lg sm:text-xl text-teal-700 flex items-center">
+                    <Users className="h-5 w-5 sm:h-6 sm:w-6 mr-2" />
                     Family Law
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <div className="space-y-2">
+                <CardContent className="py-3 sm:py-4">
+                  <div className="space-y-1.5 sm:space-y-2">
                     {familyLawServices.map((service, index) => (
                       <div key={index} className="flex items-center">
-                        <div className="w-2 h-2 bg-red-500 rounded-full mr-3 flex-shrink-0"></div>
-                        <span className="text-sm text-gray-700">{service}</span>
+                        <div className="w-2 h-2 bg-red-500 rounded-full mr-2 sm:mr-3 flex-shrink-0"></div>
+                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">{service}</span>
                       </div>
                     ))}
                   </div>
@@ -663,18 +662,18 @@ export default function MigrationService() {
 
               {/* Criminal Offences */}
               <Card className="border-teal-200 hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <CardTitle className="text-xl text-teal-700 flex items-center">
-                    <Shield className="h-6 w-6 mr-2" />
+                <CardHeader className="py-3 sm:py-4">
+                  <CardTitle className="text-lg sm:text-xl text-teal-700 flex items-center">
+                    <Shield className="h-5 w-5 sm:h-6 sm:w-6 mr-2" />
                     Criminal Offences
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <div className="space-y-2">
+                <CardContent className="py-3 sm:py-4">
+                  <div className="space-y-1.5 sm:space-y-2">
                     {criminalOffencesServices.map((service, index) => (
                       <div key={index} className="flex items-center">
-                        <div className="w-2 h-2 bg-red-500 rounded-full mr-3 flex-shrink-0"></div>
-                        <span className="text-sm text-gray-700">{service}</span>
+                        <div className="w-2 h-2 bg-red-500 rounded-full mr-2 sm:mr-3 flex-shrink-0"></div>
+                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">{service}</span>
                       </div>
                     ))}
                   </div>
@@ -682,19 +681,19 @@ export default function MigrationService() {
               </Card>
 
               {/* Traffic Law */}
-              <Card className="border-teal-200 hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <CardTitle className="text-xl text-teal-700 flex items-center">
-                    <Scale className="h-6 w-6 mr-2" />
+              <Card className="border-teal-200 hover:shadow-lg transition-shadow sm:col-span-2 lg:col-span-1">
+                <CardHeader className="py-3 sm:py-4">
+                  <CardTitle className="text-lg sm:text-xl text-teal-700 flex items-center">
+                    <Scale className="h-5 w-5 sm:h-6 sm:w-6 mr-2" />
                     Traffic Law
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <div className="space-y-2">
+                <CardContent className="py-3 sm:py-4">
+                  <div className="space-y-1.5 sm:space-y-2">
                     {trafficLawServices.map((service, index) => (
                       <div key={index} className="flex items-center">
-                        <div className="w-2 h-2 bg-red-500 rounded-full mr-3 flex-shrink-0"></div>
-                        <span className="text-sm text-gray-700">{service}</span>
+                        <div className="w-2 h-2 bg-red-500 rounded-full mr-2 sm:mr-3 flex-shrink-0"></div>
+                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">{service}</span>
                       </div>
                     ))}
                   </div>
@@ -704,25 +703,25 @@ export default function MigrationService() {
           </div>
         </div>
 
-        {/* Contact Section */}
-        <div className="bg-gradient-to-r from-teal-500 to-cyan-500 text-white py-16">
+        {/* Contact Section - Ultra Compact & Responsive */}
+        <div className="bg-gradient-to-r from-teal-500 to-cyan-500 text-white py-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-4">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-4">
                 Get Professional Legal Assistance
               </h2>
-              <p className="text-xl max-w-3xl mx-auto">
+              <p className="text-lg sm:text-xl max-w-3xl mx-auto px-2">
                 Contact our experienced team for a consultation tailored to your
                 specific needs
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-8 sm:mb-12">
               <div className="text-center">
-                <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Phone className="h-8 w-8" />
+                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <Phone className="h-6 w-6 sm:h-8 sm:w-8" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">
+                <h3 className="text-lg sm:text-xl font-semibold mb-2">
                   Phone Consultation
                 </h3>
                 <p className="text-white/90">+ 1300 138 867</p>
@@ -730,19 +729,19 @@ export default function MigrationService() {
               </div>
 
               <div className="text-center">
-                <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Mail className="h-8 w-8" />
+                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <Mail className="h-6 w-6 sm:h-8 sm:w-8" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Email Support</h3>
-                <p className="text-white/90">migration@dtrconsultation.com</p>
+                <h3 className="text-lg sm:text-xl font-semibold mb-2">Email Support</h3>
+                <p className="text-white/90 text-sm sm:text-base">migration@dtrconsultation.com</p>
               </div>
 
-              <div className="text-center">
-                <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <MapPin className="h-8 w-8" />
+              <div className="text-center lg:col-span-1 sm:col-span-2">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <MapPin className="h-6 w-6 sm:h-8 sm:w-8" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Office Location</h3>
-                <p className="text-white/90">
+                <h3 className="text-lg sm:text-xl font-semibold mb-2">Office Location</h3>
+                <p className="text-white/90 text-sm sm:text-base max-w-xs mx-auto">
                   Level 35, Tower One Barangaroo International Towers Sydney,
                   100 Barangaroo Ave, Sydney NSW 2000
                 </p>
@@ -753,7 +752,7 @@ export default function MigrationService() {
               <Button
                 size="lg"
                 onClick={handleClick}
-                className="bg-white text-teal-600 hover:bg-white/90 px-8 py-3 text-lg font-semibold"
+                className="bg-white text-teal-600 hover:bg-white/90 px-6 sm:px-8 py-3 text-base sm:text-lg font-semibold w-full sm:w-auto max-w-xs sm:max-w-none"
               >
                 Schedule Your Consultation
               </Button>
@@ -764,7 +763,7 @@ export default function MigrationService() {
 
       {/* Employer Nomination Scheme Modal */}
       <Dialog open={isENSModalOpen} onOpenChange={setIsENSModalOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-4xl max-h-[90vh] hover-scrollbar overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold text-blue-600 mb-4">
               Employer Nomination Scheme (Subclass 186) Visa
