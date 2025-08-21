@@ -22,16 +22,17 @@ import {
   MapPin,
   X,
 } from "lucide-react";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
-import { useState } from "react";
 import heroImage from "@assets/Migration-Services-2.jpg";
 
 export default function MigrationService() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
   }, []);
+
+  // Modal state variables
 
   const [isENSModalOpen, setIsENSModalOpen] = useState(false);
   const [isNIVModalOpen, setIsNIVModalOpen] = useState(false);
@@ -50,6 +51,39 @@ export default function MigrationService() {
     isGeneralSkilledMigrationModalOpen,
     setIsGeneralSkilledMigrationModalOpen,
   ] = useState(false);
+
+  // Prevent body scroll when any modal is open
+  useEffect(() => {
+    const isAnyModalOpen = isENSModalOpen || isNIVModalOpen || isLabourAgreementModalOpen || 
+      isSubclass494ModalOpen || isSubclass400ModalOpen || isSubclass407ModalOpen || 
+      isSubclass482ModalOpen || isNationalInnovationModalOpen || isSubclass190ModalOpen || 
+      isSubclass491ModalOpen || isSubclass189ModalOpen || isGeneralSkilledMigrationModalOpen;
+
+    if (isAnyModalOpen) {
+      // Save current scroll position
+      const scrollY = window.scrollY;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = '100%';
+    } else {
+      // Restore scroll position when modal closes
+      const scrollY = document.body.style.top;
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      window.scrollTo(0, parseInt(scrollY || '0') * -1);
+    }
+
+    return () => {
+      // Cleanup on unmount
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+    };
+  }, [isENSModalOpen, isNIVModalOpen, isLabourAgreementModalOpen, isSubclass494ModalOpen, 
+      isSubclass400ModalOpen, isSubclass407ModalOpen, isSubclass482ModalOpen, 
+      isNationalInnovationModalOpen, isSubclass190ModalOpen, isSubclass491ModalOpen, 
+      isSubclass189ModalOpen, isGeneralSkilledMigrationModalOpen]);
 
   const employerServices = [
     {
@@ -239,10 +273,10 @@ export default function MigrationService() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gray-50 pt-16 sm:pt-20 lg:pt-24">
+      <div className="min-h-screen bg-gray-50">
         {/* Hero Section - Responsive Design */}
         <div
-          className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh] text-white py-8 sm:py-16 lg:py-24 bg-cover bg-center bg-no-repeat"
+          className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh] text-white py-8 sm:py-16 lg:py-24 mt-20 sm:mt-24 lg:mt-28 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
             backgroundSize: "cover",

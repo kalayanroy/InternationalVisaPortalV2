@@ -107,16 +107,27 @@
     background: #0d9488;
   }
 
+  /* Prevent body scroll shift when modals open */
+  body.modal-open {
+    overflow: hidden;
+    padding-right: 0px; /* Prevent horizontal scroll */
+  }
+  
+  /* Ensure stable scrollbar space */
+  html {
+    scrollbar-gutter: stable;
+  }
+
   /* Mobile-specific padding adjustment */
   @media (max-width: 768px) {
     body {
-      padding-top: 56px; /* Smaller padding for mobile header */
+      padding-top: 0px; /* Remove body padding, use component-level spacing */
     }
   }
 
   @media (max-width: 640px) {
     body {
-      padding-top: 52px; /* Even smaller for very small screens */
+      padding-top: 0px; /* Remove body padding, use component-level spacing */
     }
   }
 
