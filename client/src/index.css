@@ -1,17 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
-/* Euclid Circular A Font - Web Font */
-@import url('https://fonts.cdnfonts.com/css/euclid-circular-a');
-
-/* Fallback font-face declaration for Euclid Circular A */
-@font-face {
-  font-family: 'Euclid Circular A';
-  src: local('Euclid Circular A Regular'), local('EuclidCircularA-Regular');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -79,16 +67,9 @@
   }
 
   body {
-    font-family: 'Euclid Circular A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-    @apply antialiased bg-background text-foreground;
+    @apply font-inter antialiased bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
-    font-weight: 400;
     padding-top: 96px; /* Account for header height on desktop */
-  }
-
-  /* Apply Euclid Circular A to all text elements */
-  h1, h2, h3, h4, h5, h6, p, span, div, button, input, textarea, select, label {
-    font-family: 'Euclid Circular A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   }
 
   /* Mobile-specific padding adjustment */
@@ -152,41 +133,6 @@
 
   .text-orientation-mixed {
     text-orientation: mixed;
-  }
-
-  /* Mobile-friendly vertical text for floating button */
-  .vertical-text-mobile {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-  }
-
-  .vertical-text-desktop {
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-  }
-
-  /* Mobile responsiveness for floating consultation button */
-  @media (max-width: 640px) {
-    .vertical-text-mobile span {
-      writing-mode: horizontal-tb;
-      transform: rotate(90deg);
-      white-space: nowrap;
-      display: inline-block;
-    }
-  }
-
-  @media (min-width: 641px) {
-    .vertical-text-desktop span {
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      transform: none;
-    }
   }
 
   html {

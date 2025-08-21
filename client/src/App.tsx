@@ -131,14 +131,13 @@ function FloatingButton() {
       <div
         onClick={handleClick}
         className="bg-teal-600 hover:bg-teal-700 text-white
-          px-1 py-4 sm:px-2 sm:py-6
+          px-1 py-3 sm:px-2 sm:py-6
           rounded-full shadow-2xl transition-all duration-300 hover:scale-105
-          font-semibold text-[9px] sm:text-sm
-          border-2 border-white/20 backdrop-blur-sm cursor-pointer group
-          min-h-[120px] sm:min-h-[140px] flex items-center justify-center"
+          font-semibold text-[10px] sm:text-sm
+          border-2 border-white/20 backdrop-blur-sm cursor-pointer group"
       >
-        <div className="vertical-text-mobile sm:vertical-text-desktop">
-          <span className="inline-block transform rotate-90 sm:rotate-0 whitespace-nowrap tracking-wider origin-center">
+        <div className="writing-mode-vertical-rl text-orientation-mixed transform">
+          <span className="whitespace-nowrap tracking-wider">
             Book Consultation
           </span>
         </div>
