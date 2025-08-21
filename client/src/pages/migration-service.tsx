@@ -239,10 +239,10 @@ export default function MigrationService() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gray-50 pt-16 sm:pt-20 lg:pt-24">
         {/* Hero Section - Responsive Design */}
         <div
-          className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh] text-white py-8 sm:py-16 lg:py-24 mt-0 bg-cover bg-center bg-no-repeat"
+          className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh] text-white py-8 sm:py-16 lg:py-24 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
             backgroundSize: "cover",
