@@ -87,7 +87,7 @@ export default function Header() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-gray-600 hover:text-[#0891b2]"
+                      className="text-gray-600 hover:text-black"
                     >
                       <User className="h-4 w-4 mr-1" />
                       <span>{user?.firstName || user?.username}</span>
@@ -475,7 +475,7 @@ export default function Header() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-gray-600 hover:text-[#0891b2] px-2 py-1.5 text-xs"
+                  className="text-gray-600 hover:text-black px-2 py-1.5 text-xs"
                   asChild
                 >
                   <Link href="/login">Login</Link>
@@ -599,6 +599,13 @@ export default function Header() {
                   >
                     Migration
                   </Link>
+                  <Link
+                    href="/english-test-book"
+                    className="block px-2 py-1.5 text-xs text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    English TestBook
+                  </Link>
                 </div>
               </div>
 
@@ -614,6 +621,13 @@ export default function Header() {
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Our Team
+                  </Link>
+                  <Link
+                    href="/our-office"
+                    className="block px-2 py-1.5 text-xs text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Our Office
                   </Link>
                   <Link
                     href="/contact-fixed"
@@ -635,6 +649,13 @@ export default function Header() {
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Resources
+                  </Link>
+                  <Link
+                    href="/events"
+                    className="block px-2 py-1.5 text-xs text-gray-600 hover:text-[#0891b2] hover:bg-gray-50 rounded transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Events
                   </Link>
                 </div>
               </div>
