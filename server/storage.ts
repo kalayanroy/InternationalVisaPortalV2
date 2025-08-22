@@ -74,10 +74,14 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   registerUser(userData: RegisterUser): Promise<User>;
   authenticateUser(credentials: LoginUser): Promise<User | null>;
-  
+
   // Profile Management
   updateUserProfile(userId: number, updates: Partial<User>): Promise<User>;
-  changeUserPassword(userId: number, currentPassword: string, newPassword: string): Promise<boolean>;
+  changeUserPassword(
+    userId: number,
+    currentPassword: string,
+    newPassword: string,
+  ): Promise<boolean>;
   updateUserEmail(userId: number, newEmail: string): Promise<User>;
 
   getStudent(id: number): Promise<Student | undefined>;
@@ -190,7 +194,10 @@ export interface IStorage {
 
   // User Dashboard methods
   getUserApplications(userId: number): Promise<StudentApplication[]>;
-  updateUserProfile(userId: number, updates: { firstName: string; lastName: string; email: string }): Promise<User | undefined>;
+  updateUserProfile(
+    userId: number,
+    updates: { firstName: string; lastName: string; email: string },
+  ): Promise<User | undefined>;
   getUserDocumentsByApplication(userId: number): Promise<{
     user: User | undefined;
     applications: StudentApplication[];
@@ -216,29 +223,52 @@ export interface IStorage {
   createConsultation(consultation: InsertConsultation): Promise<Consultation>;
   getUserConsultations(userId: number): Promise<Consultation[]>;
   getAllConsultations(): Promise<Consultation[]>;
-  updateConsultationStatus(id: number, status: string, meetingLink?: string, meetingNotes?: string): Promise<Consultation | undefined>;
+  updateConsultationStatus(
+    id: number,
+    status: string,
+    meetingLink?: string,
+    meetingNotes?: string,
+  ): Promise<Consultation | undefined>;
   deleteConsultation(id: number): Promise<Consultation | undefined>;
 
   // Notice board methods
   getAllNotices(): Promise<Notice[]>;
   createNotice(notice: InsertNotice): Promise<Notice>;
-  updateNotice(id: number, updates: Partial<InsertNotice>): Promise<Notice | undefined>;
+  updateNotice(
+    id: number,
+    updates: Partial<InsertNotice>,
+  ): Promise<Notice | undefined>;
   deleteNotice(id: number): Promise<Notice | undefined>;
 
   // General inquiry methods
-  createGeneralInquiry(inquiry: InsertGeneralInquiry): Promise<{ inquiry: GeneralInquiry; credentials: { username: string; password: string } }>;
+  createGeneralInquiry(inquiry: InsertGeneralInquiry): Promise<{
+    inquiry: GeneralInquiry;
+    credentials: { username: string; password: string };
+  }>;
   getAllGeneralInquiries(): Promise<GeneralInquiry[]>;
   getGeneralInquiry(id: number): Promise<GeneralInquiry | undefined>;
-  updateGeneralInquiryStatus(id: number, status: string, notes?: string, assignedTo?: number): Promise<GeneralInquiry | undefined>;
+  updateGeneralInquiryStatus(
+    id: number,
+    status: string,
+    notes?: string,
+    assignedTo?: number,
+  ): Promise<GeneralInquiry | undefined>;
   deleteGeneralInquiry(id: number): Promise<GeneralInquiry | undefined>;
 
   // English Book Applications
-  createEnglishBookApplication(application: InsertEnglishBookApplication): Promise<EnglishBookApplication>;
+  createEnglishBookApplication(
+    application: InsertEnglishBookApplication,
+  ): Promise<EnglishBookApplication>;
   getEnglishBookApplications(): Promise<EnglishBookApplication[]>;
-  updateEnglishBookApplicationStatus(id: number, status: string): Promise<EnglishBookApplication | undefined>;
+  updateEnglishBookApplicationStatus(
+    id: number,
+    status: string,
+  ): Promise<EnglishBookApplication | undefined>;
 
   // Destination booking operations
-  createDestinationBooking(booking: InsertDestinationBooking): Promise<DestinationBooking>;
+  createDestinationBooking(
+    booking: InsertDestinationBooking,
+  ): Promise<DestinationBooking>;
   getAllDestinationBookings(): Promise<DestinationBooking[]>;
 }
 
@@ -829,14 +859,17 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(studentApplications.createdAt));
   }
 
-  async updateUserProfile(userId: number, updates: { firstName: string; lastName: string; email: string }): Promise<User | undefined> {
+  async updateUserProfile(
+    userId: number,
+    updates: { firstName: string; lastName: string; email: string },
+  ): Promise<User | undefined> {
     const [updated] = await db
       .update(users)
-      .set({ 
+      .set({
         firstName: updates.firstName,
         lastName: updates.lastName,
         email: updates.email,
-        updatedAt: new Date()
+        updatedAt: new Date(),
       })
       .where(eq(users.id, userId))
       .returning();
@@ -844,7 +877,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Notification methods
-  async createNotification(notification: InsertNotification): Promise<Notification> {
+  async createNotification(
+    notification: InsertNotification,
+  ): Promise<Notification> {
     const [created] = await db
       .insert(notifications)
       .values(notification)
@@ -890,15 +925,27 @@ export class DatabaseStorage implements IStorage {
     pendingApplications: number;
     notifications: number;
   }> {
-    const [usersCount] = await db.select({ count: eq(users.id, users.id) }).from(users);
-    const [applicationsCount] = await db.select({ count: eq(studentApplications.id, studentApplications.id) }).from(studentApplications);
-    const [pendingCount] = await db.select({ count: eq(studentApplications.id, studentApplications.id) }).from(studentApplications).where(eq(studentApplications.status, 'pending'));
-    const [notificationsCount] = await db.select({ count: eq(notifications.id, notifications.id) }).from(notifications);
+    const [usersCount] = await db
+      .select({ count: eq(users.id, users.id) })
+      .from(users);
+    const [applicationsCount] = await db
+      .select({ count: eq(studentApplications.id, studentApplications.id) })
+      .from(studentApplications);
+    const [pendingCount] = await db
+      .select({ count: eq(studentApplications.id, studentApplications.id) })
+      .from(studentApplications)
+      .where(eq(studentApplications.status, "pending"));
+    const [notificationsCount] = await db
+      .select({ count: eq(notifications.id, notifications.id) })
+      .from(notifications);
 
     // Count rows properly
     const totalUsers = await db.select().from(users);
     const totalApplications = await db.select().from(studentApplications);
-    const pendingApplications = await db.select().from(studentApplications).where(eq(studentApplications.status, 'pending'));
+    const pendingApplications = await db
+      .select()
+      .from(studentApplications)
+      .where(eq(studentApplications.status, "pending"));
     const totalNotifications = await db.select().from(notifications);
 
     return {
@@ -910,7 +957,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Document Messages methods
-  async createDocumentMessage(message: InsertDocumentMessage): Promise<DocumentMessage> {
+  async createDocumentMessage(
+    message: InsertDocumentMessage,
+  ): Promise<DocumentMessage> {
     const [created] = await db
       .insert(documentMessages)
       .values(message)
@@ -926,7 +975,9 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(documentMessages.createdAt));
   }
 
-  async getApplicationDocumentMessages(applicationId: number): Promise<DocumentMessage[]> {
+  async getApplicationDocumentMessages(
+    applicationId: number,
+  ): Promise<DocumentMessage[]> {
     return await db
       .select()
       .from(documentMessages)
@@ -941,7 +992,9 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(documentMessages.createdAt));
   }
 
-  async getDocumentMessageById(id: number): Promise<DocumentMessage | undefined> {
+  async getDocumentMessageById(
+    id: number,
+  ): Promise<DocumentMessage | undefined> {
     const [message] = await db
       .select()
       .from(documentMessages)
@@ -949,7 +1002,9 @@ export class DatabaseStorage implements IStorage {
     return message;
   }
 
-  async markDocumentMessageAsRead(id: number): Promise<DocumentMessage | undefined> {
+  async markDocumentMessageAsRead(
+    id: number,
+  ): Promise<DocumentMessage | undefined> {
     const [updated] = await db
       .update(documentMessages)
       .set({ read: true })
@@ -958,7 +1013,10 @@ export class DatabaseStorage implements IStorage {
     return updated;
   }
 
-  async updateDocumentMessageStatus(id: number, status: string): Promise<DocumentMessage | undefined> {
+  async updateDocumentMessageStatus(
+    id: number,
+    status: string,
+  ): Promise<DocumentMessage | undefined> {
     const [updated] = await db
       .update(documentMessages)
       .set({ status, updatedAt: new Date() })
@@ -976,10 +1034,10 @@ export class DatabaseStorage implements IStorage {
         and(
           eq(documentMessages.userId, userId),
           eq(documentMessages.read, false),
-          eq(documentMessages.messageType, "document_request") // Only count admin requests, not user responses
-        )
+          eq(documentMessages.messageType, "document_request"), // Only count admin requests, not user responses
+        ),
       );
-    
+
     return result[0]?.count || 0;
   }
 
@@ -993,22 +1051,26 @@ export class DatabaseStorage implements IStorage {
           eq(documentMessages.userId, userId),
           eq(documentMessages.read, true), // Viewed
           eq(documentMessages.messageType, "document_request"), // Admin requests only
-          ne(documentMessages.status, "completed") // Not completed with uploads
-        )
+          ne(documentMessages.status, "completed"), // Not completed with uploads
+        ),
       );
-    
+
     return result[0]?.count || 0;
   }
 
   // Get total pending document requests (unread + viewed but not uploaded)
   async getTotalPendingDocumentRequestsCount(userId: number): Promise<number> {
     const unreadCount = await this.getUnreadDocumentRequestsCount(userId);
-    const viewedPendingCount = await this.getViewedPendingDocumentRequestsCount(userId);
+    const viewedPendingCount =
+      await this.getViewedPendingDocumentRequestsCount(userId);
     return unreadCount + viewedPendingCount;
   }
 
   // Profile Management Methods
-  async updateUserProfile(userId: number, updates: Partial<User>): Promise<User> {
+  async updateUserProfile(
+    userId: number,
+    updates: Partial<User>,
+  ): Promise<User> {
     const allowedUpdates = {
       firstName: updates.firstName,
       lastName: updates.lastName,
@@ -1017,7 +1079,9 @@ export class DatabaseStorage implements IStorage {
 
     // Remove undefined values
     const cleanUpdates = Object.fromEntries(
-      Object.entries(allowedUpdates).filter(([_, value]) => value !== undefined)
+      Object.entries(allowedUpdates).filter(
+        ([_, value]) => value !== undefined,
+      ),
     );
 
     if (Object.keys(cleanUpdates).length === 0) {
@@ -1037,7 +1101,11 @@ export class DatabaseStorage implements IStorage {
     return updatedUser;
   }
 
-  async changeUserPassword(userId: number, currentPassword: string, newPassword: string): Promise<boolean> {
+  async changeUserPassword(
+    userId: number,
+    currentPassword: string,
+    newPassword: string,
+  ): Promise<boolean> {
     // Get current user
     const user = await this.getUserById(userId);
     if (!user) {
@@ -1045,7 +1113,10 @@ export class DatabaseStorage implements IStorage {
     }
 
     // Verify current password
-    const isCurrentPasswordValid = await bcrypt.compare(currentPassword, user.password);
+    const isCurrentPasswordValid = await bcrypt.compare(
+      currentPassword,
+      user.password,
+    );
     if (!isCurrentPasswordValid) {
       throw new Error("Current password is incorrect");
     }
@@ -1084,15 +1155,18 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Mark document request as read
-  async markDocumentRequestAsRead(userId: number, messageId: number): Promise<DocumentMessage | undefined> {
+  async markDocumentRequestAsRead(
+    userId: number,
+    messageId: number,
+  ): Promise<DocumentMessage | undefined> {
     const [updated] = await db
       .update(documentMessages)
       .set({ read: true, updatedAt: new Date() })
       .where(
         and(
           eq(documentMessages.id, messageId),
-          eq(documentMessages.userId, userId)
-        )
+          eq(documentMessages.userId, userId),
+        ),
       )
       .returning();
     return updated;
@@ -1107,8 +1181,8 @@ export class DatabaseStorage implements IStorage {
         and(
           eq(documentMessages.userId, userId),
           eq(documentMessages.read, false),
-          eq(documentMessages.messageType, "document_request")
-        )
+          eq(documentMessages.messageType, "document_request"),
+        ),
       );
   }
 
@@ -1120,33 +1194,51 @@ export class DatabaseStorage implements IStorage {
   }> {
     const user = await this.getUserById(userId);
     const applications = await this.getUserApplications(userId);
-    
+
     // Count uploaded documents
     let totalDocuments = 0;
-    applications.forEach(app => {
+    applications.forEach((app) => {
       const documentFields = [
-        app.passportDocument, app.academicDocuments, app.englishTestScore,
-        app.cvResume, app.statementOfPurpose, app.experienceLetters,
-        app.nationalIdDoc, app.passportPhoto, app.birthCertificate, app.financialDocuments
+        app.passportDocument,
+        app.academicDocuments,
+        app.englishTestScore,
+        app.cvResume,
+        app.statementOfPurpose,
+        app.experienceLetters,
+        app.nationalIdDoc,
+        app.passportPhoto,
+        app.birthCertificate,
+        app.financialDocuments,
       ];
-      totalDocuments += documentFields.filter(doc => doc && doc.trim() !== '').length;
+      totalDocuments += documentFields.filter(
+        (doc) => doc && doc.trim() !== "",
+      ).length;
     });
 
     return {
       user,
       applications,
-      totalDocuments
+      totalDocuments,
     };
   }
 
   // Consultation booking methods
-  async createConsultation(consultation: InsertConsultation): Promise<Consultation> {
-    const [created] = await db.insert(consultations).values(consultation).returning();
+  async createConsultation(
+    consultation: InsertConsultation,
+  ): Promise<Consultation> {
+    const [created] = await db
+      .insert(consultations)
+      .values(consultation)
+      .returning();
     return created;
   }
 
   async getUserConsultations(userId: number): Promise<Consultation[]> {
-    return await db.select().from(consultations).where(eq(consultations.userId, userId)).orderBy(desc(consultations.createdAt));
+    return await db
+      .select()
+      .from(consultations)
+      .where(eq(consultations.userId, userId))
+      .orderBy(desc(consultations.createdAt));
   }
 
   async getAllConsultations(): Promise<Consultation[]> {
@@ -1169,31 +1261,36 @@ export class DatabaseStorage implements IStorage {
           id: users.id,
           firstName: users.firstName,
           lastName: users.lastName,
-          email: users.email
-        }
+          email: users.email,
+        },
       })
       .from(consultations)
       .leftJoin(users, eq(consultations.userId, users.id))
       .orderBy(desc(consultations.createdAt));
   }
 
-  async updateConsultationStatus(id: number, status: string, meetingLink?: string, meetingNotes?: string): Promise<Consultation | undefined> {
-    const updates: any = { 
-      status, 
-      updatedAt: new Date() 
+  async updateConsultationStatus(
+    id: number,
+    status: string,
+    meetingLink?: string,
+    meetingNotes?: string,
+  ): Promise<Consultation | undefined> {
+    const updates: any = {
+      status,
+      updatedAt: new Date(),
     };
-    
+
     if (meetingLink) {
       updates.meetingLink = meetingLink;
     }
-    
+
     if (meetingNotes) {
       updates.meetingNotes = meetingNotes;
     }
-    
-    if (status === 'confirmed') {
+
+    if (status === "confirmed") {
       updates.confirmedAt = new Date();
-    } else if (status === 'completed') {
+    } else if (status === "completed") {
       updates.completedAt = new Date();
     }
 
@@ -1206,7 +1303,10 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteConsultation(id: number): Promise<Consultation | undefined> {
-    const [deleted] = await db.delete(consultations).where(eq(consultations.id, id)).returning();
+    const [deleted] = await db
+      .delete(consultations)
+      .where(eq(consultations.id, id))
+      .returning();
     return deleted;
   }
 
@@ -1224,7 +1324,10 @@ export class DatabaseStorage implements IStorage {
     return created;
   }
 
-  async updateNotice(id: number, updates: Partial<InsertNotice>): Promise<Notice | undefined> {
+  async updateNotice(
+    id: number,
+    updates: Partial<InsertNotice>,
+  ): Promise<Notice | undefined> {
     const [updated] = await db
       .update(notices)
       .set({ ...updates, updatedAt: new Date() })
@@ -1234,11 +1337,16 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteNotice(id: number): Promise<Notice | undefined> {
-    const [deleted] = await db.delete(notices).where(eq(notices.id, id)).returning();
+    const [deleted] = await db
+      .delete(notices)
+      .where(eq(notices.id, id))
+      .returning();
     return deleted;
   }
 
-  async getNoticesWithReadStatus(userId: number): Promise<(Notice & { isRead: boolean })[]> {
+  async getNoticesWithReadStatus(
+    userId: number,
+  ): Promise<(Notice & { isRead: boolean })[]> {
     const result = await db
       .select({
         id: notices.id,
@@ -1256,8 +1364,8 @@ export class DatabaseStorage implements IStorage {
         userNoticeReads,
         and(
           eq(userNoticeReads.noticeId, notices.id),
-          eq(userNoticeReads.userId, userId)
-        )
+          eq(userNoticeReads.userId, userId),
+        ),
       )
       .where(eq(notices.isActive, true))
       .orderBy(desc(notices.createdAt));
@@ -1273,21 +1381,24 @@ export class DatabaseStorage implements IStorage {
         userNoticeReads,
         and(
           eq(userNoticeReads.noticeId, notices.id),
-          eq(userNoticeReads.userId, userId)
-        )
+          eq(userNoticeReads.userId, userId),
+        ),
       )
-      .where(
-        and(
-          eq(notices.isActive, true),
-          isNull(userNoticeReads.userId)
-        )
-      );
+      .where(and(eq(notices.isActive, true), isNull(userNoticeReads.userId)));
 
     return result[0]?.count || 0;
   }
 
-  async markNoticeAsRead(userId: number, noticeId: number): Promise<UserNoticeRead> {
-    console.log("Storage: markNoticeAsRead called with userId:", userId, "noticeId:", noticeId);
+  async markNoticeAsRead(
+    userId: number,
+    noticeId: number,
+  ): Promise<UserNoticeRead> {
+    console.log(
+      "Storage: markNoticeAsRead called with userId:",
+      userId,
+      "noticeId:",
+      noticeId,
+    );
     try {
       const [userRead] = await db
         .insert(userNoticeReads)
@@ -1311,33 +1422,36 @@ export class DatabaseStorage implements IStorage {
         userNoticeReads,
         and(
           eq(userNoticeReads.noticeId, notices.id),
-          eq(userNoticeReads.userId, userId)
-        )
+          eq(userNoticeReads.userId, userId),
+        ),
       )
-      .where(
-        and(
-          eq(notices.isActive, true),
-          isNull(userNoticeReads.userId)
-        )
-      );
+      .where(and(eq(notices.isActive, true), isNull(userNoticeReads.userId)));
 
     if (unreadNotices.length > 0) {
-      const readEntries = unreadNotices.map(notice => ({
+      const readEntries = unreadNotices.map((notice) => ({
         userId,
         noticeId: notice.id,
       }));
 
-      await db.insert(userNoticeReads).values(readEntries).onConflictDoNothing();
+      await db
+        .insert(userNoticeReads)
+        .values(readEntries)
+        .onConflictDoNothing();
     }
   }
 
   // General inquiry methods implementation
-  async createGeneralInquiry(insertInquiry: InsertGeneralInquiry): Promise<{ inquiry: GeneralInquiry; credentials: { username: string; password: string } }> {
+  async createGeneralInquiry(insertInquiry: InsertGeneralInquiry): Promise<{
+    inquiry: GeneralInquiry;
+    credentials: { username: string; password: string };
+  }> {
     // Generate unique credentials
     const timestamp = Date.now().toString().slice(-6);
     const randomSuffix = Math.random().toString(36).substring(2, 6);
     const generatedUsername = `edu_${timestamp}_${randomSuffix}`;
-    const generatedPassword = Math.random().toString(36).substring(2, 12) + Math.random().toString(36).substring(2, 8);
+    const generatedPassword =
+      Math.random().toString(36).substring(2, 12) +
+      Math.random().toString(36).substring(2, 8);
 
     const [inquiry] = await db
       .insert(generalInquiries)
@@ -1350,12 +1464,31 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
 
+    const userData: RegisterUser = {
+      username: generatedUsername,
+      email: insertInquiry.email,
+      password: generatedPassword,
+      firstName: generatedUsername,
+      lastName: "",
+    };
+    console.log("User data:", userData);
+    const hashedPassword = await bcrypt.hash(generatedPassword, 12);
+    const [user] = await db
+      .insert(users)
+      .values({
+        ...userData,
+        password: hashedPassword,
+        role: "user",
+        isActive: true,
+      })
+      .returning();
+    console.log("Created user:", user);
     return {
       inquiry,
       credentials: {
         username: generatedUsername,
         password: generatedPassword,
-      }
+      },
     };
   }
 
@@ -1378,7 +1511,7 @@ export class DatabaseStorage implements IStorage {
     id: number,
     status: string,
     notes?: string,
-    assignedTo?: number
+    assignedTo?: number,
   ): Promise<GeneralInquiry | undefined> {
     const updateData: any = {
       status,
@@ -1410,7 +1543,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   // English Book Applications
-  async createEnglishBookApplication(application: InsertEnglishBookApplication): Promise<EnglishBookApplication> {
+  async createEnglishBookApplication(
+    application: InsertEnglishBookApplication,
+  ): Promise<EnglishBookApplication> {
     const [result] = await db
       .insert(englishBookApplications)
       .values(application)
@@ -1425,12 +1560,15 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(englishBookApplications.createdAt));
   }
 
-  async updateEnglishBookApplicationStatus(id: number, status: string): Promise<EnglishBookApplication | undefined> {
+  async updateEnglishBookApplicationStatus(
+    id: number,
+    status: string,
+  ): Promise<EnglishBookApplication | undefined> {
     const [application] = await db
       .update(englishBookApplications)
-      .set({ 
-        status, 
-        updatedAt: new Date() 
+      .set({
+        status,
+        updatedAt: new Date(),
       })
       .where(eq(englishBookApplications.id, id))
       .returning();
@@ -1438,7 +1576,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Destination booking operations
-  async createDestinationBooking(booking: InsertDestinationBooking): Promise<DestinationBooking> {
+  async createDestinationBooking(
+    booking: InsertDestinationBooking,
+  ): Promise<DestinationBooking> {
     const [newBooking] = await db
       .insert(destinationBookings)
       .values(booking)

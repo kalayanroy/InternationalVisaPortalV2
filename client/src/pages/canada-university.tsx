@@ -27,7 +27,7 @@ import { useEffect } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import heroImage from "@assets/Canada_1_1.jpg";
+import heroImage from "@assets/Canada-2.jpg";
 export default function CanadaUniversity() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump

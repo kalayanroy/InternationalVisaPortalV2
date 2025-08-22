@@ -32,7 +32,7 @@ import {
   Award,
   Users,
 } from "lucide-react";
-import heroImage from "@assets/Hero_page_5.jpg";
+import heroImage from "@assets/Book-Consultation.jpg";
 
 const consultationTypes = [
   {

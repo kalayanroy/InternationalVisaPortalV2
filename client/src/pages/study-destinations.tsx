@@ -39,7 +39,8 @@ import { Link } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { useQuery } from "@tanstack/react-query";
-
+//All-Destinations-1.jpg
+import heroImage from "@assets/All-Destinations-1.jpg";
 // Country data based on the provided images
 const countries = [
   {
@@ -889,8 +890,7 @@ export default function StudyDestinations() {
         <div
           className="absolute inset-0 bg-cover bg-center opacity-40"
           style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&h=400&fit=crop&auto=format')",
+            backgroundImage: `url(${heroImage})`,
           }}
         />
         <div className="absolute inset-0 bg-black/40" />

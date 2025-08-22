@@ -38,12 +38,7 @@ const popularFields = [
   "MBA",
 ];
 
-const popularCourseLevels = [
-  "Undergraduate",
-  "Postgraduate", 
-  "PhD",
-  "Diploma",
-];
+const popularCourseLevels = ["Undergraduate", "Postgraduate", "PhD", "Diploma"];
 
 const allCountries = [
   {
@@ -488,7 +483,7 @@ export default function FindPerfectMatch() {
         {/* Header */}
         <div className="text-center mb-8">
           <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent mb-4">
-            Find Your Perfect Match
+            Find Your University
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Search universities, courses, and countries to discover your ideal

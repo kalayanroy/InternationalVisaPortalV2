@@ -163,7 +163,7 @@ function FloatingButton() {
   return (
     <>
       {/* Desktop view: left vertical */}
-      <div className="hidden sm:flex fixed left-0 top-1/2 transform -translate-y-1/2 z-50">
+      <div className="hidden sm:flex fixed left-2 top-1/2 transform -translate-y-1/2 z-50">
         <div
           onClick={handleClick}
           className="bg-teal-600 hover:bg-teal-700 text-white

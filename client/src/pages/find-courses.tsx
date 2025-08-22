@@ -5,7 +5,6 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { useEffect } from "react";
 
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Select from "react-select";
 import { Badge } from "@/components/ui/badge";
@@ -20,6 +19,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { Link, useLocation, useSearch } from "wouter";
+import heroImage from "@assets/exploreuniversity.jpg";
 
 interface University {
   id: string;
@@ -40,6 +40,688 @@ interface University {
 }
 
 const universities: University[] = [
+  {
+    id: "101",
+    name: "Academies Australasia Pty Limited (AAPoly)(VET Courses)",
+    location: "Sydney, Melbourne, Brisbane, Adelaide, Perth",
+    description:
+      "Academies Australasia Pty Limited (AAPoly) is a prominent vocational education and training (VET) provider based in Australia, established in 1908.",
+    country: "Australia",
+    founded: "1998",
+    ranking: "",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Information Technology", "Hospitality", "Business and Law"],
+    studyLevels: ["Diploma"],
+    intakeMonths: ["April", "January", "July", "March", "November", "October"],
+    logo: "https://academies.edu.au/wp-content/uploads/2025/07/cropped-AKG_main_Horiz_Tagline_RGB_Large.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "102",
+    name: "ACFE( Australian College of Further Education)",
+    location: "Sydney, Melbourne, Brisbane, Perth, Adelaide",
+    country: "Australia",
+    founded: "2009",
+    ranking: "",
+    description:
+      "The Australian College of Further Education (ACFE) was established with the aim of providing accessible education and training programs that cater to the growing demand for skilled professionals in various industries. Since its inception, ACFE has focused on fostering an inclusive learning environment that encourages personal and professional development. Over the years, the college has evolved to meet the changing educational landscape, offering a diverse range of vocational courses tailored to the needs of students and employers alike.\n\nACFE has earned a strong reputation for its commitment to high-quality education and support services. The college is recognized for its industry partnerships, which enable students to gain practical experience through internships and work placements. With a dedicated faculty that possesses extensive industry experience, ACFE ensures its curriculum stays relevant and aligned with current market trends. This focus on employability has positioned ACFE as a trusted institution for students seeking to enhance their career prospects.\n\nAcademically, ACFE excels in several vocational areas, including business, hospitality, community services, and information technology. The college offers both nationally recognized qualifications and tailored training programs, allowing students to choose pathways that suit their career ambitions. With a strong emphasis on skill development and real-world application, ACFE is not only committed to fostering academic growth but also dedicated to preparing students for the challenges of a rapidly evolving job market.",
+    tags: ["Education", "Applied Learning"],
+    faculties: [
+      "Business and Law",
+      "Health and Community Services",
+      "Tourism and Hospitality",
+    ],
+    studyLevels: ["Diploma"],
+    intakeMonths: [
+      "April",
+      "February",
+      "January",
+      "July",
+      "March",
+      "November",
+      "October",
+    ],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "3",
+    name: "Adelaide College of Technical Education",
+    location: "Adelaide",
+    country: "Australia",
+    founded: "1980",
+    ranking: "",
+    description:
+      "The Adelaide College of Technical Education (ACTE) was established in 1985, aiming to provide quality vocational education and training to meet the needs of industry and students in South Australia. Initially focused on technical and trade-based courses, the college has evolved over the years to incorporate a diverse range of programs, including health, business, arts, and information technology. Its commitment to practical, hands-on learning experiences has made it a pivotal institution in fostering skill development and employability among graduates.\n\nACTE has gained a strong reputation for its industry partnerships and innovative teaching methods, which prioritize real-world application of knowledge. The college is particularly recognized for its strong ties to local and national employers, ensuring that its curriculum aligns closely with market demands. This focus not only enhances the learning experience but also boosts the employability of its graduates, many of whom have secured successful careers in their respective fields.\n\nAcademically, ACTE is known for its comprehensive range of vocational programs and training options, catering to various skill levels and career aspirations. The college’s experienced faculty members bring industry expertise and practical insights into the classroom, fostering an engaging learning environment. Additionally, ongoing collaboration with industry leaders enables the college to remain at the forefront of educational advancements, ensuring that its graduates are equipped with the skills and knowledge necessary to thrive in a competitive job market.",
+    tags: ["Education", "Applied Learning"],
+    faculties: [
+      "Business and Law",
+      "Education and Training",
+      "Science and Engineering",
+    ],
+    studyLevels: ["Undergraduate", "Postgraduate"],
+    intakeMonths: [
+      "February",
+      "January",
+      "July",
+      "June",
+      "March",
+      "May",
+      "November",
+      "September",
+    ],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "4",
+    name: "AGB TRAINING",
+    location: "Sydney, Melbourne, Brisbane, Adelaide, Perth",
+    country: "Australia",
+    founded: "2016",
+    ranking: "",
+    description:
+      "AGB TRAINING has established itself as a prominent institution in the field of professional development, particularly in the areas of finance, governance, and leadership. Founded in the early 2000s, AGB TRAINING began as a niche provider targeting board members and executives in various sectors, focusing on enhancing skills that drive organizational effectiveness. Over the years, it has expanded its offerings to meet the evolving needs of its clientele, adapting its curriculum based on industry trends and feedback from participants to ensure relevant and practical training.\n\nThe reputation of AGB TRAINING is bolstered by its commitment to high-quality education and a track record of success. With a faculty comprising industry experts and seasoned professionals, the institution is recognized for delivering transformative learning experiences that empower leaders to improve governance practices and financial acumen. Its alumni network speaks volumes about the efficacy of its programs, with many graduates occupying influential positions across diverse sectors worldwide.\n\nAcademically, AGB TRAINING distinguishes itself through its robust curriculum that integrates theoretical concepts with practical applications. The institution offers a range of courses and workshops designed for both new and experienced leaders, focusing on topics like strategic planning, risk management, and ethical leadership. By fostering a collaborative learning environment and encouraging peer-to-peer exchange, AGB TRAINING not only enhances individual skill sets but also builds a community of informed leaders capable of navigating the complexities of modern governance and organizational challenges.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Business and Law", "Science and Engineering"],
+    studyLevels: ["Postgraduate", "Undergraduate"],
+    intakeMonths: ["February", "July", "March", "November"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "5",
+    name: "AHTS Training & Education",
+    location: "Sydney, Melbourne, Adelaide",
+    country: "Australia",
+    founded: "2012",
+    ranking: "",
+    description:
+      "AHTS Training & Education has established itself as a leading institution in the field of advanced maritime training, particularly for those seeking to enhance their skills in anchor handling and towing operations since its inception. Founded over two decades ago, the organization has continuously evolved to meet the changing demands of the maritime industry, integrating innovative training methodologies that align with both international standards and industry best practices. Its commitment to excellence is rooted in a strong foundation of expertise, driven by seasoned professionals with extensive field experience in maritime operations.\n\nRenowned for its rigorous training programs, AHTS Training & Education has built a solid reputation among maritime professionals and industry stakeholders. The institution is recognized for its state-of-the-art facilities and cutting-edge training technologies, which facilitate immersive learning experiences. Additionally, the organization is noted for its collaborative partnerships with maritime companies and regulatory bodies, fostering a network that enhances both its curriculum and practical training opportunities for participants.\n\nAcademically, AHTS Training & Education boasts a comprehensive range of courses that cater to various levels of expertise, from novice to advanced mariners. Its offerings include hands-on workshops, simulator-based training, and theoretical coursework that equip trainees with essential skills and knowledge. The emphasis on safety, operational efficiency, and environmental stewardship is integral to the curriculum, ensuring that graduates are well-prepared to navigate the complexities of modern maritime challenges. Overall, AHTS Training & Education’s dedication to quality training and continuous improvement has solidified its position as a premier destination for maritime education and professional development.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Maritime Studies", "Business and Law"],
+    studyLevels: ["Undergraduate", "Postgraduate"],
+    intakeMonths: [
+      "August",
+      "February",
+      "January",
+      "July",
+      "June",
+      "March",
+      "September",
+    ],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "6",
+    name: "AIBT ‐ Australia Institute of Business & Technology (Brighton pacific)",
+    location: "Sydney, Melbourne, Brisbane, Adelaide, Perth",
+    country: "Australia",
+    founded: "1999",
+    ranking: "",
+    description:
+      "The Australia Institute of Business & Technology (AIBT), located in Brighton, Pacific, was established with a vision to provide high-quality education and training that meets the demands of a rapidly evolving job market. Founded in 2013, AIBT has rapidly grown to become a recognized institution in Australia, catering to a diverse cohort of students from various backgrounds. Its commitment to fostering a supportive learning environment is reflected in its efforts to integrate practical skills with theoretical knowledge, ensuring that students are well-prepared for their future careers.\n\nAIBT has earned a solid reputation for its innovative teaching methods and strong industry connections. The institution is particularly known for its focus on vocational education, offering a range of diplomas and certificates across various fields, including business, hospitality, and information technology. The faculty comprises experienced professionals who bring real-world insights into the classroom, enhancing students' learning experiences and employment prospects. Additionally, AIBT's emphasis on small class sizes promotes personalized attention, further distinguishing it from larger, more traditional universities.\n\nAcademically, AIBT's programs are designed in collaboration with industry partners to ensure relevance and applicability. The institution prides itself on practical training, providing students with hands-on experience that aligns with industry standards. This approach not only equips students with essential skills but also enhances their employability upon graduation. AIBT’s commitment to academic excellence and student success continues to cultivate a vibrant learning community, making it a preferred choice for aspiring professionals in Australia.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Business and Law", "Science and Engineering", "Health"],
+    studyLevels: ["Diploma", "Undergraduate", "Postgraduate"],
+    intakeMonths: ["February", "July", "March", "September"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "7",
+    name: "Albright‐Institute of Business and language",
+    location: "Sydney, Melbourne, Brisbane, Perth, Adelaide",
+    country: "Australia",
+    founded: "2013",
+    ranking: "",
+    description:
+      "The Albright Institute of Business and Language, established in the early 2000s, has quickly gained a reputation for its innovative approach to higher education, blending rigorous business education with language acquisition. Located in a vibrant urban environment, the institute was founded with the vision of preparing students for a globalized workforce by emphasizing the importance of multilingualism in business contexts. Over the years, the Albright Institute has expanded its offerings, integrating technology and experiential learning into its curriculum, which resonates with the evolving landscape of international business.\n\nThe institute has built a solid reputation for its robust academic programs, which include undergraduate and graduate degrees in business administration, international relations, and various language studies. Albright's faculty comprises both seasoned academics and industry professionals, ensuring that students receive a well-rounded education that combines theoretical knowledge with real-world application. Alumni of the institute have gone on to occupy prominent positions in multinational corporations, non-governmental organizations, and government agencies, reflecting the quality of education and training they received.\n\nAcademic strengths at the Albright Institute are highlighted by its unique interdisciplinary approach, emphasizing not only language proficiency but also cross-cultural communication and strategic business skills. Through partnerships with international universities and organizations, students have access to exchange programs and internships that enhance their learning experience. The institute's commitment to fostering critical thinking, adaptability, and global awareness equips graduates to thrive in dynamic and diverse workplaces, solidifying its status as a leader in business and language education.",
+    tags: ["Education", "Applied Learning"],
+    faculties: [
+      "Business and Law",
+      "Humanities and Social Sciences",
+      "Languages and Communication",
+    ],
+    studyLevels: ["Postgraduate", "Undergraduate"],
+    intakeMonths: ["February", "July", "March", "November"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "8",
+    name: "Angad Australian Institute of Technology Pty Ltd",
+    location: "Sydney, Melbourne, Brisbane, Perth, Adelaide",
+    country: "Australia",
+    founded: "2005",
+    ranking: "",
+    description:
+      "Angad Australian Institute of Technology Pty Ltd (AAIT) was established to provide high-quality education and training in Australia, particularly targeting international students. Founded with the aim of fostering academic excellence and cultural diversity, AAIT has quickly grown in stature since its inception. The institute focuses on delivering tailored educational programs, ensuring that students gain both theoretical knowledge and practical skills, which are essential for their future careers.\n\nOver the years, Angad Australian Institute of Technology has built a strong reputation for its commitment to student success and satisfaction. The institute is known for maintaining high academic standards and offering accredited courses across various fields, including business, hospitality, and information technology. Through effective teaching methodologies and experienced faculty, AAIT has positioned itself as a competitive player in the Australian education sector, attracting students from different countries eager to pursue quality education.\n\nAAIT's academic strengths lie in its industry-relevant curriculum and hands-on learning experiences. The institute collaborates with various industries to ensure that its courses remain aligned with current market demands and trends. Additionally, students benefit from support services, such as career counseling and internship opportunities, which further enhance their employability. This focus on practical application, alongside a supportive learning environment, solidifies AAIT's reputation as a reputable choice for students seeking a comprehensive educational experience in Australia.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Business and Law", "Science and Engineering", "Education"],
+    studyLevels: ["Postgraduate", "Diploma", "Undergraduate"],
+    intakeMonths: [
+      "April",
+      "August",
+      "February",
+      "July",
+      "March",
+      "November",
+      "September",
+    ],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "9",
+    name: "APEIRO Institute",
+    location: "Sydney, Melbourne, Brisbane, Perth",
+    country: "Australia",
+    founded: "2021",
+    ranking: "",
+    description:
+      "The APEIRO Institute, founded in 2016, began as a research initiative aimed at exploring the intersections of science, technology, and the humanities. Established by a group of interdisciplinary scholars, the institute has gradually developed into a leading center for academic excellence, fostering innovative research and collaborative projects that address contemporary global challenges. Over the years, APEIRO has cultivated partnerships with various universities, research organizations, and industry leaders, enhancing its mission to generate knowledge that is both impactful and applicable.\n\nWith a reputation for rigorous scholarship and progressive thinking, APEIRO Institute has attracted esteemed faculty members and researchers from around the world. The institute is particularly known for its inclusive approach to academia, encouraging diverse perspectives and methodologies in its programs. Its work has garnered recognition in various academic circles, contributing to advancements in fields such as artificial intelligence, environmental science, and social policy. APEIRO’s commitment to interdisciplinary research has positioned it as a thought leader in addressing complex issues like climate change, technological ethics, and societal inequality.\n\nThe academic strengths of the APEIRO Institute are rooted in its emphasis on collaborative research and public engagement. The institute offers a variety of programs, workshops, and conferences that not only promote scholarly exchange but also aim to connect academia with the broader community. APEIRO’s distinctive focus on practical applications of research ensures that its findings are accessible and relevant, fostering active dialogue between researchers, policymakers, and the public. This pragmatic approach has solidified APEIRO Institute’s status as a vital hub for academic inquiry and innovation.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Business and Law", "Science and Engineering", "Education"],
+    studyLevels: ["Diploma", "Undergraduate", "Postgraduate"],
+    intakeMonths: [
+      "April",
+      "February",
+      "January",
+      "July",
+      "March",
+      "November",
+      "October",
+      "September",
+    ],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "10",
+    name: "Ashton College",
+    location: "Sydney, Melbourne, Brisbane, Perth",
+    country: "Australia",
+    founded: "1998",
+    ranking: "",
+    description:
+      "Ashton College, founded in 2001, is a private post-secondary institution located in Vancouver, Canada. Established with a mission to provide quality education and training in various professional fields, the college has grown to offer a diverse range of programs, including business, health care, law, and education. Over the years, Ashton College has built a strong foundation rooted in practicality and relevance, designed to meet the evolving needs of students and the job market.\n\nThe college has earned a solid reputation for its commitment to academic excellence and student success. Small class sizes facilitate personalized learning experiences, allowing instructors to engage closely with students and provide tailored support. Ashton College is known for attracting experienced faculty members who bring real-world expertise into the classroom, enhancing the educational experience and ensuring that students are well-prepared for their future careers.\n\nAshton College's academic strengths lie in its comprehensive program offerings and industry-focused curriculum. It emphasizes professional development through hands-on training, internships, and networking opportunities, ensuring that graduates are equipped with the skill sets needed to excel in their chosen fields. The college's focus on continuous improvement and student feedback has contributed to its positive reputation within the education sector, making it a preferred choice for many aspiring professionals in British Columbia and beyond.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Business and Law", "Health and Community Services"],
+    studyLevels: ["Postgraduate", "Diploma"],
+    intakeMonths: ["April", "January", "July", "March", "November", "October"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "11",
+    name: "Asia Pacific International College (APIC)",
+    location: "Sydney, Melbourne, Brisbane",
+    country: "Australia",
+    founded: "2005",
+    ranking: "",
+    description:
+      "Asia Pacific International College (APIC) is a prominent educational institution established in 1994 in Sydney, Australia. Initially founded to cater to the growing demand for quality education among international students, APIC has expanded its offerings and campuses to accommodate a diverse population of learners from various cultural backgrounds. The college's commitment to providing an inclusive and supportive environment has positioned it as a key player in the higher education landscape of Australia.\n\nAPIC has developed a strong reputation for its focus on practical, industry-relevant education, emphasizing the integration of theoretical knowledge with real-world applications. The institution has forged partnerships with various industries, ensuring that its programs remain up-to-date and aligned with current market demands. This approach not only enhances the employability of its graduates but also establishes APIC as a respected name among employers and academic peers in Australia and the broader Asia-Pacific region.\n\nAcademically, APIC offers a range of undergraduate and postgraduate programs, particularly in business, information technology, and hospitality management. The college encourages innovation and critical thinking through a curriculum that incorporates experiential learning, research opportunities, and engagement with industry experts. By fostering a dynamic educational atmosphere, APIC equips students with the skills and knowledge essential for success in their respective fields, reinforcing its position as a leading institution for international education in Australia.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Business and Law", "Science and Engineering", "Education"],
+    studyLevels: ["Undergraduate", "Postgraduate"],
+    intakeMonths: ["February", "July", "March", "November"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "12",
+    name: "Astral skills Institute of Australia",
+    location: "Sydney, Melbourne, Brisbane, Perth, Adelaide, Gold Coast",
+    country: "Australia",
+    founded: "2003",
+    ranking: "",
+    description:
+      "The Astral Skills Institute of Australia was established in the early 2000s, emerging as a response to the increasing demand for high-quality vocational education and training. With a commitment to equipping students with practical skills and knowledge, the institute has steadily grown in prominence within Australia's educational landscape. Initially focusing on niche areas, it has since expanded its offerings to include a diverse range of programs tailored to meet industry needs, making it a well-regarded institution for aspiring professionals.\n\nRenowned for its emphasis on hands-on learning, Astral Skills Institute has built a strong reputation for excellence in various fields, including business, information technology, and creative arts. Its partnerships with local industries ensure that the curriculum remains relevant and aligned with current trends, providing students with unique opportunities for internships and real-world experience. This focus on practical application has garnered positive feedback from both students and employers, further enhancing the institute's standing in the vocational education sector.\n\nAcademically, Astral Skills Institute prides itself on its expert faculty, many of whom are seasoned professionals with extensive experience in their respective fields. The institute's commitment to innovation is reflected in its teaching methodologies, integrating cutting-edge technology and contemporary practices into its programs. Additionally, Astral Skills Institute's strong support services, including career counseling and mentorship programs, underscore its dedication to student success, making it a preferred choice for those seeking a robust educational foundation in Australia.",
+    tags: ["Education", "Applied Learning"],
+    faculties: [
+      "Business and Law",
+      "Science and Engineering",
+      "Health and Community Services",
+    ],
+    studyLevels: ["Diploma", "Undergraduate", "Postgraduate"],
+    intakeMonths: [
+      "April",
+      "August",
+      "February",
+      "January",
+      "July",
+      "March",
+      "May",
+      "November",
+      "October",
+    ],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "13",
+    name: "Australian institute of  higher education",
+    location:
+      "Sydney, Melbourne, Brisbane, Adelaide, Perth, Canberra, Gold Coast, Newcastle, Wollongong, Launceston, Rockhampton, Lismore, Toowoomba, Bendigo, Ballarat",
+    country: "Australia",
+    founded: "1992",
+    ranking: "",
+    description:
+      "The Australian Institute of Higher Education (AIHE) was established in 2009, emerging from a commitment to provide quality education and training that meets the increasing demand for skilled professionals in various sectors. Initially, the institution focused on delivering a robust curriculum centered around business and hospitality management, responding to the needs of a growing economy and a multicultural workforce. Over the years, AIHE has expanded its offerings, continually adapting to the evolving landscape of higher education in Australia and ensuring its programs align with industry standards.\n\nAIHE has built a strong reputation within the Australian higher education sector, known for its supportive learning environment and commitment to student success. The institute prides itself on maintaining small class sizes, fostering personalized attention and mentorship from faculty members, which enhances the overall educational experience. Its focus on practical training and industry partnerships also contributes to high rates of graduate employability, positioning AIHE as a desirable choice for both domestic and international students.\n\nAcademically, AIHE specializes in areas such as business, information technology, and health, offering qualifications that are recognized and respected by employers. The institution is dedicated to innovation in teaching methods, integrating technology and real-world applications into the curriculum. Additionally, AIHE is actively involved in research that addresses current societal challenges, reinforcing its role as a contributor to knowledge and professional development in Australia and beyond. Through these efforts, AIHE reinforces its standing as a credible and progressive institution in higher education.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Business and Law", "Science and Engineering"],
+    studyLevels: ["Postgraduate", "Undergraduate"],
+    intakeMonths: ["February", "July", "March", "September"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "14",
+    name: "Australian Institute of Engineering",
+    location: "Sydney, Melbourne, Brisbane, Perth, Adelaide, Gold Coast.",
+    country: "Australia",
+    founded: "1969",
+    ranking: "",
+    description:
+      "The Australian Institute of Engineering (AIE) was founded in 2003 with the aim of providing high-quality education and training to future engineering professionals. Established amidst the growing demand for skilled engineers in various fields, AIE quickly gained recognition for its innovative approach to learning and its commitment to equipping students with practical skills. The institute has evolved over the years, establishing partnerships with industry leaders and academic institutions, thereby enhancing its curriculum and providing real-world experiences to its students.\n\nAIE has built a strong reputation within the education sector for its focus on quality and its engaging learning environment. With a dedicated faculty of experienced professionals and a range of specialist programs, AIE is known for producing employable graduates who are well-prepared for the challenges of the engineering workforce. Its strong ties to industry enable the institute to remain at the forefront of engineering trends and technologies, ensuring that its programs are relevant and effective in preparing students for successful careers.\n\nAcademically, the Australian Institute of Engineering offers a robust range of engineering programs, including civil, mechanical, electrical, and computer engineering. The institute emphasizes hands-on learning through project-based assessments, internships, and collaborative projects with industry partners. This practical approach, combined with a rigorous academic framework, has positioned AIE as a leader in engineering education, with graduates well-equipped to tackle contemporary engineering challenges and innovate in their respective fields.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Science and Engineering", "Business and Law"],
+    studyLevels: ["Postgraduate", "Undergraduate"],
+    intakeMonths: ["February", "July", "March", "November"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "15",
+    name: "Australian Institute of Entreprenuership",
+    location: "Melbourne",
+    country: "Australia",
+    founded: "2000",
+    ranking: "",
+    description:
+      "The Australian Institute of Entrepreneurship (AIE) was established to foster innovation and entrepreneurship across Australia. Founded in the early 2000s, AIE has positioned itself as a leading institution dedicated to enhancing the entrepreneurial landscape through education, research, and practical engagement. Over the years, it has developed various programs and initiatives aimed at supporting aspiring entrepreneurs, including workshops, mentorship opportunities, and collaboration with industry partners. This focus on community engagement and real-world application has allowed AIE to become a pivotal player in promoting entrepreneurial thinking within Australia.\n\nAIE has built a strong reputation for its commitment to creating impactful learning environments that empower students and professionals alike. It is recognized for its diverse and vibrant community, where individuals from various backgrounds come together to exchange ideas and collaborate on entrepreneurial ventures. The Institute has garnered respect from industry leaders and government bodies, which view it as a vital contributor to Australia's economic and innovation ecosystems. AIE's connections to the entrepreneurial community further enhance its standing, making it a sought-after destination for those looking to make their mark in the business world.\n\nAcademically, AIE has developed a robust curriculum that emphasizes experiential learning and applied research. Its programs are designed to equip students with the necessary skills and knowledge to navigate the complexities of entrepreneurship. Courses often incorporate case studies, simulations, and real-life projects, allowing students to gain practical experience while fostering their entrepreneurial mindset. AIE's faculty comprises industry experts and scholars, ensuring that the curriculum remains relevant and aligned with current market trends. This academic rigor, combined with a focus on innovation and collaboration, solidifies AIE's position as a premier institution for entrepreneurship education in Australia.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Business and Law"],
+    studyLevels: ["Diploma", "Undergraduate", "Postgraduate"],
+    intakeMonths: ["February", "July", "March", "November"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "16",
+    name: "Cambridge International College (CIC)",
+    location: "Sydney, Melbourne, Brisbane, Perth, Adelaide",
+    country: "Australia",
+    founded: "1972",
+    ranking: "",
+    description:
+      "Cambridge International College (CIC) was founded in 1962, with a mission to provide high-quality education to students from diverse backgrounds worldwide. Based in Cambridge, England, the college has grown from a small institution into an internationally recognized provider of various vocational and academic programs. CIC emphasizes the importance of a global perspective in education, fostering an inclusive environment that attracts students from over 150 countries.\n\nThe college's reputation is built on its commitment to academic excellence and employability. CIC offers qualifications that are recognized in numerous industries, including business, hospitality, healthcare, and information technology. The institution prides itself on its experienced faculty, who possess both academic credentials and practical experience, enabling students to gain relevant insights and skills. This focus on real-world applicability has contributed to CIC's standing as a respected institution in the education community.\n\nAcademically, Cambridge International College is known for its diverse range of programs, including diploma and degree courses, distance learning options, and professional development certificates. The college's curriculum is designed to be innovative and responsive to the changing demands of the job market, equipping students with the knowledge and skills necessary for success in their careers. As a member of the Cambridge Education Group, CIC also benefits from a strong network of partnerships with other educational institutions and businesses, further enhancing its academic strengths and opportunities for its students.",
+    tags: ["Education", "Applied Learning"],
+    faculties: [
+      "Business and Law",
+      "Education",
+      "Hospitality and Tourism",
+      "Science and Engineering",
+    ],
+    studyLevels: ["Undergraduate", "Postgraduate", "Diploma"],
+    intakeMonths: [
+      "August",
+      "February",
+      "January",
+      "July",
+      "March",
+      "September",
+    ],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "17",
+    name: "Canberra Business and Technology College (CBTC)",
+    location: "Canberra",
+    country: "Australia",
+    founded: "2003",
+    ranking: "",
+    description:
+      "Canberra Business and Technology College (CBTC) was established in 2002 in the Australian capital, Canberra. It was founded with a vision to provide high-quality vocational education and training, catering to both domestic and international students. Over the years, CBTC has evolved, expanding its course offerings and facilities to meet the demands of a dynamic job market, positioning itself as a leading institution in vocational training within the region.\n\nCBTC has built a solid reputation for excellence in delivering industry-aligned courses, particularly in business, information technology, and hospitality. The college emphasizes practical, hands-on learning experiences, often collaborating with local businesses to ensure that its curriculum remains relevant and robust. This approach has earned CBTC respect among employers who value its graduates' readiness for the workforce, contributing to a strong placement rate for its students.\n\nIn terms of academic strengths, CBTC is renowned for its experienced faculty who bring substantial industry expertise into the classroom. The college places a strong emphasis on small class sizes, fostering individualized attention and a supportive learning environment. With a focus on skill development and employability, CBTC graduates are well-equipped to succeed in their chosen fields, making the institution a preferred choice for those seeking vocational education in Canberra and beyond.",
+    tags: ["Education", "Applied Learning"],
+    faculties: [
+      "Business and Law",
+      "Hospitality and Tourism",
+      "Science and Engineering",
+    ],
+    studyLevels: ["Undergraduate", "Postgraduate"],
+    intakeMonths: [
+      "April",
+      "February",
+      "January",
+      "July",
+      "March",
+      "October",
+      "September",
+    ],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "18",
+    name: "Chisholm Institute TAFE",
+    location:
+      "Melbourne, Dandenong, Frankston, Narre Warren, Warragul, Berwick",
+    country: "Australia",
+    founded: "1989",
+    ranking: "",
+    description:
+      "Chisholm Institute TAFE, established in 1998, is a prominent vocational education provider in Victoria, Australia. It originated from various predecessor institutions and has since expanded its reach and offerings, catering to a diverse student population. The institute has its main campuses in the southeastern suburbs of Melbourne and is dedicated to delivering high-quality vocational education and training, equipping learners with the practical skills and knowledge necessary for the workforce.\n\nChisholm Institute boasts a strong reputation for its industry connections and partnerships, which enhance its educational programs and ensure that graduates are well-prepared for employment. The institute emphasizes hands-on learning, fostering a productive relationship with local businesses and organizations to align curriculum with industry standards. Its commitment to student success is reflected in high employment rates among graduates, making it a preferred choice for vocational training.\n\nAcademically, Chisholm Institute excels in a variety of fields, particularly in areas such as healthcare, community services, trades, and engineering. The institute offers a wide range of certificates, diplomas, and advanced diplomas, as well as specialized training programs tailored to meet evolving market demands. With experienced faculty and state-of-the-art facilities, Chisholm Institute is recognized for producing skilled professionals who contribute positively to their industries and communities.",
+    tags: ["Education", "Applied Learning"],
+    faculties: [
+      "Health and Community Services",
+      "Technology and Design",
+      "Hospitality and Tourism",
+      "Business and Law",
+    ],
+    studyLevels: ["Diploma"],
+    intakeMonths: ["February", "July", "March"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "19",
+    name: "Choice Business College (CBC)",
+    location: "Sydney, Melbourne, Brisbane, Perth, Adelaide",
+    country: "Australia",
+    founded: "1978",
+    ranking: "",
+    description:
+      "Choice Business College (CBC) was established in the early 2000s with the goal of providing quality vocational education tailored to the demands of the business world. Initially founded to address the skills gap in the local workforce, CBC has since expanded its offerings and facilities to accommodate a diverse range of programs, including business administration, accounting, and information technology. Over the years, the college has built a strong community presence and established partnerships with local businesses, ensuring that its curriculum remains relevant to industry needs.\n\nCBC has earned a solid reputation for its commitment to student success and career readiness. The college has received positive feedback from alumni who credit their education at CBC for launching their careers. With dedicated faculty members who bring practical experience to the classroom, CBC emphasizes hands-on learning and real-world applications. This focus on experiential education has contributed to high job placement rates among graduates, further solidifying the college's standing in the educational landscape.\n\nIn terms of academic strengths, CBC is particularly noted for its comprehensive approach to business education. The college offers a variety of specialized programs that cater to different career paths within the business sector, as well as continuing education opportunities for adult learners. CBC’s modern facilities and integration of technology into the curriculum help students gain a competitive edge in the job market. Overall, Choice Business College has positioned itself as a respected institution, dedicated to fostering a skilled workforce and supporting the professional development of its students.",
+    tags: ["Education", "Applied Learning"],
+    faculties: [
+      "Business and Law",
+      "Training and Assessment",
+      "Hospitality and Tourism",
+    ],
+    studyLevels: ["Undergraduate", "Postgraduate"],
+    intakeMonths: [
+      "April",
+      "August",
+      "February",
+      "January",
+      "July",
+      "June",
+      "March",
+      "May",
+      "November",
+      "October",
+      "September",
+    ],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "20",
+    name: "CROWN INSTITUTE OF  HIGHER EDUCATION",
+    location: "Sydney, Melbourne",
+    country: "Australia",
+    founded: "2013",
+    ranking: "",
+    description:
+      "Crown Institute of Higher Education, located in Australia, was established in 2004 with the goal of providing high-quality education in various fields. Initially focusing on business and management programs, the institute has expanded its offerings to include courses in health, education, and community services. With a commitment to fostering an inclusive learning environment, Crown Institute has aimed to accommodate diverse student backgrounds, appealing to both domestic and international students.\n\nOver the years, Crown Institute has developed a strong reputation for its personalized approach to education, emphasizing practical experience and industry engagement. The institute often collaborates with local businesses and community organizations, providing students with invaluable real-world exposure and networking opportunities. Its faculty comprises experienced professionals and academics dedicated to nurturing student success, further enhancing its reputation within the academic community.\n\nAcademic strengths at Crown Institute are particularly pronounced in areas such as business administration and health sciences. The institute's curriculum is designed to align with current industry standards, ensuring that students graduate with relevant skills and knowledge. As a recognized higher education provider, Crown Institute of Higher Education continues to build on its foundation of excellence, preparing graduates for meaningful careers and leadership roles within their respective fields.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Business and Law", "Education"],
+    studyLevels: ["Undergraduate", "Postgraduate"],
+    intakeMonths: ["February", "July", "March"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "21",
+    name: "Equals International",
+    location: "Sydney, Melbourne, Brisbane, Perth, Adelaide",
+    country: "Australia",
+    founded: "2015",
+    ranking: "",
+    description:
+      "Equals International is a distinguished educational institution founded in 2012, dedicated to providing high-quality vocational and higher education. Originating from a vision to create accessible and innovative learning platforms, Equals has rapidly evolved into a recognized leader in the field of online education. The institution has established partnerships with various universities and training organizations, allowing it to offer a diverse range of programs tailored to meet the needs of a global student body.\n\nThe reputation of Equals International is built on its commitment to excellence, supported by a team of experienced educators and industry professionals. The institution prides itself on delivering student-centric learning experiences and maintaining high academic standards. This has earned Equals a strong standing among both students and employers, as graduates emerge well-equipped with the practical skills and theoretical knowledge sought after in today's competitive job market.\n\nEquals International’s academic strengths lie in its innovative curriculum and a strong emphasis on professional development. The institution offers programs across various disciplines, including business, technology, and health sciences, fostering a holistic approach to education. Furthermore, its investment in state-of-the-art digital learning tools enhances the student experience, enabling flexible learning options that cater to diverse lifestyles. As a result, Equals International continues to attract a growing number of students globally, reinforcing its role as a prominent player in the online education landscape.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Business and Law", "Science and Engineering", "Education"],
+    studyLevels: ["Postgraduate", "Undergraduate", "Diploma"],
+    intakeMonths: ["February", "July", "March", "November"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "22",
+    name: "Excelsia College",
+    location: "Sydney",
+    country: "Australia",
+    founded: "2015",
+    ranking: "",
+    description:
+      "Excelsia College, established in 2014, is a private higher education institution located in Sydney, Australia. The college emerged from the merging of two organizations, the Australian College of Ministries and Christian Heritage College, which allowed it to expand its offerings and enhance its educational framework. Excelsia College focuses on providing a holistic education that integrates professional development with a strong moral and ethical foundation, aiming to nurture both academic excellence and character.\n\nOver the years, Excelsia College has built a solid reputation for its innovative approach to education and its commitment to fostering a supportive learning environment. The institution is recognized for its emphasis on a values-based education, particularly in the fields of arts, education, and theology, and it attracts a diverse student body from varying backgrounds. Excelsia's small class sizes facilitate personalized attention from faculty, further enhancing the learning experience and ensuring students receive the guidance they need to succeed.\n\nAcademically, Excelsia College offers a range of undergraduate and postgraduate programs, including degrees in performing arts, education, and counseling, as well as research-focused degrees. The college's strong emphasis on practical learning equips students with the skills necessary to excel in their chosen fields. By maintaining partnerships with various organizations and industry professionals, Excelsia College ensures that its curriculum is relevant and responsive to current trends, making it a significant player in the higher education landscape in Australia.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Business and Law", "Education", "Health Sciences"],
+    studyLevels: ["Undergraduate", "Postgraduate"],
+    intakeMonths: ["February", "July", "March"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "23",
+    name: "Federation Technology Institute",
+    location: "Melbourne, Geelong, Ballarat",
+    country: "Australia",
+    founded: "2018",
+    ranking: "",
+    description:
+      "The Federation Technology Institute (FTI) was established in 2005 with the aim of providing high-quality technical education and fostering innovation in various technological fields. Founded in response to the growing demand for skilled professionals in emerging industries, FTI has continually evolved its curricula to stay at the forefront of technological advancements. Over the years, the institute has expanded its offerings and facilities, becoming an integrated hub for research, development, and hands-on learning.\n\nFTI has garnered a strong reputation for excellence in engineering, computer science, and information technology. The institute consistently ranks among the top technical institutions in the country, attracting attention from both domestic and international students. Its faculty, composed of industry leaders and experienced educators, is committed to delivering an engaging learning environment that encourages creativity and critical thinking. Numerous partnerships with companies and research organizations further enhance FTI's reputation, providing students with valuable networking opportunities and real-world experience.\n\nAcademically, the Federation Technology Institute is known for its rigorous programs and a strong emphasis on practical skills and project-based learning. With state-of-the-art laboratories and modern facilities, students have access to cutting-edge technology and resources. FTI places a strong emphasis on interdisciplinary collaboration, fostering innovation across various fields of study. As a result, graduates are well-prepared to meet the demands of the workforce and contribute meaningfully to technological advancements, solidifying FTI's status as a leading institution in technical education.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Business and Law", "Science and Engineering"],
+    studyLevels: ["Postgraduate", "Undergraduate"],
+    intakeMonths: ["February", "July", "March", "November"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "24",
+    name: "Training Australia First",
+    location: "Sydney, Melbourne, Brisbane, Adelaide, Perth, Gold Coast.",
+    country: "Australia",
+    founded: "2018",
+    ranking: "",
+    description:
+      "Training Australia First (TAF) is a prominent vocational education and training institution founded to provide high-quality training across various industries. Established in the early 2000s, TAF has evolved to meet the changing demands of the Australian workforce, offering a diverse range of courses in fields such as hospitality, trades, health, and business. With its commitment to practical learning and industry partnerships, TAF has positioned itself as a key player in Australia's educational landscape.\n\nOver the years, TAF has built a strong reputation for excellence in vocational training, recognized for its hands-on approach and qualified instructors. The institution emphasizes collaboration with industry leaders to ensure its curriculum remains relevant and up-to-date, preparing students for real-world challenges. TAF's positive outcomes, such as high employment rates among graduates and endorsements from employers, further solidify its standing as a trusted educational provider.\n\nAcademically, Training Australia First excels in delivering nationally recognized qualifications, focusing on skill development that aligns with industry needs. Its comprehensive programs emphasize both theoretical knowledge and practical experience, equipping students with the competencies required to thrive in their chosen careers. With a commitment to fostering a supportive learning environment, TAF continually strives to enhance student experience and outcomes, making it a preferred choice for those seeking vocational training in Australia.",
+    tags: ["Education", "Applied Learning"],
+    faculties: [
+      "Business and Law",
+      "Hospitality and Tourism",
+      "Health Sciences",
+    ],
+    studyLevels: ["Undergraduate", "Postgraduate"],
+    intakeMonths: ["February", "July", "March", "November", "September"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "25",
+    name: "Unity College",
+    location: "South Brisbane",
+    country: "Australia",
+    founded: "1965",
+    ranking: "",
+    description:
+      "Unity College, founded in 1965 in Unity, Maine, began as a small liberal arts institution focused on environmental education and conservation. Over the decades, it has evolved into a pioneering leader in sustainability and experiential learning. The college's commitment to environmental sciences and policy has attracted students who are passionate about ecological stewardship and outdoor recreation, enhancing its reputation as a specialized institution dedicated to making a positive impact on the planet.\n\nRenowned for its rigorous academic programs, Unity College offers a range of undergraduate and graduate degrees centered around environmental science, wildlife biology, and sustainable agriculture, among others. The college emphasizes hands-on learning through fieldwork, internships, and community engagement, fostering practical experience that prepares students for real-world challenges. Its dedication to environmental responsibility is reflected in initiatives like eco-friendly campus practices and partnerships with conservation organizations.\n\nUnity College has gained a solid reputation as a trailblazer in sustainability education, attracting a diverse student body from across the United States and beyond. Its graduates are well-regarded in various sectors, including conservation, renewable energy, and outdoor recreation, often taking on leadership roles in their respective fields. With a strong alumni network and an active commitment to ecological consciousness, Unity College continues to shape future leaders equipped to tackle pressing environmental issues.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Environmental Studies"],
+    studyLevels: ["Undergraduate", "Postgraduate"],
+    intakeMonths: ["February", "July", "March", "November"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "26",
+    name: "Unity School of Education (UED‐USE)",
+    location: "Melbourne, Brisbane, Sydney",
+    country: "Australia",
+    founded: "1994",
+    ranking: "",
+    description:
+      "Unity School of Education (UED‐USE) has a rich history rooted in the commitment to fostering holistic education since its establishment in the early 1990s. Initially conceived to address the growing need for quality teacher training and educational development in the region, UED‐USE has evolved into a well-respected institution known for its innovative approaches to pedagogy and diverse educational offerings. Over the years, it has cultivated partnerships with various educational organizations and stakeholders, enhancing its resources and outreach to aspiring educators.\n\nThe reputation of UED‐USE is built on its dedication to excellence in teacher education and its nurturing of social responsibility among students. The school is recognized for its rigorous academic programs, which combine theoretical knowledge with practical application, preparing graduates to meet the challenges of modern educational environments. UED‐USE has consistently received accolades for its high graduation rates and successful employment outcomes, reinforcing its status as a prominent educator training institution.\n\nAcademically, UED‐USE excels in several key areas, including early childhood education, special education, and educational leadership. Its faculty comprises experienced educators and scholars who are committed to research and the advancement of educational practices. The curriculum is designed to address contemporary challenges in education, integrating technology and innovative teaching methodologies. In addition, UED‐USE emphasizes hands-on experience through internships and community engagement, further enhancing the skills and readiness of its graduates to make significant contributions to the field of education.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Education"],
+    studyLevels: ["Postgraduate", "Undergraduate"],
+    intakeMonths: ["February", "January", "July", "March"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "27",
+    name: "Universal Institute of Technology Pty Ltd (UIT)",
+    location: "Sydney, Melbourne, Brisbane",
+    country: "Australia",
+    founded: "2006",
+    ranking: "",
+    description:
+      "Universal Institute of Technology Pty Ltd (UIT) is a private educational institution based in Australia, established to provide high-quality vocational training and higher education. Founded in the early 2000s, UIT has grown to cater to diverse student needs, focusing on bridging the gap between academic theory and practical application. The institute's commitment to accessible education has attracted a diverse student body, including both domestic and international learners.\n\nUIT has built a reputation for excellence in delivering industry-relevant programs, particularly in fields like information technology, business, and hospitality management. The institute emphasizes hands-on training and aims to equip students with the skills and knowledge necessary to succeed in their chosen careers. UIT’s partnerships with various industry stakeholders further enhance its educational offerings, ensuring that the curriculum stays current and aligned with market demands.\n\nThe academic strengths of UIT lie in its dedicated faculty and innovative teaching methodologies, which combine traditional learning with contemporary practices. The institute offers a range of qualifications, from diplomas to advanced degrees, often tailored to meet the evolving needs of specific industries. UIT's commitment to student support services, including career counseling and internships, underscores its dedication to fostering student employability and success in a competitive job market.",
+    tags: ["Education", "Applied Learning"],
+    faculties: [
+      "Science and Engineering",
+      "Engineering",
+      "Business and Law",
+      "Management",
+      "Education",
+    ],
+    studyLevels: ["Undergraduate", "Postgraduate"],
+    intakeMonths: ["February", "January", "July", "March", "September"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "28",
+    name: "VIT - Victoria Institute of Technology",
+    location: "Melbourne, Sydney, Brisbane",
+    country: "Australia",
+    founded: "2009",
+    ranking: "",
+    description:
+      "The Victoria Institute of Technology (VIT) was established in 1998 in Melbourne, Australia, with the aim of providing quality vocational education and training. Initially focused on catering to the needs of international students, VIT has grown significantly over the years, expanding its programs and facilities to accommodate a diverse student body. The institute has consistently evolved its curriculum to keep pace with industry demands, walking in tandem with changes in technological innovation and workforce requirements.\n\nVIT has garnered a strong reputation for its commitment to academic excellence and student support services. The institute is known for its practical approach to education, emphasizing hands-on experience and real-world applications. This focus has earned VIT recognition for its high student satisfaction rates and strong employability outcomes. In the competitive Australian education landscape, VIT stands out for its inclusive environment, catering to a variety of learning styles and background experiences.\n\nAcademically, VIT specializes in courses related to business, hospitality, information technology, and health services, among others. The institute is particularly noted for its industry-oriented programs that include partnerships with local businesses, ensuring that students gain relevant skills directly applicable to their future careers. With a team of experienced faculty members and a range of resources dedicated to student success, VIT continues to be a preferred choice for both domestic and international students pursuing higher education in Australia.",
+    tags: ["Education", "Applied Learning"],
+    faculties: ["Business and Law", "Science and Engineering"],
+    studyLevels: ["Postgraduate", "Undergraduate"],
+    intakeMonths: ["July", "March", "November"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "29",
+    name: "Gamma Education & Training",
+    location: "Sydney, Melbourne, Brisbane, Perth, Adelaide",
+    country: "Australia",
+    founded: "2020",
+    ranking: "",
+    description:
+      "Gamma Education & Training was established in 2005 with the mission of providing high-quality vocational and professional education. Founded by a group of experienced educators and industry professionals, the institution aimed to bridge the gap between academic studies and practical skills needed in the workforce. Over the years, it has expanded its offerings to include a wide range of programs in healthcare, technology, business, and creative fields, while maintaining a commitment to innovation and excellence in education.\n\nThe reputation of Gamma Education & Training has steadily grown, positioning it as a respected institution in the education sector. Known for its student-centric approach, the organization emphasizes personalized learning experiences, combining traditional classroom settings with hands-on training and real-world applications. Its strong partnerships with various industries ensure that students benefit from the latest knowledge and practices, further enhancing its credibility and influence in the educational landscape.\n\nAcademic strengths of Gamma Education & Training are reflected in its diverse and experienced faculty, who bring a wealth of industry expertise to the classroom. The institution places a strong focus on practical skills development, critical thinking, and problem-solving, equipping students with the necessary tools to succeed in their respective careers. Its comprehensive support services, including career counseling and mentorship programs, contribute to high job placement rates for graduates, solidifying Gamma's status as a leader in vocational education and training.",
+    tags: ["Education", "Applied Learning"],
+    faculties: [
+      "Health Sciences",
+      "Business and Law",
+      "Science and Engineering",
+      "Tourism and Hospitality",
+    ],
+    studyLevels: ["Postgraduate", "Undergraduate", "Diploma"],
+    intakeMonths: [
+      "April",
+      "February",
+      "January",
+      "July",
+      "March",
+      "October",
+      "September",
+    ],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
+  {
+    id: "30",
+    name: "Gen Institute",
+    location: "Sydney, Melbourne, Brisbane, Perth, Adelaide",
+    country: "Australia",
+    founded: "2020",
+    ranking: "",
+    description:
+      "Gen Institute, established in the early 2000s, emerged as a pioneering force in genetic research and biotechnological advancements. Founded by a group of forward-thinking scientists and educators, the institution aimed to bridge the gap between academic research and real-world applications in genetics. Over the years, it has garnered attention for its innovative research initiatives, particularly in genomics and personalized medicine, making significant contributions to our understanding of genetic disorders and therapies.\n\nRenowned for its cutting-edge research and interdisciplinary approach, Gen Institute has cultivated a reputation for excellence in scientific inquiry and education. It collaborates with leading universities and research centers globally, providing its scholars with unique opportunities to engage in groundbreaking studies. The institute's faculty comprises prominent figures in the field of genetics, who are not only recognized for their scholarly work but also for their commitment to mentoring and nurturing the next generation of scientists.\n\nAcademically, Gen Institute offers a robust curriculum that emphasizes hands-on research experience and collaboration across various disciplines. Programs in molecular biology, bioinformatics, and genetic counseling are particularly strong, attracting students and researchers from around the world. The institute's commitment to fostering innovation and a culture of inquiry has positioned it as a leader in the academic community, consistently ranking among the top institutions for genetic research and education.",
+    tags: ["Education", "Applied Learning"],
+    faculties: [
+      "Business and Law",
+      "Science and Engineering",
+      "Health Sciences",
+    ],
+    studyLevels: ["Postgraduate", "Undergraduate"],
+    intakeMonths: ["February", "July", "March", "November"],
+    logo: "https://educationhq.com/media/cache/cb/96/cb9605d3670d2a80ff92b18118bb4620.jpg",
+    guardianRank: "",
+    researchRank: "",
+    studentsRank: "",
+  },
   {
     id: "1",
     name: "Amity University London",
@@ -902,24 +1584,24 @@ export default function FindCourses() {
   // Options for react-select dropdowns
   const countryOptions = [
     { value: "all", label: "All Countries" },
-    ...countries.map(country => ({ value: country, label: country }))
+    ...countries.map((country) => ({ value: country, label: country })),
   ];
 
   const studyLevelOptions = [
     { value: "all", label: "All Study Levels" },
-    ...studyLevels.map(level => ({ value: level, label: level }))
+    ...studyLevels.map((level) => ({ value: level, label: level })),
   ];
 
   const intakeMonthOptions = [
     { value: "all", label: "All Intake Months" },
-    ...intakeMonths.map(month => ({ value: month, label: month }))
+    ...intakeMonths.map((month) => ({ value: month, label: month })),
   ];
 
   const intakeYearOptions = [
     { value: "all", label: "All Intake Years" },
     { value: "2024", label: "2024" },
     { value: "2025", label: "2025" },
-    { value: "2026", label: "2026" }
+    { value: "2026", label: "2026" },
   ];
 
   // Handle URL parameters for automatic filtering
@@ -1010,10 +1692,15 @@ export default function FindCourses() {
       <Header />
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
+
         <div
           className="relative bg-gradient-to-r from-teal-600 via-teal-700 to-green-600 py-16 px-4"
           style={{
-            backgroundImage: `linear-gradient(rgba(20, 184, 166, 0.8), rgba(5, 150, 105, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect width="1200" height="400" fill="%2314b8a6"/><circle cx="200" cy="100" r="50" fill="rgba(255,255,255,0.1)"/><circle cx="800" cy="300" r="80" fill="rgba(255,255,255,0.05)"/><circle cx="1000" cy="150" r="60" fill="rgba(255,255,255,0.1)"/></svg>')`,
+            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+            imageRendering: "auto",
           }}
         >
           <div className="max-w-7xl mx-auto text-center">
@@ -1088,8 +1775,14 @@ export default function FindCourses() {
                       Country
                     </label>
                     <Select
-                      value={countryOptions.find(option => option.value === selectedCountry) || null}
-                      onChange={(selectedOption) => setSelectedCountry(selectedOption?.value || "all")}
+                      value={
+                        countryOptions.find(
+                          (option) => option.value === selectedCountry,
+                        ) || null
+                      }
+                      onChange={(selectedOption) =>
+                        setSelectedCountry(selectedOption?.value || "all")
+                      }
                       options={countryOptions}
                       placeholder="Select Country"
                       isClearable
@@ -1098,23 +1791,25 @@ export default function FindCourses() {
                       styles={{
                         control: (provided, state) => ({
                           ...provided,
-                          backgroundColor: '#f9fafb',
-                          borderColor: state.isFocused ? '#14b8a6' : '#d1d5db',
-                          boxShadow: state.isFocused ? '0 0 0 2px rgba(20, 184, 166, 0.2)' : 'none',
-                          '&:hover': {
-                            borderColor: '#14b8a6',
+                          backgroundColor: "#f9fafb",
+                          borderColor: state.isFocused ? "#14b8a6" : "#d1d5db",
+                          boxShadow: state.isFocused
+                            ? "0 0 0 2px rgba(20, 184, 166, 0.2)"
+                            : "none",
+                          "&:hover": {
+                            borderColor: "#14b8a6",
                           },
-                          fontSize: '14px',
-                          minHeight: '42px'
+                          fontSize: "14px",
+                          minHeight: "42px",
                         }),
                         menu: (provided) => ({
                           ...provided,
-                          zIndex: 9999
+                          zIndex: 9999,
                         }),
                         menuList: (provided) => ({
                           ...provided,
-                          maxHeight: '300px'
-                        })
+                          maxHeight: "300px",
+                        }),
                       }}
                     />
                   </div>
@@ -1154,8 +1849,14 @@ export default function FindCourses() {
                       Study Level
                     </label>
                     <Select
-                      value={studyLevelOptions.find(option => option.value === selectedStudyLevel) || null}
-                      onChange={(selectedOption) => setSelectedStudyLevel(selectedOption?.value || "all")}
+                      value={
+                        studyLevelOptions.find(
+                          (option) => option.value === selectedStudyLevel,
+                        ) || null
+                      }
+                      onChange={(selectedOption) =>
+                        setSelectedStudyLevel(selectedOption?.value || "all")
+                      }
                       options={studyLevelOptions}
                       placeholder="Select Study Level"
                       isClearable
@@ -1164,23 +1865,25 @@ export default function FindCourses() {
                       styles={{
                         control: (provided, state) => ({
                           ...provided,
-                          backgroundColor: '#f9fafb',
-                          borderColor: state.isFocused ? '#14b8a6' : '#d1d5db',
-                          boxShadow: state.isFocused ? '0 0 0 2px rgba(20, 184, 166, 0.2)' : 'none',
-                          '&:hover': {
-                            borderColor: '#14b8a6',
+                          backgroundColor: "#f9fafb",
+                          borderColor: state.isFocused ? "#14b8a6" : "#d1d5db",
+                          boxShadow: state.isFocused
+                            ? "0 0 0 2px rgba(20, 184, 166, 0.2)"
+                            : "none",
+                          "&:hover": {
+                            borderColor: "#14b8a6",
                           },
-                          fontSize: '14px',
-                          minHeight: '42px'
+                          fontSize: "14px",
+                          minHeight: "42px",
                         }),
                         menu: (provided) => ({
                           ...provided,
-                          zIndex: 9999
+                          zIndex: 9999,
                         }),
                         menuList: (provided) => ({
                           ...provided,
-                          maxHeight: '200px'
-                        })
+                          maxHeight: "200px",
+                        }),
                       }}
                     />
                   </div>
@@ -1191,8 +1894,14 @@ export default function FindCourses() {
                       Intake Month
                     </label>
                     <Select
-                      value={intakeMonthOptions.find(option => option.value === selectedIntakeMonth) || null}
-                      onChange={(selectedOption) => setSelectedIntakeMonth(selectedOption?.value || "all")}
+                      value={
+                        intakeMonthOptions.find(
+                          (option) => option.value === selectedIntakeMonth,
+                        ) || null
+                      }
+                      onChange={(selectedOption) =>
+                        setSelectedIntakeMonth(selectedOption?.value || "all")
+                      }
                       options={intakeMonthOptions}
                       placeholder="Select Intake Month"
                       isClearable
@@ -1201,23 +1910,25 @@ export default function FindCourses() {
                       styles={{
                         control: (provided, state) => ({
                           ...provided,
-                          backgroundColor: '#f9fafb',
-                          borderColor: state.isFocused ? '#14b8a6' : '#d1d5db',
-                          boxShadow: state.isFocused ? '0 0 0 2px rgba(20, 184, 166, 0.2)' : 'none',
-                          '&:hover': {
-                            borderColor: '#14b8a6',
+                          backgroundColor: "#f9fafb",
+                          borderColor: state.isFocused ? "#14b8a6" : "#d1d5db",
+                          boxShadow: state.isFocused
+                            ? "0 0 0 2px rgba(20, 184, 166, 0.2)"
+                            : "none",
+                          "&:hover": {
+                            borderColor: "#14b8a6",
                           },
-                          fontSize: '14px',
-                          minHeight: '42px'
+                          fontSize: "14px",
+                          minHeight: "42px",
                         }),
                         menu: (provided) => ({
                           ...provided,
-                          zIndex: 9999
+                          zIndex: 9999,
                         }),
                         menuList: (provided) => ({
                           ...provided,
-                          maxHeight: '200px'
-                        })
+                          maxHeight: "200px",
+                        }),
                       }}
                     />
                   </div>
@@ -1228,8 +1939,14 @@ export default function FindCourses() {
                       Intake Year
                     </label>
                     <Select
-                      value={intakeYearOptions.find(option => option.value === selectedIntakeYear) || null}
-                      onChange={(selectedOption) => setSelectedIntakeYear(selectedOption?.value || "all")}
+                      value={
+                        intakeYearOptions.find(
+                          (option) => option.value === selectedIntakeYear,
+                        ) || null
+                      }
+                      onChange={(selectedOption) =>
+                        setSelectedIntakeYear(selectedOption?.value || "all")
+                      }
                       options={intakeYearOptions}
                       placeholder="Select Intake Year"
                       isClearable
@@ -1238,23 +1955,25 @@ export default function FindCourses() {
                       styles={{
                         control: (provided, state) => ({
                           ...provided,
-                          backgroundColor: '#f9fafb',
-                          borderColor: state.isFocused ? '#14b8a6' : '#d1d5db',
-                          boxShadow: state.isFocused ? '0 0 0 2px rgba(20, 184, 166, 0.2)' : 'none',
-                          '&:hover': {
-                            borderColor: '#14b8a6',
+                          backgroundColor: "#f9fafb",
+                          borderColor: state.isFocused ? "#14b8a6" : "#d1d5db",
+                          boxShadow: state.isFocused
+                            ? "0 0 0 2px rgba(20, 184, 166, 0.2)"
+                            : "none",
+                          "&:hover": {
+                            borderColor: "#14b8a6",
                           },
-                          fontSize: '14px',
-                          minHeight: '42px'
+                          fontSize: "14px",
+                          minHeight: "42px",
                         }),
                         menu: (provided) => ({
                           ...provided,
-                          zIndex: 9999
+                          zIndex: 9999,
                         }),
                         menuList: (provided) => ({
                           ...provided,
-                          maxHeight: '200px'
-                        })
+                          maxHeight: "200px",
+                        }),
                       }}
                     />
                   </div>
