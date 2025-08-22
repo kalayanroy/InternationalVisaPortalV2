@@ -158,7 +158,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative h-[50vh] md:h-[70vh] overflow-hidden"
+      className="relative h-[50vh] md:h-[70vh] overflow-hidden mt-16"
       style={{ contain: "layout style paint" }}
     >
       {/* Loading placeholder */}

@@ -177,7 +177,7 @@ export default function HarvardUniversity() {
           className="absolute inset-0 w-full h-full object-cover"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 pt-20">
           <Link
             href="/usa-universities"
             className="inline-flex items-center text-gold mb-8 hover:text-white transition-colors bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full"

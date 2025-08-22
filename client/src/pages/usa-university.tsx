@@ -491,7 +491,7 @@ export default function USAUniversity() {
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
         <div
-          className="relative h-[70vh] overflow-hidden text-white py-24 mt-0 bg-cover bg-center bg-no-repeat"
+          className="relative h-[70vh] overflow-hidden text-white py-16 pt-20 mt-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.1), rgba(14, 165, 233, 0.1)), url(${heroImage})`,
             backgroundSize: "cover",

@@ -288,6 +288,18 @@ export default function MigrationService() {
   const handleContactClick = () => {
     setLocation("/contact-fixed");
   };
+  const handleMigration = (migration: any) => {
+    // Map test names to URL-friendly slugs
+    const testSlugMap: { [key: string]: string } = {
+      "IELTS Academic": "ielts",
+      "TOEFL iBT": "toefl",
+      "PTE Academic": "pte",
+      "Duolingo English Test": "duolingo",
+    };
+
+    const slug = testSlugMap[migration.name] || "ielts";
+    setLocation(`/migration-service/${slug}`);
+  };
 
   return (
     <>
@@ -295,7 +307,7 @@ export default function MigrationService() {
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section - Responsive Design */}
         <div
-          className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh] text-white py-8 sm:py-16 lg:py-24 mt-20 sm:mt-24 lg:mt-28 bg-cover bg-center bg-no-repeat"
+          className="relative h-[70vh] overflow-hidden text-white py-16 pt-20 mt-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
             backgroundSize: "cover",
@@ -407,36 +419,7 @@ export default function MigrationService() {
                           ? "cursor-pointer hover:bg-gray-50 p-2 rounded-md transition-colors"
                           : ""
                       }`}
-                      onClick={() => {
-                        if (service.name === "Employer Nomination Scheme") {
-                          setLocation("/employer-nomination-scheme");
-                        } else if (
-                          service.name === "National Innovation Visa 858"
-                        ) {
-                          setLocation("/national-innovation-visa");
-                        } else if (service.name === "Labour Agreement") {
-                          setLocation("/labour-agreement");
-                        } else if (
-                          service.name ===
-                          "Skilled Employer Sponsored Regional (Subclass 494) Visa"
-                        ) {
-                          setLocation("/subclass-494-visa");
-                        } else if (
-                          service.name ===
-                          "Temporary Work (Short Stay Specialist) Visa (Subclass 400)"
-                        ) {
-                          setLocation("/subclass-400-visa");
-                        } else if (
-                          service.name === "Training Visa (Subclass 407)"
-                        ) {
-                          setLocation("/subclass-407-visa");
-                        } else if (
-                          service.name ===
-                          "Skills in Demand Visa (Subclass 482)"
-                        ) {
-                          setLocation("/subclass-482-visa");
-                        }
-                      }}
+                      onClick={() => handleMigration(service.name)}
                     >
                       <div className="flex items-center flex-1 pr-2">
                         <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
