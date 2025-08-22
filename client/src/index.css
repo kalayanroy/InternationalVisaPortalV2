@@ -107,15 +107,14 @@
     background: #0d9488;
   }
 
-  /* Prevent body scroll shift when modals open */
-  body.modal-open {
-    overflow: hidden;
-    padding-right: 0px; /* Prevent horizontal scroll */
-  }
-  
-  /* Ensure stable scrollbar space */
+  /* Ensure stable scrollbar space to prevent layout shift */
   html {
     scrollbar-gutter: stable;
+  }
+  
+  /* Smooth modal transitions without layout shifts */
+  body {
+    transition: none; /* Prevent transition effects during scroll lock */
   }
 
   /* Mobile-specific padding adjustment */

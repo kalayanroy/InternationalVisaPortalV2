@@ -52,38 +52,48 @@ export default function MigrationService() {
     setIsGeneralSkilledMigrationModalOpen,
   ] = useState(false);
 
-  // Prevent body scroll when any modal is open
+  // Simple modal scroll prevention without layout shift
   useEffect(() => {
-    const isAnyModalOpen = isENSModalOpen || isNIVModalOpen || isLabourAgreementModalOpen || 
-      isSubclass494ModalOpen || isSubclass400ModalOpen || isSubclass407ModalOpen || 
-      isSubclass482ModalOpen || isNationalInnovationModalOpen || isSubclass190ModalOpen || 
-      isSubclass491ModalOpen || isSubclass189ModalOpen || isGeneralSkilledMigrationModalOpen;
+    const isAnyModalOpen =
+      isENSModalOpen ||
+      isNIVModalOpen ||
+      isLabourAgreementModalOpen ||
+      isSubclass494ModalOpen ||
+      isSubclass400ModalOpen ||
+      isSubclass407ModalOpen ||
+      isSubclass482ModalOpen ||
+      isNationalInnovationModalOpen ||
+      isSubclass190ModalOpen ||
+      isSubclass491ModalOpen ||
+      isSubclass189ModalOpen ||
+      isGeneralSkilledMigrationModalOpen;
 
     if (isAnyModalOpen) {
-      // Save current scroll position
-      const scrollY = window.scrollY;
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${scrollY}px`;
-      document.body.style.width = '100%';
+      // Simply prevent background scroll without shifting layout
+      document.body.style.overflow = "hidden";
     } else {
-      // Restore scroll position when modal closes
-      const scrollY = document.body.style.top;
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.width = '';
-      window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      // Restore normal scrolling
+      document.body.style.overflow = "";
     }
 
     return () => {
       // Cleanup on unmount
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.width = '';
+      document.body.style.overflow = "";
     };
-  }, [isENSModalOpen, isNIVModalOpen, isLabourAgreementModalOpen, isSubclass494ModalOpen, 
-      isSubclass400ModalOpen, isSubclass407ModalOpen, isSubclass482ModalOpen, 
-      isNationalInnovationModalOpen, isSubclass190ModalOpen, isSubclass491ModalOpen, 
-      isSubclass189ModalOpen, isGeneralSkilledMigrationModalOpen]);
+  }, [
+    isENSModalOpen,
+    isNIVModalOpen,
+    isLabourAgreementModalOpen,
+    isSubclass494ModalOpen,
+    isSubclass400ModalOpen,
+    isSubclass407ModalOpen,
+    isSubclass482ModalOpen,
+    isNationalInnovationModalOpen,
+    isSubclass190ModalOpen,
+    isSubclass491ModalOpen,
+    isSubclass189ModalOpen,
+    isGeneralSkilledMigrationModalOpen,
+  ]);
 
   const employerServices = [
     {
@@ -128,7 +138,7 @@ export default function MigrationService() {
       tag: "",
       color: "",
     },
-    { name: "Skilled Independent Visa (Subclass 189)", tag: "", color: "" }
+    { name: "Skilled Independent Visa (Subclass 189)", tag: "", color: "" },
   ];
 
   const legalAssistanceServices = [
@@ -273,10 +283,10 @@ export default function MigrationService() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen">
         {/* Hero Section - Responsive Design */}
         <div
-          className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh] text-white py-8 sm:py-16 lg:py-24 mt-20 sm:mt-24 lg:mt-28 bg-cover bg-center bg-no-repeat"
+          className="relative h-[50vh] md:h-[70vh] overflow-hidden"
           style={{
             backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
             backgroundSize: "cover",
@@ -426,7 +436,9 @@ export default function MigrationService() {
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
+                        <Badge
+                          className={`text-xs ${service.color} flex-shrink-0`}
+                        >
                           {service.tag}
                         </Badge>
                       )}
@@ -488,7 +500,9 @@ export default function MigrationService() {
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
+                        <Badge
+                          className={`text-xs ${service.color} flex-shrink-0`}
+                        >
                           {service.tag}
                         </Badge>
                       )}
@@ -520,7 +534,9 @@ export default function MigrationService() {
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
+                        <Badge
+                          className={`text-xs ${service.color} flex-shrink-0`}
+                        >
                           {service.tag}
                         </Badge>
                       )}
@@ -552,7 +568,9 @@ export default function MigrationService() {
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
+                        <Badge
+                          className={`text-xs ${service.color} flex-shrink-0`}
+                        >
                           {service.tag}
                         </Badge>
                       )}
@@ -584,7 +602,9 @@ export default function MigrationService() {
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
+                        <Badge
+                          className={`text-xs ${service.color} flex-shrink-0`}
+                        >
                           {service.tag}
                         </Badge>
                       )}
@@ -616,7 +636,9 @@ export default function MigrationService() {
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
+                        <Badge
+                          className={`text-xs ${service.color} flex-shrink-0`}
+                        >
                           {service.tag}
                         </Badge>
                       )}
@@ -648,7 +670,9 @@ export default function MigrationService() {
                         </span>
                       </div>
                       {service.tag && (
-                        <Badge className={`text-xs ${service.color} flex-shrink-0`}>
+                        <Badge
+                          className={`text-xs ${service.color} flex-shrink-0`}
+                        >
                           {service.tag}
                         </Badge>
                       )}
@@ -687,7 +711,9 @@ export default function MigrationService() {
                     {familyLawServices.map((service, index) => (
                       <div key={index} className="flex items-center">
                         <div className="w-2 h-2 bg-red-500 rounded-full mr-2 sm:mr-3 flex-shrink-0"></div>
-                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">{service}</span>
+                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">
+                          {service}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -707,7 +733,9 @@ export default function MigrationService() {
                     {criminalOffencesServices.map((service, index) => (
                       <div key={index} className="flex items-center">
                         <div className="w-2 h-2 bg-red-500 rounded-full mr-2 sm:mr-3 flex-shrink-0"></div>
-                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">{service}</span>
+                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">
+                          {service}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -727,7 +755,9 @@ export default function MigrationService() {
                     {trafficLawServices.map((service, index) => (
                       <div key={index} className="flex items-center">
                         <div className="w-2 h-2 bg-red-500 rounded-full mr-2 sm:mr-3 flex-shrink-0"></div>
-                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">{service}</span>
+                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">
+                          {service}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -766,15 +796,21 @@ export default function MigrationService() {
                 <div className="w-12 h-12 sm:w-16 sm:h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
                   <Mail className="h-6 w-6 sm:h-8 sm:w-8" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold mb-2">Email Support</h3>
-                <p className="text-white/90 text-sm sm:text-base">migration@dtrconsultation.com</p>
+                <h3 className="text-lg sm:text-xl font-semibold mb-2">
+                  Email Support
+                </h3>
+                <p className="text-white/90 text-sm sm:text-base">
+                  migration@dtrconsultation.com
+                </p>
               </div>
 
               <div className="text-center lg:col-span-1 sm:col-span-2">
                 <div className="w-12 h-12 sm:w-16 sm:h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
                   <MapPin className="h-6 w-6 sm:h-8 sm:w-8" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold mb-2">Office Location</h3>
+                <h3 className="text-lg sm:text-xl font-semibold mb-2">
+                  Office Location
+                </h3>
                 <p className="text-white/90 text-sm sm:text-base max-w-xs mx-auto">
                   Level 35, Tower One Barangaroo International Towers Sydney,
                   100 Barangaroo Ave, Sydney NSW 2000
