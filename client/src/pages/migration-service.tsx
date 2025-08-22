@@ -52,7 +52,7 @@ export default function MigrationService() {
     setIsGeneralSkilledMigrationModalOpen,
   ] = useState(false);
 
-  // Simple modal scroll prevention without layout shift
+  // Prevent body scroll when any modal is open
   useEffect(() => {
     const isAnyModalOpen =
       isENSModalOpen ||
@@ -69,16 +69,25 @@ export default function MigrationService() {
       isGeneralSkilledMigrationModalOpen;
 
     if (isAnyModalOpen) {
-      // Simply prevent background scroll without shifting layout
-      document.body.style.overflow = "hidden";
+      // Save current scroll position
+      const scrollY = window.scrollY;
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = "100%";
     } else {
-      // Restore normal scrolling
-      document.body.style.overflow = "";
+      // Restore scroll position when modal closes
+      const scrollY = document.body.style.top;
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
+      window.scrollTo(0, parseInt(scrollY || "0") * -1);
     }
 
     return () => {
       // Cleanup on unmount
-      document.body.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
     };
   }, [
     isENSModalOpen,
@@ -283,10 +292,10 @@ export default function MigrationService() {
   return (
     <>
       <Header />
-      <div className="min-h-screen">
+      <div className="min-h-screen bg-gray-50">
         {/* Hero Section - Responsive Design */}
         <div
-          className="relative h-[50vh] md:h-[70vh] overflow-hidden"
+          className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh] text-white py-8 sm:py-16 lg:py-24 mt-20 sm:mt-24 lg:mt-28 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
             backgroundSize: "cover",
@@ -400,32 +409,32 @@ export default function MigrationService() {
                       }`}
                       onClick={() => {
                         if (service.name === "Employer Nomination Scheme") {
-                          setIsENSModalOpen(true);
+                          setLocation("/employer-nomination-scheme");
                         } else if (
                           service.name === "National Innovation Visa 858"
                         ) {
-                          setIsNationalInnovationModalOpen(true);
+                          setLocation("/national-innovation-visa");
                         } else if (service.name === "Labour Agreement") {
-                          setIsLabourAgreementModalOpen(true);
+                          setLocation("/labour-agreement");
                         } else if (
                           service.name ===
                           "Skilled Employer Sponsored Regional (Subclass 494) Visa"
                         ) {
-                          setIsSubclass494ModalOpen(true);
+                          setLocation("/subclass-494-visa");
                         } else if (
                           service.name ===
                           "Temporary Work (Short Stay Specialist) Visa (Subclass 400)"
                         ) {
-                          setIsSubclass400ModalOpen(true);
+                          setLocation("/subclass-400-visa");
                         } else if (
                           service.name === "Training Visa (Subclass 407)"
                         ) {
-                          setIsSubclass407ModalOpen(true);
+                          setLocation("/subclass-407-visa");
                         } else if (
                           service.name ===
                           "Skills in Demand Visa (Subclass 482)"
                         ) {
-                          setIsSubclass482ModalOpen(true);
+                          setLocation("/subclass-482-visa");
                         }
                       }}
                     >
@@ -474,22 +483,22 @@ export default function MigrationService() {
                       }`}
                       onClick={() => {
                         if (service.name === "General Skilled Migration") {
-                          setIsGeneralSkilledMigrationModalOpen(true);
+                          setLocation("/general-skilled-migration");
                         } else if (
                           service.name ===
                           "Skilled Nominated Visa (Subclass 190)"
                         ) {
-                          setIsSubclass190ModalOpen(true);
+                          setLocation("/subclass-190-visa");
                         } else if (
                           service.name ===
                           "Skilled Work Regional (Provisional) Visa (Subclass 491)"
                         ) {
-                          setIsSubclass491ModalOpen(true);
+                          setLocation("/subclass-491-visa");
                         } else if (
                           service.name ===
                           "Skilled Independent Visa (Subclass 189)"
                         ) {
-                          setIsSubclass189ModalOpen(true);
+                          setLocation("/subclass-189-visa");
                         }
                       }}
                     >
