@@ -145,8 +145,16 @@ export default function EnglishTestBook() {
   };
 
   const handleBookNow = (test: any) => {
-    setSelectedTest(test);
-    setIsModalOpen(true);
+    // Map test names to URL-friendly slugs
+    const testSlugMap: { [key: string]: string } = {
+      "IELTS Academic": "ielts",
+      "TOEFL iBT": "toefl", 
+      "PTE Academic": "pte",
+      "Duolingo English Test": "duolingo"
+    };
+    
+    const slug = testSlugMap[test.name] || "ielts";
+    setLocation(`/english-test-book/${slug}`);
   };
   const availableTests = [
     {
