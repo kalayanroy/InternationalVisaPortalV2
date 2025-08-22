@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useEffect, useState } from "react";
+import heroImage from "@assets/Learning-Resources.jpg";
+//Learning-Resources.jpg
 import {
   BookOpen,
   FileText,
@@ -252,44 +254,46 @@ export default function Resources() {
       <Header />
       <main>
         {/* Hero Section with Gradient */}
-        <section className="bg-gradient-to-br from-teal-600 via-teal-500 to-green-500 py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center text-white">
-              <div className="flex items-center justify-center mb-4">
-                <Lightbulb className="w-12 h-12 text-white mr-4" />
-                <h1 className="text-4xl md:text-5xl font-bold">
-                  Learning Resources
-                </h1>
-              </div>
-              <p className="text-xl text-teal-50 max-w-3xl mx-auto mb-8">
-                Comprehensive guides, tools, and materials to accelerate your
-                study abroad journey
-              </p>
+        {/* Hero Section */}
+        <div
+          className="relative bg-cover bg-center py-20"
+          style={{
+            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${heroImage})`,
+          }}
+        >
+          {/* Overlay Gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-teal-600/80 to-green-600/80"></div>
 
-              {/* Stats Bar */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-                <div className="bg-white bg-opacity-20 rounded-lg p-4">
-                  <div className="text-2xl font-bold text-white">500+</div>
-                  <div className="text-sm text-teal-50">
-                    Resources Available
-                  </div>
-                </div>
-                <div className="bg-white bg-opacity-20 rounded-lg p-4">
-                  <div className="text-2xl font-bold text-white">75K+</div>
-                  <div className="text-sm text-teal-50">Downloads</div>
-                </div>
-                <div className="bg-white bg-opacity-20 rounded-lg p-4">
-                  <div className="text-2xl font-bold text-white">4.8★</div>
-                  <div className="text-sm text-teal-50">Average Rating</div>
-                </div>
-                <div className="bg-white bg-opacity-20 rounded-lg p-4">
-                  <div className="text-2xl font-bold text-white">Free</div>
-                  <div className="text-sm text-teal-50">Access</div>
-                </div>
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <div className="flex items-center justify-center mb-6">
+              <Users className="w-12 h-12 mr-4" />
+              <h1 className="text-5xl font-bold"> Learning Resources</h1>
+            </div>
+            <p className="text-xl text-teal-100 max-w-4xl mx-auto leading-relaxed">
+              Comprehensive guides, tools, and materials to accelerate your
+              study abroad journey
+            </p>
+            {/* Stats Bar */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+              <div className="bg-white bg-opacity-20 rounded-lg p-4">
+                <div className="text-2xl font-bold text-white">500+</div>
+                <div className="text-sm text-teal-50">Resources Available</div>
+              </div>
+              <div className="bg-white bg-opacity-20 rounded-lg p-4">
+                <div className="text-2xl font-bold text-white">75K+</div>
+                <div className="text-sm text-teal-50">Downloads</div>
+              </div>
+              <div className="bg-white bg-opacity-20 rounded-lg p-4">
+                <div className="text-2xl font-bold text-white">4.8★</div>
+                <div className="text-sm text-teal-50">Average Rating</div>
+              </div>
+              <div className="bg-white bg-opacity-20 rounded-lg p-4">
+                <div className="text-2xl font-bold text-white">Free</div>
+                <div className="text-sm text-teal-50">Access</div>
               </div>
             </div>
           </div>
-        </section>
+        </div>
 
         {/* Search and Filter Section */}
         {/*<section className="bg-white py-8 border-b border-gray-200">

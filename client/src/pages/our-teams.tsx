@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useEffect } from "react";
+import heroImage from "@assets/Our-team-2.jpg";
 import {
   Users,
   Award,
@@ -160,20 +161,26 @@ export default function OurTeams() {
       <Header />
       <main className="pt-08">
         {/* Hero Section */}
-        <div className="bg-gradient-to-br from-teal-500 to-green-600 text-white py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <div className="flex items-center justify-center mb-6">
-                <Users className="w-12 h-12 mr-4" />
-                <h1 className="text-5xl font-bold">Meet Our Expert Team</h1>
-              </div>
-              <p className="text-xl text-teal-100 max-w-4xl mx-auto leading-relaxed">
-                Our dedicated professionals bring decades of combined experience
-                in international education, immigration, and student services.
-                Together, we've helped thousands of students achieve their
-                dreams of studying abroad.
-              </p>
+        <div
+          className="relative bg-cover bg-center py-20"
+          style={{
+            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${heroImage})`,
+          }}
+        >
+          {/* Overlay Gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-teal-600/80 to-green-600/80"></div>
+
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <div className="flex items-center justify-center mb-6">
+              <Users className="w-12 h-12 mr-4" />
+              <h1 className="text-5xl font-bold">Meet Our Expert Team</h1>
             </div>
+            <p className="text-xl text-teal-100 max-w-4xl mx-auto leading-relaxed">
+              Our dedicated professionals bring decades of combined experience
+              in international education, immigration, and student services.
+              Together, we've helped thousands of students achieve their dreams
+              of studying abroad.
+            </p>
           </div>
         </div>
 

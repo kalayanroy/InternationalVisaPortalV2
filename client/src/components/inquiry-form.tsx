@@ -513,68 +513,88 @@ export default function InquiryForm() {
                                   <Select
                                     {...field}
                                     options={countryOptions}
-                                    value={countryOptions.find(option => option.value === field.value)}
-                                    onChange={(selectedOption) => field.onChange(selectedOption?.value || "")}
-                                    placeholder="Select a country"
+                                    value={countryOptions.find(
+                                      (option) => option.value === field.value,
+                                    )}
+                                    onChange={(selectedOption) =>
+                                      field.onChange(
+                                        selectedOption?.value || "",
+                                      )
+                                    }
+                                    placeholder="country"
                                     isSearchable={true}
                                     isClearable={true}
                                     maxMenuHeight={240}
                                     styles={{
                                       control: (provided, state) => ({
                                         ...provided,
-                                        paddingLeft: '2rem',
-                                        minHeight: '42px',
-                                        border: error ? '1px solid #ef4444' : '1px solid #d1d5db',
-                                        borderRadius: '0.375rem',
-                                        boxShadow: state.isFocused 
-                                          ? '0 0 0 3px rgba(20, 184, 166, 0.1)' 
-                                          : 'none',
-                                        borderColor: state.isFocused 
-                                          ? '#14b8a6' 
-                                          : error ? '#ef4444' : '#d1d5db',
-                                        '&:hover': {
-                                          borderColor: state.isFocused ? '#14b8a6' : '#9ca3af'
-                                        }
+                                        paddingLeft: "2rem",
+                                        minHeight: "42px",
+                                        border: error
+                                          ? "1px solid #ef4444"
+                                          : "1px solid #d1d5db",
+                                        borderRadius: "0.375rem",
+                                        boxShadow: state.isFocused
+                                          ? "0 0 0 3px rgba(20, 184, 166, 0.1)"
+                                          : "none",
+                                        borderColor: state.isFocused
+                                          ? "#14b8a6"
+                                          : error
+                                            ? "#ef4444"
+                                            : "#d1d5db",
+                                        "&:hover": {
+                                          borderColor: state.isFocused
+                                            ? "#14b8a6"
+                                            : "#9ca3af",
+                                        },
                                       }),
                                       valueContainer: (provided) => ({
                                         ...provided,
-                                        paddingLeft: '0.5rem'
+                                        paddingLeft: "0.5rem",
                                       }),
                                       placeholder: (provided) => ({
                                         ...provided,
-                                        color: '#9ca3af'
+                                        color: "#9ca3af",
                                       }),
                                       menu: (provided) => ({
                                         ...provided,
-                                        zIndex: 50
+                                        zIndex: 50,
                                       }),
                                       menuList: (provided) => ({
                                         ...provided,
-                                        maxHeight: '240px',
-                                        '&::-webkit-scrollbar': {
-                                          width: '6px'
+                                        maxHeight: "240px",
+                                        "&::-webkit-scrollbar": {
+                                          width: "6px",
                                         },
-                                        '&::-webkit-scrollbar-track': {
-                                          background: 'transparent'
+                                        "&::-webkit-scrollbar-track": {
+                                          background: "transparent",
                                         },
-                                        '&::-webkit-scrollbar-thumb': {
-                                          background: 'rgba(156, 163, 175, 0.3)',
-                                          borderRadius: '3px'
+                                        "&::-webkit-scrollbar-thumb": {
+                                          background:
+                                            "rgba(156, 163, 175, 0.3)",
+                                          borderRadius: "3px",
                                         },
-                                        '&:hover::-webkit-scrollbar-thumb': {
-                                          background: 'rgba(156, 163, 175, 0.6)'
-                                        }
+                                        "&:hover::-webkit-scrollbar-thumb": {
+                                          background:
+                                            "rgba(156, 163, 175, 0.6)",
+                                        },
                                       }),
                                       option: (provided, state) => ({
                                         ...provided,
-                                        backgroundColor: state.isSelected 
-                                          ? '#14b8a6' 
-                                          : state.isFocused ? '#f0fdfa' : 'white',
-                                        color: state.isSelected ? 'white' : '#374151',
-                                        '&:hover': {
-                                          backgroundColor: state.isSelected ? '#14b8a6' : '#f0fdfa'
-                                        }
-                                      })
+                                        backgroundColor: state.isSelected
+                                          ? "#14b8a6"
+                                          : state.isFocused
+                                            ? "#f0fdfa"
+                                            : "white",
+                                        color: state.isSelected
+                                          ? "white"
+                                          : "#374151",
+                                        "&:hover": {
+                                          backgroundColor: state.isSelected
+                                            ? "#14b8a6"
+                                            : "#f0fdfa",
+                                        },
+                                      }),
                                     }}
                                     className="react-select-container"
                                     classNamePrefix="react-select"

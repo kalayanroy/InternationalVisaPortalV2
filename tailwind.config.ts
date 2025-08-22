@@ -5,6 +5,11 @@ export default {
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        inter: ['Gotham Narrow A', 'Gotham Narrow B', 'Inter', 'sans-serif'],
+        playfair: ['Gotham Narrow A', 'Gotham Narrow B', 'Playfair Display', 'serif'],
+        gotham: ['Gotham Narrow A', 'Gotham Narrow B', 'sans-serif'],
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",

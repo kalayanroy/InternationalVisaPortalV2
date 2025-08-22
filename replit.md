@@ -5,6 +5,7 @@ EduVisa Global is a comprehensive full-stack web application designed to assist 
 
 ## User Preferences
 - Preferred communication style: Simple, everyday language
+- Font Requirements: Use "Gotham Narrow A, Gotham Narrow B" font family throughout the website
 - Dropdown UI Requirements: Always use scrollable dropdowns with fixed height constraints 
 - Design Consistency: Ultra-compact professional spacing with minimal padding (py-8 maximum)
 - Scrollbar Behavior: Hover-based scrollbar visibility - only show on mouse scroll/hover, never always visible
