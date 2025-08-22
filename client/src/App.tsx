@@ -37,7 +37,6 @@ import FindCourses from "@/pages/find-courses";
 import SOPGenerator from "@/pages/sop-generator";
 import MigrationService from "@/pages/migration-service";
 import MigrationServiceDetails from "@/pages/migration-service-details";
-import EmployerNominationScheme from "@/pages/employer-nomination-scheme";
 import EnglishTestBook from "@/pages/english-test-book";
 import EnglishTestBookingDetails from "@/pages/english-test-booking-details";
 import Countries from "@/pages/countries";
@@ -97,13 +96,10 @@ function Router() {
       <Route path="/sop-generator" component={SOPGenerator} />
       <Route path="/migration-service" component={MigrationService} />
       <Route
-        path="/migration-service/:testType"
+        path="/migration-service/:serviceType"
         component={MigrationServiceDetails}
       />
-      <Route
-        path="/employer-nomination-scheme"
-        component={EmployerNominationScheme}
-      />
+
       <Route path="/english-test-book" component={EnglishTestBook} />
       <Route
         path="/english-test-book/:testType"
