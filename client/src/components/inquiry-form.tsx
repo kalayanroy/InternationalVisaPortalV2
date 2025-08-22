@@ -64,14 +64,15 @@ type InquiryFormData = z.infer<typeof inquiryFormSchema>;
 
 // Country options for the select dropdown
 const countries = [
+  // Popular Study Destinations
   "Australia",
-  "Canada",
+  "Canada", 
   "United Kingdom",
   "United States",
   "New Zealand",
   "Germany",
   "France",
-  "Netherlands",
+  "Netherlands", 
   "Sweden",
   "Denmark",
   "Norway",
@@ -81,7 +82,145 @@ const countries = [
   "South Korea",
   "Ireland",
   "Switzerland",
-];
+  "Austria",
+  "Belgium",
+  "Finland",
+  "Italy",
+  "Spain",
+  "Poland",
+  "Czech Republic",
+  "Hungary",
+  "Portugal",
+  "Malta",
+  "Cyprus",
+  "Luxembourg",
+  "Estonia",
+  "Latvia",
+  "Lithuania",
+  "Slovenia",
+  "Slovakia",
+  "Croatia",
+  "Bulgaria",
+  "Romania",
+  "Greece",
+  // Asian Countries
+  "China",
+  "India",
+  "Malaysia",
+  "Thailand",
+  "Philippines",
+  "Indonesia",
+  "Vietnam",
+  "Taiwan", 
+  "United Arab Emirates",
+  "Saudi Arabia",
+  "Qatar",
+  "Kuwait",
+  "Bahrain",
+  "Oman",
+  "Jordan",
+  "Lebanon",
+  "Israel",
+  "Turkey",
+  "Iran",
+  "Pakistan",
+  "Bangladesh",
+  "Sri Lanka",
+  "Nepal",
+  "Myanmar",
+  "Cambodia",
+  "Laos",
+  "Mongolia",
+  "Kazakhstan",
+  "Uzbekistan",
+  "Kyrgyzstan",
+  "Tajikistan",
+  "Turkmenistan",
+  // African Countries
+  "South Africa",
+  "Nigeria",
+  "Kenya",
+  "Ghana",
+  "Egypt",
+  "Morocco",
+  "Tunisia",
+  "Algeria",
+  "Ethiopia",
+  "Uganda",
+  "Tanzania",
+  "Zimbabwe",
+  "Botswana",
+  "Namibia",
+  "Zambia",
+  "Mauritius",
+  "Senegal",
+  "Ivory Coast",
+  "Cameroon",
+  "Rwanda",
+  // North and South American Countries
+  "Mexico",
+  "Brazil",
+  "Argentina",
+  "Chile",
+  "Colombia",
+  "Peru",
+  "Venezuela",
+  "Ecuador",
+  "Uruguay",
+  "Paraguay",
+  "Bolivia",
+  "Guatemala",
+  "Costa Rica",
+  "Panama",
+  "Jamaica",
+  "Trinidad and Tobago",
+  "Barbados",
+  "Dominican Republic",
+  "Haiti",
+  "Cuba",
+  "Nicaragua",
+  "Honduras",
+  "El Salvador",
+  "Belize",
+  "Guyana",
+  "Suriname",
+  // Eastern European Countries  
+  "Russia",
+  "Ukraine",
+  "Belarus",
+  "Moldova",
+  "Serbia",
+  "Montenegro",
+  "Bosnia and Herzegovina",
+  "North Macedonia",
+  "Albania",
+  "Kosovo",
+  "Armenia",
+  "Georgia",
+  "Azerbaijan",
+  // Pacific Countries
+  "Fiji",
+  "Papua New Guinea",
+  "Samoa",
+  "Tonga",
+  "Vanuatu",
+  "Solomon Islands",
+  "Palau",
+  "Marshall Islands",
+  "Micronesia",
+  "Kiribati",
+  "Tuvalu",
+  "Nauru",
+  // Other Countries
+  "Iceland",
+  "Greenland",
+  "Faroe Islands",
+  "Andorra",
+  "Monaco",
+  "San Marino",
+  "Vatican City",
+  "Liechtenstein",
+].sort();
 
 interface CredentialsModalProps {
   isOpen: boolean;
@@ -378,17 +517,18 @@ export default function InquiryForm() {
                               <FormControl>
                                 <div className="relative">
                                   <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 z-10" />
-                                  <select
-                                    {...field}
-                                    className="pl-10 py-2 border border-gray-300 rounded w-full focus:border-blue-500 focus:ring-blue-500"
-                                  >
-                                    <option value="">Select a country</option>
-                                    {countries.map((country) => (
-                                      <option key={country} value={country}>
-                                        {country}
-                                      </option>
-                                    ))}
-                                  </select>
+                                  <Select value={field.value} onValueChange={field.onChange}>
+                                    <SelectTrigger className="pl-10 py-2 border-gray-300 focus:border-teal-500 focus:ring-teal-500">
+                                      <SelectValue placeholder="Select a country" />
+                                    </SelectTrigger>
+                                    <SelectContent className="max-h-60 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 hover:scrollbar-thumb-gray-400 scrollbar-track-transparent">
+                                      {countries.map((country) => (
+                                        <SelectItem key={country} value={country}>
+                                          {country}
+                                        </SelectItem>
+                                      ))}
+                                    </SelectContent>
+                                  </Select>
                                 </div>
                               </FormControl>
 

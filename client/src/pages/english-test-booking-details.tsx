@@ -6,8 +6,45 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowLeft, Clock, MapPin, Users, Calendar, BookOpen, CheckCircle, Phone, Mail, User } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+
+// Form validation schema
+const bookingFormSchema = z.object({
+  applicantName: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Please enter a valid email address"),
+  phone: z.string().min(10, "Please enter a valid phone number"),
+  preferredDate: z.string().min(1, "Please select a preferred date"),
+  studyLevel: z.string().min(1, "Please select your study level"),
+  targetScore: z.string().optional(),
+  message: z.string().optional(),
+});
+
+type BookingFormData = z.infer<typeof bookingFormSchema>;
+
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  ArrowLeft,
+  Clock,
+  MapPin,
+  Users,
+  Calendar,
+  BookOpen,
+  CheckCircle,
+  Phone,
+  Mail,
+  User,
+  MessageSquare,
+} from "lucide-react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { useToast } from "@/hooks/use-toast";
@@ -17,72 +54,128 @@ const testDetails = {
     name: "IELTS Academic",
     duration: "2 hours 45 minutes",
     price: "$350",
-    description: "The International English Language Testing System (IELTS) is designed to help you work, study or migrate to a country where English is the native language.",
+    description:
+      "The International English Language Testing System (IELTS) is designed to help you work, study or migrate to a country where English is the native language.",
     sections: [
-      { name: "Listening", duration: "30 minutes", description: "4 sections with 40 questions" },
-      { name: "Reading", duration: "60 minutes", description: "3 reading passages with 40 questions" },
-      { name: "Writing", duration: "60 minutes", description: "2 writing tasks" },
-      { name: "Speaking", duration: "11-14 minutes", description: "Face-to-face interview with examiner" }
+      {
+        name: "Listening",
+        duration: "30 minutes",
+        description: "4 sections with 40 questions",
+      },
+      {
+        name: "Reading",
+        duration: "60 minutes",
+        description: "3 reading passages with 40 questions",
+      },
+      {
+        name: "Writing",
+        duration: "60 minutes",
+        description: "2 writing tasks",
+      },
+      {
+        name: "Speaking",
+        duration: "11-14 minutes",
+        description: "Face-to-face interview with examiner",
+      },
     ],
     features: [
       "Globally recognized by over 10,000 organizations",
       "Valid for 2 years from test date",
       "Available 48 times a year",
-      "Results available online in 3-5 days"
+      "Results available online in 3-5 days",
     ],
-    locations: ["Sydney CBD", "Melbourne Central", "Brisbane City", "Perth Central"]
+    locations: [
+      "Sydney CBD",
+      "Melbourne Central",
+      "Brisbane City",
+      "Perth Central",
+    ],
   },
   toefl: {
     name: "TOEFL iBT",
     duration: "3 hours",
     price: "$300",
-    description: "The Test of English as a Foreign Language (TOEFL) iBT test measures your ability to use and understand English at the university level.",
+    description:
+      "The Test of English as a Foreign Language (TOEFL) iBT test measures your ability to use and understand English at the university level.",
     sections: [
-      { name: "Reading", duration: "54-72 minutes", description: "3-4 reading passages with 30-40 questions" },
-      { name: "Listening", duration: "41-57 minutes", description: "Lectures and conversations with 28-39 questions" },
-      { name: "Speaking", duration: "17 minutes", description: "4 speaking tasks" },
-      { name: "Writing", duration: "50 minutes", description: "2 writing tasks" }
+      {
+        name: "Reading",
+        duration: "54-72 minutes",
+        description: "3-4 reading passages with 30-40 questions",
+      },
+      {
+        name: "Listening",
+        duration: "41-57 minutes",
+        description: "Lectures and conversations with 28-39 questions",
+      },
+      {
+        name: "Speaking",
+        duration: "17 minutes",
+        description: "4 speaking tasks",
+      },
+      {
+        name: "Writing",
+        duration: "50 minutes",
+        description: "2 writing tasks",
+      },
     ],
     features: [
       "Accepted by 11,500+ universities worldwide",
       "Valid for 2 years from test date",
       "Computer-based test",
-      "Results available online in 4-8 days"
+      "Results available online in 4-8 days",
     ],
-    locations: ["Sydney Test Center", "Melbourne CBD", "Brisbane Centre", "Adelaide Center"]
+    locations: [
+      "Sydney Test Center",
+      "Melbourne CBD",
+      "Brisbane Centre",
+      "Adelaide Center",
+    ],
   },
   pte: {
     name: "PTE Academic",
     duration: "3 hours",
     price: "$380",
-    description: "Pearson Test of English Academic is a computer-based English language proficiency test for non-native English speakers.",
+    description:
+      "Pearson Test of English Academic is a computer-based English language proficiency test for non-native English speakers.",
     sections: [
-      { name: "Speaking & Writing", duration: "77-93 minutes", description: "Combined section with 7 question types" },
-      { name: "Reading", duration: "32-40 minutes", description: "5 question types testing reading skills" },
-      { name: "Listening", duration: "45-57 minutes", description: "8 question types testing listening skills" }
+      {
+        name: "Speaking & Writing",
+        duration: "77-93 minutes",
+        description: "Combined section with 7 question types",
+      },
+      {
+        name: "Reading",
+        duration: "32-40 minutes",
+        description: "5 question types testing reading skills",
+      },
+      {
+        name: "Listening",
+        duration: "45-57 minutes",
+        description: "8 question types testing listening skills",
+      },
     ],
     features: [
       "Fast results - available within 2 business days",
       "Accepted by thousands of universities globally",
       "Valid for 2 years from test date",
-      "Unbiased computer scoring"
+      "Unbiased computer scoring",
     ],
-    locations: ["Sydney City", "Melbourne Southbank", "Brisbane CBD", "Perth City"]
-  }
+    locations: [
+      "Sydney City",
+      "Melbourne Southbank",
+      "Brisbane CBD",
+      "Perth City",
+    ],
+  },
 };
 
 export default function EnglishTestBookingDetails() {
+  const [selectedTest, setSelectedTest] = useState<any>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const { testType } = useParams();
   const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    preferredDate: "",
-    preferredTime: "",
-    location: "",
-    specialRequirements: ""
-  });
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -96,7 +189,9 @@ export default function EnglishTestBookingDetails() {
         <Header />
         <div className="min-h-screen bg-gray-50 pt-24 flex items-center justify-center">
           <div className="text-center">
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">Test Not Found</h1>
+            <h1 className="text-2xl font-bold text-gray-900 mb-4">
+              Test Not Found
+            </h1>
             <Link href="/english-test-book">
               <Button>Back to English Tests</Button>
             </Link>
@@ -107,37 +202,71 @@ export default function EnglishTestBookingDetails() {
     );
   }
 
-  const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-  };
+  //const handleInputChange = (field: string, value: string) => {
+  //  setFormData((prev) => ({ ...prev, [field]: value }));
+  //};
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-      title: "Booking Request Submitted",
-      description: `Your ${test.name} booking request has been submitted. We'll contact you within 24 hours to confirm your test date.`,
-    });
-    setFormData({
-      fullName: "",
+  const form = useForm<BookingFormData>({
+    resolver: zodResolver(bookingFormSchema),
+    defaultValues: {
+      applicantName: "",
       email: "",
       phone: "",
       preferredDate: "",
-      preferredTime: "",
-      location: "",
-      specialRequirements: ""
-    });
+      studyLevel: "",
+      targetScore: "",
+      message: "",
+    },
+  });
+
+  const bookingMutation = useMutation({
+    mutationFn: async (data: BookingFormData) => {
+      console.log("Submitting booking data:", data);
+      return await apiRequest("POST", "/api/english-book-applications", {
+        ...data,
+        bookTitle: selectedTest.name,
+        testType: selectedTest.name,
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success!",
+        description:
+          "Your English test book application has been submitted successfully.",
+      });
+      form.reset();
+      setIsModalOpen(false);
+      queryClient.invalidateQueries({
+        queryKey: ["/api/english-book-applications"],
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description:
+          error.message || "Failed to submit application. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const onSubmit = (data: BookingFormData) => {
+    console.log("Form data:", data);
+    bookingMutation.mutate(data);
   };
 
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gray-50 pt-16">
-        
+      <div className="min-h-screen bg-gray-50 pt-20 sm:pt-24 lg:pt-28">
         {/* Breadcrumb */}
         <div className="bg-white border-b">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex items-center space-x-2 text-sm">
-              <Link href="/english-test-book" className="text-teal-600 hover:text-teal-700">
+              <Link
+                href="/english-test-book"
+                className="text-teal-600 hover:text-teal-700"
+              >
                 English Test Booking
               </Link>
               <span className="text-gray-400">/</span>
@@ -153,7 +282,9 @@ export default function EnglishTestBookingDetails() {
               <div>
                 <div className="flex items-center space-x-3 mb-4">
                   <Badge className="bg-blue-100 text-blue-800">POPULAR</Badge>
-                  <Badge className="bg-green-100 text-green-800">{test.price}</Badge>
+                  <Badge className="bg-green-100 text-green-800">
+                    {test.price}
+                  </Badge>
                 </div>
                 <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
                   {test.name} Test Booking
@@ -175,10 +306,8 @@ export default function EnglishTestBookingDetails() {
         {/* Main Content */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            
             {/* Test Details - Left Side */}
             <div className="space-y-6">
-              
               {/* Test Overview */}
               <Card>
                 <CardHeader>
@@ -192,7 +321,9 @@ export default function EnglishTestBookingDetails() {
                     <Clock className="h-5 w-5 text-blue-600" />
                     <div>
                       <span className="font-medium">Duration:</span>
-                      <span className="text-gray-600 ml-2">{test.duration}</span>
+                      <span className="text-gray-600 ml-2">
+                        {test.duration}
+                      </span>
                     </div>
                   </div>
                   <div className="flex items-center space-x-4">
@@ -208,17 +339,28 @@ export default function EnglishTestBookingDetails() {
               {/* Test Sections */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-xl text-teal-700">Test Sections</CardTitle>
+                  <CardTitle className="text-xl text-teal-700">
+                    Test Sections
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     {test.sections.map((section, index) => (
-                      <div key={index} className="border-l-4 border-teal-500 pl-4 py-2">
+                      <div
+                        key={index}
+                        className="border-l-4 border-teal-500 pl-4 py-2"
+                      >
                         <div className="flex justify-between items-center mb-2">
-                          <h4 className="font-semibold text-gray-900">{section.name}</h4>
-                          <span className="text-sm text-gray-600">{section.duration}</span>
+                          <h4 className="font-semibold text-gray-900">
+                            {section.name}
+                          </h4>
+                          <span className="text-sm text-gray-600">
+                            {section.duration}
+                          </span>
                         </div>
-                        <p className="text-sm text-gray-600">{section.description}</p>
+                        <p className="text-sm text-gray-600">
+                          {section.description}
+                        </p>
                       </div>
                     ))}
                   </div>
@@ -228,7 +370,9 @@ export default function EnglishTestBookingDetails() {
               {/* Key Features */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-xl text-teal-700">Key Features</CardTitle>
+                  <CardTitle className="text-xl text-teal-700">
+                    Key Features
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
@@ -253,8 +397,13 @@ export default function EnglishTestBookingDetails() {
                 <CardContent>
                   <div className="grid grid-cols-2 gap-3">
                     {test.locations.map((location, index) => (
-                      <div key={index} className="bg-gray-50 p-3 rounded-md text-center">
-                        <span className="text-sm text-gray-700">{location}</span>
+                      <div
+                        key={index}
+                        className="bg-gray-50 p-3 rounded-md text-center"
+                      >
+                        <span className="text-sm text-gray-700">
+                          {location}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -272,134 +421,207 @@ export default function EnglishTestBookingDetails() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="py-6">
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    
+                  <form
+                    onSubmit={form.handleSubmit(onSubmit)}
+                    className="space-y-6 mt-6"
+                  >
                     {/* Personal Information */}
                     <div className="space-y-4">
+                      <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                        <User className="w-5 h-5 text-cyan-600" />
+                        Personal Information
+                      </h3>
+
                       <div>
-                        <Label htmlFor="fullName" className="flex items-center text-sm font-medium text-gray-700">
-                          <User className="h-4 w-4 mr-2" />
+                        <Label
+                          htmlFor="applicantName"
+                          className="text-sm font-medium text-gray-700"
+                        >
                           Full Name *
                         </Label>
                         <Input
-                          id="fullName"
-                          type="text"
-                          value={formData.fullName}
-                          onChange={(e) => handleInputChange('fullName', e.target.value)}
+                          id="applicantName"
+                          {...form.register("applicantName")}
                           placeholder="Enter your full name"
-                          required
                           className="mt-1"
                         />
+                        {form.formState.errors.applicantName && (
+                          <p className="text-sm text-red-600 mt-1">
+                            {form.formState.errors.applicantName.message}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <Label
+                            htmlFor="email"
+                            className="text-sm font-medium text-gray-700"
+                          >
+                            Email Address *
+                          </Label>
+                          <Input
+                            id="email"
+                            type="email"
+                            {...form.register("email")}
+                            placeholder="your.email@example.com"
+                            className="mt-1"
+                          />
+                          {form.formState.errors.email && (
+                            <p className="text-sm text-red-600 mt-1">
+                              {form.formState.errors.email.message}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <Label
+                            htmlFor="phone"
+                            className="text-sm font-medium text-gray-700"
+                          >
+                            Phone Number *
+                          </Label>
+                          <Input
+                            id="phone"
+                            {...form.register("phone")}
+                            placeholder="+1 (555) 123-4567"
+                            className="mt-1"
+                          />
+                          {form.formState.errors.phone && (
+                            <p className="text-sm text-red-600 mt-1">
+                              {form.formState.errors.phone.message}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Test Details */}
+                    <div className="space-y-4">
+                      <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                        <Calendar className="w-5 h-5 text-cyan-600" />
+                        Test Details
+                      </h3>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <Label
+                            htmlFor="preferredDate"
+                            className="text-sm font-medium text-gray-700"
+                          >
+                            Preferred Test Date *
+                          </Label>
+                          <Input
+                            id="preferredDate"
+                            type="date"
+                            {...form.register("preferredDate")}
+                            className="mt-1"
+                            min={new Date().toISOString().split("T")[0]}
+                          />
+                          {form.formState.errors.preferredDate && (
+                            <p className="text-sm text-red-600 mt-1">
+                              {form.formState.errors.preferredDate.message}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <Label
+                            htmlFor="studyLevel"
+                            className="text-sm font-medium text-gray-700"
+                          >
+                            Study Level *
+                          </Label>
+                          <select
+                            className="border border-gray-300 rounded w-full rounded-l-md px-3 py-2 bg-gray-50 text-sm"
+                            onChange={(e) =>
+                              form.setValue("studyLevel", e.target.value)
+                            }
+                          >
+                            <option value="undergraduate">Undergraduate</option>
+                            <option value="postgraduate">Postgraduate</option>
+                            <option value="masters">Masters</option>
+                            <option value="phd">PhD</option>
+                            <option value="diploma">Diploma</option>
+                            <option value="foundation">Foundation</option>
+                            <option value="other">Other</option>
+                          </select>
+                          {form.formState.errors.studyLevel && (
+                            <p className="text-sm text-red-600 mt-1">
+                              {form.formState.errors.studyLevel.message}
+                            </p>
+                          )}
+                        </div>
                       </div>
 
                       <div>
-                        <Label htmlFor="email" className="flex items-center text-sm font-medium text-gray-700">
-                          <Mail className="h-4 w-4 mr-2" />
-                          Email Address *
+                        <Label
+                          htmlFor="targetScore"
+                          className="text-sm font-medium text-gray-700"
+                        >
+                          Target Score (Optional)
                         </Label>
                         <Input
-                          id="email"
-                          type="email"
-                          value={formData.email}
-                          onChange={(e) => handleInputChange('email', e.target.value)}
-                          placeholder="your.email@example.com"
-                          required
-                          className="mt-1"
-                        />
-                      </div>
-
-                      <div>
-                        <Label htmlFor="phone" className="flex items-center text-sm font-medium text-gray-700">
-                          <Phone className="h-4 w-4 mr-2" />
-                          Phone Number *
-                        </Label>
-                        <Input
-                          id="phone"
-                          type="tel"
-                          value={formData.phone}
-                          onChange={(e) => handleInputChange('phone', e.target.value)}
-                          placeholder="+61 400 000 000"
-                          required
+                          id="targetScore"
+                          {...form.register("targetScore")}
+                          placeholder="e.g., 7.0 for IELTS, 65 for PTE"
                           className="mt-1"
                         />
                       </div>
                     </div>
 
-                    {/* Test Preferences */}
-                    <div className="space-y-4 pt-4 border-t">
-                      <div>
-                        <Label htmlFor="preferredDate" className="flex items-center text-sm font-medium text-gray-700">
-                          <Calendar className="h-4 w-4 mr-2" />
-                          Preferred Date *
-                        </Label>
-                        <Input
-                          id="preferredDate"
-                          type="date"
-                          value={formData.preferredDate}
-                          onChange={(e) => handleInputChange('preferredDate', e.target.value)}
-                          required
-                          className="mt-1"
-                          min={new Date().toISOString().split('T')[0]}
-                        />
-                      </div>
+                    {/* Additional Information */}
+                    <div className="space-y-4">
+                      <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                        <MessageSquare className="w-5 h-5 text-cyan-600" />
+                        Additional Information
+                      </h3>
 
                       <div>
-                        <Label htmlFor="preferredTime" className="flex items-center text-sm font-medium text-gray-700">
-                          <Clock className="h-4 w-4 mr-2" />
-                          Preferred Time *
-                        </Label>
-                        <Select value={formData.preferredTime} onValueChange={(value) => handleInputChange('preferredTime', value)}>
-                          <SelectTrigger className="mt-1">
-                            <SelectValue placeholder="Select preferred time" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="morning">Morning (9:00 AM - 12:00 PM)</SelectItem>
-                            <SelectItem value="afternoon">Afternoon (1:00 PM - 5:00 PM)</SelectItem>
-                            <SelectItem value="evening">Evening (6:00 PM - 9:00 PM)</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-
-                      <div>
-                        <Label htmlFor="location" className="flex items-center text-sm font-medium text-gray-700">
-                          <MapPin className="h-4 w-4 mr-2" />
-                          Test Location *
-                        </Label>
-                        <Select value={formData.location} onValueChange={(value) => handleInputChange('location', value)}>
-                          <SelectTrigger className="mt-1">
-                            <SelectValue placeholder="Select test location" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {test.locations.map((location, index) => (
-                              <SelectItem key={index} value={location}>{location}</SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-
-                      <div>
-                        <Label htmlFor="specialRequirements" className="text-sm font-medium text-gray-700">
-                          Special Requirements (Optional)
+                        <Label
+                          htmlFor="message"
+                          className="text-sm font-medium text-gray-700"
+                        >
+                          Special Requirements or Notes (Optional)
                         </Label>
                         <Textarea
-                          id="specialRequirements"
-                          value={formData.specialRequirements}
-                          onChange={(e) => handleInputChange('specialRequirements', e.target.value)}
-                          placeholder="Any special accommodations or requirements..."
-                          className="mt-1"
-                          rows={3}
+                          id="message"
+                          {...form.register("message")}
+                          placeholder="Any special requirements, accessibility needs, or additional information..."
+                          className="mt-1 min-h-[100px]"
                         />
                       </div>
+                    </div>
+
+                    {/* Test Information Summary */}
+                    <div className="bg-cyan-50 p-4 rounded-lg border border-cyan-200">
+                      <h4 className="font-semibold text-cyan-900 mb-2">
+                        Selected Test: {test.name}
+                      </h4>
+                      <p className="text-sm text-cyan-700">
+                        {test.description}
+                      </p>
                     </div>
 
                     {/* Submit Button */}
-                    <div className="pt-4 border-t">
-                      <Button type="submit" className="w-full bg-teal-600 hover:bg-teal-700 text-white">
-                        Submit Booking Request
+                    <div className="flex gap-3 pt-4">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setIsModalOpen(false)}
+                        className="flex-1"
+                      >
+                        Cancel
                       </Button>
-                      <p className="text-xs text-gray-600 mt-2 text-center">
-                        We'll contact you within 24 hours to confirm your booking
-                      </p>
+                      <Button
+                        type="submit"
+                        className="flex-1 bg-cyan-500 hover:bg-cyan-600 text-white"
+                        disabled={bookingMutation.isPending}
+                      >
+                        {bookingMutation.isPending
+                          ? "Submitting..."
+                          : "Book Now"}
+                      </Button>
                     </div>
                   </form>
                 </CardContent>

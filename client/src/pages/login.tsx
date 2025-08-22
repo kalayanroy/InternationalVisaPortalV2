@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useAuthState } from "@/hooks/useAuth";
-import { Eye, EyeOff, User, Lock, GraduationCap } from "lucide-react";
+import { Eye, EyeOff, User, Lock } from "lucide-react";
 import Header from "@/components/header";
 import websiteLogo from "@assets/logoForWebsite.png";
+import bgImage from "@assets/Extra-Section-1.jpg"; // <-- তোমার image path
 export default function Login() {
   const [, setLocation] = useLocation();
   const { login } = useAuthState();
@@ -31,7 +32,6 @@ export default function Login() {
         description: "Welcome back!",
       });
 
-      // Redirect based on user role
       if (userData.role === "admin") {
         setLocation("/admin-dashboard");
       } else {
@@ -59,20 +59,27 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-500 via-green-500 to-emerald-600 flex items-center justify-center p-4">
+    <div
+      className="fixed inset-0 flex items-center justify-center bg-cover bg-center overflow-hidden"
+      style={{
+        backgroundImage: `url(${bgImage})`,
+      }}
+    >
+      {/* চাইলে Header absolute করে দিতে পারো */}
+      {/* <Header className="absolute top-0 left-0 w-full" /> */}
+
       <div className="w-full max-w-md">
-        <Header />
-        {/* Main Login Card */}
         <Card className="border-0 shadow-2xl bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden">
-          {/* Header Section */}
           <div className="bg-gradient-to-r from-teal-500 to-green-600 px-8 py-8 text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-white rounded-2xl mb-4">
-              <img
-                src={websiteLogo}
-                alt="DTR Consultation Logo"
-                className="h-12 sm:h-10 md:h-12 lg:h-16 w-auto"
-              />
-            </div>
+            <Link href="/" className="inline-flex items-center justify-center">
+              <div className="w-16 h-16 bg-white rounded-2xl mb-4 flex items-center justify-center">
+                <img
+                  src={websiteLogo}
+                  alt="DTR Consultation Logo"
+                  className="h-12 sm:h-10 md:h-12 lg:h-16 w-auto cursor-pointer"
+                />
+              </div>
+            </Link>
             <h1 className="text-2xl font-bold text-white mb-2">
               DTR Consultation
             </h1>
@@ -81,7 +88,6 @@ export default function Login() {
             </p>
           </div>
 
-          {/* Form Section */}
           <CardContent className="px-8 py-8">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
@@ -139,29 +145,6 @@ export default function Login() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between">
-                <div className="flex items-center">
-                  <input
-                    id="remember-me"
-                    name="remember-me"
-                    type="checkbox"
-                    className="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded"
-                  />
-                  <label
-                    htmlFor="remember-me"
-                    className="ml-2 block text-sm text-gray-700"
-                  >
-                    Remember me
-                  </label>
-                </div>
-                <Link
-                  href="#"
-                  className="text-sm text-teal-600 hover:text-teal-700 font-medium"
-                >
-                  Forgot password?
-                </Link>
-              </div>
-
               <Button
                 type="submit"
                 disabled={isLoading}
@@ -177,30 +160,18 @@ export default function Login() {
                 )}
               </Button>
             </form>
-
             <div className="mt-6 text-center">
-              <span className="text-gray-600">Don't have an account? </span>
+              {" "}
+              <span className="text-gray-600">
+                Don't have an account?{" "}
+              </span>{" "}
               <Link
                 href="/register"
                 className="text-teal-600 hover:text-teal-700 font-medium"
               >
-                Create Account
-              </Link>
-            </div>
-
-            {/* Demo Credentials */}
-            <div className="mt-6 p-4 bg-gradient-to-r from-teal-50 to-green-50 rounded-xl border border-teal-100">
-              <p className="text-sm text-teal-800 mb-2 font-medium">
-                Demo Login Credentials:
-              </p>
-              <div className="text-xs text-teal-700 space-y-1">
-                <div>
-                  <strong>Admin:</strong> admin / admin123
-                </div>
-                <div>
-                  <strong>User:</strong> emon / P@ssw0rd
-                </div>
-              </div>
+                {" "}
+                Create Account{" "}
+              </Link>{" "}
             </div>
           </CardContent>
         </Card>

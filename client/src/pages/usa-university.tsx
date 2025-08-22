@@ -27,7 +27,7 @@ import {
 import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import heroImage from "@assets/usaHero_1.png";
+import heroImage from "@assets/US_1_1.jpg";
 export default function USAUniversity() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
@@ -491,41 +491,42 @@ export default function USAUniversity() {
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
         <div
-          className="relative h-[70vh] overflow-hidden text-white py-16 pt-20 mt-0 bg-cover bg-center bg-no-repeat"
+          className="relative h-[70vh] overflow-hidden text-white py-20 mt-05 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.1), rgba(14, 165, 233, 0.1)), url(${heroImage})`,
+            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${heroImage})`,
             backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-            imageRendering: "auto",
+            backgroundPosition: "center center",
           }}
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center h-full">
-              {/* Left Side - Empty space for background image */}
-              <div className="hidden lg:block"></div>
+          <div className="relative z-10 h-full flex items-center">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                {/* Left Content */}
+                <div className="text-left">
+                  {/* Title */}
+                  <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-bold text-black mb-4 sm:mb-6 leading-tight">
+                    Study in USA with
+                    <br />
+                    DTR Consultancy
+                  </h1>
 
-              {/* Right Side Content */}
-              <div className="text-left lg:text-right lg:ml-auto">
-                <h1 className="text-4xl text-black md:text-6xl font-bold mb-6 leading-tight">
-                  Study in USA with
-                  <br />
-                  DTR Consultancy
-                </h1>
-                <p className="text-xl mb-8 text-black/90 leading-relaxed max-w-lg lg:ml-auto">
-                  Your trusted partner for international education and migration
-                  services in United States. Turn your dreams into reality with
-                  world-class education.
-                </p>
+                  {/* Description (short on mobile) */}
+                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-black/90 mb-6 sm:mb-8 leading-relaxed max-w-xl">
+                    Your trusted partner for international education and
+                    migration services in United States. Turn your dreams into
+                    reality with world-class education.
+                  </p>
 
-                <div className="flex flex-col sm:flex-row gap-4 mb-12 lg:justify-end">
-                  <Button
-                    onClick={handleClick}
-                    size="lg"
-                    className="bg-teal-600 text-white hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
-                  >
-                    Get Free Consultation
-                  </Button>
+                  {/* Buttons */}
+                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
+                    <Button
+                      onClick={handleClick}
+                      size="lg"
+                      className="bg-black hover:bg-gray-800 text-white px-8 py-3 text-lg font-semibold rounded-full"
+                    >
+                      Get Free Consultation
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>

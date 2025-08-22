@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/header";
 import { Switch, Route, useLocation } from "wouter";
-import heroImage from "@assets/australia_1.png";
+import heroImage from "@assets/Australia_1_1.jpg";
 import { useEffect } from "react";
 
 export default function AustraliaUniversities() {
@@ -358,14 +358,14 @@ export default function AustraliaUniversities() {
                 {/* Left Content */}
                 <div className="text-left">
                   {/* Title */}
-                  <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-bold text-black mb-4 sm:mb-6 leading-tight">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight">
                     Study in Australia with
                     <br />
                     DTR Consultancy
                   </h1>
 
                   {/* Description (short on mobile) */}
-                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-black/90 mb-6 sm:mb-8 leading-relaxed max-w-xl">
+                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white mb-6 sm:mb-8 leading-relaxed max-w-xl">
                     Your trusted partner for international education and
                     migration services in Australia. Turn your dreams into
                     reality with world-class education.
