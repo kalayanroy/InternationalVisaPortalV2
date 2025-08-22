@@ -1,5 +1,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
+/* Import similar fonts that closely match Gotham Narrow */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap');
+
+/* Custom font fallback definitions */
+@font-face {
+  font-family: 'Gotham Narrow A';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Gotham Narrow'), local('GothamNarrow-Book'), local('Oswald'), local('Work Sans');
+}
+
+@font-face {
+  font-family: 'Gotham Narrow B';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Gotham Narrow'), local('GothamNarrow-Book'), local('Oswald'), local('Work Sans');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -67,9 +87,14 @@
   }
 
   body {
-    @apply font-inter antialiased bg-background text-foreground;
+    @apply font-gotham antialiased bg-background text-foreground;
+    font-family: "Gotham Narrow A", "Gotham Narrow B", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
     padding-top: 96px; /* Account for header height on desktop */
+  }
+
+  * {
+    font-family: "Gotham Narrow A", "Gotham Narrow B", "Oswald", "Work Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
   }
 
   /* Hide scrollbars by default, show only on hover/scroll */

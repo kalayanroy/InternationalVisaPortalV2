@@ -6,9 +6,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        inter: ['Gotham Narrow A', 'Gotham Narrow B', 'Inter', 'sans-serif'],
-        playfair: ['Gotham Narrow A', 'Gotham Narrow B', 'Playfair Display', 'serif'],
-        gotham: ['Gotham Narrow A', 'Gotham Narrow B', 'sans-serif'],
+        inter: ['Gotham Narrow A', 'Gotham Narrow B', 'Oswald', 'Work Sans', 'Inter', 'sans-serif'],
+        playfair: ['Gotham Narrow A', 'Gotham Narrow B', 'Oswald', 'Work Sans', 'Playfair Display', 'serif'],
+        gotham: ['Gotham Narrow A', 'Gotham Narrow B', 'Oswald', 'Work Sans', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
