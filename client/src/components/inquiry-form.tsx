@@ -1,17 +1,11 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import Select from "react-select";
 import {
   Form,
   FormControl,
@@ -62,165 +56,165 @@ const inquiryFormSchema = z.object({
 
 type InquiryFormData = z.infer<typeof inquiryFormSchema>;
 
-// Country options for the select dropdown
-const countries = [
+// Country options for react-select dropdown
+const countryOptions = [
   // Popular Study Destinations
-  "Australia",
-  "Canada", 
-  "United Kingdom",
-  "United States",
-  "New Zealand",
-  "Germany",
-  "France",
-  "Netherlands", 
-  "Sweden",
-  "Denmark",
-  "Norway",
-  "Singapore",
-  "Hong Kong",
-  "Japan",
-  "South Korea",
-  "Ireland",
-  "Switzerland",
-  "Austria",
-  "Belgium",
-  "Finland",
-  "Italy",
-  "Spain",
-  "Poland",
-  "Czech Republic",
-  "Hungary",
-  "Portugal",
-  "Malta",
-  "Cyprus",
-  "Luxembourg",
-  "Estonia",
-  "Latvia",
-  "Lithuania",
-  "Slovenia",
-  "Slovakia",
-  "Croatia",
-  "Bulgaria",
-  "Romania",
-  "Greece",
+  { value: "australia", label: "Australia" },
+  { value: "canada", label: "Canada" },
+  { value: "united-kingdom", label: "United Kingdom" },
+  { value: "united-states", label: "United States" },
+  { value: "new-zealand", label: "New Zealand" },
+  { value: "germany", label: "Germany" },
+  { value: "france", label: "France" },
+  { value: "netherlands", label: "Netherlands" },
+  { value: "sweden", label: "Sweden" },
+  { value: "denmark", label: "Denmark" },
+  { value: "norway", label: "Norway" },
+  { value: "singapore", label: "Singapore" },
+  { value: "hong-kong", label: "Hong Kong" },
+  { value: "japan", label: "Japan" },
+  { value: "south-korea", label: "South Korea" },
+  { value: "ireland", label: "Ireland" },
+  { value: "switzerland", label: "Switzerland" },
+  { value: "austria", label: "Austria" },
+  { value: "belgium", label: "Belgium" },
+  { value: "finland", label: "Finland" },
+  { value: "italy", label: "Italy" },
+  { value: "spain", label: "Spain" },
+  { value: "poland", label: "Poland" },
+  { value: "czech-republic", label: "Czech Republic" },
+  { value: "hungary", label: "Hungary" },
+  { value: "portugal", label: "Portugal" },
+  { value: "malta", label: "Malta" },
+  { value: "cyprus", label: "Cyprus" },
+  { value: "luxembourg", label: "Luxembourg" },
+  { value: "estonia", label: "Estonia" },
+  { value: "latvia", label: "Latvia" },
+  { value: "lithuania", label: "Lithuania" },
+  { value: "slovenia", label: "Slovenia" },
+  { value: "slovakia", label: "Slovakia" },
+  { value: "croatia", label: "Croatia" },
+  { value: "bulgaria", label: "Bulgaria" },
+  { value: "romania", label: "Romania" },
+  { value: "greece", label: "Greece" },
   // Asian Countries
-  "China",
-  "India",
-  "Malaysia",
-  "Thailand",
-  "Philippines",
-  "Indonesia",
-  "Vietnam",
-  "Taiwan", 
-  "United Arab Emirates",
-  "Saudi Arabia",
-  "Qatar",
-  "Kuwait",
-  "Bahrain",
-  "Oman",
-  "Jordan",
-  "Lebanon",
-  "Israel",
-  "Turkey",
-  "Iran",
-  "Pakistan",
-  "Bangladesh",
-  "Sri Lanka",
-  "Nepal",
-  "Myanmar",
-  "Cambodia",
-  "Laos",
-  "Mongolia",
-  "Kazakhstan",
-  "Uzbekistan",
-  "Kyrgyzstan",
-  "Tajikistan",
-  "Turkmenistan",
+  { value: "china", label: "China" },
+  { value: "india", label: "India" },
+  { value: "malaysia", label: "Malaysia" },
+  { value: "thailand", label: "Thailand" },
+  { value: "philippines", label: "Philippines" },
+  { value: "indonesia", label: "Indonesia" },
+  { value: "vietnam", label: "Vietnam" },
+  { value: "taiwan", label: "Taiwan" },
+  { value: "united-arab-emirates", label: "United Arab Emirates" },
+  { value: "saudi-arabia", label: "Saudi Arabia" },
+  { value: "qatar", label: "Qatar" },
+  { value: "kuwait", label: "Kuwait" },
+  { value: "bahrain", label: "Bahrain" },
+  { value: "oman", label: "Oman" },
+  { value: "jordan", label: "Jordan" },
+  { value: "lebanon", label: "Lebanon" },
+  { value: "israel", label: "Israel" },
+  { value: "turkey", label: "Turkey" },
+  { value: "iran", label: "Iran" },
+  { value: "pakistan", label: "Pakistan" },
+  { value: "bangladesh", label: "Bangladesh" },
+  { value: "sri-lanka", label: "Sri Lanka" },
+  { value: "nepal", label: "Nepal" },
+  { value: "myanmar", label: "Myanmar" },
+  { value: "cambodia", label: "Cambodia" },
+  { value: "laos", label: "Laos" },
+  { value: "mongolia", label: "Mongolia" },
+  { value: "kazakhstan", label: "Kazakhstan" },
+  { value: "uzbekistan", label: "Uzbekistan" },
+  { value: "kyrgyzstan", label: "Kyrgyzstan" },
+  { value: "tajikistan", label: "Tajikistan" },
+  { value: "turkmenistan", label: "Turkmenistan" },
   // African Countries
-  "South Africa",
-  "Nigeria",
-  "Kenya",
-  "Ghana",
-  "Egypt",
-  "Morocco",
-  "Tunisia",
-  "Algeria",
-  "Ethiopia",
-  "Uganda",
-  "Tanzania",
-  "Zimbabwe",
-  "Botswana",
-  "Namibia",
-  "Zambia",
-  "Mauritius",
-  "Senegal",
-  "Ivory Coast",
-  "Cameroon",
-  "Rwanda",
+  { value: "south-africa", label: "South Africa" },
+  { value: "nigeria", label: "Nigeria" },
+  { value: "kenya", label: "Kenya" },
+  { value: "ghana", label: "Ghana" },
+  { value: "egypt", label: "Egypt" },
+  { value: "morocco", label: "Morocco" },
+  { value: "tunisia", label: "Tunisia" },
+  { value: "algeria", label: "Algeria" },
+  { value: "ethiopia", label: "Ethiopia" },
+  { value: "uganda", label: "Uganda" },
+  { value: "tanzania", label: "Tanzania" },
+  { value: "zimbabwe", label: "Zimbabwe" },
+  { value: "botswana", label: "Botswana" },
+  { value: "namibia", label: "Namibia" },
+  { value: "zambia", label: "Zambia" },
+  { value: "mauritius", label: "Mauritius" },
+  { value: "senegal", label: "Senegal" },
+  { value: "ivory-coast", label: "Ivory Coast" },
+  { value: "cameroon", label: "Cameroon" },
+  { value: "rwanda", label: "Rwanda" },
   // North and South American Countries
-  "Mexico",
-  "Brazil",
-  "Argentina",
-  "Chile",
-  "Colombia",
-  "Peru",
-  "Venezuela",
-  "Ecuador",
-  "Uruguay",
-  "Paraguay",
-  "Bolivia",
-  "Guatemala",
-  "Costa Rica",
-  "Panama",
-  "Jamaica",
-  "Trinidad and Tobago",
-  "Barbados",
-  "Dominican Republic",
-  "Haiti",
-  "Cuba",
-  "Nicaragua",
-  "Honduras",
-  "El Salvador",
-  "Belize",
-  "Guyana",
-  "Suriname",
-  // Eastern European Countries  
-  "Russia",
-  "Ukraine",
-  "Belarus",
-  "Moldova",
-  "Serbia",
-  "Montenegro",
-  "Bosnia and Herzegovina",
-  "North Macedonia",
-  "Albania",
-  "Kosovo",
-  "Armenia",
-  "Georgia",
-  "Azerbaijan",
+  { value: "mexico", label: "Mexico" },
+  { value: "brazil", label: "Brazil" },
+  { value: "argentina", label: "Argentina" },
+  { value: "chile", label: "Chile" },
+  { value: "colombia", label: "Colombia" },
+  { value: "peru", label: "Peru" },
+  { value: "venezuela", label: "Venezuela" },
+  { value: "ecuador", label: "Ecuador" },
+  { value: "uruguay", label: "Uruguay" },
+  { value: "paraguay", label: "Paraguay" },
+  { value: "bolivia", label: "Bolivia" },
+  { value: "guatemala", label: "Guatemala" },
+  { value: "costa-rica", label: "Costa Rica" },
+  { value: "panama", label: "Panama" },
+  { value: "jamaica", label: "Jamaica" },
+  { value: "trinidad-and-tobago", label: "Trinidad and Tobago" },
+  { value: "barbados", label: "Barbados" },
+  { value: "dominican-republic", label: "Dominican Republic" },
+  { value: "haiti", label: "Haiti" },
+  { value: "cuba", label: "Cuba" },
+  { value: "nicaragua", label: "Nicaragua" },
+  { value: "honduras", label: "Honduras" },
+  { value: "el-salvador", label: "El Salvador" },
+  { value: "belize", label: "Belize" },
+  { value: "guyana", label: "Guyana" },
+  { value: "suriname", label: "Suriname" },
+  // Eastern European Countries
+  { value: "russia", label: "Russia" },
+  { value: "ukraine", label: "Ukraine" },
+  { value: "belarus", label: "Belarus" },
+  { value: "moldova", label: "Moldova" },
+  { value: "serbia", label: "Serbia" },
+  { value: "montenegro", label: "Montenegro" },
+  { value: "bosnia-and-herzegovina", label: "Bosnia and Herzegovina" },
+  { value: "north-macedonia", label: "North Macedonia" },
+  { value: "albania", label: "Albania" },
+  { value: "kosovo", label: "Kosovo" },
+  { value: "armenia", label: "Armenia" },
+  { value: "georgia", label: "Georgia" },
+  { value: "azerbaijan", label: "Azerbaijan" },
   // Pacific Countries
-  "Fiji",
-  "Papua New Guinea",
-  "Samoa",
-  "Tonga",
-  "Vanuatu",
-  "Solomon Islands",
-  "Palau",
-  "Marshall Islands",
-  "Micronesia",
-  "Kiribati",
-  "Tuvalu",
-  "Nauru",
+  { value: "fiji", label: "Fiji" },
+  { value: "papua-new-guinea", label: "Papua New Guinea" },
+  { value: "samoa", label: "Samoa" },
+  { value: "tonga", label: "Tonga" },
+  { value: "vanuatu", label: "Vanuatu" },
+  { value: "solomon-islands", label: "Solomon Islands" },
+  { value: "palau", label: "Palau" },
+  { value: "marshall-islands", label: "Marshall Islands" },
+  { value: "micronesia", label: "Micronesia" },
+  { value: "kiribati", label: "Kiribati" },
+  { value: "tuvalu", label: "Tuvalu" },
+  { value: "nauru", label: "Nauru" },
   // Other Countries
-  "Iceland",
-  "Greenland",
-  "Faroe Islands",
-  "Andorra",
-  "Monaco",
-  "San Marino",
-  "Vatican City",
-  "Liechtenstein",
-].sort();
+  { value: "iceland", label: "Iceland" },
+  { value: "greenland", label: "Greenland" },
+  { value: "faroe-islands", label: "Faroe Islands" },
+  { value: "andorra", label: "Andorra" },
+  { value: "monaco", label: "Monaco" },
+  { value: "san-marino", label: "San Marino" },
+  { value: "vatican-city", label: "Vatican City" },
+  { value: "liechtenstein", label: "Liechtenstein" },
+].sort((a, b) => a.label.localeCompare(b.label));
 
 interface CredentialsModalProps {
   isOpen: boolean;
@@ -504,35 +498,94 @@ export default function InquiryForm() {
                           )}
                         />
 
-                        <FormField
+                        <Controller
                           control={form.control}
                           name="countryOfInterest"
-                          render={({ field }) => (
+                          render={({ field, fieldState: { error } }) => (
                             <FormItem>
                               <FormLabel className="text-gray-700 font-medium">
                                 Country of Interest{" "}
                                 <span className="text-red-500">*</span>
                               </FormLabel>
-
                               <FormControl>
                                 <div className="relative">
                                   <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 z-10" />
-                                  <Select value={field.value} onValueChange={field.onChange}>
-                                    <SelectTrigger className="pl-10 py-2 border-gray-300 focus:border-teal-500 focus:ring-teal-500">
-                                      <SelectValue placeholder="Select a country" />
-                                    </SelectTrigger>
-                                    <SelectContent className="max-h-60 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 hover:scrollbar-thumb-gray-400 scrollbar-track-transparent">
-                                      {countries.map((country) => (
-                                        <SelectItem key={country} value={country}>
-                                          {country}
-                                        </SelectItem>
-                                      ))}
-                                    </SelectContent>
-                                  </Select>
+                                  <Select
+                                    {...field}
+                                    options={countryOptions}
+                                    value={countryOptions.find(option => option.value === field.value)}
+                                    onChange={(selectedOption) => field.onChange(selectedOption?.value || "")}
+                                    placeholder="Select a country"
+                                    isSearchable={true}
+                                    isClearable={true}
+                                    maxMenuHeight={240}
+                                    styles={{
+                                      control: (provided, state) => ({
+                                        ...provided,
+                                        paddingLeft: '2rem',
+                                        minHeight: '42px',
+                                        border: error ? '1px solid #ef4444' : '1px solid #d1d5db',
+                                        borderRadius: '0.375rem',
+                                        boxShadow: state.isFocused 
+                                          ? '0 0 0 3px rgba(20, 184, 166, 0.1)' 
+                                          : 'none',
+                                        borderColor: state.isFocused 
+                                          ? '#14b8a6' 
+                                          : error ? '#ef4444' : '#d1d5db',
+                                        '&:hover': {
+                                          borderColor: state.isFocused ? '#14b8a6' : '#9ca3af'
+                                        }
+                                      }),
+                                      valueContainer: (provided) => ({
+                                        ...provided,
+                                        paddingLeft: '0.5rem'
+                                      }),
+                                      placeholder: (provided) => ({
+                                        ...provided,
+                                        color: '#9ca3af'
+                                      }),
+                                      menu: (provided) => ({
+                                        ...provided,
+                                        zIndex: 50
+                                      }),
+                                      menuList: (provided) => ({
+                                        ...provided,
+                                        maxHeight: '240px',
+                                        '&::-webkit-scrollbar': {
+                                          width: '6px'
+                                        },
+                                        '&::-webkit-scrollbar-track': {
+                                          background: 'transparent'
+                                        },
+                                        '&::-webkit-scrollbar-thumb': {
+                                          background: 'rgba(156, 163, 175, 0.3)',
+                                          borderRadius: '3px'
+                                        },
+                                        '&:hover::-webkit-scrollbar-thumb': {
+                                          background: 'rgba(156, 163, 175, 0.6)'
+                                        }
+                                      }),
+                                      option: (provided, state) => ({
+                                        ...provided,
+                                        backgroundColor: state.isSelected 
+                                          ? '#14b8a6' 
+                                          : state.isFocused ? '#f0fdfa' : 'white',
+                                        color: state.isSelected ? 'white' : '#374151',
+                                        '&:hover': {
+                                          backgroundColor: state.isSelected ? '#14b8a6' : '#f0fdfa'
+                                        }
+                                      })
+                                    }}
+                                    className="react-select-container"
+                                    classNamePrefix="react-select"
+                                  />
                                 </div>
                               </FormControl>
-
-                              <FormMessage />
+                              {error && (
+                                <p className="text-sm font-medium text-red-500 mt-1">
+                                  {error.message}
+                                </p>
+                              )}
                             </FormItem>
                           )}
                         />
