@@ -7,6 +7,8 @@ import {
   requireAdmin,
   type AuthRequest,
 } from "./auth";
+import passport from "./passport-google";
+import session from "express-session";
 import { loginSchema, registerSchema } from "@shared/schema";
 import {
   insertContactInquirySchema,
@@ -583,6 +585,20 @@ const passwordResetSchema = z.object({
   password: z.string().min(8, "Password must be at least 8 characters long"),
 });
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Session configuration for passport
+  app.use(session({
+    secret: process.env.SESSION_SECRET || 'fallback-secret-key',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      secure: false, // Set to true in production with HTTPS
+      maxAge: 24 * 60 * 60 * 1000 // 24 hours
+    }
+  }));
+
+  // Initialize passport middleware
+  app.use(passport.initialize());
+  app.use(passport.session());
   // Live data API endpoints
   app.get("/api/live/weather", async (req, res) => {
     try {
@@ -748,6 +764,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Internal server error" });
     }
   });
+
+  // Google OAuth routes
+  app.get('/api/auth/google',
+    passport.authenticate('google', { scope: ['profile', 'email'] })
+  );
+
+  app.get('/api/auth/google/callback',
+    passport.authenticate('google', { failureRedirect: '/login' }),
+    async (req: any, res) => {
+      try {
+        const user = req.user as User;
+        const token = generateToken(user.id, user.username, user.email || "", user.role);
+        
+        // Redirect to frontend with token
+        if (user.role === 'admin') {
+          res.redirect(`/?token=${token}&admin=true`);
+        } else {
+          res.redirect(`/?token=${token}`);
+        }
+      } catch (error) {
+        console.error('Google OAuth callback error:', error);
+        res.redirect('/login?error=oauth_failed');
+      }
+    }
+  );
 
   app.get("/api/auth/me", authenticateToken, async (req: AuthRequest, res) => {
     try {

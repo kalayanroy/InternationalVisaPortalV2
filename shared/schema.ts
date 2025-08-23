@@ -135,6 +135,7 @@ export const users = pgTable("users", {
   role: varchar("role", { length: 20 }).notNull().default("user"),
   isActive: boolean("is_active").default(true),
   profileImageUrl: varchar("profile_image_url", { length: 255 }),
+  googleId: varchar("google_id", { length: 100 }).unique(),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
