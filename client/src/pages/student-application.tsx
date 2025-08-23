@@ -75,14 +75,14 @@ const genderOptions = [
   { value: "male", label: "Male" },
   { value: "female", label: "Female" },
   { value: "other", label: "Other" },
-  { value: "prefer-not-to-say", label: "Prefer not to say" }
+  { value: "prefer-not-to-say", label: "Prefer not to say" },
 ];
 
 const maritalStatusOptions = [
   { value: "single", label: "Single" },
   { value: "married", label: "Married" },
   { value: "divorced", label: "Divorced" },
-  { value: "widowed", label: "Widowed" }
+  { value: "widowed", label: "Widowed" },
 ];
 
 const studyLevelOptions = [
@@ -90,28 +90,28 @@ const studyLevelOptions = [
   { value: "diploma", label: "Diploma" },
   { value: "bachelor", label: "Bachelor's Degree" },
   { value: "master", label: "Master's Degree" },
-  { value: "phd", label: "PhD/Doctorate" }
+  { value: "phd", label: "PhD/Doctorate" },
 ];
 
 const institutionTypeOptions = [
   { value: "university", label: "University" },
   { value: "college", label: "College" },
   { value: "tafe", label: "TAFE" },
-  { value: "institute", label: "Institute" }
+  { value: "institute", label: "Institute" },
 ];
 
 const studyModeOptions = [
   { value: "full-time", label: "Full-time" },
   { value: "part-time", label: "Part-time" },
   { value: "online", label: "Online" },
-  { value: "hybrid", label: "Hybrid" }
+  { value: "hybrid", label: "Hybrid" },
 ];
 
 const intakeOptions = [
   { value: "february", label: "February" },
   { value: "july", label: "July" },
   { value: "november", label: "November" },
-  { value: "flexible", label: "Flexible" }
+  { value: "flexible", label: "Flexible" },
 ];
 
 const currencyOptions = [
@@ -119,7 +119,7 @@ const currencyOptions = [
   { value: "AUD", label: "AUD ($)" },
   { value: "CAD", label: "CAD ($)" },
   { value: "GBP", label: "GBP (£)" },
-  { value: "EUR", label: "EUR (€)" }
+  { value: "EUR", label: "EUR (€)" },
 ];
 
 const fundingSourceOptions = [
@@ -127,7 +127,7 @@ const fundingSourceOptions = [
   { value: "family", label: "Family Support" },
   { value: "scholarship", label: "Scholarship" },
   { value: "loan", label: "Education Loan" },
-  { value: "employer", label: "Employer Sponsored" }
+  { value: "employer", label: "Employer Sponsored" },
 ];
 
 const testTypeOptions = [
@@ -135,7 +135,7 @@ const testTypeOptions = [
   { value: "toefl", label: "TOEFL" },
   { value: "pte", label: "PTE" },
   { value: "duolingo", label: "Duolingo" },
-  { value: "other", label: "Other" }
+  { value: "other", label: "Other" },
 ];
 
 const educationLevelOptions = [
@@ -144,7 +144,7 @@ const educationLevelOptions = [
   { value: "diploma", label: "Diploma" },
   { value: "bachelor", label: "Bachelor's Degree" },
   { value: "master", label: "Master's Degree" },
-  { value: "phd", label: "PhD/Doctorate" }
+  { value: "phd", label: "PhD/Doctorate" },
 ];
 
 const employmentTypeOptions = [
@@ -152,13 +152,13 @@ const employmentTypeOptions = [
   { value: "part-time", label: "Part-time" },
   { value: "contract", label: "Contract" },
   { value: "internship", label: "Internship" },
-  { value: "freelance", label: "Freelance" }
+  { value: "freelance", label: "Freelance" },
 ];
 
 const mediumOptions = [
   { value: "english", label: "English" },
   { value: "native", label: "Native Language" },
-  { value: "bilingual", label: "Bilingual" }
+  { value: "bilingual", label: "Bilingual" },
 ];
 
 const relationshipOptions = [
@@ -167,7 +167,7 @@ const relationshipOptions = [
   { value: "spouse", label: "Spouse" },
   { value: "child", label: "Child" },
   { value: "relative", label: "Relative" },
-  { value: "friend", label: "Friend" }
+  { value: "friend", label: "Friend" },
 ];
 
 const visaTypeOptions = [
@@ -175,55 +175,59 @@ const visaTypeOptions = [
   { value: "work", label: "Work Visa" },
   { value: "tourist", label: "Tourist Visa" },
   { value: "permanent", label: "Permanent Residence" },
-  { value: "citizen", label: "Citizen" }
+  { value: "citizen", label: "Citizen" },
 ];
 
 // React-select custom styles
 const selectStyles = {
   control: (provided: any, state: any) => ({
     ...provided,
-    minHeight: '42px',
-    border: state.hasValue ? '1px solid #d1d5db' : '1px solid #d1d5db',
-    borderRadius: '0.375rem',
-    boxShadow: state.isFocused ? '0 0 0 3px rgba(20, 184, 166, 0.1)' : 'none',
-    borderColor: state.isFocused ? '#14b8a6' : '#d1d5db',
-    '&:hover': {
-      borderColor: state.isFocused ? '#14b8a6' : '#9ca3af'
-    }
+    minHeight: "42px",
+    border: state.hasValue ? "1px solid #d1d5db" : "1px solid #d1d5db",
+    borderRadius: "0.375rem",
+    boxShadow: state.isFocused ? "0 0 0 3px rgba(20, 184, 166, 0.1)" : "none",
+    borderColor: state.isFocused ? "#14b8a6" : "#d1d5db",
+    "&:hover": {
+      borderColor: state.isFocused ? "#14b8a6" : "#9ca3af",
+    },
   }),
   placeholder: (provided: any) => ({
     ...provided,
-    color: '#9ca3af'
+    color: "#9ca3af",
   }),
   menu: (provided: any) => ({
     ...provided,
-    zIndex: 50
+    zIndex: 50,
   }),
   menuList: (provided: any) => ({
     ...provided,
-    maxHeight: '200px',
-    '&::-webkit-scrollbar': {
-      width: '6px'
+    maxHeight: "200px",
+    "&::-webkit-scrollbar": {
+      width: "6px",
     },
-    '&::-webkit-scrollbar-track': {
-      background: 'transparent'
+    "&::-webkit-scrollbar-track": {
+      background: "transparent",
     },
-    '&::-webkit-scrollbar-thumb': {
-      background: 'rgba(156, 163, 175, 0.3)',
-      borderRadius: '3px'
+    "&::-webkit-scrollbar-thumb": {
+      background: "rgba(156, 163, 175, 0.3)",
+      borderRadius: "3px",
     },
-    '&:hover::-webkit-scrollbar-thumb': {
-      background: 'rgba(156, 163, 175, 0.6)'
-    }
+    "&:hover::-webkit-scrollbar-thumb": {
+      background: "rgba(156, 163, 175, 0.6)",
+    },
   }),
   option: (provided: any, state: any) => ({
     ...provided,
-    backgroundColor: state.isSelected ? '#14b8a6' : state.isFocused ? '#f0fdfa' : 'white',
-    color: state.isSelected ? 'white' : '#374151',
-    '&:hover': {
-      backgroundColor: state.isSelected ? '#14b8a6' : '#f0fdfa'
-    }
-  })
+    backgroundColor: state.isSelected
+      ? "#14b8a6"
+      : state.isFocused
+        ? "#f0fdfa"
+        : "white",
+    color: state.isSelected ? "white" : "#374151",
+    "&:hover": {
+      backgroundColor: state.isSelected ? "#14b8a6" : "#f0fdfa",
+    },
+  }),
 };
 
 export default function StudentApplication() {
@@ -618,7 +622,7 @@ export default function StudentApplication() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <h1 className="text-4xl font-bold text-navy mb-4">
-              Student Application Form
+              Application Form
             </h1>
             <p className="text-lg text-gray-600">
               Complete your study abroad application
@@ -652,9 +656,14 @@ export default function StudentApplication() {
                     <Label htmlFor="gender">Gender *</Label>
                     <Select
                       options={genderOptions}
-                      value={genderOptions.find(option => option.value === formData.gender)}
-                      onChange={(selectedOption) => 
-                        setFormData({ ...formData, gender: selectedOption?.value || "" })
+                      value={genderOptions.find(
+                        (option) => option.value === formData.gender,
+                      )}
+                      onChange={(selectedOption) =>
+                        setFormData({
+                          ...formData,
+                          gender: selectedOption?.value || "",
+                        })
                       }
                       placeholder="Select gender"
                       isSearchable={false}
@@ -695,9 +704,14 @@ export default function StudentApplication() {
                     <Label htmlFor="maritalStatus">Marital Status *</Label>
                     <Select
                       options={maritalStatusOptions}
-                      value={maritalStatusOptions.find(option => option.value === formData.maritalStatus)}
-                      onChange={(selectedOption) => 
-                        setFormData({ ...formData, maritalStatus: selectedOption?.value || "" })
+                      value={maritalStatusOptions.find(
+                        (option) => option.value === formData.maritalStatus,
+                      )}
+                      onChange={(selectedOption) =>
+                        setFormData({
+                          ...formData,
+                          maritalStatus: selectedOption?.value || "",
+                        })
                       }
                       placeholder="Select status"
                       isSearchable={false}
@@ -906,9 +920,15 @@ export default function StudentApplication() {
                         <Label>Level of Education *</Label>
                         <Select
                           options={educationLevelOptions}
-                          value={educationLevelOptions.find(option => option.value === edu.level)}
-                          onChange={(selectedOption) => 
-                            updateEducationEntry(index, "level", selectedOption?.value || "")
+                          value={educationLevelOptions.find(
+                            (option) => option.value === edu.level,
+                          )}
+                          onChange={(selectedOption) =>
+                            updateEducationEntry(
+                              index,
+                              "level",
+                              selectedOption?.value || "",
+                            )
                           }
                           placeholder="Select level"
                           isSearchable={false}
@@ -1012,9 +1032,16 @@ export default function StudentApplication() {
                         <Label>Medium of Instruction *</Label>
                         <Select
                           options={mediumOptions}
-                          value={mediumOptions.find(option => option.value === edu.mediumOfInstruction)}
-                          onChange={(selectedOption) => 
-                            updateEducationEntry(index, "mediumOfInstruction", selectedOption?.value || "")
+                          value={mediumOptions.find(
+                            (option) =>
+                              option.value === edu.mediumOfInstruction,
+                          )}
+                          onChange={(selectedOption) =>
+                            updateEducationEntry(
+                              index,
+                              "mediumOfInstruction",
+                              selectedOption?.value || "",
+                            )
                           }
                           placeholder="Select medium"
                           isSearchable={false}
@@ -1117,9 +1144,14 @@ export default function StudentApplication() {
                     <Label htmlFor="preferredIntake">Preferred Intake *</Label>
                     <Select
                       options={intakeOptions}
-                      value={intakeOptions.find(option => option.value === formData.preferredIntake)}
-                      onChange={(selectedOption) => 
-                        setFormData({ ...formData, preferredIntake: selectedOption?.value || "" })
+                      value={intakeOptions.find(
+                        (option) => option.value === formData.preferredIntake,
+                      )}
+                      onChange={(selectedOption) =>
+                        setFormData({
+                          ...formData,
+                          preferredIntake: selectedOption?.value || "",
+                        })
                       }
                       placeholder="Select intake"
                       isSearchable={false}
@@ -1133,9 +1165,14 @@ export default function StudentApplication() {
                     </Label>
                     <Select
                       options={studyLevelOptions}
-                      value={studyLevelOptions.find(option => option.value === formData.studyLevel)}
-                      onChange={(selectedOption) => 
-                        setFormData({ ...formData, studyLevel: selectedOption?.value || "" })
+                      value={studyLevelOptions.find(
+                        (option) => option.value === formData.studyLevel,
+                      )}
+                      onChange={(selectedOption) =>
+                        setFormData({
+                          ...formData,
+                          studyLevel: selectedOption?.value || "",
+                        })
                       }
                       placeholder="Select level"
                       isSearchable={false}
@@ -1164,9 +1201,14 @@ export default function StudentApplication() {
                         <Label htmlFor="fundingSource">Funding Source *</Label>
                         <Select
                           options={fundingSourceOptions}
-                          value={fundingSourceOptions.find(option => option.value === formData.fundingSource)}
-                          onChange={(selectedOption) => 
-                            setFormData({ ...formData, fundingSource: selectedOption?.value || "" })
+                          value={fundingSourceOptions.find(
+                            (option) => option.value === formData.fundingSource,
+                          )}
+                          onChange={(selectedOption) =>
+                            setFormData({
+                              ...formData,
+                              fundingSource: selectedOption?.value || "",
+                            })
                           }
                           placeholder="Select source"
                           isSearchable={false}
@@ -1182,9 +1224,14 @@ export default function StudentApplication() {
                     </Label>
                     <Select
                       options={institutionTypeOptions}
-                      value={institutionTypeOptions.find(option => option.value === formData.institutionType)}
-                      onChange={(selectedOption) => 
-                        setFormData({ ...formData, institutionType: selectedOption?.value || "" })
+                      value={institutionTypeOptions.find(
+                        (option) => option.value === formData.institutionType,
+                      )}
+                      onChange={(selectedOption) =>
+                        setFormData({
+                          ...formData,
+                          institutionType: selectedOption?.value || "",
+                        })
                       }
                       placeholder="Select type"
                       isSearchable={false}
@@ -1196,9 +1243,14 @@ export default function StudentApplication() {
                     <Label htmlFor="studyMode">Mode of Study*</Label>
                     <Select
                       options={studyModeOptions}
-                      value={studyModeOptions.find(option => option.value === formData.studyMode)}
-                      onChange={(selectedOption) => 
-                        setFormData({ ...formData, studyMode: selectedOption?.value || "" })
+                      value={studyModeOptions.find(
+                        (option) => option.value === formData.studyMode,
+                      )}
+                      onChange={(selectedOption) =>
+                        setFormData({
+                          ...formData,
+                          studyMode: selectedOption?.value || "",
+                        })
                       }
                       placeholder="Select mode"
                       isSearchable={false}
@@ -1254,9 +1306,14 @@ export default function StudentApplication() {
                         <Label htmlFor="testType">Test Type</Label>
                         <Select
                           options={testTypeOptions}
-                          value={testTypeOptions.find(option => option.value === formData.testType)}
-                          onChange={(selectedOption) => 
-                            setFormData({ ...formData, testType: selectedOption?.value || "" })
+                          value={testTypeOptions.find(
+                            (option) => option.value === formData.testType,
+                          )}
+                          onChange={(selectedOption) =>
+                            setFormData({
+                              ...formData,
+                              testType: selectedOption?.value || "",
+                            })
                           }
                           placeholder="Select test"
                           isSearchable={false}
@@ -1457,9 +1514,15 @@ export default function StudentApplication() {
                         <Label>Employment Type</Label>
                         <Select
                           options={employmentTypeOptions}
-                          value={employmentTypeOptions.find(option => option.value === work.employmentType)}
-                          onChange={(selectedOption) => 
-                            updateWorkEntry(index, "employmentType", selectedOption?.value || "")
+                          value={employmentTypeOptions.find(
+                            (option) => option.value === work.employmentType,
+                          )}
+                          onChange={(selectedOption) =>
+                            updateWorkEntry(
+                              index,
+                              "employmentType",
+                              selectedOption?.value || "",
+                            )
                           }
                           placeholder="Select type"
                           isSearchable={false}

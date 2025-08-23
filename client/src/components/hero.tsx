@@ -158,7 +158,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative h-[50vh] md:h-[70vh] overflow-hidden mt-16"
+      className="relative h-[50vh] md:h-[70vh] overflow-hidden mt-8"
       style={{ contain: "layout style paint" }}
     >
       {/* Loading placeholder */}
@@ -198,7 +198,7 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 h-full flex items-center">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 w-full">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div className="text-left">
