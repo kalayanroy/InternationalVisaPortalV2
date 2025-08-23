@@ -4,13 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import Select from "react-select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -75,6 +69,162 @@ interface ServiceSelection {
   australiaLegalServices: boolean;
   premiumMigrationService: boolean;
 }
+
+// React-select option arrays
+const genderOptions = [
+  { value: "male", label: "Male" },
+  { value: "female", label: "Female" },
+  { value: "other", label: "Other" },
+  { value: "prefer-not-to-say", label: "Prefer not to say" }
+];
+
+const maritalStatusOptions = [
+  { value: "single", label: "Single" },
+  { value: "married", label: "Married" },
+  { value: "divorced", label: "Divorced" },
+  { value: "widowed", label: "Widowed" }
+];
+
+const studyLevelOptions = [
+  { value: "certificate", label: "Certificate" },
+  { value: "diploma", label: "Diploma" },
+  { value: "bachelor", label: "Bachelor's Degree" },
+  { value: "master", label: "Master's Degree" },
+  { value: "phd", label: "PhD/Doctorate" }
+];
+
+const institutionTypeOptions = [
+  { value: "university", label: "University" },
+  { value: "college", label: "College" },
+  { value: "tafe", label: "TAFE" },
+  { value: "institute", label: "Institute" }
+];
+
+const studyModeOptions = [
+  { value: "full-time", label: "Full-time" },
+  { value: "part-time", label: "Part-time" },
+  { value: "online", label: "Online" },
+  { value: "hybrid", label: "Hybrid" }
+];
+
+const intakeOptions = [
+  { value: "february", label: "February" },
+  { value: "july", label: "July" },
+  { value: "november", label: "November" },
+  { value: "flexible", label: "Flexible" }
+];
+
+const currencyOptions = [
+  { value: "USD", label: "USD ($)" },
+  { value: "AUD", label: "AUD ($)" },
+  { value: "CAD", label: "CAD ($)" },
+  { value: "GBP", label: "GBP (£)" },
+  { value: "EUR", label: "EUR (€)" }
+];
+
+const fundingSourceOptions = [
+  { value: "self-funded", label: "Self-funded" },
+  { value: "family", label: "Family Support" },
+  { value: "scholarship", label: "Scholarship" },
+  { value: "loan", label: "Education Loan" },
+  { value: "employer", label: "Employer Sponsored" }
+];
+
+const testTypeOptions = [
+  { value: "ielts", label: "IELTS" },
+  { value: "toefl", label: "TOEFL" },
+  { value: "pte", label: "PTE" },
+  { value: "duolingo", label: "Duolingo" },
+  { value: "other", label: "Other" }
+];
+
+const educationLevelOptions = [
+  { value: "secondary", label: "Secondary School" },
+  { value: "higher-secondary", label: "Higher Secondary" },
+  { value: "diploma", label: "Diploma" },
+  { value: "bachelor", label: "Bachelor's Degree" },
+  { value: "master", label: "Master's Degree" },
+  { value: "phd", label: "PhD/Doctorate" }
+];
+
+const employmentTypeOptions = [
+  { value: "full-time", label: "Full-time" },
+  { value: "part-time", label: "Part-time" },
+  { value: "contract", label: "Contract" },
+  { value: "internship", label: "Internship" },
+  { value: "freelance", label: "Freelance" }
+];
+
+const mediumOptions = [
+  { value: "english", label: "English" },
+  { value: "native", label: "Native Language" },
+  { value: "bilingual", label: "Bilingual" }
+];
+
+const relationshipOptions = [
+  { value: "parent", label: "Parent" },
+  { value: "sibling", label: "Sibling" },
+  { value: "spouse", label: "Spouse" },
+  { value: "child", label: "Child" },
+  { value: "relative", label: "Relative" },
+  { value: "friend", label: "Friend" }
+];
+
+const visaTypeOptions = [
+  { value: "student", label: "Student Visa" },
+  { value: "work", label: "Work Visa" },
+  { value: "tourist", label: "Tourist Visa" },
+  { value: "permanent", label: "Permanent Residence" },
+  { value: "citizen", label: "Citizen" }
+];
+
+// React-select custom styles
+const selectStyles = {
+  control: (provided: any, state: any) => ({
+    ...provided,
+    minHeight: '42px',
+    border: state.hasValue ? '1px solid #d1d5db' : '1px solid #d1d5db',
+    borderRadius: '0.375rem',
+    boxShadow: state.isFocused ? '0 0 0 3px rgba(20, 184, 166, 0.1)' : 'none',
+    borderColor: state.isFocused ? '#14b8a6' : '#d1d5db',
+    '&:hover': {
+      borderColor: state.isFocused ? '#14b8a6' : '#9ca3af'
+    }
+  }),
+  placeholder: (provided: any) => ({
+    ...provided,
+    color: '#9ca3af'
+  }),
+  menu: (provided: any) => ({
+    ...provided,
+    zIndex: 50
+  }),
+  menuList: (provided: any) => ({
+    ...provided,
+    maxHeight: '200px',
+    '&::-webkit-scrollbar': {
+      width: '6px'
+    },
+    '&::-webkit-scrollbar-track': {
+      background: 'transparent'
+    },
+    '&::-webkit-scrollbar-thumb': {
+      background: 'rgba(156, 163, 175, 0.3)',
+      borderRadius: '3px'
+    },
+    '&:hover::-webkit-scrollbar-thumb': {
+      background: 'rgba(156, 163, 175, 0.6)'
+    }
+  }),
+  option: (provided: any, state: any) => ({
+    ...provided,
+    backgroundColor: state.isSelected ? '#14b8a6' : state.isFocused ? '#f0fdfa' : 'white',
+    color: state.isSelected ? 'white' : '#374151',
+    '&:hover': {
+      backgroundColor: state.isSelected ? '#14b8a6' : '#f0fdfa'
+    }
+  })
+};
 
 export default function StudentApplication() {
   useEffect(() => {
@@ -501,20 +651,16 @@ export default function StudentApplication() {
                   <div>
                     <Label htmlFor="gender">Gender *</Label>
                     <Select
-                      value={formData.gender}
-                      onValueChange={(value) =>
-                        setFormData({ ...formData, gender: value })
+                      options={genderOptions}
+                      value={genderOptions.find(option => option.value === formData.gender)}
+                      onChange={(selectedOption) => 
+                        setFormData({ ...formData, gender: selectedOption?.value || "" })
                       }
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select gender" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="male">Male</SelectItem>
-                        <SelectItem value="female">Female</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      placeholder="Select gender"
+                      isSearchable={false}
+                      isClearable={false}
+                      styles={selectStyles}
+                    />
                   </div>
                   <div>
                     <Label htmlFor="dateOfBirth">Date of Birth *</Label>
@@ -548,21 +694,16 @@ export default function StudentApplication() {
                   <div>
                     <Label htmlFor="maritalStatus">Marital Status *</Label>
                     <Select
-                      value={formData.maritalStatus}
-                      onValueChange={(value) =>
-                        setFormData({ ...formData, maritalStatus: value })
+                      options={maritalStatusOptions}
+                      value={maritalStatusOptions.find(option => option.value === formData.maritalStatus)}
+                      onChange={(selectedOption) => 
+                        setFormData({ ...formData, maritalStatus: selectedOption?.value || "" })
                       }
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select status" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="single">Single</SelectItem>
-                        <SelectItem value="married">Married</SelectItem>
-                        <SelectItem value="divorced">Divorced</SelectItem>
-                        <SelectItem value="widowed">Widowed</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      placeholder="Select status"
+                      isSearchable={false}
+                      isClearable={false}
+                      styles={selectStyles}
+                    />
                   </div>
                   <div>
                     <Label htmlFor="passportNumber">Passport Number *</Label>
@@ -764,23 +905,16 @@ export default function StudentApplication() {
                       <div>
                         <Label>Level of Education *</Label>
                         <Select
-                          value={edu.level}
-                          onValueChange={(value) =>
-                            updateEducationEntry(index, "level", value)
+                          options={educationLevelOptions}
+                          value={educationLevelOptions.find(option => option.value === edu.level)}
+                          onChange={(selectedOption) => 
+                            updateEducationEntry(index, "level", selectedOption?.value || "")
                           }
-                        >
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select level" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="ssc">SSC</SelectItem>
-                            <SelectItem value="hsc">HSC</SelectItem>
-                            <SelectItem value="diploma">Diploma</SelectItem>
-                            <SelectItem value="bachelor">Bachelor's</SelectItem>
-                            <SelectItem value="master">Master's</SelectItem>
-                            <SelectItem value="phd">PhD</SelectItem>
-                          </SelectContent>
-                        </Select>
+                          placeholder="Select level"
+                          isSearchable={false}
+                          isClearable={false}
+                          styles={selectStyles}
+                        />
                       </div>
                       <div>
                         <Label>Institution Name *</Label>
@@ -877,26 +1011,16 @@ export default function StudentApplication() {
                       <div>
                         <Label>Medium of Instruction *</Label>
                         <Select
-                          value={edu.mediumOfInstruction}
-                          onValueChange={(value) =>
-                            updateEducationEntry(
-                              index,
-                              "mediumOfInstruction",
-                              value,
-                            )
+                          options={mediumOptions}
+                          value={mediumOptions.find(option => option.value === edu.mediumOfInstruction)}
+                          onChange={(selectedOption) => 
+                            updateEducationEntry(index, "mediumOfInstruction", selectedOption?.value || "")
                           }
-                        >
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select medium" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="english">English</SelectItem>
-                            <SelectItem value="local">
-                              Local Language
-                            </SelectItem>
-                            <SelectItem value="bilingual">Bilingual</SelectItem>
-                          </SelectContent>
-                        </Select>
+                          placeholder="Select medium"
+                          isSearchable={false}
+                          isClearable={false}
+                          styles={selectStyles}
+                        />
                       </div>
                     </div>
 
@@ -992,48 +1116,32 @@ export default function StudentApplication() {
                   <div>
                     <Label htmlFor="preferredIntake">Preferred Intake *</Label>
                     <Select
-                      value={formData.preferredIntake}
-                      onValueChange={(value) =>
-                        setFormData({ ...formData, preferredIntake: value })
+                      options={intakeOptions}
+                      value={intakeOptions.find(option => option.value === formData.preferredIntake)}
+                      onChange={(selectedOption) => 
+                        setFormData({ ...formData, preferredIntake: selectedOption?.value || "" })
                       }
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select intake" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="september-2025">
-                          September 2025
-                        </SelectItem>
-                        <SelectItem value="january-2026">
-                          January 2026
-                        </SelectItem>
-                        <SelectItem value="may-2026">May 2026</SelectItem>
-                        <SelectItem value="september-2026">
-                          September 2026
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
+                      placeholder="Select intake"
+                      isSearchable={false}
+                      isClearable={false}
+                      styles={selectStyles}
+                    />
                   </div>
                   <div>
                     <Label htmlFor="studyLevel">
                       Study Level Interested In*
                     </Label>
                     <Select
-                      value={formData.studyLevel}
-                      onValueChange={(value) =>
-                        setFormData({ ...formData, studyLevel: value })
+                      options={studyLevelOptions}
+                      value={studyLevelOptions.find(option => option.value === formData.studyLevel)}
+                      onChange={(selectedOption) => 
+                        setFormData({ ...formData, studyLevel: selectedOption?.value || "" })
                       }
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select level" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="diploma">Diploma</SelectItem>
-                        <SelectItem value="bachelor">Bachelor's</SelectItem>
-                        <SelectItem value="master">Master's</SelectItem>
-                        <SelectItem value="phd">PhD</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      placeholder="Select level"
+                      isSearchable={false}
+                      isClearable={false}
+                      styles={selectStyles}
+                    />
                   </div>
                   <div className="md:col-span-2">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1055,24 +1163,16 @@ export default function StudentApplication() {
                       <div>
                         <Label htmlFor="fundingSource">Funding Source *</Label>
                         <Select
-                          value={formData.fundingSource}
-                          onValueChange={(value) =>
-                            setFormData({ ...formData, fundingSource: value })
+                          options={fundingSourceOptions}
+                          value={fundingSourceOptions.find(option => option.value === formData.fundingSource)}
+                          onChange={(selectedOption) => 
+                            setFormData({ ...formData, fundingSource: selectedOption?.value || "" })
                           }
-                        >
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select source" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="self">Self</SelectItem>
-                            <SelectItem value="parents">Parents</SelectItem>
-                            <SelectItem value="scholarship">
-                              Scholarship
-                            </SelectItem>
-                            <SelectItem value="sponsor">Sponsor</SelectItem>
-                            <SelectItem value="bank-loan">Bank Loan</SelectItem>
-                          </SelectContent>
-                        </Select>
+                          placeholder="Select source"
+                          isSearchable={false}
+                          isClearable={false}
+                          styles={selectStyles}
+                        />
                       </div>
                     </div>
                   </div>
@@ -1081,41 +1181,30 @@ export default function StudentApplication() {
                       Preferred Institution Type *
                     </Label>
                     <Select
-                      value={formData.institutionType}
-                      onValueChange={(value) =>
-                        setFormData({ ...formData, institutionType: value })
+                      options={institutionTypeOptions}
+                      value={institutionTypeOptions.find(option => option.value === formData.institutionType)}
+                      onChange={(selectedOption) => 
+                        setFormData({ ...formData, institutionType: selectedOption?.value || "" })
                       }
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select type" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="university">University</SelectItem>
-                        <SelectItem value="college">College</SelectItem>
-                        <SelectItem value="tafe">TAFE</SelectItem>
-                        <SelectItem value="community-college">
-                          Community College
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
+                      placeholder="Select type"
+                      isSearchable={false}
+                      isClearable={false}
+                      styles={selectStyles}
+                    />
                   </div>
                   <div>
                     <Label htmlFor="studyMode">Mode of Study*</Label>
                     <Select
-                      value={formData.studyMode}
-                      onValueChange={(value) =>
-                        setFormData({ ...formData, studyMode: value })
+                      options={studyModeOptions}
+                      value={studyModeOptions.find(option => option.value === formData.studyMode)}
+                      onChange={(selectedOption) => 
+                        setFormData({ ...formData, studyMode: selectedOption?.value || "" })
                       }
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select mode" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="on-campus">On-campus</SelectItem>
-                        <SelectItem value="online">Online</SelectItem>
-                        <SelectItem value="hybrid">Hybrid</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      placeholder="Select mode"
+                      isSearchable={false}
+                      isClearable={false}
+                      styles={selectStyles}
+                    />
                   </div>
                 </div>
 
@@ -1164,22 +1253,16 @@ export default function StudentApplication() {
                       <div>
                         <Label htmlFor="testType">Test Type</Label>
                         <Select
-                          value={formData.testType}
-                          onValueChange={(value) =>
-                            setFormData({ ...formData, testType: value })
+                          options={testTypeOptions}
+                          value={testTypeOptions.find(option => option.value === formData.testType)}
+                          onChange={(selectedOption) => 
+                            setFormData({ ...formData, testType: selectedOption?.value || "" })
                           }
-                        >
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select test" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="ielts">IELTS</SelectItem>
-                            <SelectItem value="pte">PTE</SelectItem>
-                            <SelectItem value="toefl">TOEFL</SelectItem>
-                            <SelectItem value="duolingo">Duolingo</SelectItem>
-                            <SelectItem value="other">Other</SelectItem>
-                          </SelectContent>
-                        </Select>
+                          placeholder="Select test"
+                          isSearchable={false}
+                          isClearable={false}
+                          styles={selectStyles}
+                        />
                       </div>
                       <div>
                         <Label htmlFor="testDate">Test Date</Label>
@@ -1373,23 +1456,16 @@ export default function StudentApplication() {
                       <div>
                         <Label>Employment Type</Label>
                         <Select
-                          value={work.employmentType}
-                          onValueChange={(value) =>
-                            updateWorkEntry(index, "employmentType", value)
+                          options={employmentTypeOptions}
+                          value={employmentTypeOptions.find(option => option.value === work.employmentType)}
+                          onChange={(selectedOption) => 
+                            updateWorkEntry(index, "employmentType", selectedOption?.value || "")
                           }
-                        >
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select type" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="full-time">Full-time</SelectItem>
-                            <SelectItem value="part-time">Part-time</SelectItem>
-                            <SelectItem value="internship">
-                              Internship
-                            </SelectItem>
-                            <SelectItem value="freelance">Freelance</SelectItem>
-                          </SelectContent>
-                        </Select>
+                          placeholder="Select type"
+                          isSearchable={false}
+                          isClearable={false}
+                          styles={selectStyles}
+                        />
                       </div>
                     </div>
 
