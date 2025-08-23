@@ -91,7 +91,7 @@ export default function UserDashboard() {
   const { user: authUser, isAuthenticated, isLoading } = useAuthState();
   const [, setLocation] = useLocation();
   const [user, setUser] = useState<UserProfile | null>(null);
-  
+
   // Mobile sidebar state
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("overview");
@@ -140,7 +140,9 @@ export default function UserDashboard() {
     retry: false,
   });
 
-  const { data: applications = [], isLoading: applicationsLoading } = useQuery<Application[]>({
+  const { data: applications = [], isLoading: applicationsLoading } = useQuery<
+    Application[]
+  >({
     queryKey: ["/api/user/applications"],
     retry: false,
   });
@@ -244,11 +246,16 @@ export default function UserDashboard() {
 
   const markNoticeAsReadMutation = useMutation({
     mutationFn: async (noticeId: number) => {
-      return await apiRequest("POST", `/api/user/notices/${noticeId}/mark-read`);
+      return await apiRequest(
+        "POST",
+        `/api/user/notices/${noticeId}/mark-read`,
+      );
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/user/notices"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/user/notices/unread-count"] });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/user/notices/unread-count"],
+      });
     },
   });
 
@@ -301,17 +308,17 @@ export default function UserDashboard() {
     { id: "overview", label: "Overview", icon: Home },
     { id: "consultation", label: "Book Consultation", icon: Calendar },
     { id: "applications", label: "Application Status", icon: FileText },
-    { 
-      id: "document-requests", 
-      label: "Document Requests", 
+    {
+      id: "document-requests",
+      label: "Document Requests",
       icon: FolderOpen,
-      badge: totalPendingDocumentCount 
+      badge: totalPendingDocumentCount,
     },
-    { 
-      id: "notices", 
-      label: "Notice Board", 
+    {
+      id: "notices",
+      label: "Notice Board",
       icon: Bell,
-      badge: unreadNoticeCount 
+      badge: unreadNoticeCount,
     },
     { id: "profile", label: "Profile Settings", icon: Settings },
   ];
@@ -333,31 +340,45 @@ export default function UserDashboard() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 pt-20">
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 pt-5">
         <div className="flex">
           {/* Mobile Menu Overlay */}
           {sidebarOpen && (
-            <div 
+            <div
               className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
               onClick={() => setSidebarOpen(false)}
             />
           )}
 
           {/* Sidebar */}
-          <div className={`
-            fixed lg:relative lg:translate-x-0 top-20 left-0 z-50 
+          <div
+            className={`
+            fixed lg:relative lg:translate-x-0 top-10 left-0 z-50 
             w-72 h-[calc(100vh-80px)] bg-white shadow-xl lg:shadow-md
             transform transition-transform duration-300 ease-in-out
-            ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
+            ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
             border-r border-gray-200
-          `}>
+          `}
+          >
             <div className="p-6 border-b border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                  <h2
+                    className="text-xl font-bold text-gray-900"
+                    style={{
+                      fontFamily:
+                        "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                    }}
+                  >
                     Welcome back!
                   </h2>
-                  <p className="text-sm text-gray-600 mt-1" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                  <p
+                    className="text-sm text-gray-600 mt-1"
+                    style={{
+                      fontFamily:
+                        "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                    }}
+                  >
                     {user?.firstName} {user?.lastName}
                   </p>
                 </div>
@@ -385,15 +406,21 @@ export default function UserDashboard() {
                     className={`
                       w-full flex items-center justify-between px-4 py-3 rounded-lg text-left
                       transition-all duration-200 hover:bg-gray-50 group
-                      ${activeTab === item.id 
-                        ? 'bg-teal-50 text-teal-700 border-r-4 border-teal-600' 
-                        : 'text-gray-700 hover:text-teal-600'
+                      ${
+                        activeTab === item.id
+                          ? "bg-teal-50 text-teal-700 border-r-4 border-teal-600"
+                          : "text-gray-700 hover:text-teal-600"
                       }
                     `}
-                    style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}
+                    style={{
+                      fontFamily:
+                        "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                    }}
                   >
                     <div className="flex items-center space-x-3">
-                      <Icon className={`h-5 w-5 ${activeTab === item.id ? 'text-teal-600' : 'text-gray-500 group-hover:text-teal-600'}`} />
+                      <Icon
+                        className={`h-5 w-5 ${activeTab === item.id ? "text-teal-600" : "text-gray-500 group-hover:text-teal-600"}`}
+                      />
                       <span className="font-medium">{item.label}</span>
                     </div>
                     {item.badge && item.badge > 0 && (
@@ -419,8 +446,14 @@ export default function UserDashboard() {
                 >
                   <Menu className="h-5 w-5" />
                 </Button>
-                <h1 className="text-lg font-semibold text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
-                  {menuItems.find(item => item.id === activeTab)?.label}
+                <h1
+                  className="text-lg font-semibold text-gray-900"
+                  style={{
+                    fontFamily:
+                      "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                  }}
+                >
+                  {menuItems.find((item) => item.id === activeTab)?.label}
                 </h1>
                 <div className="w-10" />
               </div>
@@ -432,24 +465,49 @@ export default function UserDashboard() {
               {activeTab === "overview" && (
                 <div className="space-y-6">
                   <div className="hidden lg:block mb-8">
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                    <h1
+                      className="text-3xl font-bold text-gray-900 mb-2"
+                      style={{
+                        fontFamily:
+                          "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                      }}
+                    >
                       Welcome back, {user?.firstName}!
                     </h1>
-                    <p className="text-gray-600" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
-                      Manage your applications, book consultations, and stay updated with your education journey.
+                    <p
+                      className="text-gray-600"
+                      style={{
+                        fontFamily:
+                          "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                      }}
+                    >
+                      Manage your applications, book consultations, and stay
+                      updated with your education journey.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
                     <Card className="bg-white shadow-sm border-0 hover:shadow-md transition-shadow duration-200">
                       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium text-gray-600" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                        <CardTitle
+                          className="text-sm font-medium text-gray-600"
+                          style={{
+                            fontFamily:
+                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                          }}
+                        >
                           Total Applications
                         </CardTitle>
                         <FileText className="h-5 w-5 text-teal-600" />
                       </CardHeader>
                       <CardContent>
-                        <div className="text-2xl font-bold text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                        <div
+                          className="text-2xl font-bold text-gray-900"
+                          style={{
+                            fontFamily:
+                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                          }}
+                        >
                           {applications.length}
                         </div>
                       </CardContent>
@@ -457,41 +515,85 @@ export default function UserDashboard() {
 
                     <Card className="bg-white shadow-sm border-0 hover:shadow-md transition-shadow duration-200">
                       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium text-gray-600" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                        <CardTitle
+                          className="text-sm font-medium text-gray-600"
+                          style={{
+                            fontFamily:
+                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                          }}
+                        >
                           Pending Applications
                         </CardTitle>
                         <Clock className="h-5 w-5 text-yellow-600" />
                       </CardHeader>
                       <CardContent>
-                        <div className="text-2xl font-bold text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
-                          {applications.filter((app: Application) => app.status === "pending").length}
+                        <div
+                          className="text-2xl font-bold text-gray-900"
+                          style={{
+                            fontFamily:
+                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                          }}
+                        >
+                          {
+                            applications.filter(
+                              (app: Application) => app.status === "pending",
+                            ).length
+                          }
                         </div>
                       </CardContent>
                     </Card>
 
                     <Card className="bg-white shadow-sm border-0 hover:shadow-md transition-shadow duration-200">
                       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium text-gray-600" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                        <CardTitle
+                          className="text-sm font-medium text-gray-600"
+                          style={{
+                            fontFamily:
+                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                          }}
+                        >
                           Approved Applications
                         </CardTitle>
                         <CheckCircle className="h-5 w-5 text-green-600" />
                       </CardHeader>
                       <CardContent>
-                        <div className="text-2xl font-bold text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
-                          {applications.filter((app: Application) => app.status === "approved").length}
+                        <div
+                          className="text-2xl font-bold text-gray-900"
+                          style={{
+                            fontFamily:
+                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                          }}
+                        >
+                          {
+                            applications.filter(
+                              (app: Application) => app.status === "approved",
+                            ).length
+                          }
                         </div>
                       </CardContent>
                     </Card>
 
                     <Card className="bg-white shadow-sm border-0 hover:shadow-md transition-shadow duration-200">
                       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium text-gray-600" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                        <CardTitle
+                          className="text-sm font-medium text-gray-600"
+                          style={{
+                            fontFamily:
+                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                          }}
+                        >
                           Consultations
                         </CardTitle>
                         <Calendar className="h-5 w-5 text-blue-600" />
                       </CardHeader>
                       <CardContent>
-                        <div className="text-2xl font-bold text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                        <div
+                          className="text-2xl font-bold text-gray-900"
+                          style={{
+                            fontFamily:
+                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                          }}
+                        >
                           {consultations.length}
                         </div>
                       </CardContent>
@@ -501,34 +603,49 @@ export default function UserDashboard() {
                   {/* Quick Actions */}
                   <Card className="bg-white shadow-sm border-0">
                     <CardHeader>
-                      <CardTitle className="text-lg font-semibold text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                      <CardTitle
+                        className="text-lg font-semibold text-gray-900"
+                        style={{
+                          fontFamily:
+                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                        }}
+                      >
                         Quick Actions
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <Button 
+                        <Button
                           onClick={() => setActiveTab("consultation")}
                           className="flex items-center justify-center space-x-2 h-12 bg-teal-600 hover:bg-teal-700 transition-colors duration-200"
-                          style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}
+                          style={{
+                            fontFamily:
+                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                          }}
                         >
                           <Calendar className="h-4 w-4" />
                           <span>Book Consultation</span>
                         </Button>
-                        <Button 
+                        <Button
                           onClick={() => setActiveTab("applications")}
                           variant="outline"
                           className="flex items-center justify-center space-x-2 h-12 border-teal-600 text-teal-600 hover:bg-teal-50 transition-colors duration-200"
-                          style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}
+                          style={{
+                            fontFamily:
+                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                          }}
                         >
                           <FileText className="h-4 w-4" />
                           <span>View Applications</span>
                         </Button>
-                        <Button 
+                        <Button
                           onClick={() => setActiveTab("profile")}
                           variant="outline"
                           className="flex items-center justify-center space-x-2 h-12 border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors duration-200"
-                          style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}
+                          style={{
+                            fontFamily:
+                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                          }}
                         >
                           <Settings className="h-4 w-4" />
                           <span>Profile Settings</span>
@@ -544,16 +661,33 @@ export default function UserDashboard() {
                 <div className="space-y-6">
                   <Card className="bg-white shadow-sm border-0">
                     <CardHeader>
-                      <CardTitle className="flex items-center space-x-2 text-lg font-semibold text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                      <CardTitle
+                        className="flex items-center space-x-2 text-lg font-semibold text-gray-900"
+                        style={{
+                          fontFamily:
+                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                        }}
+                      >
                         <Calendar className="h-5 w-5 text-teal-600" />
                         <span>Book a Consultation</span>
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <form onSubmit={handleBookConsultation} className="space-y-6">
+                      <form
+                        onSubmit={handleBookConsultation}
+                        className="space-y-6"
+                      >
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
-                            <Label htmlFor="preferredDate" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>Preferred Date</Label>
+                            <Label
+                              htmlFor="preferredDate"
+                              style={{
+                                fontFamily:
+                                  "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                              }}
+                            >
+                              Preferred Date
+                            </Label>
                             <Input
                               id="preferredDate"
                               type="date"
@@ -569,7 +703,15 @@ export default function UserDashboard() {
                             />
                           </div>
                           <div>
-                            <Label htmlFor="preferredTime" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>Preferred Time</Label>
+                            <Label
+                              htmlFor="preferredTime"
+                              style={{
+                                fontFamily:
+                                  "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                              }}
+                            >
+                              Preferred Time
+                            </Label>
                             <Input
                               id="preferredTime"
                               type="time"
@@ -585,7 +727,15 @@ export default function UserDashboard() {
                           </div>
                         </div>
                         <div>
-                          <Label htmlFor="message" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>Message (Optional)</Label>
+                          <Label
+                            htmlFor="message"
+                            style={{
+                              fontFamily:
+                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                            }}
+                          >
+                            Message (Optional)
+                          </Label>
                           <Textarea
                             id="message"
                             value={consultationForm.message}
@@ -603,9 +753,14 @@ export default function UserDashboard() {
                           type="submit"
                           disabled={bookConsultationMutation.isPending}
                           className="w-full bg-teal-600 hover:bg-teal-700 transition-colors duration-200"
-                          style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}
+                          style={{
+                            fontFamily:
+                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                          }}
                         >
-                          {bookConsultationMutation.isPending ? "Booking..." : "Book Consultation"}
+                          {bookConsultationMutation.isPending
+                            ? "Booking..."
+                            : "Book Consultation"}
                         </Button>
                       </form>
                     </CardContent>
@@ -618,7 +773,13 @@ export default function UserDashboard() {
                 <div className="space-y-6">
                   <Card className="bg-white shadow-sm border-0">
                     <CardHeader>
-                      <CardTitle className="text-lg font-semibold text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                      <CardTitle
+                        className="text-lg font-semibold text-gray-900"
+                        style={{
+                          fontFamily:
+                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                        }}
+                      >
                         Your Applications
                       </CardTitle>
                     </CardHeader>
@@ -626,18 +787,29 @@ export default function UserDashboard() {
                       {applicationsLoading ? (
                         <div className="text-center py-8">
                           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600 mx-auto mb-4"></div>
-                          <p className="text-gray-600">Loading applications...</p>
+                          <p className="text-gray-600">
+                            Loading applications...
+                          </p>
                         </div>
                       ) : applications.length === 0 ? (
                         <div className="text-center py-12">
                           <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                          <p className="text-gray-600 mb-4" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                          <p
+                            className="text-gray-600 mb-4"
+                            style={{
+                              fontFamily:
+                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                            }}
+                          >
                             No applications found
                           </p>
-                          <Button 
+                          <Button
                             onClick={() => setLocation("/student-application")}
                             className="bg-teal-600 hover:bg-teal-700"
-                            style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}
+                            style={{
+                              fontFamily:
+                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                            }}
                           >
                             Start New Application
                           </Button>
@@ -652,21 +824,38 @@ export default function UserDashboard() {
                               <div className="flex items-center space-x-4 mb-3 sm:mb-0">
                                 <GraduationCap className="h-8 w-8 text-teal-600 flex-shrink-0" />
                                 <div>
-                                  <h4 className="font-medium text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                                  <h4
+                                    className="font-medium text-gray-900"
+                                    style={{
+                                      fontFamily:
+                                        "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                    }}
+                                  >
                                     {application.preferredCourse}
                                   </h4>
-                                  <p className="text-sm text-gray-600" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                                  <p
+                                    className="text-sm text-gray-600"
+                                    style={{
+                                      fontFamily:
+                                        "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                    }}
+                                  >
                                     {application.preferredCountries}
                                   </p>
                                   <p className="text-xs text-gray-500">
-                                    Applied: {new Date(application.createdAt).toLocaleDateString()}
+                                    Applied:{" "}
+                                    {new Date(
+                                      application.createdAt,
+                                    ).toLocaleDateString()}
                                   </p>
                                 </div>
                               </div>
-                              <Badge className={getStatusColor(application.status)}>
+                              <Badge
+                                className={getStatusColor(application.status)}
+                              >
                                 {getStatusIcon(application.status)}
                                 <span className="ml-1 capitalize">
-                                  {application.status.replace('_', ' ')}
+                                  {application.status.replace("_", " ")}
                                 </span>
                               </Badge>
                             </div>
@@ -683,7 +872,13 @@ export default function UserDashboard() {
                 <div className="space-y-6">
                   <Card className="bg-white shadow-sm border-0">
                     <CardHeader>
-                      <CardTitle className="text-lg font-semibold text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                      <CardTitle
+                        className="text-lg font-semibold text-gray-900"
+                        style={{
+                          fontFamily:
+                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                        }}
+                      >
                         Document Requests
                       </CardTitle>
                     </CardHeader>
@@ -691,12 +886,20 @@ export default function UserDashboard() {
                       {documentRequestsLoading ? (
                         <div className="text-center py-8">
                           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600 mx-auto mb-4"></div>
-                          <p className="text-gray-600">Loading document requests...</p>
+                          <p className="text-gray-600">
+                            Loading document requests...
+                          </p>
                         </div>
                       ) : documentRequests.length === 0 ? (
                         <div className="text-center py-12">
                           <FolderOpen className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                          <p className="text-gray-600" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                          <p
+                            className="text-gray-600"
+                            style={{
+                              fontFamily:
+                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                            }}
+                          >
                             No document requests found
                           </p>
                         </div>
@@ -705,31 +908,57 @@ export default function UserDashboard() {
                           {documentRequests.map((request: DocumentRequest) => (
                             <div
                               key={request.id}
-                              className={`p-4 border rounded-lg ${!request.read ? 'bg-blue-50 border-blue-200' : 'border-gray-200'}`}
+                              className={`p-4 border rounded-lg ${!request.read ? "bg-blue-50 border-blue-200" : "border-gray-200"}`}
                             >
                               <div className="flex items-start justify-between mb-3">
-                                <h4 className="font-medium text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                                <h4
+                                  className="font-medium text-gray-900"
+                                  style={{
+                                    fontFamily:
+                                      "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                  }}
+                                >
                                   {request.subject}
                                 </h4>
-                                <Badge variant={request.status === 'pending' ? 'destructive' : 'default'}>
+                                <Badge
+                                  variant={
+                                    request.status === "pending"
+                                      ? "destructive"
+                                      : "default"
+                                  }
+                                >
                                   {request.status}
                                 </Badge>
                               </div>
-                              <p className="text-sm text-gray-600 mb-3" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                              <p
+                                className="text-sm text-gray-600 mb-3"
+                                style={{
+                                  fontFamily:
+                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                }}
+                              >
                                 {request.message}
                               </p>
-                              {request.requestedDocuments && request.requestedDocuments.length > 0 && (
-                                <div className="mb-3">
-                                  <p className="text-sm font-medium text-gray-700 mb-2">Requested Documents:</p>
-                                  <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
-                                    {request.requestedDocuments.map((doc, index) => (
-                                      <li key={index}>{doc}</li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              )}
+                              {request.requestedDocuments &&
+                                request.requestedDocuments.length > 0 && (
+                                  <div className="mb-3">
+                                    <p className="text-sm font-medium text-gray-700 mb-2">
+                                      Requested Documents:
+                                    </p>
+                                    <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
+                                      {request.requestedDocuments.map(
+                                        (doc, index) => (
+                                          <li key={index}>{doc}</li>
+                                        ),
+                                      )}
+                                    </ul>
+                                  </div>
+                                )}
                               <p className="text-xs text-gray-500">
-                                Requested: {new Date(request.createdAt).toLocaleDateString()}
+                                Requested:{" "}
+                                {new Date(
+                                  request.createdAt,
+                                ).toLocaleDateString()}
                               </p>
                             </div>
                           ))}
@@ -745,7 +974,13 @@ export default function UserDashboard() {
                 <div className="space-y-6">
                   <Card className="bg-white shadow-sm border-0">
                     <CardHeader>
-                      <CardTitle className="text-lg font-semibold text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                      <CardTitle
+                        className="text-lg font-semibold text-gray-900"
+                        style={{
+                          fontFamily:
+                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                        }}
+                      >
                         Notice Board
                       </CardTitle>
                     </CardHeader>
@@ -758,7 +993,13 @@ export default function UserDashboard() {
                       ) : notices.length === 0 ? (
                         <div className="text-center py-12">
                           <Bell className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                          <p className="text-gray-600" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                          <p
+                            className="text-gray-600"
+                            style={{
+                              fontFamily:
+                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                            }}
+                          >
                             No notices available
                           </p>
                         </div>
@@ -767,24 +1008,47 @@ export default function UserDashboard() {
                           {notices.map((notice: Notice) => (
                             <div
                               key={notice.id}
-                              className={`p-4 border rounded-lg ${!notice.isRead ? 'bg-blue-50 border-blue-200' : 'border-gray-200'}`}
-                              onClick={() => !notice.isRead && markNoticeAsReadMutation.mutate(notice.id)}
+                              className={`p-4 border rounded-lg ${!notice.isRead ? "bg-blue-50 border-blue-200" : "border-gray-200"}`}
+                              onClick={() =>
+                                !notice.isRead &&
+                                markNoticeAsReadMutation.mutate(notice.id)
+                              }
                             >
                               <div className="flex items-start justify-between mb-2">
-                                <h4 className="font-medium text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                                <h4
+                                  className="font-medium text-gray-900"
+                                  style={{
+                                    fontFamily:
+                                      "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                  }}
+                                >
                                   {notice.title}
                                 </h4>
-                                <Badge 
-                                  variant={notice.type === 'warning' ? 'destructive' : notice.type === 'success' ? 'default' : 'secondary'}
+                                <Badge
+                                  variant={
+                                    notice.type === "warning"
+                                      ? "destructive"
+                                      : notice.type === "success"
+                                        ? "default"
+                                        : "secondary"
+                                  }
                                 >
                                   {notice.type}
                                 </Badge>
                               </div>
-                              <p className="text-sm text-gray-600 mb-3" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                              <p
+                                className="text-sm text-gray-600 mb-3"
+                                style={{
+                                  fontFamily:
+                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                }}
+                              >
                                 {notice.message}
                               </p>
                               <p className="text-xs text-gray-500">
-                                {new Date(notice.createdAt).toLocaleDateString()}
+                                {new Date(
+                                  notice.createdAt,
+                                ).toLocaleDateString()}
                               </p>
                             </div>
                           ))}
@@ -800,19 +1064,39 @@ export default function UserDashboard() {
                 <div className="space-y-6">
                   <Card className="bg-white shadow-sm border-0">
                     <CardHeader>
-                      <CardTitle className="text-lg font-semibold text-gray-900" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                      <CardTitle
+                        className="text-lg font-semibold text-gray-900"
+                        style={{
+                          fontFamily:
+                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                        }}
+                      >
                         Profile Settings
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-6">
                         <div>
-                          <h3 className="text-base font-medium text-gray-900 mb-4" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>
+                          <h3
+                            className="text-base font-medium text-gray-900 mb-4"
+                            style={{
+                              fontFamily:
+                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                            }}
+                          >
                             Personal Information
                           </h3>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                              <Label htmlFor="firstName" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>First Name</Label>
+                              <Label
+                                htmlFor="firstName"
+                                style={{
+                                  fontFamily:
+                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                }}
+                              >
+                                First Name
+                              </Label>
                               <Input
                                 id="firstName"
                                 value={profileFormData.firstName}
@@ -825,7 +1109,15 @@ export default function UserDashboard() {
                               />
                             </div>
                             <div>
-                              <Label htmlFor="lastName" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>Last Name</Label>
+                              <Label
+                                htmlFor="lastName"
+                                style={{
+                                  fontFamily:
+                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                }}
+                              >
+                                Last Name
+                              </Label>
                               <Input
                                 id="lastName"
                                 value={profileFormData.lastName}
@@ -838,7 +1130,15 @@ export default function UserDashboard() {
                               />
                             </div>
                             <div>
-                              <Label htmlFor="username" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>Username</Label>
+                              <Label
+                                htmlFor="username"
+                                style={{
+                                  fontFamily:
+                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                }}
+                              >
+                                Username
+                              </Label>
                               <Input
                                 id="username"
                                 value={profileFormData.username}
@@ -851,7 +1151,15 @@ export default function UserDashboard() {
                               />
                             </div>
                             <div>
-                              <Label htmlFor="email" style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}>Email</Label>
+                              <Label
+                                htmlFor="email"
+                                style={{
+                                  fontFamily:
+                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                }}
+                              >
+                                Email
+                              </Label>
                               <Input
                                 id="email"
                                 type="email"
@@ -862,12 +1170,19 @@ export default function UserDashboard() {
                             </div>
                           </div>
                           <Button
-                            onClick={() => updateProfileMutation.mutate(profileFormData)}
+                            onClick={() =>
+                              updateProfileMutation.mutate(profileFormData)
+                            }
                             disabled={updateProfileMutation.isPending}
                             className="mt-4 bg-teal-600 hover:bg-teal-700"
-                            style={{ fontFamily: 'Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif' }}
+                            style={{
+                              fontFamily:
+                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                            }}
                           >
-                            {updateProfileMutation.isPending ? "Updating..." : "Update Profile"}
+                            {updateProfileMutation.isPending
+                              ? "Updating..."
+                              : "Update Profile"}
                           </Button>
                         </div>
                       </div>
