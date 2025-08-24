@@ -9,6 +9,7 @@ import {
 } from "./auth";
 import passport from "./passport-google";
 import session from "express-session";
+import { User } from "@shared/schema";
 import { loginSchema, registerSchema } from "@shared/schema";
 import {
   insertContactInquirySchema,
@@ -639,10 +640,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const newsData = await fetchEducationNews();
 
       if (country && country !== "all") {
+        const countryStr = Array.isArray(country) ? country[0] : country;
         const filteredArticles = newsData.articles.filter(
           (article) =>
-            article.code.toLowerCase() === country.toLowerCase() ||
-            article.country.toLowerCase() === country.toLowerCase(),
+            article.code.toLowerCase() === countryStr.toLowerCase() ||
+            article.country.toLowerCase() === countryStr.toLowerCase(),
         );
         return res.json({
           ...newsData,

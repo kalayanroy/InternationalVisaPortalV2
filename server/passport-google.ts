@@ -7,7 +7,7 @@ import bcrypt from 'bcryptjs';
 // Environment variables for Google OAuth
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
-const GOOGLE_CALLBACK_URL = process.env.GOOGLE_CALLBACK_URL || 'http://localhost:5000/api/auth/google/callback';
+const GOOGLE_CALLBACK_URL = process.env.GOOGLE_CALLBACK_URL || `${process.env.REPLIT_DEV_DOMAIN ? `https://${process.env.REPLIT_DEV_DOMAIN}` : 'http://localhost:5000'}/api/auth/google/callback`;
 
 if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET) {
   console.warn('Google OAuth credentials not found. Google authentication will not be available.');
@@ -21,7 +21,7 @@ passport.serializeUser((user: any, done) => {
 // Deserialize user from session
 passport.deserializeUser(async (id: number, done) => {
   try {
-    const user = await storage.getUser(id);
+    const user = await storage.getUserById(id);
     done(null, user);
   } catch (error) {
     done(error, null);
@@ -69,6 +69,7 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
             profileImageUrl: profile.photos?.[0]?.value,
             googleId: profile.id,
             role: 'user',
+            isActive: true,
           });
 
           return done(null, newUser);

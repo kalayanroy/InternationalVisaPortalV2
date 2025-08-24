@@ -335,20 +335,34 @@ export class DatabaseStorage implements IStorage {
   }
 
   async authenticateUser(credentials: LoginUser): Promise<User | null> {
-    const user = await this.getUserByUsername(credentials.username);
-    if (!user || !user.isActive) {
+    try {
+      const user = await this.getUserByUsername(credentials.username);
+      if (!user) {
+        console.log('User not found:', credentials.username);
+        return null;
+      }
+
+      if (!user.isActive) {
+        console.log('User is not active:', credentials.username);
+        return null;
+      }
+
+      const isValidPassword = await bcrypt.compare(
+        credentials.password,
+        user.password,
+      );
+      
+      if (!isValidPassword) {
+        console.log('Invalid password for user:', credentials.username);
+        return null;
+      }
+
+      console.log('User authenticated successfully:', { id: user.id, role: user.role });
+      return user;
+    } catch (error) {
+      console.error('Authentication error:', error);
       return null;
     }
-
-    const isValidPassword = await bcrypt.compare(
-      credentials.password,
-      user.password,
-    );
-    if (!isValidPassword) {
-      return null;
-    }
-
-    return user;
   }
 
   async getStudent(id: number): Promise<Student | undefined> {
