@@ -83,31 +83,33 @@ interface DocumentRequest {
 }
 
 export default function UserDashboard() {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
-
   const { toast } = useToast();
   const { user: authUser, isAuthenticated, isLoading } = useAuthState();
   const [, setLocation] = useLocation();
   const [user, setUser] = useState<UserProfile | null>(null);
+  const [hasRedirected, setHasRedirected] = useState(false);
 
   // Mobile sidebar state
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("overview");
 
-  // Redirect to login if not authenticated
+  // Scroll to top only once on mount
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  // Redirect to login if not authenticated - prevent multiple redirects
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated && !hasRedirected) {
+      setHasRedirected(true);
       toast({
         title: "Access Denied",
         description: "Please log in to access your dashboard.",
         variant: "destructive",
       });
       setLocation("/login");
-      return;
     }
-  }, [isAuthenticated, isLoading, toast, setLocation]);
+  }, [isAuthenticated, isLoading, hasRedirected, toast, setLocation]);
 
   const [consultationForm, setConsultationForm] = useState({
     preferredDate: "",
@@ -118,21 +120,10 @@ export default function UserDashboard() {
 
   // Profile settings state
   const [profileFormData, setProfileFormData] = useState({
-    firstName: user?.firstName || "",
-    lastName: user?.lastName || "",
-    username: user?.username || "",
+    firstName: "",
+    lastName: "",
+    username: "",
   });
-
-  // Update profile data when user data loads
-  React.useEffect(() => {
-    if (user) {
-      setProfileFormData({
-        firstName: user.firstName || "",
-        lastName: user.lastName || "",
-        username: user.username || "",
-      });
-    }
-  }, [user]);
 
   // API Queries
   const { data: profileData, isLoading: profileLoading } = useQuery({
@@ -189,12 +180,19 @@ export default function UserDashboard() {
 
   useEffect(() => {
     if (profileData) {
-      setUser(profileData as UserProfile);
+      const userData = profileData as UserProfile;
+      setUser(userData);
+      // Update profile form data once when user data loads
+      setProfileFormData({
+        firstName: userData.firstName || "",
+        lastName: userData.lastName || "",
+        username: userData.username || "",
+      });
     }
   }, [profileData]);
 
-  // Navigation menu items
-  const menuItems = [
+  // Navigation menu items - memoized to prevent re-renders
+  const menuItems = React.useMemo(() => [
     { id: "overview", label: "Overview", icon: Home },
     { id: "consultation", label: "Book Consultation", icon: Calendar },
     { id: "applications", label: "Application Status", icon: FileText },
@@ -211,7 +209,7 @@ export default function UserDashboard() {
       badge: unreadNoticeCount,
     },
     { id: "profile", label: "Profile Settings", icon: Settings },
-  ];
+  ], [totalPendingDocumentCount, unreadNoticeCount]);
 
   if (profileLoading) {
     return (
