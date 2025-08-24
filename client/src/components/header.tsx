@@ -312,32 +312,32 @@ export default function Header() {
                       E-Ticketing
                     </Link>
                     <Link
-                      href="/migration-service"
+                      href="/migration-service/national-innovation-visa"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      182 Visa
+                      Visa 858
                     </Link>
                     <Link
-                      href="/migration-service"
+                      href="/migration-service/subclass-190-visa"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      186 Visa
+                      Visa 190
                     </Link>
                     <Link
-                      href="/migration-service"
+                      href="/migration-service/subclass-189-visa"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      Skilled Migration
+                      Skilled Independent Visa
                     </Link>
                     <Link
-                      href="/migration-service"
+                      href="/migration-service/subclass-407-visa"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      Family Migration
+                      Training Visa
                     </Link>
                   </div>
                 </div>

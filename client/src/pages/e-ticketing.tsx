@@ -56,28 +56,23 @@ import {
 import { SiFacebook, SiX, SiInstagram, SiLinkedin } from "react-icons/si";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import heroImage from "@assets/Migration-Services-2.jpg";
 
 // Hero Section Component
 const ETicketingHero = () => {
   return (
     <section className="relative h-[70vh] text-white px-4 overflow-hidden">
       {/* Background Image */}
+
       <div className="absolute inset-0">
         <img
-          src="/api/placeholder/1920/800"
+          src={heroImage}
           alt="Aircraft taking off from runway"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-teal-600/80 to-teal-700/90"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-teal-600/80"></div>
       </div>
       {/* Background decorative elements */}
-      <div className="absolute top-10 right-10 opacity-20">
-        <div className="w-32 h-32 rounded-full border-2 border-white flex items-center justify-center">
-          <Plane className="w-16 h-16" />
-        </div>
-      </div>
-      <div className="absolute top-20 right-32 w-4 h-4 bg-white rounded-full opacity-60"></div>
-      <div className="absolute top-32 right-20 w-6 h-6 bg-yellow-400 rounded-full opacity-80"></div>
 
       <div className="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center h-full py-20">
         {/* Left Content */}
@@ -121,60 +116,6 @@ const ETicketingHero = () => {
             >
               ▶ Watch Demo
             </Button>*/}
-          </div>
-        </div>
-
-        {/* Right Content - Feature Cards */}
-        <div className="space-y-6">
-          {/* Feature Cards */}
-          <div className="grid grid-cols-3 gap-4 mb-8">
-            <div className="bg-black bg-opacity-20 rounded-lg p-4 text-center">
-              <Shield className="w-8 h-8 mx-auto mb-2 text-green-400" />
-              <div className="text-sm font-medium">Secure Booking</div>
-            </div>
-            <div className="bg-black bg-opacity-20 rounded-lg p-4 text-center">
-              <Clock className="w-8 h-8 mx-auto mb-2 text-blue-400" />
-              <div className="text-sm font-medium">24/7 Support</div>
-            </div>
-            <div className="bg-black bg-opacity-20 rounded-lg p-4 text-center">
-              <DollarSign className="w-8 h-8 mx-auto mb-2 text-yellow-400" />
-              <div className="text-sm font-medium">Best Prices</div>
-            </div>
-          </div>
-
-          {/* Flight Card Example */}
-          <div className="bg-black bg-opacity-30 rounded-lg p-6">
-            <div className="flex justify-between items-center mb-4">
-              <div className="text-left">
-                <div className="text-2xl font-bold">AU</div>
-                <div className="text-sm">Sydney</div>
-                <div className="text-xs text-gray-300">SYD</div>
-                <div className="text-xs text-gray-300">03:04</div>
-              </div>
-              <div className="text-center flex-1 px-4">
-                <div className="text-sm text-gray-300">14h 25m</div>
-                <div className="w-full h-px bg-gray-400 my-2"></div>
-                <div className="text-xs text-gray-300">● Arrived in Dhaka</div>
-              </div>
-              <div className="text-right">
-                <div className="text-2xl font-bold">BD</div>
-                <div className="text-sm">Dhaka</div>
-                <div className="text-xs text-gray-300">DAC</div>
-                <div className="text-xs text-gray-300">23:04</div>
-              </div>
-            </div>
-
-            <div className="text-center">
-              <div className="text-2xl font-bold text-yellow-400 mb-1">
-                From $1,299
-              </div>
-              <div className="text-sm text-gray-300 mb-2">
-                Round trip • Economy
-              </div>
-              <div className="text-xs text-gray-300">
-                ✈️ Next departure in 7h 56m
-              </div>
-            </div>
           </div>
         </div>
       </div>

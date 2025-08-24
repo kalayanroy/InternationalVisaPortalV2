@@ -20,6 +20,7 @@ import {
   ExternalLink,
   Share2,
 } from "lucide-react";
+import heroImage from "@assets/Event-News.jpg";
 
 export default function Events() {
   useEffect(() => {
@@ -270,21 +271,25 @@ export default function Events() {
       <Header />
       <main>
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-teal-600 via-teal-500 to-green-500 py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center text-white">
-              <div className="flex items-center justify-center mb-4">
-                <h1 className="text-4xl md:text-5xl font-bold">
-                  Events & News
-                </h1>
-              </div>
-              <p className="text-xl text-teal-50 max-w-3xl mx-auto mb-8">
-                Stay updated with the latest education news and join our
-                seminars and workshops for study abroad guidance.
-              </p>
+        <div
+          className="relative bg-cover bg-center py-20"
+          style={{
+            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.0) 0%, rgba(14, 165, 233, 0.0) 100%), url(${heroImage})`,
+          }}
+        >
+          {/* Overlay Gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-teal-600/80 to-green-600/80"></div>
+
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <div className="flex items-center justify-center mb-6">
+              <h1 className="text-5xl font-bold"> Events & News</h1>
             </div>
+            <p className="text-xl text-teal-100 max-w-4xl mx-auto leading-relaxed">
+              Stay updated with the latest education news and join our seminars
+              and workshops for study abroad guidance.
+            </p>
           </div>
-        </section>
+        </div>
 
         {/* Today's Education News */}
         <div className="py-8 bg-gray-50">

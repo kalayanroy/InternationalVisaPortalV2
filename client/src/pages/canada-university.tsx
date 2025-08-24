@@ -778,49 +778,58 @@ export default function CanadaUniversity() {
         {/* Your Future Starts Here Section */}
         <div className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            {/* Icon */}
             <div className="flex items-center justify-center mb-6">
               <div className="w-16 h-16 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
                 <TrendingUp className="h-8 w-8" />
               </div>
             </div>
-            <h2 className="text-3xl font-bold mb-4">
+
+            {/* Heading + Paragraph */}
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
               🚀 Your Future Starts Here
             </h2>
-            <p className="text-xl mb-8 opacity-90 max-w-4xl mx-auto">
+            <p className="text-base sm:text-lg md:text-xl mb-8 opacity-90 max-w-3xl mx-auto px-2">
               Join the thousands of successful graduates who started their
               journey in Canada. With world-class education, work opportunities,
               and an incredible lifestyle, Canada is your gateway to a bright
               future.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            {/* Stats Section */}
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
               <div className="text-center">
-                <div className="text-4xl font-bold mb-2">700K+</div>
-                <div className="text-lg opacity-90">International Students</div>
+                <div className="text-3xl sm:text-4xl font-bold mb-2">700K+</div>
+                <div className="text-sm sm:text-lg opacity-90">
+                  International Students
+                </div>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold mb-2">95%</div>
-                <div className="text-lg opacity-90">
+                <div className="text-3xl sm:text-4xl font-bold mb-2">95%</div>
+                <div className="text-sm sm:text-lg opacity-90">
                   Graduate Employment Rate
                 </div>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold mb-2">200+</div>
-                <div className="text-lg opacity-90">Countries Represented</div>
+                <div className="text-3xl sm:text-4xl font-bold mb-2">200+</div>
+                <div className="text-sm sm:text-lg opacity-90">
+                  Countries Represented
+                </div>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold mb-2">$65K</div>
-                <div className="text-lg opacity-90">
+                <div className="text-3xl sm:text-4xl font-bold mb-2">$65K</div>
+                <div className="text-sm sm:text-lg opacity-90">
                   Average Graduate Salary
                 </div>
               </div>
             </div>
 
-            <div className="space-x-4">
+            {/* Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button
                 onClick={handleApplicationClick}
                 size="lg"
-                className="bg-white text-cyan-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold"
+                className="bg-white text-cyan-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold w-full sm:w-auto"
               >
                 Start Your Application
               </Button>
@@ -828,7 +837,7 @@ export default function CanadaUniversity() {
                 onClick={handleClick}
                 size="lg"
                 variant="outline"
-                className="border-white text-cyan-600 hover:bg-white hover:text-cyan-600 px-8 py-3 text-lg font-semibold"
+                className="border-white text-cyan-600 hover:bg-white hover:text-cyan-600 px-8 py-3 text-lg font-semibold w-full sm:w-auto"
               >
                 Book Free Consultation
               </Button>

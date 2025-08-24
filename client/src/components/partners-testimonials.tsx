@@ -218,7 +218,7 @@ export default function PartnersTestimonials() {
           </button>
 
           {/* Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 px-2 sm:px-8 md:px-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 px-1 sm:px-8 md:px-16">
             {filteredTestimonials.map((testimonial, index) => {
               const isActive = index === currentSlide;
               return (

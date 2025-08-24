@@ -586,15 +586,17 @@ const passwordResetSchema = z.object({
 });
 export async function registerRoutes(app: Express): Promise<Server> {
   // Session configuration for passport
-  app.use(session({
-    secret: process.env.SESSION_SECRET || 'fallback-secret-key',
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      secure: false, // Set to true in production with HTTPS
-      maxAge: 24 * 60 * 60 * 1000 // 24 hours
-    }
-  }));
+  app.use(
+    session({
+      secret: process.env.SESSION_SECRET || "fallback-secret-key",
+      resave: false,
+      saveUninitialized: false,
+      cookie: {
+        secure: false, // Set to true in production with HTTPS
+        maxAge: 24 * 60 * 60 * 1000, // 24 hours
+      },
+    }),
+  );
 
   // Initialize passport middleware
   app.use(passport.initialize());
@@ -766,28 +768,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Google OAuth routes
-  app.get('/api/auth/google',
-    passport.authenticate('google', { scope: ['profile', 'email'] })
+  app.get(
+    "/api/auth/google",
+    passport.authenticate("google", { scope: ["profile", "email"] }),
   );
 
-  app.get('/api/auth/google/callback',
-    passport.authenticate('google', { failureRedirect: '/login' }),
+  app.get(
+    "/api/auth/google/callback",
+    passport.authenticate("google", { failureRedirect: "/login" }),
     async (req: any, res) => {
       try {
         const user = req.user as User;
-        const token = generateToken(user.id, user.username, user.email || "", user.role);
-        
+        const token = generateToken(
+          user.id,
+          user.username,
+          user.email || "",
+          user.role,
+        );
+
         // Redirect to frontend with token
-        if (user.role === 'admin') {
+        if (user.role === "admin") {
           res.redirect(`/?token=${token}&admin=true`);
         } else {
           res.redirect(`/?token=${token}`);
         }
       } catch (error) {
-        console.error('Google OAuth callback error:', error);
-        res.redirect('/login?error=oauth_failed');
+        console.error("Google OAuth callback error:", error);
+        res.redirect("/login?error=oauth_failed");
       }
-    }
+    },
   );
 
   app.get("/api/auth/me", authenticateToken, async (req: AuthRequest, res) => {
@@ -3218,11 +3227,9 @@ Generated on: ${new Date().toLocaleString()}
         const { status } = req.body;
 
         if (!status || !["pending", "viewed", "completed"].includes(status)) {
-          return res
-            .status(400)
-            .json({
-              message: "Valid status (pending, viewed, completed) is required",
-            });
+          return res.status(400).json({
+            message: "Valid status (pending, viewed, completed) is required",
+          });
         }
 
         const updatedMessage = await storage.updateDocumentMessageStatus(
@@ -3254,11 +3261,9 @@ Generated on: ${new Date().toLocaleString()}
         const { userId, missingDocuments } = req.body;
 
         if (!userId || !missingDocuments || !Array.isArray(missingDocuments)) {
-          return res
-            .status(400)
-            .json({
-              message: "User ID and missing documents array are required",
-            });
+          return res.status(400).json({
+            message: "User ID and missing documents array are required",
+          });
         }
 
         // Create a document request for missing documents
@@ -3511,19 +3516,15 @@ Generated on: ${new Date().toLocaleString()}
         const { currentPassword, newPassword } = req.body;
 
         if (!currentPassword || !newPassword) {
-          return res
-            .status(400)
-            .json({
-              message: "Current password and new password are required",
-            });
+          return res.status(400).json({
+            message: "Current password and new password are required",
+          });
         }
 
         if (newPassword.length < 6) {
-          return res
-            .status(400)
-            .json({
-              message: "New password must be at least 6 characters long",
-            });
+          return res.status(400).json({
+            message: "New password must be at least 6 characters long",
+          });
         }
 
         await storage.changeUserPassword(userId, currentPassword, newPassword);

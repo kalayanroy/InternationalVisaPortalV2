@@ -117,7 +117,7 @@ export default function OurOffice() {
         <div
           className="relative bg-cover bg-center py-20"
           style={{
-            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${heroImage})`,
+            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.0) 0%, rgba(14, 165, 233, 0.0) 100%), url(${heroImage})`,
           }}
         >
           {/* Overlay Gradient */}
