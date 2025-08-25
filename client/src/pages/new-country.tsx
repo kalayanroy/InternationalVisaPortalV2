@@ -3,6 +3,7 @@ import { useParams, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import {
   ArrowLeft,
   Globe,
@@ -14,6 +15,8 @@ import {
   Clock,
   Award,
   ExternalLink,
+  Search,
+  Filter,
 } from "lucide-react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -211,6 +214,9 @@ const countries = [
 export default function NewCountry() {
   const { id } = useParams();
   const [country, setCountry] = useState<any>(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [programFilter, setProgramFilter] = useState("All Programs");
+  const [sortBy, setSortBy] = useState("ranking");
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -220,6 +226,41 @@ export default function NewCountry() {
     const foundCountry = countries.find(c => c.id === countryId);
     setCountry(foundCountry || countries[0]); // Default to first country if not found
   }, [id]);
+
+  // Filter and sort universities
+  const filteredUniversities = country?.universities
+    ?.filter((university: any) => {
+      const matchesSearch = university.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                           university.programs.some((program: string) => 
+                             program.toLowerCase().includes(searchTerm.toLowerCase())
+                           );
+      const matchesProgram = programFilter === "All Programs" || 
+                            university.programs.includes(programFilter);
+      return matchesSearch && matchesProgram;
+    })
+    ?.sort((a: any, b: any) => {
+      if (sortBy === "ranking") {
+        const aNum = parseInt(a.ranking.replace(/[^\d]/g, ""));
+        const bNum = parseInt(b.ranking.replace(/[^\d]/g, ""));
+        return aNum - bNum;
+      } else if (sortBy === "tuition") {
+        const aNum = parseInt(a.tuition.replace(/[^\d]/g, ""));
+        const bNum = parseInt(b.tuition.replace(/[^\d]/g, ""));
+        return aNum - bNum;
+      } else {
+        return a.name.localeCompare(b.name);
+      }
+    }) || [];
+
+  // Get all unique programs for filter dropdown
+  const allPrograms = country?.universities?.reduce((programs: string[], university: any) => {
+    university.programs.forEach((program: string) => {
+      if (!programs.includes(program)) {
+        programs.push(program);
+      }
+    });
+    return programs;
+  }, []) || [];
 
   if (!country) {
     return (
@@ -377,50 +418,120 @@ export default function NewCountry() {
               <Award className="w-8 h-8 text-blue-500" />
               Top Universities & Programs
             </h3>
-            <div className="grid gap-8">
-              {country.universities.map((university: any, index: number) => (
-                <Card key={index} className="border-2 hover:border-teal-300 hover:shadow-xl transition-all duration-300">
-                  <CardContent className="p-8">
-                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-6">
-                      <div className="flex-1">
-                        <h4 className="text-2xl font-bold text-gray-900 mb-3">{university.name}</h4>
-                        <div className="flex flex-wrap items-center gap-4">
-                          <Badge variant="outline" className="text-blue-600 border-blue-200 font-semibold text-base px-3 py-1">
+
+            {/* Filter Controls */}
+            <div className="bg-white border rounded-xl p-6 mb-8 shadow-sm">
+              <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
+                {/* Search */}
+                <div className="flex-1 max-w-md">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                    <Input
+                      placeholder="Search universities or programs..."
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      className="pl-10 pr-4 py-2 w-full border-gray-300 focus:border-teal-500 focus:ring-teal-500"
+                    />
+                  </div>
+                </div>
+                
+                {/* Controls */}
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-2">
+                    <Filter className="w-4 h-4 text-gray-500" />
+                    <select 
+                      value={programFilter} 
+                      onChange={(e) => setProgramFilter(e.target.value)}
+                      className="border border-gray-300 rounded-md px-3 py-2 text-sm focus:border-teal-500 focus:ring-teal-500"
+                    >
+                      <option value="All Programs">All Programs</option>
+                      {allPrograms.map((program) => (
+                        <option key={program} value={program}>{program}</option>
+                      ))}
+                    </select>
+                  </div>
+                  
+                  <select 
+                    value={sortBy} 
+                    onChange={(e) => setSortBy(e.target.value)}
+                    className="border border-gray-300 rounded-md px-3 py-2 text-sm focus:border-teal-500 focus:ring-teal-500"
+                  >
+                    <option value="ranking">Sort by Ranking</option>
+                    <option value="tuition">Sort by Tuition</option>
+                    <option value="name">Sort by Name</option>
+                  </select>
+                </div>
+              </div>
+              
+              {/* Results counter */}
+              <div className="mt-4">
+                <p className="text-sm text-gray-600">
+                  Showing {filteredUniversities.length} of {country.universities.length} universities
+                  {searchTerm && ` for "${searchTerm}"`}
+                  {programFilter !== "All Programs" && ` in ${programFilter}`}
+                </p>
+              </div>
+            </div>
+
+            {/* Universities Grid - 3x3 Layout */}
+            {filteredUniversities.length === 0 ? (
+              <div className="text-center py-16">
+                <Award className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+                <h3 className="text-xl font-semibold text-gray-600 mb-2">No universities found</h3>
+                <p className="text-gray-500">Try adjusting your search terms or filters</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredUniversities.map((university: any, index: number) => (
+                  <Card key={index} className="border-2 hover:border-teal-300 hover:shadow-xl transition-all duration-300 h-full">
+                    <CardContent className="p-6 h-full flex flex-col">
+                      {/* University Header */}
+                      <div className="mb-4">
+                        <h4 className="text-xl font-bold text-gray-900 mb-2 line-clamp-2">{university.name}</h4>
+                        <div className="flex flex-wrap items-center gap-2 mb-3">
+                          <Badge variant="outline" className="text-blue-600 border-blue-200 font-semibold text-sm">
                             {university.ranking}
                           </Badge>
-                          <span className="text-xl font-semibold text-green-600 flex items-center gap-2">
-                            <DollarSign className="w-5 h-5" />
-                            {university.tuition}
+                          <span className="text-lg font-semibold text-green-600 flex items-center gap-1">
+                            <DollarSign className="w-4 h-4" />
+                            <span className="text-sm">{university.tuition.split('/')[0]}</span>
                           </span>
                         </div>
                       </div>
-                      <div className="flex gap-4">
-                        <Link href="/student-application">
-                          <Button className="bg-teal-600 hover:bg-teal-700 text-white px-6 py-3">
+
+                      {/* Programs */}
+                      <div className="flex-1 mb-4">
+                        <h5 className="font-semibold mb-2 text-gray-700 text-sm">Programs:</h5>
+                        <div className="flex flex-wrap gap-1">
+                          {university.programs.slice(0, 3).map((program: string, idx: number) => (
+                            <Badge key={idx} variant="secondary" className="bg-blue-50 text-blue-700 text-xs px-2 py-1">
+                              {program}
+                            </Badge>
+                          ))}
+                          {university.programs.length > 3 && (
+                            <Badge variant="secondary" className="bg-gray-100 text-gray-600 text-xs px-2 py-1">
+                              +{university.programs.length - 3}
+                            </Badge>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Action Buttons */}
+                      <div className="flex gap-2 mt-auto">
+                        <Link href="/student-application" className="flex-1">
+                          <Button className="bg-teal-600 hover:bg-teal-700 text-white w-full text-sm py-2">
                             Apply Now
                           </Button>
                         </Link>
-                        <Button variant="outline" className="border-teal-500 text-teal-600 hover:bg-teal-50 px-6 py-3">
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          More Details
+                        <Button variant="outline" className="border-teal-500 text-teal-600 hover:bg-teal-50 px-3 py-2">
+                          <ExternalLink className="w-4 h-4" />
                         </Button>
                       </div>
-                    </div>
-
-                    <div>
-                      <h5 className="font-semibold mb-4 text-gray-700 text-lg">Available Programs & Courses:</h5>
-                      <div className="flex flex-wrap gap-3">
-                        {university.programs.map((program: string, idx: number) => (
-                          <Badge key={idx} variant="secondary" className="bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-default px-3 py-1 text-base">
-                            {program}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Call to Action */}
