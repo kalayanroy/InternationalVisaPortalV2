@@ -25,7 +25,7 @@ import {
 import { useState, useEffect } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
-import heroImage from "@assets/Migration-Services-2.jpg";
+import heroImage from "@assets/Migration-Services-New-1.jpg";
 
 export default function MigrationService() {
   useEffect(() => {
