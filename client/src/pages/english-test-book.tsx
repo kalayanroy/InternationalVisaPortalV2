@@ -59,6 +59,10 @@ const bookingFormSchema = z.object({
 
 type BookingFormData = z.infer<typeof bookingFormSchema>;
 
+import iletsFile from "@assets/IELTS.pdf";
+import pteFile from "@assets/PTE_Mastery.pdf";
+import duolingoFile from "@assets/Duolingo.pdf";
+
 export default function EnglishTestBook() {
   const [selectedTest, setSelectedTest] = useState<any>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -148,11 +152,11 @@ export default function EnglishTestBook() {
     // Map test names to URL-friendly slugs
     const testSlugMap: { [key: string]: string } = {
       "IELTS Academic": "ielts",
-      "TOEFL iBT": "toefl", 
+      "TOEFL iBT": "toefl",
       "PTE Academic": "pte",
-      "Duolingo English Test": "duolingo"
+      "Duolingo English Test": "duolingo",
     };
-    
+
     const slug = testSlugMap[test.name] || "ielts";
     setLocation(`/english-test-book/${slug}`);
   };
@@ -197,16 +201,15 @@ export default function EnglishTestBook() {
       description:
         "Complete practice tests, writing samples, and speaking tips for all modules",
       icon: <FileText className="h-8 w-8" />,
-      sourceLink:
-        "https://drive.google.com/file/d/1CBVd92xtjDv7NTCu0oWkg_ld1vw6vFvr/view",
+      sourceLink: `${iletsFile}`,
       logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/IELTS_logo.svg/1920px-IELTS_logo.svg.png",
     },
     {
       title: "PTE Study Guide",
       description: "Comprehensive guide with mock tests and proven strategies",
       icon: <Star className="h-8 w-8" />,
-      sourceLink:
-        "https://drive.google.com/drive/folders/1Wnzefahi81CCArvL5PJTSgRRgareyHPW?usp=sharing",
+      sourceLink: `${pteFile}`,
+      //pteFile,
       logo: "https://edubenchmark.com/blog/wp-content/uploads/2018/08/pte-test-do.webp",
     },
     {
@@ -222,8 +225,8 @@ export default function EnglishTestBook() {
       title: "Duolingo Prep",
       description: "Quick preparation guide and sample tests for fast results",
       icon: <CheckCircle className="h-8 w-8" />,
-      sourceLink:
-        "https://drive.google.com/file/d/1u-5kQMFgkUys07iTMSttjNPxrCQuOU2r/view",
+      sourceLink: `${duolingoFile}`,
+      //"https://drive.google.com/file/d/1u-5kQMFgkUys07iTMSttjNPxrCQuOU2r/view",
       logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
     },
   ];

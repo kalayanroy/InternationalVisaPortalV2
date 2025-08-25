@@ -1171,7 +1171,12 @@ export default function StudyDestinations() {
                   {/* Bottom section - Action buttons aligned at bottom */}
                   <div className="flex-shrink-0">
                     <div className="flex gap-3">
-                      <Dialog>
+                      <Dialog onOpenChange={(open) => {
+                        if (!open && selectedCountry) {
+                          // Redirect to all-countries page when modal closes
+                          setTimeout(() => setLocation("/all-countries"), 100);
+                        }
+                      }}>
                         <DialogTrigger asChild>
                           <Button
                             className="flex-1 bg-teal-500 hover:bg-teal-600 text-white text-sm py-2"
