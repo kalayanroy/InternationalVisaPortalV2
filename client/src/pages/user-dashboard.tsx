@@ -26,6 +26,11 @@ import {
   X,
   Home,
   FolderOpen,
+  Download,
+  ExternalLink,
+  File,
+  Image,
+  FileType,
 } from "lucide-react";
 
 interface Application {
@@ -43,6 +48,19 @@ interface Application {
   preferredIntake: string;
   budget: number;
   budgetCurrency: string;
+  // Document fields
+  passportDocument?: string;
+  academicDocuments?: string;
+  testScore?: string;
+  cvDocument?: string;
+  sopDocument?: string;
+  experienceDocument?: string;
+  nationalIdDocument?: string;
+  photoDocument?: string;
+  birthCertificateDocument?: string;
+  financialDocuments?: string;
+  additionalDocuments?: string;
+  additionalDocumentsMetadata?: any;
 }
 
 interface Notice {
@@ -81,6 +99,7 @@ interface DocumentRequest {
   read: boolean;
   attachments?: string[];
 }
+import websiteLogo from "@assets/logoForWebsite.png";
 
 export default function UserDashboard() {
   useEffect(() => {
@@ -303,11 +322,105 @@ export default function UserDashboard() {
     }
   };
 
+  // Helper function to get document list for an application
+  const getApplicationDocuments = (application: Application) => {
+    const documents: { name: string; filename: string; type: string }[] = [];
+    
+    const documentFields = [
+      { field: 'passportDocument', name: 'Passport Document', type: 'document' },
+      { field: 'academicDocuments', name: 'Academic Documents', type: 'document' },
+      { field: 'testScore', name: 'Test Score', type: 'document' },
+      { field: 'cvDocument', name: 'CV/Resume', type: 'document' },
+      { field: 'sopDocument', name: 'Statement of Purpose', type: 'document' },
+      { field: 'experienceDocument', name: 'Experience Documents', type: 'document' },
+      { field: 'nationalIdDocument', name: 'National ID', type: 'document' },
+      { field: 'photoDocument', name: 'Photo', type: 'image' },
+      { field: 'birthCertificateDocument', name: 'Birth Certificate', type: 'document' },
+      { field: 'financialDocuments', name: 'Financial Documents', type: 'document' },
+      { field: 'additionalDocuments', name: 'Additional Documents', type: 'document' },
+    ];
+
+    documentFields.forEach(({ field, name, type }) => {
+      const fieldValue = application[field as keyof Application] as string;
+      if (fieldValue) {
+        // Handle comma-separated filenames for multiple files
+        const filenames = fieldValue.split(',').map(f => f.trim()).filter(f => f);
+        filenames.forEach((filename, index) => {
+          documents.push({
+            name: filenames.length > 1 ? `${name} (${index + 1})` : name,
+            filename,
+            type
+          });
+        });
+      }
+    });
+
+    // Handle additional documents with metadata
+    if (application.additionalDocumentsMetadata) {
+      try {
+        const metadata = JSON.parse(application.additionalDocumentsMetadata);
+        if (Array.isArray(metadata)) {
+          metadata.forEach((meta: any) => {
+            if (meta.files && Array.isArray(meta.files)) {
+              meta.files.forEach((filename: string, index: number) => {
+                documents.push({
+                  name: `${meta.documentType} (${index + 1})`,
+                  filename,
+                  type: 'document'
+                });
+              });
+            }
+          });
+        }
+      } catch (error) {
+        console.error('Error parsing additional documents metadata:', error);
+      }
+    }
+
+    return documents;
+  };
+
+  // Helper function to get file icon
+  const getFileIcon = (filename: string, type: string) => {
+    if (type === 'image' || /\.(jpg|jpeg|png|gif)$/i.test(filename)) {
+      return <Image className="h-5 w-5 text-blue-600" />;
+    }
+    return <FileType className="h-5 w-5 text-gray-600" />;
+  };
+
+  // Helper function to handle file download
+  const handleFileDownload = (filename: string, documentName: string) => {
+    if (!user?.id) return;
+    
+    const fileUrl = `/api/files/applications/user_${user.id}/${filename}`;
+    const link = document.createElement('a');
+    link.href = fileUrl;
+    link.download = filename;
+    link.target = '_blank';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    toast({
+      title: "Download Started",
+      description: `Downloading ${documentName}`,
+    });
+  };
+
+  // Helper function to handle file preview
+  const handleFilePreview = (filename: string) => {
+    if (!user?.id) return;
+    
+    const fileUrl = `/api/files/applications/user_${user.id}/${filename}`;
+    window.open(fileUrl, '_blank');
+  };
+
   // Navigation menu items
   const menuItems = [
     { id: "overview", label: "Overview", icon: Home },
     { id: "consultation", label: "Book Consultation", icon: Calendar },
     { id: "applications", label: "Application Status", icon: FileText },
+    { id: "file-management", label: "File Management", icon: File },
     {
       id: "document-requests",
       label: "Document Requests",
@@ -353,10 +466,12 @@ export default function UserDashboard() {
           {/* Sidebar */}
           <div
             className={`
-            fixed lg:relative lg:translate-x-0 top-10 left-0 z-50 
-            w-72 h-[calc(100vh-80px)] bg-white shadow-xl lg:shadow-md
-            transform transition-transform duration-300 ease-in-out
+            fixed top-[120px] left-0 z-40
+    w-72 h-[calc(100vh-120px)] 
+    bg-white shadow-xl
+    transform transition-transform duration-300 ease-in-out
             ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
+            lg:translate-x-0
             border-r border-gray-200
           `}
           >
@@ -393,7 +508,7 @@ export default function UserDashboard() {
               </div>
             </div>
 
-            <nav className="p-4 space-y-2">
+            <nav className="p-4 space-y-2 overflow-y-auto h-[calc(100vh-140px)]">
               {menuItems.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -435,9 +550,14 @@ export default function UserDashboard() {
           </div>
 
           {/* Main Content */}
-          <div className="flex-1 lg:ml-0">
+          <div
+            className={`flex-1 transition-all duration-300 ${sidebarOpen ? "lg:ml-0" : "lg:ml-72"} min-h-screen bg-cover bg-center`}
+            style={{
+              backgroundImage: `absolute inset-0 bg-no-repeat bg-center bg-contain opacity-20 pointer-events-none, url(${websiteLogo})`,
+            }}
+          >
             {/* Mobile Header */}
-            <div className="lg:hidden bg-white border-b border-gray-200 px-4 py-8">
+            <div className="lg:hidden bg-white border-b border-gray-200 px-4 pt-12 pb-4">
               <div className="flex items-center justify-between">
                 <Button
                   variant="ghost"
@@ -629,7 +749,7 @@ export default function UserDashboard() {
                         <Button
                           onClick={() => setActiveTab("applications")}
                           variant="outline"
-                          className="flex items-center justify-center space-x-2 h-12 border-teal-600 text-teal-600 hover:bg-teal-50 transition-colors duration-200"
+                          className="flex items-center justify-center space-x-2 h-12 border-teal-600 text-teal-600 hover:bg-teal-50 hover:text-black transition-colors duration-200"
                           style={{
                             fontFamily:
                               "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
@@ -641,7 +761,7 @@ export default function UserDashboard() {
                         <Button
                           onClick={() => setActiveTab("profile")}
                           variant="outline"
-                          className="flex items-center justify-center space-x-2 h-12 border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors duration-200"
+                          className="flex items-center justify-center space-x-2 h-12 border-gray-300 text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200"
                           style={{
                             fontFamily:
                               "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
@@ -860,6 +980,162 @@ export default function UserDashboard() {
                               </Badge>
                             </div>
                           ))}
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
+              )}
+
+              {/* File Management Content */}
+              {activeTab === "file-management" && (
+                <div className="space-y-6">
+                  <Card className="bg-white shadow-sm border-0">
+                    <CardHeader>
+                      <CardTitle
+                        className="text-lg font-semibold text-gray-900"
+                        style={{
+                          fontFamily:
+                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                        }}
+                      >
+                        File Management
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {applicationsLoading ? (
+                        <div className="text-center py-8">
+                          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600 mx-auto mb-4"></div>
+                          <p className="text-gray-600">Loading files...</p>
+                        </div>
+                      ) : applications.length === 0 ? (
+                        <div className="text-center py-12">
+                          <File className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                          <p
+                            className="text-gray-600"
+                            style={{
+                              fontFamily:
+                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                            }}
+                          >
+                            No applications with files found
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="space-y-6">
+                          {applications.map((application: Application) => {
+                            const documents = getApplicationDocuments(application);
+                            
+                            if (documents.length === 0) return null;
+                            
+                            return (
+                              <div
+                                key={application.id}
+                                className="border border-gray-200 rounded-lg p-6"
+                              >
+                                <div className="flex items-center justify-between mb-4">
+                                  <div>
+                                    <h3
+                                      className="text-lg font-semibold text-gray-900 mb-1"
+                                      style={{
+                                        fontFamily:
+                                          "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                      }}
+                                    >
+                                      {application.preferredCourse}
+                                    </h3>
+                                    <p
+                                      className="text-sm text-gray-600"
+                                      style={{
+                                        fontFamily:
+                                          "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                      }}
+                                    >
+                                      {documents.length} document{documents.length > 1 ? 's' : ''} uploaded
+                                    </p>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    {getStatusIcon(application.status)}
+                                    <span
+                                      className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(application.status)}`}
+                                      style={{
+                                        fontFamily:
+                                          "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                      }}
+                                    >
+                                      {application.status
+                                        .replace("_", " ")
+                                        .toUpperCase()}
+                                    </span>
+                                  </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                  {documents.map((document, index) => (
+                                    <div
+                                      key={`${application.id}-${index}`}
+                                      className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+                                    >
+                                      <div className="flex items-start justify-between mb-3">
+                                        <div className="flex items-start space-x-3">
+                                          {getFileIcon(document.filename, document.type)}
+                                          <div>
+                                            <h4
+                                              className="font-medium text-gray-900 text-sm"
+                                              style={{
+                                                fontFamily:
+                                                  "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                              }}
+                                            >
+                                              {document.name}
+                                            </h4>
+                                            <p
+                                              className="text-xs text-gray-500 mt-1"
+                                              style={{
+                                                fontFamily:
+                                                  "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                              }}
+                                            >
+                                              {document.filename}
+                                            </p>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      
+                                      <div className="flex space-x-2">
+                                        <Button
+                                          size="sm"
+                                          variant="outline"
+                                          onClick={() => handleFilePreview(document.filename)}
+                                          className="flex-1 text-xs"
+                                          style={{
+                                            fontFamily:
+                                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                          }}
+                                        >
+                                          <ExternalLink className="h-3 w-3 mr-1" />
+                                          Preview
+                                        </Button>
+                                        <Button
+                                          size="sm"
+                                          variant="outline"
+                                          onClick={() => handleFileDownload(document.filename, document.name)}
+                                          className="flex-1 text-xs"
+                                          style={{
+                                            fontFamily:
+                                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                          }}
+                                        >
+                                          <Download className="h-3 w-3 mr-1" />
+                                          Download
+                                        </Button>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
                     </CardContent>
