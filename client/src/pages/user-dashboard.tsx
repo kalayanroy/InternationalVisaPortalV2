@@ -325,31 +325,63 @@ export default function UserDashboard() {
   // Helper function to get document list for an application
   const getApplicationDocuments = (application: Application) => {
     const documents: { name: string; filename: string; type: string }[] = [];
-    
+
     const documentFields = [
-      { field: 'passportDocument', name: 'Passport Document', type: 'document' },
-      { field: 'academicDocuments', name: 'Academic Documents', type: 'document' },
-      { field: 'testScore', name: 'Test Score', type: 'document' },
-      { field: 'cvDocument', name: 'CV/Resume', type: 'document' },
-      { field: 'sopDocument', name: 'Statement of Purpose', type: 'document' },
-      { field: 'experienceDocument', name: 'Experience Documents', type: 'document' },
-      { field: 'nationalIdDocument', name: 'National ID', type: 'document' },
-      { field: 'photoDocument', name: 'Photo', type: 'image' },
-      { field: 'birthCertificateDocument', name: 'Birth Certificate', type: 'document' },
-      { field: 'financialDocuments', name: 'Financial Documents', type: 'document' },
-      { field: 'additionalDocuments', name: 'Additional Documents', type: 'document' },
+      {
+        field: "passportDocument",
+        name: "Passport Document",
+        type: "document",
+      },
+      {
+        field: "academicDocuments",
+        name: "Academic Documents",
+        type: "document",
+      },
+
+      { field: "englishTestScore", name: "Test Score", type: "document" },
+      { field: "cvResume", name: "CV/Resume", type: "document" },
+      {
+        field: "statementOfPurpose",
+        name: "Statement of purpose(SOP)",
+        type: "document",
+      },
+      {
+        field: "experienceLetters",
+        name: "Experience Documents",
+        type: "document",
+      },
+      { field: "nationalIdDoc", name: "National ID", type: "document" },
+      { field: "passportPhoto", name: "Passport Photo", type: "image" },
+      {
+        field: "birthCertificate",
+        name: "Birth Certificate",
+        type: "document",
+      },
+      {
+        field: "financialDocuments",
+        name: "Financial Documents",
+        type: "document",
+      },
+      {
+        field: "additionalDocuments",
+        name: "Additional Documents",
+        type: "document",
+      },
     ];
 
     documentFields.forEach(({ field, name, type }) => {
       const fieldValue = application[field as keyof Application] as string;
       if (fieldValue) {
         // Handle comma-separated filenames for multiple files
-        const filenames = fieldValue.split(',').map(f => f.trim()).filter(f => f);
+        const filenames = fieldValue
+          .split(",")
+          .map((f) => f.trim())
+          .filter((f) => f);
         filenames.forEach((filename, index) => {
           documents.push({
             name: filenames.length > 1 ? `${name} (${index + 1})` : name,
             filename,
-            type
+            type,
           });
         });
       }
@@ -366,14 +398,14 @@ export default function UserDashboard() {
                 documents.push({
                   name: `${meta.documentType} (${index + 1})`,
                   filename,
-                  type: 'document'
+                  type: "document",
                 });
               });
             }
           });
         }
       } catch (error) {
-        console.error('Error parsing additional documents metadata:', error);
+        console.error("Error parsing additional documents metadata:", error);
       }
     }
 
@@ -382,37 +414,96 @@ export default function UserDashboard() {
 
   // Helper function to get file icon
   const getFileIcon = (filename: string, type: string) => {
-    if (type === 'image' || /\.(jpg|jpeg|png|gif)$/i.test(filename)) {
+    if (type === "image" || /\.(jpg|jpeg|png|gif)$/i.test(filename)) {
       return <Image className="h-5 w-5 text-blue-600" />;
     }
     return <FileType className="h-5 w-5 text-gray-600" />;
   };
 
   // Helper function to handle file download
-  const handleFileDownload = (filename: string, documentName: string) => {
+  const handleFileDownload = async (filename: string, documentName: string) => {
     if (!user?.id) return;
     
-    const fileUrl = `/api/files/applications/user_${user.id}/${filename}`;
-    const link = document.createElement('a');
-    link.href = fileUrl;
-    link.download = filename;
-    link.target = '_blank';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    
-    toast({
-      title: "Download Started",
-      description: `Downloading ${documentName}`,
-    });
+    try {
+      const token = localStorage.getItem('authToken');
+      const response = await fetch(`/api/files/applications/user_${user.id}/${filename}`, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/octet-stream',
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      // Create blob from response
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      
+      // Create download link
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      // Clean up blob URL
+      window.URL.revokeObjectURL(url);
+      
+      toast({
+        title: "Download Started",
+        description: `Downloading ${documentName}`,
+      });
+    } catch (error) {
+      console.error('Download failed:', error);
+      toast({
+        title: "Download Failed",
+        description: `Failed to download ${documentName}`,
+        variant: "destructive",
+      });
+    }
   };
 
   // Helper function to handle file preview
-  const handleFilePreview = (filename: string) => {
+  const handleFilePreview = async (filename: string) => {
     if (!user?.id) return;
     
-    const fileUrl = `/api/files/applications/user_${user.id}/${filename}`;
-    window.open(fileUrl, '_blank');
+    try {
+      const token = localStorage.getItem('authToken');
+      const response = await fetch(`/api/files/applications/user_${user.id}/${filename}`, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      // Create blob from response  
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      
+      // Open in new tab
+      window.open(url, '_blank');
+      
+      // Clean up blob URL after a delay
+      setTimeout(() => {
+        window.URL.revokeObjectURL(url);
+      }, 1000);
+      
+    } catch (error) {
+      console.error('Preview failed:', error);
+      toast({
+        title: "Preview Failed",
+        description: `Failed to preview file: ${filename}`,
+        variant: "destructive",
+      });
+    }
   };
 
   // Navigation menu items
@@ -1024,10 +1115,10 @@ export default function UserDashboard() {
                       ) : (
                         <div className="space-y-6">
                           {applications.map((application: Application) => {
-                            const documents = getApplicationDocuments(application);
-                            
+                            const documents =
+                              getApplicationDocuments(application);
                             if (documents.length === 0) return null;
-                            
+
                             return (
                               <div
                                 key={application.id}
@@ -1051,7 +1142,8 @@ export default function UserDashboard() {
                                           "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
                                       }}
                                     >
-                                      {documents.length} document{documents.length > 1 ? 's' : ''} uploaded
+                                      {documents.length} document
+                                      {documents.length > 1 ? "s" : ""} uploaded
                                     </p>
                                   </div>
                                   <div className="flex items-center space-x-2">
@@ -1078,7 +1170,10 @@ export default function UserDashboard() {
                                     >
                                       <div className="flex items-start justify-between mb-3">
                                         <div className="flex items-start space-x-3">
-                                          {getFileIcon(document.filename, document.type)}
+                                          {getFileIcon(
+                                            document.filename,
+                                            document.type,
+                                          )}
                                           <div>
                                             <h4
                                               className="font-medium text-gray-900 text-sm"
@@ -1101,12 +1196,14 @@ export default function UserDashboard() {
                                           </div>
                                         </div>
                                       </div>
-                                      
+
                                       <div className="flex space-x-2">
                                         <Button
                                           size="sm"
                                           variant="outline"
-                                          onClick={() => handleFilePreview(document.filename)}
+                                          onClick={() =>
+                                            handleFilePreview(document.filename)
+                                          }
                                           className="flex-1 text-xs"
                                           style={{
                                             fontFamily:
@@ -1119,7 +1216,12 @@ export default function UserDashboard() {
                                         <Button
                                           size="sm"
                                           variant="outline"
-                                          onClick={() => handleFileDownload(document.filename, document.name)}
+                                          onClick={() =>
+                                            handleFileDownload(
+                                              document.filename,
+                                              document.name,
+                                            )
+                                          }
                                           className="flex-1 text-xs"
                                           style={{
                                             fontFamily:
