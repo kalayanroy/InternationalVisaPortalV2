@@ -208,15 +208,24 @@ function FloatingButton() {
 
 function App() {
   useEffect(() => {
-    // Handle OAuth callback token
-    const authData = initializeAuth();
-    if (authData?.token) {
-      // Token is already stored in localStorage by initializeAuth
-      if (authData.isAdmin) {
-        window.location.href = "/admin-dashboard";
-      } else {
-        window.location.href = "/user-dashboard";
+    // Handle OAuth callback token (only redirect if it's a fresh OAuth callback)
+    const urlParams = new URLSearchParams(window.location.search);
+    const tokenFromUrl = urlParams.get('token');
+    
+    if (tokenFromUrl) {
+      // This is a fresh OAuth callback, handle it
+      const authData = initializeAuth();
+      if (authData?.token) {
+        // Token is already stored in localStorage by initializeAuth
+        if (authData.isAdmin) {
+          window.location.href = "/admin-dashboard";
+        } else {
+          window.location.href = "/user-dashboard";
+        }
       }
+    } else {
+      // Just check for existing token without redirecting
+      initializeAuth();
     }
   }, []);
 

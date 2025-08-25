@@ -390,13 +390,14 @@ export default function UserDashboard() {
     // Handle additional documents with metadata
     if (application.additionalDocumentsMetadata) {
       try {
-        const metadata = JSON.parse(application.additionalDocumentsMetadata);
+        const metadata = application.additionalDocumentsMetadata; // no JSON.parse
+
         if (Array.isArray(metadata)) {
           metadata.forEach((meta: any) => {
             if (meta.files && Array.isArray(meta.files)) {
               meta.files.forEach((filename: string, index: number) => {
                 documents.push({
-                  name: `${meta.documentType} (${index + 1})`,
+                  name: `${meta.name || meta.documentType || "Document"} (${index + 1})`,
                   filename,
                   type: "document",
                 });
@@ -405,7 +406,7 @@ export default function UserDashboard() {
           });
         }
       } catch (error) {
-        console.error("Error parsing additional documents metadata:", error);
+        console.error("Error handling additional documents metadata:", error);
       }
     }
 
@@ -422,10 +423,17 @@ export default function UserDashboard() {
 
   // Helper function to handle file download
   const handleFileDownload = async (filename: string, documentName: string) => {
-    if (!user?.id) return;
+    if (!user?.id) {
+      toast({
+        title: "Error",
+        description: "User not authenticated",
+        variant: "destructive",
+      });
+      return;
+    }
     
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`/api/files/applications/user_${user.id}/${filename}`, {
         method: 'GET',
         headers: {
@@ -469,10 +477,17 @@ export default function UserDashboard() {
 
   // Helper function to handle file preview
   const handleFilePreview = async (filename: string) => {
-    if (!user?.id) return;
+    if (!user?.id) {
+      toast({
+        title: "Error",
+        description: "User not authenticated",
+        variant: "destructive",
+      });
+      return;
+    }
     
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`/api/files/applications/user_${user.id}/${filename}`, {
         method: 'GET',
         headers: {
@@ -489,7 +504,14 @@ export default function UserDashboard() {
       const url = window.URL.createObjectURL(blob);
       
       // Open in new tab
-      window.open(url, '_blank');
+      const newTab = window.open(url, '_blank');
+      if (!newTab) {
+        toast({
+          title: "Preview Failed",
+          description: "Popup blocked! Please allow popups for this site.",
+          variant: "destructive",
+        });
+      }
       
       // Clean up blob URL after a delay
       setTimeout(() => {
