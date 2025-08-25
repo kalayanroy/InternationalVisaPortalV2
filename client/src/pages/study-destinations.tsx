@@ -44,6 +44,7 @@ import heroImage from "@assets/All-Destinations-1.jpg";
 // Country data based on the provided images
 const countries = [
   {
+    id: 1,
     code: "AU",
     name: "Australia",
     tuitionFee: "$25,000 - $45,000 AUD/year",
@@ -72,6 +73,7 @@ const countries = [
     },
   },
   {
+    id: 2,
     code: "CN",
     name: "China",
     tuitionFee: "$3,000 - $10,000 USD/year",
@@ -106,6 +108,7 @@ const countries = [
     },
   },
   {
+    id: 3,
     code: "DK",
     name: "Denmark",
     tuitionFee: "Free for EU students, $15,000-20,000 EUR/year",
@@ -140,6 +143,7 @@ const countries = [
     },
   },
   {
+    id: 4,
     code: "AE",
     name: "Dubai",
     tuitionFee: "$15,000 - $25,000 USD/year",
@@ -174,6 +178,7 @@ const countries = [
     },
   },
   {
+    id: 5,
     code: "FR",
     name: "France",
     tuitionFee: "$3,000 - $15,000 EUR/year",
@@ -208,6 +213,7 @@ const countries = [
     },
   },
   {
+    id: 6,
     code: "DE",
     name: "Germany",
     tuitionFee: "Free for public universities, $20,000 EUR/year",
@@ -242,6 +248,7 @@ const countries = [
     },
   },
   {
+    id: 7,
     code: "HU",
     name: "Hungary",
     tuitionFee: "$4,000 - $12,000 EUR/year",
@@ -276,6 +283,7 @@ const countries = [
     },
   },
   {
+    id: 8,
     code: "IN",
     name: "India",
     tuitionFee: "$2,000 - $8,000 USD/year",
@@ -310,6 +318,7 @@ const countries = [
     },
   },
   {
+    id: 9,
     code: "JP",
     name: "Japan",
     tuitionFee: "$8,000 - $15,000 USD/year",
@@ -344,6 +353,7 @@ const countries = [
     },
   },
   {
+    id: 10,
     code: "MY",
     name: "Malaysia",
     tuitionFee: "$3,000 - $8,000 USD/year",
@@ -378,6 +388,7 @@ const countries = [
     },
   },
   {
+    id: 11,
     code: "NZ",
     name: "New Zealand",
     tuitionFee: "$20,000 - $45,000 NZD/year",
@@ -412,6 +423,7 @@ const countries = [
     },
   },
   {
+    id: 12,
     code: "NO",
     name: "Norway",
     tuitionFee: "Free for all students at public universities",
@@ -446,6 +458,7 @@ const countries = [
     },
   },
   {
+    id: 13,
     code: "PL",
     name: "Poland",
     tuitionFee: "$2,000 - $8,000 EUR/year",
@@ -474,6 +487,7 @@ const countries = [
     },
   },
   {
+    id: 14,
     code: "QA",
     name: "Qatar",
     tuitionFee: "$15,000 - $30,000 USD/year",
@@ -508,6 +522,7 @@ const countries = [
     },
   },
   {
+    id: 15,
     code: "KR",
     name: "South Korea",
     tuitionFee: "$6,000 - $12,000 USD/year",
@@ -542,6 +557,7 @@ const countries = [
     },
   },
   {
+    id: 16,
     code: "SE",
     name: "Sweden",
     tuitionFee: "Free for EU students, $15,000-20,000 EUR/year",
@@ -576,6 +592,7 @@ const countries = [
     },
   },
   {
+    id: 17,
     code: "UK",
     name: "United Kingdom",
     tuitionFee: "$25,000 - $45,000 GBP/year",
@@ -610,6 +627,7 @@ const countries = [
     },
   },
   {
+    id: 18,
     code: "US",
     name: "United States",
     tuitionFee: "$30,000 - $60,000 USD/year",
@@ -1171,10 +1189,11 @@ export default function StudyDestinations() {
                   {/* Bottom section - Action buttons aligned at bottom */}
                   <div className="flex-shrink-0">
                     <div className="flex gap-3">
-                      <Link href="/all-countries" className="flex-1">
-                        <Button
-                          className="w-full bg-teal-500 hover:bg-teal-600 text-white text-sm py-2"
-                        >
+                      <Link
+                        href={`/new-country/${country.name}`}
+                        className="flex-1"
+                      >
+                        <Button className="w-full bg-teal-500 hover:bg-teal-600 text-white text-sm py-2">
                           Learn More
                         </Button>
                       </Link>

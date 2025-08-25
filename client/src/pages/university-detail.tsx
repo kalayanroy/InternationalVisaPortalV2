@@ -576,9 +576,24 @@ Known for its focus on innovation and employability, Coventry University provide
     fullDescription:
       "Established in 1989, Notre Dame is a private university with campuses in Fremantle, Sydney, and Broome.",
   },
-  "39": {
+  "Torrens University Australia": {
     id: "39",
     name: "Torrens University Australia",
+    shortName: "Torrens",
+    location: "Adelaide, South Australia",
+    country: "Australia",
+    founded: 2013,
+    image:
+      "https://images.shiksha.com/mediadata/images/1585549140php6U7GU0_g.jpg",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/0/08/TORRENS_UNIVERSITY_AUSTRALIA_PRIMARY_LOGO_ORANGE_GREY_RGB.png",
+    description:
+      "Private university in the international group Laureate International.",
+    fullDescription:
+      "Established in 2013, Torrens University is a private institution based in Adelaide, part of the Laureate International Universities network.",
+  },
+  "Academies Australasia Pty Limited (AAPoly)(VET Courses)": {
+    id: "40",
+    name: "Academies Australasia Pty Limited (AAPoly)(VET Courses)",
     shortName: "Torrens",
     location: "Adelaide, South Australia",
     country: "Australia",
