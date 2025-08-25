@@ -77,6 +77,7 @@ import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsConditions from "@/pages/terms-conditions";
 import CookiePolicy from "@/pages/cookie-policy";
 import NewCountry from "@/pages/new-country";
+import MissionVision from "@/pages/mission-vision";
 import ZapierChatbotFloating from "@/components/ZapierChat";
 function Router() {
   return (
@@ -152,6 +153,7 @@ function Router() {
         component={() => <CountryUniversities />}
       />
       <Route path="/demonavigation" component={DemoNavigation} />
+      <Route path="/mission-vision" component={MissionVision} />
       <Route component={NotFound} />
     </Switch>
   );

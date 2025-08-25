@@ -218,7 +218,7 @@ export default function PartnersTestimonials() {
           </button>
 
           {/* Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 px-1 sm:px-8 md:px-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 px-1 sm:px-8 md:px-16 transition-all duration-500">
             {filteredTestimonials.map((testimonial, index) => {
               const isActive = index === currentSlide;
               return (
@@ -226,8 +226,8 @@ export default function PartnersTestimonials() {
                   key={index}
                   className={`bg-white rounded-xl p-4 sm:p-6 shadow-lg transition-all duration-500 ${
                     isActive
-                      ? "transform scale-105 border-2 border-teal-400 shadow-2xl"
-                      : "opacity-75 hidden md:block"
+                      ? "transform scale-100 border-2 border-teal-400 shadow-2xl relative z-10"
+                      : "opacity-70 scale-95"
                   }`}
                 >
                   {/* Video Icon */}

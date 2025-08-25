@@ -904,35 +904,44 @@ export default function StudyDestinations() {
       <Header />
 
       {/* Hero Section */}
-      <section className="relative h-64 bg-gradient-to-r from-blue-900 to-purple-900 overflow-hidden mt-20">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-40"
-          style={{
-            backgroundImage: `url(${heroImage})`,
-          }}
-        />
-        <div className="absolute inset-0 bg-black/40" />
+      <div
+        className="relative h-[70vh] overflow-hidden text-white py-16 pt-20 mt-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          imageRendering: "auto",
+        }}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center h-full">
+            {/* Content Section - Fully Responsive */}
+            <div className="text-left">
+              <p className="text-base sm:text-lg lg:text-xl mb-6 sm:mb-8 text-white leading-relaxed max-w-lg">
+                DTR CONSULTATION / STUDY ABROAD
+              </p>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-white font-bold mb-4 sm:mb-6 leading-tight">
+                Study abroad destinations
+              </h1>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center">
-          <div className="text-center text-white">
-            <p className="text-sm font-medium mb-2 tracking-wide">
-              DTR CONSULTATION / STUDY ABROAD
-            </p>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Study abroad destinations
-            </h1>
-            <p className="text-lg opacity-90 mb-6 max-w-2xl mx-auto">
-              Learn more about exciting places where you can study.
-            </p>
-            <Link href="/contact">
-              <Button className="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-lg">
-                <Phone className="w-4 h-4 mr-2" />
-                Contact DTR
-              </Button>
-            </Link>
+              <p className="text-lg opacity-90 mb-6 max-w-2xl mx-auto">
+                Learn more about exciting places where you can study.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <Link href="/contact">
+                  <Button className="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-lg">
+                    <Phone className="w-4 h-4 mr-2" />
+                    Contact DTR
+                  </Button>
+                </Link>
+              </div>
+            </div>
+            {/* Right Side - Hidden on mobile, visible on desktop */}
+            <div className="hidden lg:block"></div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Modern Introduction Section */}
       <section className="relative bg-gradient-to-br from-slate-50 via-white to-blue-50 py-20 overflow-hidden">
