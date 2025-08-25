@@ -76,6 +76,7 @@ import CourseDetails from "@/pages/course-details";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsConditions from "@/pages/terms-conditions";
 import CookiePolicy from "@/pages/cookie-policy";
+import NewCountry from "@/pages/new-country";
 import ZapierChatbotFloating from "@/components/ZapierChat";
 function Router() {
   return (
@@ -133,6 +134,7 @@ function Router() {
       <Route path="/countries" component={Countries} />
       <Route path="/all-countries" component={AllCountries} />
       <Route path="/study-destinations" component={StudyDestinations} />
+      <Route path="/new-country/:id" component={NewCountry} />
       <Route path="/student-information" component={StudentInformation} />
       <Route path="/insurance" component={Insurance} />
       <Route path="/e-ticketing" component={ETicketing} />
