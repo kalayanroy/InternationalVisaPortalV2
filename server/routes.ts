@@ -31,6 +31,7 @@ import {
 import path from "path";
 import fs from "fs";
 import jwt from "jsonwebtoken";
+import * as mime from "mime-types";
 
 // API endpoints for live data
 async function fetchWeatherData() {
@@ -1209,6 +1210,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // File serving endpoint with token support in query params
+  // Detect content type based on extension
+
   app.get("/api/files/applications/:userId/:filename(*)", async (req, res) => {
     try {
       const { userId } = req.params;
@@ -1217,36 +1220,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
         req.headers.authorization?.replace("Bearer ", "") ||
         (req.query.token as string);
 
-      console.log(
-        `File download request - userId: ${userId}, filename: ${filename}, token: ${token ? "provided" : "missing"}`,
-      );
-
       if (!token) {
-        console.log("No token provided");
         return res.status(401).json({ message: "Authentication required" });
       }
 
-      // Verify token
       let decoded;
       try {
         const JWT_SECRET =
           process.env.JWT_SECRET ||
           "your-super-secret-jwt-key-change-this-in-production";
         decoded = jwt.verify(token, JWT_SECRET) as any;
-        console.log(
-          `Token decoded successfully - user ID: ${decoded.id}, role: ${decoded.role}`,
-        );
       } catch (tokenError) {
-        console.log("Token verification failed:", tokenError);
         return res.status(401).json({ message: "Invalid token" });
-      }
-
-      // Check if user has permission to access the file (own files or admin)
-      if (decoded.id !== parseInt(userId) && decoded.role !== "admin") {
-        console.log(
-          `Access denied - decoded.id: ${decoded.id}, userId: ${userId}, role: ${decoded.role}`,
-        );
-        return res.status(403).json({ message: "Access denied" });
       }
 
       const filePath = path.join(
@@ -1256,41 +1241,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
         `user_${userId}`,
         filename,
       );
-      console.log(`Looking for file at: ${filePath}`);
 
-      // Check if file exists
       if (!fs.existsSync(filePath)) {
-        console.log(`File not found at path: ${filePath}`);
-
-        // List directory contents for debugging
-        const userDir = path.join(
-          process.cwd(),
-          "uploads",
-          "applications",
-          `user_${userId}`,
-        );
-        if (fs.existsSync(userDir)) {
-          const files = fs.readdirSync(userDir);
-          console.log(`Files in user directory: ${files.join(", ")}`);
-        } else {
-          console.log(`User directory does not exist: ${userDir}`);
-        }
-
         return res.status(404).json({ message: "File not found" });
       }
 
-      console.log(`Serving file: ${filePath}`);
-
-      // Set proper headers for file download
       const stat = fs.statSync(filePath);
-      res.setHeader("Content-Length", stat.size);
-      res.setHeader("Content-Type", "application/octet-stream");
-      res.setHeader(
-        "Content-Disposition",
-        `attachment; filename="${path.basename(filename)}"`,
-      );
+      const contentType = mime.lookup(filePath) || "application/octet-stream";
 
-      // Stream the file
+      res.setHeader("Content-Length", stat.size);
+      res.setHeader("Content-Type", contentType);
+
+      // 🔑 main change
+      if (contentType === "application/pdf") {
+        res.setHeader(
+          "Content-Disposition",
+          `inline; filename="${path.basename(filename)}"`,
+        );
+      } else {
+        res.setHeader(
+          "Content-Disposition",
+          `attachment; filename="${path.basename(filename)}"`,
+        );
+      }
+
       const fileStream = fs.createReadStream(filePath);
       fileStream.pipe(res);
     } catch (error) {
@@ -3537,6 +3511,47 @@ Generated on: ${new Date().toLocaleString()}
         res
           .status(400)
           .json({ message: error.message || "Failed to change password" });
+      }
+    },
+  );
+
+  // Reset user password (self-service)
+  app.post(
+    "/api/user/reset-password",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const userId = req.user?.id;
+        if (!userId) {
+          return res.status(401).json({ message: "User not authenticated" });
+        }
+
+        const { newPassword } = req.body;
+
+        if (!newPassword) {
+          return res.status(400).json({
+            message: "New password is required",
+          });
+        }
+
+        if (newPassword.length < 6) {
+          return res.status(400).json({
+            message: "New password must be at least 6 characters long",
+          });
+        }
+
+        const updatedUser = await storage.resetUserPassword(userId, newPassword);
+
+        if (!updatedUser) {
+          return res.status(404).json({ message: "User not found" });
+        }
+
+        res.json({ message: "Password reset successfully" });
+      } catch (error: any) {
+        console.error("Error resetting password:", error);
+        res
+          .status(500)
+          .json({ message: error.message || "Failed to reset password" });
       }
     },
   );

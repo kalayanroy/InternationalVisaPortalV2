@@ -22,6 +22,7 @@ import {
   GraduationCap,
   Settings,
   Eye,
+  EyeOff,
   Menu,
   X,
   Home,
@@ -111,6 +112,12 @@ export default function UserDashboard() {
   const [, setLocation] = useLocation();
   const [user, setUser] = useState<UserProfile | null>(null);
 
+  useEffect(() => {
+    if (authUser) {
+      setUser(authUser as UserProfile);
+    }
+  }, [authUser]);
+
   // Mobile sidebar state
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("overview");
@@ -141,6 +148,26 @@ export default function UserDashboard() {
     lastName: user?.lastName || "",
     username: user?.username || "",
   });
+
+  // Password change state
+  const [passwordFormData, setPasswordFormData] = useState({
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  });
+
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  // Password reset state
+  const [resetPasswordData, setResetPasswordData] = useState({
+    newPassword: "",
+    confirmPassword: "",
+  });
+
+  const [showResetNewPassword, setShowResetNewPassword] = useState(false);
+  const [showResetConfirmPassword, setShowResetConfirmPassword] = useState(false);
 
   // Update profile data when user data loads
   React.useEffect(() => {
@@ -263,6 +290,56 @@ export default function UserDashboard() {
     },
   });
 
+  const changePasswordMutation = useMutation({
+    mutationFn: async (data: {
+      currentPassword: string;
+      newPassword: string;
+    }) => {
+      return await apiRequest("PUT", "/api/user/password", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success",
+        description: "Password changed successfully!",
+      });
+      setPasswordFormData({
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to change password",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const resetPasswordMutation = useMutation({
+    mutationFn: async (data: { newPassword: string }) => {
+      return await apiRequest("POST", "/api/user/reset-password", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success",
+        description: "Password reset successfully!",
+      });
+      setResetPasswordData({
+        newPassword: "",
+        confirmPassword: "",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to reset password",
+        variant: "destructive",
+      });
+    },
+  });
+
   const markNoticeAsReadMutation = useMutation({
     mutationFn: async (noticeId: number) => {
       return await apiRequest(
@@ -290,6 +367,79 @@ export default function UserDashboard() {
       return;
     }
     bookConsultationMutation.mutate(consultationForm);
+  };
+
+  const handleChangePassword = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Validation
+    if (!passwordFormData.currentPassword || !passwordFormData.newPassword || !passwordFormData.confirmPassword) {
+      toast({
+        title: "Error",
+        description: "Please fill in all password fields",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (passwordFormData.newPassword.length < 6) {
+      toast({
+        title: "Error", 
+        description: "New password must be at least 6 characters long",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (passwordFormData.newPassword !== passwordFormData.confirmPassword) {
+      toast({
+        title: "Error",
+        description: "New passwords do not match",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    changePasswordMutation.mutate({
+      currentPassword: passwordFormData.currentPassword,
+      newPassword: passwordFormData.newPassword,
+    });
+  };
+
+  const handleResetPassword = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // Validation
+    if (!resetPasswordData.newPassword || !resetPasswordData.confirmPassword) {
+      toast({
+        title: "Error",
+        description: "Please fill in all password reset fields",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (resetPasswordData.newPassword.length < 6) {
+      toast({
+        title: "Error",
+        description: "New password must be at least 6 characters long",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (resetPasswordData.newPassword !== resetPasswordData.confirmPassword) {
+      toast({
+        title: "Error", 
+        description: "Passwords do not match",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    resetPasswordMutation.mutate({
+      newPassword: resetPasswordData.newPassword,
+    });
   };
 
   const getStatusColor = (status: string) => {
@@ -423,7 +573,7 @@ export default function UserDashboard() {
 
   // Helper function to handle file download
   const handleFileDownload = async (filename: string, documentName: string) => {
-    if (!user?.id) {
+    if (!authUser?.id) {
       toast({
         title: "Error",
         description: "User not authenticated",
@@ -431,16 +581,19 @@ export default function UserDashboard() {
       });
       return;
     }
-    
+
     try {
-      const token = localStorage.getItem('token');
-      const response = await fetch(`/api/files/applications/user_${user.id}/${filename}`, {
-        method: 'GET',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/octet-stream',
+      const token = localStorage.getItem("token");
+      const response = await fetch(
+        `/api/files/applications/${authUser.id}/${filename}`,
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/octet-stream",
+          },
         },
-      });
+      );
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -449,24 +602,24 @@ export default function UserDashboard() {
       // Create blob from response
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
-      
+
       // Create download link
-      const link = document.createElement('a');
+      const link = document.createElement("a");
       link.href = url;
       link.download = filename;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      
+
       // Clean up blob URL
       window.URL.revokeObjectURL(url);
-      
+
       toast({
         title: "Download Started",
         description: `Downloading ${documentName}`,
       });
     } catch (error) {
-      console.error('Download failed:', error);
+      console.error("Download failed:", error);
       toast({
         title: "Download Failed",
         description: `Failed to download ${documentName}`,
@@ -477,7 +630,7 @@ export default function UserDashboard() {
 
   // Helper function to handle file preview
   const handleFilePreview = async (filename: string) => {
-    if (!user?.id) {
+    if (!authUser?.id) {
       toast({
         title: "Error",
         description: "User not authenticated",
@@ -485,26 +638,29 @@ export default function UserDashboard() {
       });
       return;
     }
-    
+
     try {
-      const token = localStorage.getItem('token');
-      const response = await fetch(`/api/files/applications/user_${user.id}/${filename}`, {
-        method: 'GET',
-        headers: {
-          'Authorization': `Bearer ${token}`,
+      const token = localStorage.getItem("token");
+      const response = await fetch(
+        `/api/files/applications/${authUser.id}/${filename}`,
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      // Create blob from response  
+      // Create blob from response
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
-      
+
       // Open in new tab
-      const newTab = window.open(url, '_blank');
+      const newTab = window.open(url, "_blank");
       if (!newTab) {
         toast({
           title: "Preview Failed",
@@ -512,14 +668,13 @@ export default function UserDashboard() {
           variant: "destructive",
         });
       }
-      
+
       // Clean up blob URL after a delay
       setTimeout(() => {
         window.URL.revokeObjectURL(url);
       }, 1000);
-      
     } catch (error) {
-      console.error('Preview failed:', error);
+      console.error("Preview failed:", error);
       toast({
         title: "Preview Failed",
         description: `Failed to preview file: ${filename}`,
@@ -1584,6 +1739,266 @@ export default function UserDashboard() {
                               ? "Updating..."
                               : "Update Profile"}
                           </Button>
+                        </div>
+
+                        {/* Password Change Section */}
+                        <div className="border-t pt-6 mt-6">
+                          <h3
+                            className="text-base font-medium text-gray-900 mb-4"
+                            style={{
+                              fontFamily:
+                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                            }}
+                          >
+                            Change Password
+                          </h3>
+                          <form onSubmit={handleChangePassword} className="space-y-4">
+                            <div>
+                              <Label
+                                htmlFor="currentPassword"
+                                style={{
+                                  fontFamily:
+                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                }}
+                              >
+                                Current Password
+                              </Label>
+                              <div className="relative">
+                                <Input
+                                  id="currentPassword"
+                                  type={showCurrentPassword ? "text" : "password"}
+                                  value={passwordFormData.currentPassword}
+                                  onChange={(e) =>
+                                    setPasswordFormData({
+                                      ...passwordFormData,
+                                      currentPassword: e.target.value,
+                                    })
+                                  }
+                                  className="pr-10"
+                                />
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                                  onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                                >
+                                  {showCurrentPassword ? (
+                                    <EyeOff className="h-4 w-4 text-gray-400" />
+                                  ) : (
+                                    <Eye className="h-4 w-4 text-gray-400" />
+                                  )}
+                                </Button>
+                              </div>
+                            </div>
+                            <div>
+                              <Label
+                                htmlFor="newPassword"
+                                style={{
+                                  fontFamily:
+                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                }}
+                              >
+                                New Password
+                              </Label>
+                              <div className="relative">
+                                <Input
+                                  id="newPassword"
+                                  type={showNewPassword ? "text" : "password"}
+                                  value={passwordFormData.newPassword}
+                                  onChange={(e) =>
+                                    setPasswordFormData({
+                                      ...passwordFormData,
+                                      newPassword: e.target.value,
+                                    })
+                                  }
+                                  className="pr-10"
+                                />
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                                  onClick={() => setShowNewPassword(!showNewPassword)}
+                                >
+                                  {showNewPassword ? (
+                                    <EyeOff className="h-4 w-4 text-gray-400" />
+                                  ) : (
+                                    <Eye className="h-4 w-4 text-gray-400" />
+                                  )}
+                                </Button>
+                              </div>
+                              <p className="text-xs text-gray-500 mt-1">
+                                Password must be at least 6 characters long
+                              </p>
+                            </div>
+                            <div>
+                              <Label
+                                htmlFor="confirmPassword"
+                                style={{
+                                  fontFamily:
+                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                }}
+                              >
+                                Confirm New Password
+                              </Label>
+                              <div className="relative">
+                                <Input
+                                  id="confirmPassword"
+                                  type={showConfirmPassword ? "text" : "password"}
+                                  value={passwordFormData.confirmPassword}
+                                  onChange={(e) =>
+                                    setPasswordFormData({
+                                      ...passwordFormData,
+                                      confirmPassword: e.target.value,
+                                    })
+                                  }
+                                  className="pr-10"
+                                />
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                >
+                                  {showConfirmPassword ? (
+                                    <EyeOff className="h-4 w-4 text-gray-400" />
+                                  ) : (
+                                    <Eye className="h-4 w-4 text-gray-400" />
+                                  )}
+                                </Button>
+                              </div>
+                            </div>
+                            <Button
+                              type="submit"
+                              disabled={changePasswordMutation.isPending}
+                              className="bg-orange-600 hover:bg-orange-700 text-white"
+                              style={{
+                                fontFamily:
+                                  "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                              }}
+                            >
+                              {changePasswordMutation.isPending
+                                ? "Changing Password..."
+                                : "Change Password"}
+                            </Button>
+                          </form>
+                        </div>
+
+                        {/* Password Reset Section */}
+                        <div className="border-t pt-6 mt-6">
+                          <h3
+                            className="text-base font-medium text-gray-900 mb-2"
+                            style={{
+                              fontFamily:
+                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                            }}
+                          >
+                            Reset Password
+                          </h3>
+                          <p className="text-sm text-gray-600 mb-4">
+                            Reset your password without needing your current password. Use this if you've forgotten your current password.
+                          </p>
+                          <form onSubmit={handleResetPassword} className="space-y-4">
+                            <div>
+                              <Label
+                                htmlFor="resetNewPassword"
+                                style={{
+                                  fontFamily:
+                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                }}
+                              >
+                                New Password
+                              </Label>
+                              <div className="relative">
+                                <Input
+                                  id="resetNewPassword"
+                                  type={showResetNewPassword ? "text" : "password"}
+                                  value={resetPasswordData.newPassword}
+                                  onChange={(e) =>
+                                    setResetPasswordData({
+                                      ...resetPasswordData,
+                                      newPassword: e.target.value,
+                                    })
+                                  }
+                                  className="pr-10"
+                                />
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                                  onClick={() => setShowResetNewPassword(!showResetNewPassword)}
+                                >
+                                  {showResetNewPassword ? (
+                                    <EyeOff className="h-4 w-4 text-gray-400" />
+                                  ) : (
+                                    <Eye className="h-4 w-4 text-gray-400" />
+                                  )}
+                                </Button>
+                              </div>
+                              <p className="text-xs text-gray-500 mt-1">
+                                Password must be at least 6 characters long
+                              </p>
+                            </div>
+                            <div>
+                              <Label
+                                htmlFor="resetConfirmPassword"
+                                style={{
+                                  fontFamily:
+                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                                }}
+                              >
+                                Confirm New Password
+                              </Label>
+                              <div className="relative">
+                                <Input
+                                  id="resetConfirmPassword"
+                                  type={showResetConfirmPassword ? "text" : "password"}
+                                  value={resetPasswordData.confirmPassword}
+                                  onChange={(e) =>
+                                    setResetPasswordData({
+                                      ...resetPasswordData,
+                                      confirmPassword: e.target.value,
+                                    })
+                                  }
+                                  className="pr-10"
+                                />
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                                  onClick={() => setShowResetConfirmPassword(!showResetConfirmPassword)}
+                                >
+                                  {showResetConfirmPassword ? (
+                                    <EyeOff className="h-4 w-4 text-gray-400" />
+                                  ) : (
+                                    <Eye className="h-4 w-4 text-gray-400" />
+                                  )}
+                                </Button>
+                              </div>
+                            </div>
+                            <div className="bg-yellow-50 border border-yellow-200 rounded-md p-3">
+                              <p className="text-sm text-yellow-800">
+                                <strong>Warning:</strong> This will reset your password immediately without requiring your current password. Make sure you remember the new password.
+                              </p>
+                            </div>
+                            <Button
+                              type="submit"
+                              disabled={resetPasswordMutation.isPending}
+                              className="bg-red-600 hover:bg-red-700 text-white"
+                              style={{
+                                fontFamily:
+                                  "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
+                              }}
+                            >
+                              {resetPasswordMutation.isPending
+                                ? "Resetting Password..."
+                                : "Reset Password"}
+                            </Button>
+                          </form>
                         </div>
                       </div>
                     </CardContent>
