@@ -54,6 +54,7 @@ import Login from "@/pages/login";
 import Register from "@/pages/register";
 import AdminDashboard from "@/pages/admin-dashboard";
 import UserDashboard from "@/pages/user-dashboard";
+import StudentPortal from "@/pages/student-portal";
 import StudentApplication from "@/pages/student-application";
 import AddUniversity from "@/pages/add-university";
 import AttachmentSystem from "@/pages/attachment-system";
@@ -112,6 +113,7 @@ function Router() {
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       <Route path="/admin-dashboard" component={AdminDashboard} />
+      <Route path="/admin/student-portal/:studentId" component={StudentPortal} />
       <Route path="/user-dashboard" component={UserDashboard} />
       <Route path="/student-application" component={StudentApplication} />
       <Route path="/add-university" component={AddUniversity} />

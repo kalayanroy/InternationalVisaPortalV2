@@ -84,10 +84,7 @@ export default function AdminDashboard() {
   const [activeSection, setActiveSection] = useState("dashboard");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
-  // Student portal state
-  const [selectedStudent, setSelectedStudent] = useState<StudentApplication | null>(null);
-  const [isStudentPortalOpen, setIsStudentPortalOpen] = useState(false);
-  const [activePortalTab, setActivePortalTab] = useState("profile");
+  // No longer needed - student portal is now a separate page
 
   // Menu items configuration
   const menuItems = [
@@ -165,14 +162,35 @@ export default function AdminDashboard() {
 
   // Open student portal
   const openStudentPortal = (student: StudentApplication) => {
-    setSelectedStudent(student);
-    setIsStudentPortalOpen(true);
-    setActivePortalTab("profile");
+    setLocation(`/admin/student-portal/${student.id}`);
   };
 
-  // Don't render anything if not authenticated or not admin
+  // Show loading state
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <Clock className="h-8 w-8 animate-spin mx-auto mb-4 text-orange-600" />
+          <p>Loading dashboard...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Redirect to login if not authenticated or not admin
   if (!isAuthenticated || !isAdmin) {
-    return null;
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <AlertCircle className="h-12 w-12 mx-auto mb-4 text-red-500" />
+          <h2 className="text-xl font-semibold mb-2">Access Denied</h2>
+          <p className="text-gray-600 mb-4">You need admin privileges to access this page.</p>
+          <Button onClick={() => setLocation("/login")}>
+            Go to Login
+          </Button>
+        </div>
+      </div>
+    );
   }
 
   // Get status badge styling
@@ -189,283 +207,7 @@ export default function AdminDashboard() {
     }
   };
 
-  // Student Portal Component
-  const StudentPortalDialog = () => {
-    if (!selectedStudent) return null;
 
-    return (
-      <Dialog open={isStudentPortalOpen} onOpenChange={setIsStudentPortalOpen}>
-        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="flex items-center justify-between">
-              <span>Student Portal - {selectedStudent.fullName}</span>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setIsStudentPortalOpen(false)}
-              >
-                <X className="h-4 w-4" />
-              </Button>
-            </DialogTitle>
-            <DialogDescription>
-              Complete student information and management portal
-            </DialogDescription>
-          </DialogHeader>
-
-          <Tabs value={activePortalTab} onValueChange={setActivePortalTab}>
-            <TabsList className="grid w-full grid-cols-5">
-              <TabsTrigger value="profile">Profile</TabsTrigger>
-              <TabsTrigger value="documents">Documents</TabsTrigger>
-              <TabsTrigger value="enroll">Enroll</TabsTrigger>
-              <TabsTrigger value="conversation">Conversation</TabsTrigger>
-              <TabsTrigger value="notice">Notice</TabsTrigger>
-            </TabsList>
-
-            {/* Profile Tab */}
-            <TabsContent value="profile" className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <User className="h-5 w-5" />
-                    Student Information
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-4">
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">Full Name</label>
-                        <p className="text-lg font-semibold">{selectedStudent.fullName}</p>
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">Email</label>
-                        <p className="flex items-center gap-2">
-                          <Mail className="h-4 w-4" />
-                          {selectedStudent.email}
-                        </p>
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">Phone</label>
-                        <p className="flex items-center gap-2">
-                          <Phone className="h-4 w-4" />
-                          {selectedStudent.contactNumber}
-                        </p>
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">Date of Birth</label>
-                        <p>{selectedStudent.dateOfBirth}</p>
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">Nationality</label>
-                        <p className="flex items-center gap-2">
-                          <Globe className="h-4 w-4" />
-                          {selectedStudent.nationality}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="space-y-4">
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">Passport Number</label>
-                        <p className="font-medium">{selectedStudent.passportNumber}</p>
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">Study Level</label>
-                        <p>{selectedStudent.studyLevel}</p>
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">Preferred Course</label>
-                        <p>{selectedStudent.preferredCourse}</p>
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">Countries</label>
-                        <p className="flex items-center gap-2">
-                          <MapPin className="h-4 w-4" />
-                          {selectedStudent.preferredCountries}
-                        </p>
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">Budget</label>
-                        <p>{selectedStudent.budget} {selectedStudent.budgetCurrency}</p>
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">Application Status</label>
-                        <div className="mt-1">
-                          {getStatusBadge(selectedStudent.status)}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            {/* Documents Tab */}
-            <TabsContent value="documents" className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <FileText className="h-5 w-5" />
-                    Submitted Documents
-                  </CardTitle>
-                  <CardDescription>
-                    All documents submitted by the student for their application
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Document list - this would be populated with actual documents */}
-                    {[
-                      { name: "Passport Document", status: selectedStudent.passportDocument ? "Submitted" : "Missing" },
-                      { name: "Academic Documents", status: selectedStudent.academicDocuments ? "Submitted" : "Missing" },
-                      { name: "CV/Resume", status: selectedStudent.cvResume ? "Submitted" : "Missing" },
-                      { name: "Statement of Purpose", status: selectedStudent.statementOfPurpose ? "Submitted" : "Missing" },
-                      { name: "English Test Score", status: selectedStudent.englishTestScore ? "Submitted" : "Missing" },
-                      { name: "Financial Documents", status: selectedStudent.financialDocuments ? "Submitted" : "Missing" },
-                    ].map((doc, index) => (
-                      <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
-                        <div className="flex items-center gap-2">
-                          <FileText className="h-4 w-4" />
-                          <span className="text-sm">{doc.name}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          {doc.status === "Submitted" ? (
-                            <>
-                              <Badge className="bg-green-100 text-green-800">Submitted</Badge>
-                              <Button size="sm" variant="ghost">
-                                <Download className="h-4 w-4" />
-                              </Button>
-                            </>
-                          ) : (
-                            <Badge className="bg-red-100 text-red-800">Missing</Badge>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            {/* Enroll Tab */}
-            <TabsContent value="enroll" className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Package className="h-5 w-5" />
-                    Available Packages
-                  </CardTitle>
-                  <CardDescription>
-                    Available enrollment packages for the student
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {/* Sample packages */}
-                    {[
-                      {
-                        name: "Standard Package",
-                        description: "Basic application processing and guidance",
-                        price: "$1,200",
-                        features: ["Document review", "Application assistance", "Basic consultation"]
-                      },
-                      {
-                        name: "Premium Package", 
-                        description: "Comprehensive support with visa guidance",
-                        price: "$2,500",
-                        features: ["Everything in Standard", "Visa application help", "Priority support", "Interview preparation"]
-                      },
-                      {
-                        name: "VIP Package",
-                        description: "Complete end-to-end premium service",
-                        price: "$5,000", 
-                        features: ["Everything in Premium", "Personal advisor", "Accommodation help", "Post-arrival support"]
-                      }
-                    ].map((pkg, index) => (
-                      <div key={index} className="border rounded-lg p-4">
-                        <div className="flex items-center justify-between mb-2">
-                          <h3 className="text-lg font-semibold">{pkg.name}</h3>
-                          <span className="text-xl font-bold text-orange-600">{pkg.price}</span>
-                        </div>
-                        <p className="text-gray-600 mb-3">{pkg.description}</p>
-                        <div className="space-y-1">
-                          {pkg.features.map((feature, idx) => (
-                            <div key={idx} className="flex items-center gap-2 text-sm">
-                              <CheckCircle className="h-4 w-4 text-green-600" />
-                              <span>{feature}</span>
-                            </div>
-                          ))}
-                        </div>
-                        <Button className="mt-3 w-full" variant="outline">
-                          Enroll Student
-                        </Button>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            {/* Conversation Tab */}
-            <TabsContent value="conversation" className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <MessageSquare className="h-5 w-5" />
-                    Conversation History
-                  </CardTitle>
-                  <CardDescription>
-                    Communication history with the student
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="text-center py-8 text-gray-500">
-                      <MessageSquare className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-                      <p>No conversations yet</p>
-                      <p className="text-sm">Start a conversation with this student</p>
-                    </div>
-                    <Button className="w-full">
-                      <Send className="h-4 w-4 mr-2" />
-                      Start Conversation
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            {/* Notice Tab */}
-            <TabsContent value="notice" className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Bell className="h-5 w-5" />
-                    Notices Sent
-                  </CardTitle>
-                  <CardDescription>
-                    All notices and notifications sent to this student
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="text-center py-8 text-gray-500">
-                      <Bell className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-                      <p>No notices sent yet</p>
-                      <p className="text-sm">Send important notifications to this student</p>
-                    </div>
-                    <Button className="w-full">
-                      <Send className="h-4 w-4 mr-2" />
-                      Send Notice
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          </Tabs>
-        </DialogContent>
-      </Dialog>
-    );
-  };
 
   // Sidebar component
   const Sidebar = ({ className = "" }: { className?: string }) => (
@@ -743,8 +485,7 @@ export default function AdminDashboard() {
         </main>
       </div>
 
-      {/* Student Portal Dialog */}
-      <StudentPortalDialog />
+
     </div>
   );
 }
