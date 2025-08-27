@@ -56,6 +56,7 @@ export const authenticateToken = async (
   }
 
   try {
+    console.log("Verifying token:", token);
     const decoded = verifyToken(token);
     if (!decoded) {
       console.log("Token verification failed");

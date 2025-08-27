@@ -167,7 +167,8 @@ export default function UserDashboard() {
   });
 
   const [showResetNewPassword, setShowResetNewPassword] = useState(false);
-  const [showResetConfirmPassword, setShowResetConfirmPassword] = useState(false);
+  const [showResetConfirmPassword, setShowResetConfirmPassword] =
+    useState(false);
 
   // Update profile data when user data loads
   React.useEffect(() => {
@@ -371,9 +372,13 @@ export default function UserDashboard() {
 
   const handleChangePassword = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Validation
-    if (!passwordFormData.currentPassword || !passwordFormData.newPassword || !passwordFormData.confirmPassword) {
+    if (
+      !passwordFormData.currentPassword ||
+      !passwordFormData.newPassword ||
+      !passwordFormData.confirmPassword
+    ) {
       toast({
         title: "Error",
         description: "Please fill in all password fields",
@@ -384,7 +389,7 @@ export default function UserDashboard() {
 
     if (passwordFormData.newPassword.length < 6) {
       toast({
-        title: "Error", 
+        title: "Error",
         description: "New password must be at least 6 characters long",
         variant: "destructive",
       });
@@ -430,7 +435,7 @@ export default function UserDashboard() {
 
     if (resetPasswordData.newPassword !== resetPasswordData.confirmPassword) {
       toast({
-        title: "Error", 
+        title: "Error",
         description: "Passwords do not match",
         variant: "destructive",
       });
@@ -1752,7 +1757,10 @@ export default function UserDashboard() {
                           >
                             Change Password
                           </h3>
-                          <form onSubmit={handleChangePassword} className="space-y-4">
+                          <form
+                            onSubmit={handleChangePassword}
+                            className="space-y-4"
+                          >
                             <div>
                               <Label
                                 htmlFor="currentPassword"
@@ -1766,7 +1774,9 @@ export default function UserDashboard() {
                               <div className="relative">
                                 <Input
                                   id="currentPassword"
-                                  type={showCurrentPassword ? "text" : "password"}
+                                  type={
+                                    showCurrentPassword ? "text" : "password"
+                                  }
                                   value={passwordFormData.currentPassword}
                                   onChange={(e) =>
                                     setPasswordFormData({
@@ -1781,7 +1791,9 @@ export default function UserDashboard() {
                                   variant="ghost"
                                   size="sm"
                                   className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                                  onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                                  onClick={() =>
+                                    setShowCurrentPassword(!showCurrentPassword)
+                                  }
                                 >
                                   {showCurrentPassword ? (
                                     <EyeOff className="h-4 w-4 text-gray-400" />
@@ -1819,7 +1831,9 @@ export default function UserDashboard() {
                                   variant="ghost"
                                   size="sm"
                                   className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                                  onClick={() => setShowNewPassword(!showNewPassword)}
+                                  onClick={() =>
+                                    setShowNewPassword(!showNewPassword)
+                                  }
                                 >
                                   {showNewPassword ? (
                                     <EyeOff className="h-4 w-4 text-gray-400" />
@@ -1845,7 +1859,9 @@ export default function UserDashboard() {
                               <div className="relative">
                                 <Input
                                   id="confirmPassword"
-                                  type={showConfirmPassword ? "text" : "password"}
+                                  type={
+                                    showConfirmPassword ? "text" : "password"
+                                  }
                                   value={passwordFormData.confirmPassword}
                                   onChange={(e) =>
                                     setPasswordFormData({
@@ -1860,7 +1876,9 @@ export default function UserDashboard() {
                                   variant="ghost"
                                   size="sm"
                                   className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                  onClick={() =>
+                                    setShowConfirmPassword(!showConfirmPassword)
+                                  }
                                 >
                                   {showConfirmPassword ? (
                                     <EyeOff className="h-4 w-4 text-gray-400" />
@@ -1887,7 +1905,7 @@ export default function UserDashboard() {
                         </div>
 
                         {/* Password Reset Section */}
-                        <div className="border-t pt-6 mt-6">
+                        {/*<div className="border-t pt-6 mt-6">
                           <h3
                             className="text-base font-medium text-gray-900 mb-2"
                             style={{
@@ -1999,7 +2017,7 @@ export default function UserDashboard() {
                                 : "Reset Password"}
                             </Button>
                           </form>
-                        </div>
+                        </div>*/}
                       </div>
                     </CardContent>
                   </Card>
