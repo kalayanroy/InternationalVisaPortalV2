@@ -91,11 +91,11 @@ const ETicketingHero = () => {
           <h2 className="text-3xl font-bold mb-6">Starts Here</h2>
 
           <p className="text-xl mb-8 leading-relaxed">
-            Experience seamless flight booking with our premium e-ticketing
-            service.
-            <span className="text-pink-300">
+            Turn Your Travel Dreams into Reality with Our Premium E-Ticketing
+            Service
+            {/*<span className="text-pink-300">
               we make travel dreams come true.
-            </span>
+            </span>*/}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 mb-12">

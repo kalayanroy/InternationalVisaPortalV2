@@ -33,6 +33,7 @@ import {
   Users,
 } from "lucide-react";
 import heroImage from "@assets/Book-Consultation.jpg";
+import heroMobileImage from "@assets/BookConsulting_1.jpg";
 
 const consultationTypes = [
   {
@@ -193,12 +194,24 @@ export default function Consultation() {
       <Header />
 
       {/* Hero Section with Background Image */}
-      <div
-        className="relative pt-20 md:pt-24 pb-12 md:pb-16 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url(${heroImage})`,
-        }}
-      >
+      <div className="relative pt-20 md:pt-24 pb-12 md:pb-16 bg-cover bg-center bg-no-repeat">
+        {/* Mobile Background */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat md:hidden"
+          style={{
+            backgroundImage: `linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url(${heroMobileImage})`,
+          }}
+        ></div>
+
+        {/* Desktop Background */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat hidden md:block"
+          style={{
+            backgroundImage: `linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url(${heroImage})`,
+          }}
+        ></div>
+
+        {/* Content */}
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-white/20">
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6">

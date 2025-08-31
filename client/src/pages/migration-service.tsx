@@ -21,9 +21,10 @@ import {
   Mail,
   MapPin,
   X,
+  Loader2,
 } from "lucide-react";
 import { useState, useEffect } from "react";
-import { Switch, Route, useLocation } from "wouter";
+import { useLocation } from "wouter";
 import Header from "@/components/header";
 import heroImage from "@assets/Migration-Services-New-1.jpg";
 
@@ -33,7 +34,6 @@ export default function MigrationService() {
   }, []);
 
   // Modal state variables
-
   const [isENSModalOpen, setIsENSModalOpen] = useState(false);
   const [isNIVModalOpen, setIsNIVModalOpen] = useState(false);
   const [isLabourAgreementModalOpen, setIsLabourAgreementModalOpen] =
@@ -51,6 +51,10 @@ export default function MigrationService() {
     isGeneralSkilledMigrationModalOpen,
     setIsGeneralSkilledMigrationModalOpen,
   ] = useState(false);
+
+  // Loading state variables
+  const [loadingService, setLoadingService] = useState<string | null>(null);
+  const [, setLocation] = useLocation();
 
   // Prevent body scroll when any modal is open
   useEffect(() => {
@@ -280,7 +284,6 @@ export default function MigrationService() {
     "Habitual Offender Get Services",
     "Speeding and Steep Racing",
   ];
-  const [, setLocation] = useLocation();
 
   const handleClick = () => {
     setLocation("/consultation");
@@ -288,26 +291,37 @@ export default function MigrationService() {
   const handleContactClick = () => {
     setLocation("/contact-fixed");
   };
-  const handleMigration = (serviceName: string) => {
+  const handleMigration = async (serviceName: string) => {
+    // Set loading state for the specific service
+    setLoadingService(serviceName);
+    
     // Map migration service names to URL-friendly slugs
     const migrationSlugMap: { [key: string]: string } = {
       "Employer Nomination Scheme": "employer-nomination-scheme",
-      "National Innovation Visa 858": "national-innovation-visa", 
+      "National Innovation Visa 858": "national-innovation-visa",
       "Labour Agreement": "labour-agreement",
-      "Skilled Employer Sponsored Regional (Subclass 494) Visa": "subclass-494-visa",
-      "Temporary Work (Short Stay Specialist) Visa (Subclass 400)": "subclass-400-visa",
+      "Skilled Employer Sponsored Regional (Subclass 494) Visa":
+        "subclass-494-visa",
+      "Temporary Work (Short Stay Specialist) Visa (Subclass 400)":
+        "subclass-400-visa",
       "Training Visa (Subclass 407)": "subclass-407-visa",
       "Skills in Demand Visa (Subclass 482)": "subclass-482-visa",
       "General Skilled Migration": "general-skilled-migration",
       "Skilled Nominated Visa (Subclass 190)": "subclass-190-visa",
-      "Skilled Work Regional (Provisional) Visa (Subclass 491)": "subclass-491-visa",
-      "Skilled Independent Visa (Subclass 189)": "subclass-189-visa"
+      "Skilled Work Regional (Provisional) Visa (Subclass 491)":
+        "subclass-491-visa",
+      "Skilled Independent Visa (Subclass 189)": "subclass-189-visa",
     };
 
     const slug = migrationSlugMap[serviceName];
     if (slug) {
+      // Show loading for a short duration to provide visual feedback
+      await new Promise(resolve => setTimeout(resolve, 800));
       setLocation(`/migration-service/${slug}`);
     }
+    
+    // Reset loading state
+    setLoadingService(null);
   };
 
   return (
@@ -431,7 +445,11 @@ export default function MigrationService() {
                       onClick={() => handleMigration(service.name)}
                     >
                       <div className="flex items-center flex-1 pr-2">
-                        <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
+                        {loadingService === service.name ? (
+                          <Loader2 className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0 animate-spin" />
+                        ) : (
+                          <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
+                        )}
                         <span className="text-xs sm:text-sm text-gray-700 underline leading-tight">
                           {service.name}
                         </span>
@@ -476,7 +494,11 @@ export default function MigrationService() {
                       onClick={() => handleMigration(service.name)}
                     >
                       <div className="flex items-center flex-1 pr-2">
-                        <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
+                        {loadingService === service.name ? (
+                          <Loader2 className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0 animate-spin" />
+                        ) : (
+                          <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
+                        )}
                         <span className="text-xs sm:text-sm text-teal-700 underline leading-tight">
                           {service.name}
                         </span>
