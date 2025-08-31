@@ -10,7 +10,9 @@ import studyAbroadImage from "@assets/Study-Abroad.jpg";
 import migrationServicesImage from "@assets/Migration-Services.jpg";
 import careerCounselingImage from "@assets/Career-Counselling.jpg";
 
-import mobileScreen from "@assets/4_5M.jpg";
+import mobileScreen from "@assets/Web_1.jpg";
+import mobileScreen2 from "@assets/Web_2.jpg";
+import mobileScreen1 from "@assets/Web.jpg";
 
 const slides = [
   {
@@ -41,6 +43,7 @@ const slides = [
     badge: "Visa Services",
     primaryButtonLink: "/migration-service",
     secondaryButtonLink: "/migration-service",
+    mobileScreenImage: mobileScreen1,
   },
   {
     id: 3,
@@ -158,7 +161,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative h-[50vh] md:h-[70vh] overflow-hidden mt-8"
+      className="relative h-[40vh] md:h-[70vh] overflow-hidden mt-8"
       style={{ contain: "layout style paint" }}
     >
       {/* Loading placeholder */}
@@ -167,21 +170,19 @@ export default function Hero() {
       )}
 
       {/* Background Image */}
-      <div
-        className={`absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat z-0 ${
-          loadedImages.has(currentSlide)
-            ? "transition-all duration-700 ease-out opacity-100"
-            : "transition-all duration-300 ease-in opacity-0"
-        }`}
-        aria-hidden="true"
-        style={{
-          backgroundImage: `linear-gradient(135deg, rgba(45, 212, 191, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%), url(${
-            isMobile && currentSlideData.mobileScreenImage
-              ? currentSlideData.mobileScreenImage
-              : currentSlideData.backgroundImage
-          })`,
-        }}
-      />
+      <div className="absolute inset-0 w-full h-full z-0">
+        <div className="w-full h-full aspect-video">
+          <img
+            src={
+              isMobile && currentSlideData.mobileScreenImage
+                ? currentSlideData.mobileScreenImage
+                : currentSlideData.backgroundImage
+            }
+            alt={currentSlideData.title}
+            className="w-full h-full object-contain sm:object-cover"
+          />
+        </div>
+      </div>
 
       {/* Prefetch other images */}
       {slides.map(
@@ -213,14 +214,13 @@ export default function Hero() {
               </h1>
 
               {/* Description (short on mobile) */}
-              <p className="text-sm sm:text-base md:text-lg lg:text-xl text-black/90 mb-6 sm:mb-8 leading-relaxed max-w-xl">
-                {isMobile && currentSlideData.shortDescription
-                  ? currentSlideData.shortDescription
-                  : currentSlideData.description}
+              {/* Description */}
+              <p className="hidden sm:block text-sm sm:text-base md:text-lg lg:text-xl text-black/90 mb-6 sm:mb-8 leading-relaxed max-w-xl">
+                {currentSlideData.description}
               </p>
 
               {/* Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-4 sm:mb-8">
                 <Link href={currentSlideData.primaryButtonLink}>
                   <Button className="bg-white text-black px-5 py-3 sm:px-8 sm:py-4 text-sm sm:text-lg font-semibold hover:bg-white/90 transition-all transform hover:scale-105 shadow-lg group">
                     {currentSlideData.primaryButton}
@@ -243,7 +243,7 @@ export default function Hero() {
       </div>
 
       {/* Dots */}
-      <div className="absolute bottom-6 sm:bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+      {/*<div className="absolute bottom-6 sm:bottom-8 left-1/2 transform -translate-x-1/2 z-20">
         <div className="flex space-x-2 sm:space-x-3">
           {slides.map((_, index) => (
             <button
@@ -257,7 +257,7 @@ export default function Hero() {
             />
           ))}
         </div>
-      </div>
+      </div>*/}
 
       {/* Progress Bar */}
       <div className="absolute bottom-0 left-0 w-full h-1 bg-white/20">

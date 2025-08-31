@@ -493,7 +493,10 @@ export default function FindPerfectMatch() {
 
         {/* Search Tabs */}
         <div className="flex justify-center mb-6">
-          <div className="bg-white rounded-full p-1 shadow-lg border">
+          <div
+            className="bg-white rounded-full p-1 shadow-lg border 
+                          flex overflow-x-auto whitespace-nowrap no-scrollbar"
+          >
             {categories.map((category) => {
               const IconComponent = category.icon;
               return (
@@ -501,7 +504,8 @@ export default function FindPerfectMatch() {
                   key={category.id}
                   variant={activeCategory === category.id ? "default" : "ghost"}
                   className={`
-                    rounded-full px-6 py-3 transition-all duration-300
+                    rounded-full transition-all duration-300
+                    px-3 py-2 sm:px-6 sm:py-3
                     ${
                       activeCategory === category.id
                         ? "bg-teal-600 text-white shadow-md"
@@ -510,8 +514,13 @@ export default function FindPerfectMatch() {
                   `}
                   onClick={() => setActiveCategory(category.id)}
                 >
-                  <IconComponent className="w-4 h-4 mr-2" />
-                  {category.name}
+                  {/* icon size mobile এ ছোট, বড় স্ক্রিনে normal */}
+                  <IconComponent className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+
+                  {/* font size mobile এ ছোট */}
+                  <span className="text-xs sm:text-sm md:text-base">
+                    {category.name}
+                  </span>
                 </Button>
               );
             })}
