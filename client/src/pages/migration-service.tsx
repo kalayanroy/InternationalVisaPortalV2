@@ -29,8 +29,33 @@ import Header from "@/components/header";
 import heroImage from "@assets/Migration-Services-New-1.jpg";
 
 export default function MigrationService() {
+  const [backgroundPosition, setBackgroundPosition] = useState("center 30%");
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+    
+    // Set responsive background position for optimal mobile viewing
+    const updateBackgroundPosition = () => {
+      const width = window.innerWidth;
+      if (width <= 640) {
+        // Mobile: Focus on the center-top part of the image to avoid cropping important content
+        setBackgroundPosition("center 15%");
+      } else if (width <= 768) {
+        // Small tablet: Slightly adjust position
+        setBackgroundPosition("center 20%");
+      } else if (width <= 1024) {
+        // Tablet: Balanced positioning
+        setBackgroundPosition("center 25%");
+      } else {
+        // Desktop: Standard centering
+        setBackgroundPosition("center 30%");
+      }
+    };
+
+    updateBackgroundPosition();
+    window.addEventListener('resize', updateBackgroundPosition);
+    
+    return () => window.removeEventListener('resize', updateBackgroundPosition);
   }, []);
 
   // Modal state variables
@@ -328,26 +353,26 @@ export default function MigrationService() {
     <>
       <Header />
       <div className="min-h-screen bg-gray-50">
-        {/* Hero Section - Responsive Design */}
+        {/* Hero Section - Mobile Responsive Design */}
         <div
-          className="relative h-[70vh] overflow-hidden text-white py-16 pt-20 mt-0 bg-cover bg-center bg-no-repeat"
+          className="relative h-[50vh] sm:h-[60vh] md:h-[70vh] overflow-hidden text-white py-8 sm:py-12 md:py-16 pt-16 sm:pt-18 md:pt-20 mt-0"
           style={{
             backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
             backgroundSize: "cover",
-            backgroundPosition: "center",
+            backgroundPosition: backgroundPosition,
             backgroundRepeat: "no-repeat",
-            imageRendering: "auto",
+            backgroundAttachment: "scroll",
           }}
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center h-full">
-              {/* Content Section - Fully Responsive */}
-              <div className="text-left">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-black font-bold mb-4 sm:mb-6 leading-tight">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center w-full">
+              {/* Content Section - Mobile Optimized */}
+              <div className="text-left z-10">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-black font-bold mb-3 sm:mb-4 md:mb-6 leading-tight drop-shadow-sm">
                   Professional Migration & Legal Services
                 </h1>
 
-                <p className="text-base sm:text-lg lg:text-xl mb-6 sm:mb-8 text-black/90 leading-relaxed max-w-lg">
+                <p className="text-sm sm:text-base md:text-lg lg:text-xl mb-4 sm:mb-6 md:mb-8 text-black/90 leading-relaxed max-w-lg drop-shadow-sm">
                   Expert guidance for your Australian immigration and legal
                   needs. Navigate complex visa processes with confidence.
                 </p>
@@ -356,7 +381,7 @@ export default function MigrationService() {
                   <Button
                     onClick={handleClick}
                     size="lg"
-                    className="bg-white text-black hover:bg-white/90 hover:text-teal-600 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-semibold w-full sm:w-auto"
+                    className="bg-white text-black hover:bg-white/90 hover:text-teal-600 px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 text-sm sm:text-base md:text-lg font-semibold w-full sm:w-auto shadow-lg hover:shadow-xl transition-all"
                   >
                     Book Consultation
                   </Button>

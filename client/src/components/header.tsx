@@ -36,9 +36,9 @@ export default function Header() {
   const handleNavigation = async (path: string, navType: string) => {
     setLoadingNav(navType);
     setIsMenuOpen(false);
-    
+
     // Show loading for visual feedback
-    await new Promise(resolve => setTimeout(resolve, 800));
+    await new Promise((resolve) => setTimeout(resolve, 800));
     setLocation(path);
     setLoadingNav(null);
   };
@@ -324,7 +324,12 @@ export default function Header() {
                       E-Ticketing
                     </Link>
                     <button
-                      onClick={() => handleNavigation("/migration-service/national-innovation-visa", "visa-858")}
+                      onClick={() =>
+                        handleNavigation(
+                          "/migration-service/national-innovation-visa",
+                          "visa-858",
+                        )
+                      }
                       className="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2] flex items-center justify-between"
                       disabled={loadingNav === "visa-858"}
                     >
@@ -333,27 +338,59 @@ export default function Header() {
                         <Loader2 className="h-4 w-4 animate-spin text-[#0891b2]" />
                       )}
                     </button>
-                    <Link
+                    <button
+                      onClick={() =>
+                        handleNavigation(
+                          "/migration-service/subclass-190-visa",
+                          "Visa-190",
+                        )
+                      }
+                      className="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2] flex items-center justify-between"
+                      disabled={loadingNav === "Visa-190"}
+                    >
+                      <span> Visa 190</span>
+                      {loadingNav === "Visa-190" && (
+                        <Loader2 className="h-4 w-4 animate-spin text-[#0891b2]" />
+                      )}
+                    </button>
+                    {/*<Link
                       href="/migration-service/subclass-190-visa"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
                       onClick={() => setIsMenuOpen(false)}
                     >
                       Visa 190
-                    </Link>
-                    <Link
-                      href="/migration-service/subclass-189-visa"
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
-                      onClick={() => setIsMenuOpen(false)}
+                    </Link>*/}
+                    <button
+                      onClick={() =>
+                        handleNavigation(
+                          "/migration-service/subclass-189-visa",
+                          "Skilled-Independent-Visa",
+                        )
+                      }
+                      className="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2] flex items-center justify-between"
+                      disabled={loadingNav === "Skilled-Independent-Visa"}
                     >
-                      Skilled Independent Visa
-                    </Link>
-                    <Link
-                      href="/migration-service/subclass-407-visa"
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
-                      onClick={() => setIsMenuOpen(false)}
+                      <span> Skilled Independent Visa</span>
+                      {loadingNav === "Skilled-Independent-Visa" && (
+                        <Loader2 className="h-4 w-4 animate-spin text-[#0891b2]" />
+                      )}
+                    </button>
+
+                    <button
+                      onClick={() =>
+                        handleNavigation(
+                          "/migration-service/subclass-407-visa",
+                          "Training-Visa",
+                        )
+                      }
+                      className="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2] flex items-center justify-between"
+                      disabled={loadingNav === "Training-Visa"}
                     >
-                      Training Visa
-                    </Link>
+                      <span> Training Visa</span>
+                      {loadingNav === "Training-Visa" && (
+                        <Loader2 className="h-4 w-4 animate-spin text-[#0891b2]" />
+                      )}
+                    </button>
                   </div>
                 </div>
               </div>
