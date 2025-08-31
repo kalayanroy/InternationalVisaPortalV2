@@ -26,7 +26,8 @@ import {
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import Header from "@/components/header";
-import heroImage from "@assets/Migration-Services-New-1.jpg";
+import heroImageDesktop from "@assets/Migration-Services-New-1.jpg";
+import heroImageMobile from "@assets/Web_1.jpg";
 
 export default function MigrationService() {
   const [isMobile, setIsMobile] = useState(false);
@@ -34,13 +35,13 @@ export default function MigrationService() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-    
+
     // Set responsive background styles for optimal viewing
     const updateBackgroundStyles = () => {
       const width = window.innerWidth;
       const mobile = width <= 768;
       setIsMobile(mobile);
-      
+
       if (mobile) {
         // Mobile: Use contain to show full image without cropping
         setBackgroundStyles({
@@ -52,7 +53,7 @@ export default function MigrationService() {
       } else {
         // Desktop: Use cover for cinematic effect
         setBackgroundStyles({
-          backgroundSize: "cover", 
+          backgroundSize: "cover",
           backgroundPosition: "center 30%",
           backgroundRepeat: "no-repeat",
           backgroundAttachment: "scroll",
@@ -61,9 +62,9 @@ export default function MigrationService() {
     };
 
     updateBackgroundStyles();
-    window.addEventListener('resize', updateBackgroundStyles);
-    
-    return () => window.removeEventListener('resize', updateBackgroundStyles);
+    window.addEventListener("resize", updateBackgroundStyles);
+
+    return () => window.removeEventListener("resize", updateBackgroundStyles);
   }, []);
 
   // Modal state variables
@@ -327,7 +328,7 @@ export default function MigrationService() {
   const handleMigration = async (serviceName: string) => {
     // Set loading state for the specific service
     setLoadingService(serviceName);
-    
+
     // Map migration service names to URL-friendly slugs
     const migrationSlugMap: { [key: string]: string } = {
       "Employer Nomination Scheme": "employer-nomination-scheme",
@@ -349,10 +350,10 @@ export default function MigrationService() {
     const slug = migrationSlugMap[serviceName];
     if (slug) {
       // Show loading for a short duration to provide visual feedback
-      await new Promise(resolve => setTimeout(resolve, 800));
+      await new Promise((resolve) => setTimeout(resolve, 800));
       setLocation(`/migration-service/${slug}`);
     }
-    
+
     // Reset loading state
     setLoadingService(null);
   };
@@ -364,37 +365,48 @@ export default function MigrationService() {
         {/* Hero Section - Mobile & Desktop Optimized */}
         <div
           className={`relative overflow-hidden text-white mt-0 ${
-            isMobile 
-              ? "h-[60vh] py-6 pt-20" 
-              : "h-[70vh] py-16 pt-20"
+            isMobile ? "h-[40vh] py-6 pt-20" : "h-[70vh] py-16 pt-20"
           }`}
           style={{
-            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.3), rgba(14, 165, 233, 0.3)), url(${heroImage})`,
+            backgroundImage: `linear-gradient(
+              rgba(6, 182, 212, 0.3),
+              rgba(14, 165, 233, 0.3)
+            ), url(${isMobile ? heroImageMobile : heroImageDesktop})`,
             ...backgroundStyles,
           }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
-            <div className={`w-full ${isMobile ? 'text-center' : 'grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center'}`}>
+            <div
+              className={`w-full ${isMobile ? "text-center" : "grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"}`}
+            >
               {/* Content Section - Fully Responsive */}
-              <div className={`${isMobile ? 'mx-auto max-w-md' : 'text-left'} z-10`}>
-                <h1 className={`font-bold leading-tight drop-shadow-lg ${
-                  isMobile 
-                    ? "text-xl sm:text-2xl mb-3 text-white" 
-                    : "text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-black mb-6"
-                }`}>
+              <div
+                className={`${isMobile ? "mx-auto max-w-md" : "text-left"} z-10`}
+              >
+                <h1
+                  className={`font-bold leading-tight drop-shadow-lg ${
+                    isMobile
+                      ? "text-xl sm:text-2xl mb-3 text-white"
+                      : "text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-black mb-6"
+                  }`}
+                >
                   Professional Migration & Legal Services
                 </h1>
 
-                <p className={`leading-relaxed drop-shadow-lg ${
-                  isMobile 
-                    ? "text-sm mb-4 text-white/95 max-w-sm mx-auto" 
-                    : "text-sm sm:text-base md:text-lg lg:text-xl mb-8 text-black/90 max-w-lg"
-                }`}>
+                <p
+                  className={`leading-relaxed drop-shadow-lg ${
+                    isMobile
+                      ? "text-sm mb-4 text-white/95 max-w-sm mx-auto"
+                      : "text-sm sm:text-base md:text-lg lg:text-xl mb-8 text-black/90 max-w-lg"
+                  }`}
+                >
                   Expert guidance for your Australian immigration and legal
                   needs. Navigate complex visa processes with confidence.
                 </p>
 
-                <div className={`${isMobile ? 'flex justify-center' : 'flex flex-col sm:flex-row gap-3 sm:gap-4'}`}>
+                <div
+                  className={`${isMobile ? "flex justify-center" : "flex flex-col sm:flex-row gap-3 sm:gap-4"}`}
+                >
                   <Button
                     onClick={handleClick}
                     size="lg"
