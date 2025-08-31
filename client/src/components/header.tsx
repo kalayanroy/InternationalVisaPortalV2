@@ -10,6 +10,7 @@ import {
   Settings,
   Phone,
   Mail,
+  Loader2,
 } from "lucide-react";
 import { useAuthState } from "@/hooks/useAuth";
 import {
@@ -23,12 +24,23 @@ import websiteLogo from "@assets/logoForWebsite.png";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [location] = useLocation();
+  const [loadingNav, setLoadingNav] = useState<string | null>(null);
+  const [location, setLocation] = useLocation();
   const { user, isAuthenticated, logout } = useAuthState();
 
   const handleLogout = () => {
     logout();
     setIsMenuOpen(false);
+  };
+
+  const handleNavigation = async (path: string, navType: string) => {
+    setLoadingNav(navType);
+    setIsMenuOpen(false);
+    
+    // Show loading for visual feedback
+    await new Promise(resolve => setTimeout(resolve, 800));
+    setLocation(path);
+    setLoadingNav(null);
   };
 
   // Close mobile menu when route changes
@@ -311,13 +323,16 @@ export default function Header() {
                     >
                       E-Ticketing
                     </Link>
-                    <Link
-                      href="/migration-service/national-innovation-visa"
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
-                      onClick={() => setIsMenuOpen(false)}
+                    <button
+                      onClick={() => handleNavigation("/migration-service/national-innovation-visa", "visa-858")}
+                      className="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2] flex items-center justify-between"
+                      disabled={loadingNav === "visa-858"}
                     >
-                      Visa 858
-                    </Link>
+                      <span>Visa 858</span>
+                      {loadingNav === "visa-858" && (
+                        <Loader2 className="h-4 w-4 animate-spin text-[#0891b2]" />
+                      )}
+                    </button>
                     <Link
                       href="/migration-service/subclass-190-visa"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
