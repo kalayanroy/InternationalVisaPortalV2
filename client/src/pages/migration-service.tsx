@@ -29,33 +29,41 @@ import Header from "@/components/header";
 import heroImage from "@assets/Migration-Services-New-1.jpg";
 
 export default function MigrationService() {
-  const [backgroundPosition, setBackgroundPosition] = useState("center 30%");
+  const [isMobile, setIsMobile] = useState(false);
+  const [backgroundStyles, setBackgroundStyles] = useState({});
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+    window.scrollTo({ top: 0, behavior: "smooth" });
     
-    // Set responsive background position for optimal mobile viewing
-    const updateBackgroundPosition = () => {
+    // Set responsive background styles for optimal viewing
+    const updateBackgroundStyles = () => {
       const width = window.innerWidth;
-      if (width <= 640) {
-        // Mobile: Focus on the center-top part of the image to avoid cropping important content
-        setBackgroundPosition("center 15%");
-      } else if (width <= 768) {
-        // Small tablet: Slightly adjust position
-        setBackgroundPosition("center 20%");
-      } else if (width <= 1024) {
-        // Tablet: Balanced positioning
-        setBackgroundPosition("center 25%");
+      const mobile = width <= 768;
+      setIsMobile(mobile);
+      
+      if (mobile) {
+        // Mobile: Use contain to show full image without cropping
+        setBackgroundStyles({
+          backgroundSize: "cover",
+          backgroundPosition: "center center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "scroll",
+        });
       } else {
-        // Desktop: Standard centering
-        setBackgroundPosition("center 30%");
+        // Desktop: Use cover for cinematic effect
+        setBackgroundStyles({
+          backgroundSize: "cover", 
+          backgroundPosition: "center 30%",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "scroll",
+        });
       }
     };
 
-    updateBackgroundPosition();
-    window.addEventListener('resize', updateBackgroundPosition);
+    updateBackgroundStyles();
+    window.addEventListener('resize', updateBackgroundStyles);
     
-    return () => window.removeEventListener('resize', updateBackgroundPosition);
+    return () => window.removeEventListener('resize', updateBackgroundStyles);
   }, []);
 
   // Modal state variables
@@ -353,78 +361,55 @@ export default function MigrationService() {
     <>
       <Header />
       <div className="min-h-screen bg-gray-50">
-        {/* Hero Section - Mobile Responsive Design */}
+        {/* Hero Section - Mobile & Desktop Optimized */}
         <div
-          className="relative h-[50vh] sm:h-[60vh] md:h-[70vh] overflow-hidden text-white py-8 sm:py-12 md:py-16 pt-16 sm:pt-18 md:pt-20 mt-0"
+          className={`relative overflow-hidden text-white mt-0 ${
+            isMobile 
+              ? "h-[60vh] py-6 pt-20" 
+              : "h-[70vh] py-16 pt-20"
+          }`}
           style={{
-            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
-            backgroundSize: "cover",
-            backgroundPosition: backgroundPosition,
-            backgroundRepeat: "no-repeat",
-            backgroundAttachment: "scroll",
+            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.3), rgba(14, 165, 233, 0.3)), url(${heroImage})`,
+            ...backgroundStyles,
           }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center w-full">
-              {/* Content Section - Mobile Optimized */}
-              <div className="text-left z-10">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-black font-bold mb-3 sm:mb-4 md:mb-6 leading-tight drop-shadow-sm">
+            <div className={`w-full ${isMobile ? 'text-center' : 'grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center'}`}>
+              {/* Content Section - Fully Responsive */}
+              <div className={`${isMobile ? 'mx-auto max-w-md' : 'text-left'} z-10`}>
+                <h1 className={`font-bold leading-tight drop-shadow-lg ${
+                  isMobile 
+                    ? "text-xl sm:text-2xl mb-3 text-white" 
+                    : "text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-black mb-6"
+                }`}>
                   Professional Migration & Legal Services
                 </h1>
 
-                <p className="text-sm sm:text-base md:text-lg lg:text-xl mb-4 sm:mb-6 md:mb-8 text-black/90 leading-relaxed max-w-lg drop-shadow-sm">
+                <p className={`leading-relaxed drop-shadow-lg ${
+                  isMobile 
+                    ? "text-sm mb-4 text-white/95 max-w-sm mx-auto" 
+                    : "text-sm sm:text-base md:text-lg lg:text-xl mb-8 text-black/90 max-w-lg"
+                }`}>
                   Expert guidance for your Australian immigration and legal
                   needs. Navigate complex visa processes with confidence.
                 </p>
 
-                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <div className={`${isMobile ? 'flex justify-center' : 'flex flex-col sm:flex-row gap-3 sm:gap-4'}`}>
                   <Button
                     onClick={handleClick}
                     size="lg"
-                    className="bg-white text-black hover:bg-white/90 hover:text-teal-600 px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 text-sm sm:text-base md:text-lg font-semibold w-full sm:w-auto shadow-lg hover:shadow-xl transition-all"
+                    className={`font-semibold shadow-lg hover:shadow-xl transition-all ${
+                      isMobile
+                        ? "bg-white text-teal-700 hover:bg-white/90 hover:text-teal-800 px-6 py-3 text-sm"
+                        : "bg-white text-black hover:bg-white/90 hover:text-teal-600 px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 text-sm sm:text-base md:text-lg w-full sm:w-auto"
+                    }`}
                   >
                     Book Consultation
                   </Button>
                 </div>
               </div>
               {/* Right Side - Hidden on mobile, visible on desktop */}
-              <div className="hidden lg:block"></div>
-
-              {/* Right Side Content */}
-
-              {/* Right Side - Expert Profile */}
-              {/*<div className="flex justify-center lg:justify-end">
-                <div className="bg-white/15 backdrop-blur-md rounded-2xl p-8 max-w-md w-full border border-white/20">
-                  <div className="text-center">
-                    <div className="w-24 h-24 bg-white rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
-                      <div className="w-20 h-20 bg-gradient-to-br from-teal-400 to-cyan-400 rounded-full flex items-center justify-center">
-                        <Scale className="h-10 w-10 text-white" />
-                      </div>
-                    </div>
-                    <h3 className="text-2xl font-bold mb-2">Ishraque Ahmad</h3>
-                    <p className="text-lg mb-2 text-white/90">
-                      Senior Immigration & Legal Consultant
-                    </p>
-                    <p className="text-sm mb-2 text-white/80">
-                      Licensed Australian Lawyer
-                    </p>
-                    <p className="text-sm text-white/80">
-                      Registered Migration Agent - MARN 1234567
-                    </p>
-
-                    <div className="mt-6 space-y-3">
-                      <Button className="w-full bg-white/20 hover:bg-white/30 text-white border border-white/30">
-                        <Phone className="h-4 w-4 mr-2" />
-                        Call Now
-                      </Button>
-                      <Button className="w-full bg-white/20 hover:bg-white/30 text-white border border-white/30">
-                        <Mail className="h-4 w-4 mr-2" />
-                        Email Consultation
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </div>*/}
+              {!isMobile && <div className="hidden lg:block"></div>}
             </div>
           </div>
         </div>
