@@ -99,22 +99,22 @@ const timeSlots = [
 
 const consultants = [
   {
-    name: "Michael Chen",
+    name: "Rove McManus",
     title: "Visa & Immigration Expert",
     specialization: "UK & Australia Programs",
-    experience: "12+ years",
+    experience: "8+ years",
     image:
       "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face&auto=format",
     rating: 4.8,
     sessions: "1500+",
   },
   {
-    name: "Dr. Priya Patel",
-    title: "STEM Programs Specialist",
+    name: "Carrie Bickmore",
+    title: "Visa & Immigration Expert",
     specialization: "Engineering & Technology",
-    experience: "10+ years",
+    experience: "8+ years",
     image:
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face&auto=format",
+      "https://images.unsplash.com/photo-1623880840102-7df0a9f3545b?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     rating: 4.9,
     sessions: "1200+",
   },

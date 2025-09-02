@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { MessageCircle, Bot } from "lucide-react"; // দুটি আলাদা আইকন
+import Chatbot from "./Chatbot";
 
 export default function FloatingButtons() {
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -82,7 +83,7 @@ export default function FloatingButtons() {
             flexDirection: "column",
           }}
         >
-          <zapier-interfaces-chatbot-embed
+          {/*<zapier-interfaces-chatbot-embed
             is-popup="false"
             chatbot-id="cme7bt12a001twuhbvm9dk6jv"
             width="300px"
@@ -93,7 +94,8 @@ export default function FloatingButtons() {
               width: "100%",
               height: "100%",
             }}
-          ></zapier-interfaces-chatbot-embed>
+          ></zapier-interfaces-chatbot-embed>*/}
+          <Chatbot />
         </div>
       )}
     </>
