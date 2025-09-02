@@ -782,6 +782,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     async (req: any, res) => {
       try {
         const user = req.user as User;
+        console.log("Google OAuth user:", user);
         const token = generateToken(
           user.id,
           user.username,
@@ -801,6 +802,109 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
     },
   );
+
+  // Handle Google OAuth credential from @react-oauth/google
+  app.post("/api/auth/google/callback", async (req, res) => {
+    try {
+      const { credential } = req.body;
+      
+      if (!credential) {
+        return res.status(400).json({ message: "No credential provided" });
+      }
+
+      // Verify the Google JWT token
+      const { OAuth2Client } = require('google-auth-library');
+      const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+      
+      const ticket = await client.verifyIdToken({
+        idToken: credential,
+        audience: process.env.GOOGLE_CLIENT_ID,
+      });
+      
+      const payload = ticket.getPayload();
+      
+      if (!payload) {
+        return res.status(400).json({ message: "Invalid Google token" });
+      }
+
+      const { sub: googleId, email, name, given_name, family_name, picture } = payload;
+
+      // Check if user already exists with this Google ID
+      let user = await storage.getUserByGoogleId(googleId);
+      
+      if (user) {
+        // User exists, generate token and return
+        const token = generateToken(user.id, user.username, user.email || "", user.role);
+        return res.json({
+          message: "Login successful",
+          token,
+          user: {
+            id: user.id,
+            username: user.username,
+            email: user.email,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            role: user.role,
+          },
+        });
+      }
+
+      // Check if user exists with same email
+      if (email) {
+        user = await storage.getUserByEmail(email);
+        
+        if (user) {
+          // Link Google account to existing user
+          await storage.updateUserGoogleId(user.id, googleId);
+          const token = generateToken(user.id, user.username, user.email || "", user.role);
+          return res.json({
+            message: "Login successful",
+            token,
+            user: {
+              id: user.id,
+              username: user.username,
+              email: user.email,
+              firstName: user.firstName,
+              lastName: user.lastName,
+              role: user.role,
+            },
+          });
+        }
+      }
+
+      // Create new user
+      const bcrypt = require('bcryptjs');
+      const newUser = await storage.createUser({
+        username: name || email?.split('@')[0] || `google_${googleId}`,
+        email: email || '',
+        firstName: given_name || '',
+        lastName: family_name || '',
+        password: await bcrypt.hash(Math.random().toString(36), 10), // Random password
+        profileImageUrl: picture,
+        googleId: googleId,
+        role: 'user',
+        isActive: true,
+      });
+
+      const token = generateToken(newUser.id, newUser.username, newUser.email || "", newUser.role);
+      
+      res.json({
+        message: "Login successful",
+        token,
+        user: {
+          id: newUser.id,
+          username: newUser.username,
+          email: newUser.email,
+          firstName: newUser.firstName,
+          lastName: newUser.lastName,
+          role: newUser.role,
+        },
+      });
+    } catch (error) {
+      console.error("Google OAuth credential error:", error);
+      res.status(500).json({ message: "Google authentication failed" });
+    }
+  });
 
   app.get("/api/auth/me", authenticateToken, async (req: AuthRequest, res) => {
     try {
@@ -3540,7 +3644,10 @@ Generated on: ${new Date().toLocaleString()}
           });
         }
 
-        const updatedUser = await storage.resetUserPassword(userId, newPassword);
+        const updatedUser = await storage.resetUserPassword(
+          userId,
+          newPassword,
+        );
 
         if (!updatedUser) {
           return res.status(404).json({ message: "User not found" });
