@@ -247,7 +247,6 @@ export default function MigrationService() {
       tag: "POPULAR",
       color: "bg-blue-100 text-blue-800",
     },
-    { name: "Business Visa", tag: "", color: "" },
     {
       name: "Student Visa",
       tag: "TRENDING",
@@ -345,6 +344,29 @@ export default function MigrationService() {
       "Skilled Work Regional (Provisional) Visa (Subclass 491)":
         "subclass-491-visa",
       "Skilled Independent Visa (Subclass 189)": "subclass-189-visa",
+      "Adoption (Subclass 102) visa": "adoption-visa",
+      "Child (subclass 101) visas": "child-visa-101",
+      "Child (subclass 802) visas": "child-visa-802",
+      "Dependent Child (Subclass 445) visa": "dependent-child-visa-445",
+      "Orphan Relative (Subclass 117) visas": "orphan-relative-visa-117",
+      "Orphan Relative (Subclass 837) visas": "orphan-relative-visa-837",
+
+      "Aged Parent (Subclass 804) visa": "aged-parent-visa-804",
+      "Contributory Aged Parent (Subclass 884) visas":
+        "contributory-aged-parent-temporary-visa-884",
+      "Sponsored Parent (Subclass 870) visa": "partner-visa",
+      "Partner visa": "partner-visa",
+      "Family visa": "family-visa",
+
+      "Permanent Residence & Citizenship": "permanent-residency-citizenship",
+      "Student Visa": "student-visa-500",
+      "Graduates Visa": "temporary-graduate-visa-485",
+      "Refugee and Humanitarian": "",
+      "Resident Return": "",
+
+      "Visitor Visa 600": "visitor-visa-600",
+      "Visitors Visa 601": "visitor-visa-601",
+      "Visitor Visa 651": "visitor-visa-651",
     };
 
     const slug = migrationSlugMap[serviceName];
@@ -585,11 +607,27 @@ export default function MigrationService() {
                   {childrenVisaServices.map((service, index) => (
                     <div
                       key={index}
-                      className="flex items-center justify-between"
+                      className={`flex items-center justify-between ${
+                        service.name === "Adoption (Subclass 102) visa" ||
+                        service.name === "Child (subclass 101) visas" ||
+                        service.name === "Child (subclass 802) visas" ||
+                        service.name ===
+                          "Dependent Child (Subclass 445) visa" ||
+                        service.name ===
+                          "Orphan Relative (Subclass 117) visas" ||
+                        service.name === "Orphan Relative (Subclass 837) visas"
+                          ? "cursor-pointer hover:bg-gray-50 p-2 rounded-md transition-colors"
+                          : ""
+                      }`}
+                      onClick={() => handleMigration(service.name)}
                     >
                       <div className="flex items-center flex-1 pr-2">
-                        <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
-                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">
+                        {loadingService === service.name ? (
+                          <Loader2 className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0 animate-spin" />
+                        ) : (
+                          <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
+                        )}
+                        <span className="text-xs sm:text-sm text-teal-700 underline leading-tight">
                           {service.name}
                         </span>
                       </div>
@@ -619,11 +657,26 @@ export default function MigrationService() {
                   {parentPartnerServices.map((service, index) => (
                     <div
                       key={index}
-                      className="flex items-center justify-between"
+                      className={`flex items-center justify-between ${
+                        service.name === "Aged Parent (Subclass 804) visa" ||
+                        service.name ===
+                          "Contributory Aged Parent (Subclass 884) visas" ||
+                        service.name ===
+                          "Sponsored Parent (Subclass 870) visa" ||
+                        service.name === "Partner visa" ||
+                        service.name === "Family visa"
+                          ? "cursor-pointer hover:bg-gray-50 p-2 rounded-md transition-colors"
+                          : ""
+                      }`}
+                      onClick={() => handleMigration(service.name)}
                     >
                       <div className="flex items-center flex-1 pr-2">
-                        <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
-                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">
+                        {loadingService === service.name ? (
+                          <Loader2 className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0 animate-spin" />
+                        ) : (
+                          <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
+                        )}
+                        <span className="text-xs sm:text-sm text-teal-700 underline leading-tight">
                           {service.name}
                         </span>
                       </div>
@@ -653,11 +706,25 @@ export default function MigrationService() {
                   {otherServices.map((service, index) => (
                     <div
                       key={index}
-                      className="flex items-center justify-between"
+                      className={`flex items-center justify-between ${
+                        service.name === "Permanent Residence & Citizenship" ||
+                        service.name === "Business Visa" ||
+                        service.name === "Student Visa" ||
+                        service.name === "Graduates" ||
+                        service.name === "Refugee and Humanitarian" ||
+                        service.name === "Resident Return"
+                          ? "cursor-pointer hover:bg-gray-50 p-2 rounded-md transition-colors"
+                          : ""
+                      }`}
+                      onClick={() => handleMigration(service.name)}
                     >
                       <div className="flex items-center flex-1 pr-2">
-                        <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
-                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">
+                        {loadingService === service.name ? (
+                          <Loader2 className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0 animate-spin" />
+                        ) : (
+                          <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
+                        )}
+                        <span className="text-xs sm:text-sm text-teal-700 underline leading-tight">
                           {service.name}
                         </span>
                       </div>
@@ -687,11 +754,22 @@ export default function MigrationService() {
                   {visitorVisaServices.map((service, index) => (
                     <div
                       key={index}
-                      className="flex items-center justify-between"
+                      className={`flex items-center justify-between ${
+                        service.name === "Visitor Visa 600" ||
+                        service.name === "Visitors Visa 601" ||
+                        service.name === "Visitor Visa 651"
+                          ? "cursor-pointer hover:bg-gray-50 p-2 rounded-md transition-colors"
+                          : ""
+                      }`}
+                      onClick={() => handleMigration(service.name)}
                     >
                       <div className="flex items-center flex-1 pr-2">
-                        <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
-                        <span className="text-xs sm:text-sm text-gray-700 leading-tight">
+                        {loadingService === service.name ? (
+                          <Loader2 className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0 animate-spin" />
+                        ) : (
+                          <CheckCircle className="h-4 w-4 text-orange-600 mr-2 flex-shrink-0" />
+                        )}
+                        <span className="text-xs sm:text-sm text-teal-700 underline leading-tight">
                           {service.name}
                         </span>
                       </div>

@@ -110,6 +110,7 @@ const migrationDetails = {
       "Age requirements (under 45 for most streams)",
       "English language proficiency",
     ],
+    additionalCosts: [],
   },
   "national-innovation-visa": {
     name: "National Innovation Visa (Subclass 858)",
@@ -146,6 +147,7 @@ const migrationDetails = {
       "Meet health and character requirements",
       "Evidence of achievements",
     ],
+    additionalCosts: [],
   },
   "labour-agreement": {
     name: "Labour Agreement",
@@ -200,6 +202,7 @@ const migrationDetails = {
       "Industry consultation requirements",
       "Regional or industry focus",
     ],
+    additionalCosts: [],
   },
   "subclass-494-visa": {
     name: "Skilled Employer Sponsored Regional (Subclass 494) Visa",
@@ -237,6 +240,7 @@ const migrationDetails = {
       "Age under 45 years",
       "Competent English or higher",
     ],
+    additionalCosts: [],
   },
   "subclass-400-visa": {
     name: "Temporary Work (Short Stay Specialist) Visa (Subclass 400)",
@@ -273,6 +277,7 @@ const migrationDetails = {
       "Health insurance requirements",
       "Character requirements",
     ],
+    additionalCosts: [],
   },
   "subclass-407-visa": {
     name: "Training Visa (Subclass 407)",
@@ -327,6 +332,7 @@ const migrationDetails = {
       "English language proficiency",
       "Health and character requirements",
     ],
+    additionalCosts: [],
   },
   "subclass-482-visa": {
     name: "Temporary Skill Shortage Visa (Subclass 482)",
@@ -399,6 +405,7 @@ const migrationDetails = {
       "English language proficiency",
       "Health and character requirements",
     ],
+    additionalCosts: [],
   },
   "general-skilled-migration": {
     name: "General Skilled Migration",
@@ -435,6 +442,7 @@ const migrationDetails = {
       "Competent English minimum",
       "Meet points requirement",
     ],
+    additionalCosts: [],
   },
   "subclass-190-visa": {
     name: "Skilled Nominated Visa (Subclass 190)",
@@ -471,6 +479,7 @@ const migrationDetails = {
       "Age under 45 years",
       "Competent English minimum",
     ],
+    additionalCosts: [],
   },
   "subclass-491-visa": {
     name: "Skilled Work Regional (Provisional) Visa (Subclass 491)",
@@ -525,6 +534,7 @@ const migrationDetails = {
       "Age under 45 years",
       "Competent English minimum",
     ],
+    additionalCosts: [],
   },
   "subclass-189-visa": {
     name: "Skilled Independent Visa (Subclass 189)",
@@ -562,6 +572,962 @@ const migrationDetails = {
       "Competent English minimum",
       "Meet points threshold (65+ points)",
     ],
+    additionalCosts: [],
+  },
+  "adoption-visa": {
+    name: "Adoption (Subclass 102) visa",
+    category: "Permanent Visa",
+    badges: [],
+    description:
+      "The Adoption Visa (Subclass 102) allows Australian citizens, permanent residents, or eligible New Zealand citizens to bring an adopted child from overseas to live permanently in Australia.",
+    processingTime: "Varies based on case",
+    cost: "AUD 3,140",
+    streams: [
+      {
+        name: "Adopted Child",
+        description:
+          "For children under 18 who have been adopted or are in the process of adoption, living outside Australia.",
+        requirements: [
+          "Under 18 years of age at application and decision time",
+          "Adopted or in the process of being adopted",
+          "Must be outside Australia during application and decision",
+        ],
+        benefits: [
+          "Permanent residency status",
+          "Access to Medicare",
+          "Pathway to Australian citizenship",
+          "Education and work opportunities in Australia",
+        ],
+        color: "blue",
+      },
+      {
+        name: "Adoptive Parents",
+        description:
+          "For sponsors who are Australian citizens, permanent residents, or eligible New Zealand citizens who have adopted a child through an approved process.",
+        requirements: [
+          "At least 18 years old",
+          "Australian citizen, permanent resident, or eligible New Zealand citizen",
+          "Adoption through an approved Australian state or territory process",
+        ],
+        benefits: [
+          "Ability to bring the adopted child to live permanently in Australia",
+          "Supports legal and safe adoption arrangements",
+        ],
+        color: "green",
+      },
+    ],
+    eligibilityRequirements: [
+      "Child under 18 years",
+      "Child adopted or in adoption process",
+      "Child outside Australia at application and decision",
+      "Sponsor is Australian citizen, permanent resident, or eligible New Zealand citizen",
+      "Sponsor is at least 18 years old",
+      "Adoption through approved Australian process",
+      "Health and character requirements met",
+    ],
+    additionalCosts: [
+      "Health examinations",
+      "Police certificates for children over 16",
+      "Biometric collection fees",
+    ],
+  },
+  "child-visa-101": {
+    name: "Child Visa (Subclass 101)",
+    category: "Permanent Visa",
+    badges: [],
+    description:
+      "The Child Visa (Subclass 101) allows Australian citizens, permanent residents, or eligible New Zealand citizens to bring their child living outside Australia to live permanently in Australia.",
+    processingTime: "Around 8 months on average",
+    cost: "AUD 3,140 for the main applicant",
+    streams: [
+      {
+        name: "Child Applicant",
+        description:
+          "For children under 18 or dependent children who want to join their parents in Australia.",
+        requirements: [
+          "Under 18 years of age or full-time student aged 18-25 or dependent with disability",
+          "Financial dependence on the sponsoring parent",
+          "Must be living outside Australia at the time of application",
+        ],
+        benefits: [
+          "Permanent residency with indefinite stay",
+          "Work and study rights",
+          "Access to Medicare",
+          "Pathway to Australian citizenship",
+          "Sponsorship rights for eligible family members",
+          "Travel flexibility for 5 years after visa grant",
+        ],
+        color: "blue",
+      },
+      {
+        name: "Sponsoring Parent",
+        description:
+          "An eligible parent sponsoring their child for permanent residency in Australia.",
+        requirements: [
+          "Australian citizen, permanent resident, or eligible New Zealand citizen",
+          "At least 18 years old",
+          "Parental responsibility and written consent if other legal guardians exist",
+        ],
+        benefits: [
+          "Ability to reunite family in Australia",
+          "Legal sponsorship of child’s permanent residency",
+        ],
+        color: "green",
+      },
+    ],
+    eligibilityRequirements: [
+      "Child is under 18 or full-time student 18-25 or dependent with disability",
+      "Child is financially dependent on the sponsoring parent",
+      "Child living outside Australia at application time",
+      "Parent is Australian citizen, permanent resident or eligible New Zealand citizen",
+      "Parent is at least 18 years old",
+      "Parental consent from other guardians if applicable",
+      "Health and character requirements met",
+    ],
+    additionalCosts: [
+      "Health assessments",
+      "Police checks for children over 16",
+      "Biometric fees where applicable",
+    ],
+  },
+  "child-visa-802": {
+    name: "Child Visa (Subclass 802)",
+    category: "Permanent Visa",
+    badges: [],
+    description:
+      "The Child Visa (Subclass 802) allows children already in Australia who are children of Australian citizens, permanent residents, or eligible New Zealand citizens to live permanently in Australia.",
+    processingTime: "10-12 months on average",
+    cost: "AUD 3,140 for the primary applicant",
+    streams: [
+      {
+        name: "Child Applicant in Australia",
+        description:
+          "For children living in Australia who want to join their family permanently.",
+        requirements: [
+          "Under 18 years old and financially dependent on the sponsoring parent",
+          "18-25 years old full-time student financially dependent on parent",
+          "Over 18 with a disability affecting ability to work and financially dependent",
+          "Must be in Australia at application and decision time",
+        ],
+        benefits: [
+          "Permanent residency with indefinite stay",
+          "Access to Medicare and education",
+          "Pathway to citizenship",
+          "Work and study rights",
+          "Travel freedom for 5 years after visa grant",
+          "Future sponsorship opportunities for eligible family members",
+        ],
+        color: "blue",
+      },
+      {
+        name: "Sponsoring Parent",
+        description:
+          "An Australian citizen, permanent resident, or eligible New Zealand citizen sponsoring their child.",
+        requirements: [
+          "Must be at least 18 years old",
+          "Must show capacity to provide appropriate care and support",
+          "Can be parent, spouse, de facto partner, step-parent or adoptive parent in some cases",
+        ],
+        benefits: [
+          "Legal sponsorship to reunite family",
+          "Support in providing care for the child in Australia",
+        ],
+        color: "green",
+      },
+    ],
+    eligibilityRequirements: [
+      "Child under 18, or full-time student 18-25, or dependent with disability",
+      "Child financially dependent on sponsoring parent",
+      "Child physically present in Australia during application and decision",
+      "Sponsoring parent is Australian citizen, permanent resident, or eligible New Zealand citizen",
+      "Parent at least 18 years old",
+      "Parental responsibility and care ability demonstrated",
+      "Parental consent from other guardians if child under 18",
+      "Health and character requirements met",
+    ],
+    additionalCosts: [
+      "Health assessments",
+      "Police certificates for children over 16",
+      "Biometric fees as required",
+    ],
+  },
+  "dependent-child-visa-445": {
+    name: "Dependent Child Visa (Subclass 445)",
+    category: "Temporary Visa",
+    badges: ["TEMPORARY VISA"],
+    description:
+      "A temporary visa that allows children to stay, work, and study in Australia while their parent’s Partner visa application is being processed.",
+    processingTime: "15-20 months on average",
+    cost: "AUD 3,140 for the main applicant",
+    streams: [
+      {
+        name: "Dependent Child",
+        description:
+          "For children under 18 (or older if financially/emotionally dependent) of parents applying for or holding a Partner visa.",
+        requirements: [
+          "Must be biological, adopted, or stepchild of Partner visa applicant or holder",
+          "Usually under 18 years old; exceptions for financially dependent over 18",
+          "Must be outside Australia when application is lodged and granted",
+          "Meet health and character requirements",
+          "Financial support assurance",
+        ],
+        benefits: [
+          "Stay in Australia while waiting for Partner visa decision",
+          "Work and study rights during this period",
+          "Travel flexibility to and from Australia",
+          "Pathway to permanent residency once parent’s Partner visa is granted",
+          "Family reunification support",
+        ],
+        color: "orange",
+      },
+    ],
+    eligibilityRequirements: [
+      "Child dependent on Partner visa applicant or holder",
+      "Sponsorship by same sponsor",
+      "Meet health and character standards",
+      "No prior visa refusal or cancellation in Australia",
+      "Financial or emotional dependency if over 18",
+    ],
+    additionalCosts: [
+      "Health assessments",
+      "Police certificates for children over 16",
+      "Biometric fees where applicable",
+    ],
+  },
+  "orphan-relative-visa-117": {
+    name: "Orphan Relative Visa (Subclass 117)",
+    category: "Permanent Visa",
+    badges: [],
+    description:
+      "Allows children under 18 who have no parents able to care for them to live permanently in Australia with a relative.",
+    processingTime: "Varies based on application volume",
+    cost: "AUD 1,920",
+    streams: [
+      {
+        name: "Orphan Child",
+        description:
+          "For children under 18 who have lost both parents, cannot be cared for by their parents, and have a relative in Australia.",
+        requirements: [
+          "Under 18 years old and single",
+          "No parents available to care for the child",
+          "Have a relative in Australia who is a permanent resident, citizen, or eligible New Zealand citizen",
+          "Child must be outside Australia at application and decision time",
+        ],
+        benefits: [
+          "Permanent residency with indefinite stay",
+          "Access to Medicare and education",
+          "Pathway to citizenship",
+          "Family reunification and stability",
+        ],
+        color: "blue",
+      },
+    ],
+    eligibilityRequirements: [
+      "Child under 18 and single",
+      "No parents able to care for the child",
+      "Relative in Australia is settled citizen, resident, or eligible New Zealand citizen",
+      "Child outside Australia at application and decision",
+      "Meets health and character requirements",
+    ],
+    additionalCosts: [
+      "Health assessments",
+      "Police clearance certificates if applicable",
+      "Biometric fees as required",
+    ],
+  },
+  "orphan-relative-visa-837": {
+    name: "Orphan Relative Visa (Subclass 837)",
+    category: "Temporary Visa",
+    badges: ["TEMPORARY VISA"],
+    description:
+      "A temporary visa for orphaned children to enter and stay in Australia while waiting for a permanent visa application decision.",
+    processingTime: "Varies",
+    cost: "Refer to official fees",
+    streams: [
+      {
+        name: "Orphan Child Temporary Stay",
+        description:
+          "For orphaned children outside Australia needing temporary stay while permanent visa application is processed.",
+        requirements: [
+          "Must meet orphan criteria similar to subclass 117",
+          "Identified relative in Australia to provide care",
+          "Meet temporary visa health and character conditions",
+        ],
+        benefits: [
+          "Temporary stay with family in Australia",
+          "Access to healthcare and education during visa period",
+          "Opportunity to transition to permanent visa",
+        ],
+        color: "orange",
+      },
+    ],
+    eligibilityRequirements: [
+      "Orphan child criteria met",
+      "Temporary visa health and character standards",
+      "Relative in Australia to provide care",
+    ],
+    additionalCosts: [
+      "Health checks and assessments",
+      "Police clearances as needed",
+      "Biometric fees",
+    ],
+  },
+  "aged-parent-visa-804": {
+    name: "Aged Parent Visa (Subclass 804)",
+    category: "Permanent Visa",
+    badges: [],
+    description:
+      "Allows pension-age parents of Australian citizens, permanent residents, or eligible New Zealand citizens to live permanently in Australia.",
+    processingTime: "Several years due to high demand and capping",
+    cost: "From AUD 5,125",
+    streams: [
+      {
+        name: "Pension Age Parent",
+        description:
+          "For parents who meet the pension age and balance of family test to join their children in Australia permanently.",
+        requirements: [
+          "Child sponsor must be settled Australian citizen, permanent resident, or eligible New Zealand citizen",
+          "Applicant must meet the pension age (typically 67 years and over)",
+          "Balance of family test met",
+          "Health and character requirements satisfied",
+          "Assurance of Support provided",
+        ],
+        benefits: [
+          "Permanent residency with indefinite stay",
+          "Access to Medicare",
+          "Right to work and study",
+          "Ability to sponsor eligible family members",
+          "Pathway to citizenship",
+        ],
+        color: "blue",
+      },
+    ],
+    eligibilityRequirements: [
+      "Child sponsor status",
+      "Age at or above pension age",
+      "Balance of family test satisfied",
+      "Health and character clearance",
+      "Assurance of Support provided",
+    ],
+    additionalCosts: ["Health checks", "Police certificates", "Biometric fees"],
+  },
+  "contributory-aged-parent-temporary-visa-884": {
+    name: "Contributory Aged Parent (Temporary) Visa (Subclass 884)",
+    category: "Temporary Visa",
+    badges: ["TEMPORARY VISA"],
+    description:
+      "A two-year temporary visa for aged parents of settled Australians, leading to the ability to apply for permanent residency.",
+    processingTime: "Varies; generally faster than standard parent visas",
+    cost: "Initial fee around AUD 34,025 plus a second instalment payable before visa grant",
+    streams: [
+      {
+        name: "Temporary Aged Parent",
+        description:
+          "Allows aged parents to stay temporarily with their Australian citizen or permanent resident child while preparing for permanent residency.",
+        requirements: [
+          "At or above age pension age",
+          "Sponsorship by child or eligible sponsor",
+          "Balance of family test met",
+          "Health and character requirements",
+          "Assurance of Support",
+        ],
+        benefits: [
+          "Temporary stay for up to two years",
+          "Work and study rights",
+          "Access to Medicare",
+          "Pathway to permanent residency via Subclass 864",
+          "Include family members on the visa",
+        ],
+        color: "orange",
+      },
+    ],
+    eligibilityRequirements: [
+      "Age pension age met",
+      "Child or eligible sponsor",
+      "Balance of family test satisfied",
+      "Health and character clearance",
+      "Assurance of Support provided",
+    ],
+    additionalCosts: ["Health checks", "Police certificates", "Biometric fees"],
+  },
+  "partner-visa": {
+    name: "Partner Visa (Subclasses 309/100 and 820/801)",
+    category: "Temporary & Permanent Visas",
+    badges: [],
+    description:
+      "Grants temporary and permanent residency to partners of Australian citizens, permanent residents, or eligible New Zealand citizens through a two-stage process.",
+    processingTime:
+      "Temporary visas: 9–13 months (309), 12–26 months (820); Permanent visas: 13–32 months (100), 11–30 months (801)",
+    cost: "Approx. AUD 8,850",
+    streams: [
+      {
+        name: "Temporary Partner Visa Offshore (309)",
+        description:
+          "Allows partners living outside Australia to enter and stay temporarily while applying for permanent residency.",
+        requirements: [
+          "Genuine and ongoing relationship with Australian sponsor",
+          "Sponsorship by eligible Australian citizen, permanent resident, or eligible New Zealand citizen",
+          "Meet health and character requirements",
+        ],
+        benefits: [
+          "Live, work, and study in Australia temporarily",
+          "Access to Medicare",
+          "Travel in and out of Australia",
+          "Pathway to permanent Partner Visa (Subclass 100)",
+        ],
+        color: "blue",
+      },
+      {
+        name: "Permanent Partner Visa Offshore (100)",
+        description:
+          "Granted following the 309 visa, providing permanent residency.",
+        requirements: [
+          "Sustained genuine relationship for at least two years",
+          "Continued sponsorship and eligibility",
+          "Meet health and character checks",
+        ],
+        benefits: [
+          "Permanent residence with no time limit",
+          "Full rights to work, study, and access services",
+          "Pathway to citizenship",
+        ],
+        color: "green",
+      },
+      {
+        name: "Temporary Partner Visa Onshore (820)",
+        description:
+          "Allows partners who are in Australia to stay temporarily while their permanent application is processed.",
+        requirements: [
+          "Genuine relationship with sponsor",
+          "Sponsorship by eligible individual",
+          "Health and character requirements",
+        ],
+        benefits: [
+          "Stay, work, and study in Australia temporarily",
+          "Access to Medicare",
+          "Pathway to permanent Partner Visa (Subclass 801)",
+        ],
+        color: "purple",
+      },
+      {
+        name: "Permanent Partner Visa Onshore (801)",
+        description:
+          "Permanent residency visa granted following 820 visa after relationship assessment.",
+        requirements: [
+          "Genuine and continuing relationship",
+          "Sponsorship and health clearance",
+        ],
+        benefits: [
+          "Permanent residency with full rights",
+          "Pathway to Australian citizenship",
+        ],
+        color: "teal",
+      },
+    ],
+    eligibilityRequirements: [
+      "Genuine and ongoing relationship with sponsor",
+      "Approved sponsor status",
+      "Health and character clearances",
+      "Two-stage process: temporary then permanent visa",
+    ],
+    additionalCosts: [
+      "Visa application fees",
+      "Health examinations",
+      "Police clearances",
+      "Biometric fees",
+    ],
+  },
+  "family-visa": {
+    name: "Family Visa",
+    category: "Various Visa Types",
+    badges: [],
+    description:
+      "A broad category encompassing visas that allow family members to join or remain with their relatives in Australia, including Partner Visas, Parent Visas, Child Visas, and other family visas.",
+    processingTime: "Varies depending on visa subclass and circumstances",
+    cost: "Varies by visa type and subclass",
+    streams: [
+      {
+        name: "Partner Visas",
+        description:
+          "Visas for individuals in genuine relationships with Australian citizens or residents, including temporary and permanent options.",
+        requirements: [
+          "Genuine and ongoing relationship with Australian partner",
+          "Health and character clearances",
+          "Sponsorship by eligible Australian citizen, permanent resident, or eligible New Zealand citizen",
+        ],
+        benefits: [
+          "Work and study rights",
+          "Permanent residency pathway",
+          "Access to Medicare",
+        ],
+        color: "blue",
+      },
+      {
+        name: "Parent Visas",
+        description:
+          "Visas for parents of Australian citizens, permanent residents, or eligible New Zealand citizens, both permanent and temporary options.",
+        requirements: [
+          "Balance of family test satisfaction",
+          "Health and character requirements met",
+          "Sponsorship by eligible child",
+          "Age requirements depending on subclass",
+        ],
+        benefits: [
+          "Permanent or temporary stay options",
+          "Pathway to citizenship",
+          "Access to Medicare for permanent visas",
+        ],
+        color: "green",
+      },
+      {
+        name: "Child Visas",
+        description:
+          "Visas for dependent children of Australian citizens, permanent residents, or eligible New Zealand citizens, including adoption and dependent temporary visas.",
+        requirements: [
+          "Child must be dependent or adopted",
+          "Health and character requirements met",
+          "Sponsorship by eligible parent or guardian",
+        ],
+        benefits: [
+          "Permanent residency for most child visas",
+          "Work and study access",
+          "Medicare eligibility",
+        ],
+        color: "purple",
+      },
+      {
+        name: "Other Family Visas",
+        description:
+          "Visas for other relatives including carers, remaining relatives, and aged dependents.",
+        requirements: [
+          "Relationship to Australian sponsor declared and proven",
+          "Health and character clearance",
+          "Meet visa-specific conditions",
+        ],
+        benefits: [
+          "Family reunification",
+          "Access to healthcare and work rights where applicable",
+        ],
+        color: "orange",
+      },
+    ],
+    eligibilityRequirements: [
+      "Accurate relationship evidence",
+      "Health and character clearances",
+      "Sponsorship by eligible Australian citizen, permanent resident, or eligible New Zealand citizen",
+      "Meet visa-specific criteria",
+    ],
+    additionalCosts: [
+      "Visa application fees based on subclass",
+      "Health assessments",
+      "Police clearances",
+      "Biometric fees if required",
+    ],
+  },
+  "sponsored-parent-temporary-visa-870": {
+    name: "Sponsored Parent (Temporary) Visa (Subclass 870)",
+    category: "Temporary Visa",
+    badges: ["TEMPORARY VISA"],
+    description:
+      "Allows parents of Australian citizens, permanent residents, or eligible New Zealand citizens to stay in Australia for up to 3 or 5 years, with options to extend stays up to 10 years.",
+    processingTime: "Varies; generally processed within months",
+    cost: "AUD 5,895 for 3-year visa; AUD 11,785 for 5-year visa (fees paid in two instalments)",
+    streams: [
+      {
+        name: "3-Year Temporary Stay",
+        description:
+          "Stay in Australia for up to 3 years with no work rights, eligible for renewal up to 10 years in total.",
+        requirements: [
+          "Biological, adoptive, or step-parent of sponsor",
+          "At least 18 years old",
+          "Have valid private health insurance for entire stay",
+          "Meet health and character requirements",
+          "Prove financial stability",
+          "Sponsor must be Australian citizen, permanent resident, or eligible New Zealand citizen living in Australia for at least 4 years",
+          "Sponsor must meet minimum taxable income of AUD 83,454.80",
+        ],
+        benefits: [
+          "Extended stay with family up to 3 years",
+          "Travel flexibility in and out of Australia",
+          "No Balance of Family test required",
+          "Option to reapply to stay up to total 10 years",
+        ],
+        color: "blue",
+      },
+      {
+        name: "5-Year Temporary Stay",
+        description:
+          "Stay in Australia for up to 5 years with no work rights, eligible for renewal up to 10 years in total.",
+        requirements: [
+          "Same as 3-year stream",
+          "Higher visa application fee applies",
+        ],
+        benefits: [
+          "Longer stay with family up to 5 years",
+          "Travel flexibility in and out of Australia",
+          "No Balance of Family test required",
+          "Option to reapply to stay up to total 10 years",
+        ],
+        color: "green",
+      },
+    ],
+    eligibilityRequirements: [
+      "Parent must be biological, adoptive, step-parent, or parent-in-law of sponsor",
+      "Parent aged 18 or over",
+      "Sponsor must be Australian citizen, permanent resident, or eligible New Zealand citizen with 4+ years residence in Australia",
+      "Sponsor meets minimum income threshold",
+      "Parent has valid private health insurance",
+      "Parent meets health and character requirements",
+    ],
+    additionalCosts: [
+      "Health assessments",
+      "Police certificates",
+      "Biometric fees",
+    ],
+  },
+  "permanent-residency-citizenship": {
+    name: "Permanent Residency & Citizenship",
+    category: "Immigration Pathway",
+    badges: [],
+    description:
+      "Provides the right to live, work, and study indefinitely in Australia. Citizenship offers additional rights such as voting and passports. CIA Lawyers guide applicants through eligibility assessments and application processes.",
+    processingTime: "Varies by visa",
+    cost: "Varies by visa type",
+    streams: [
+      {
+        name: "Permanent Residency",
+        description:
+          "A visa status granting indefinite stay in Australia with rights similar to citizens except voting and passport.",
+        requirements: [
+          "Meet eligibility criteria based on education, age, skills or family relationships",
+          "Pass health and character requirements",
+          "Submit a complete and accurate application",
+        ],
+        benefits: [
+          "Live, work, and study permanently in Australia",
+          "Travel in and out of Australia for up to 5 years",
+          "Access Medicare, social security benefits, and education",
+          "Pathway to Australian citizenship",
+        ],
+        color: "blue",
+      },
+      {
+        name: "Australian Citizenship",
+        description:
+          "Final step in immigration allowing full rights including voting and Australian passport.",
+        requirements: [
+          "Permanent resident for at least 4 years",
+          "Physical presence of at least 12 months in last 4 years",
+          "Pass citizenship test on Australian values and language",
+          "Be of good character",
+        ],
+        benefits: [
+          "Right to vote in Australian elections",
+          "Australian passport and consular protection",
+          "Unrestricted work and stay rights",
+        ],
+        color: "green",
+      },
+    ],
+    eligibilityRequirements: [
+      "Meet health and character standards",
+      "Hold appropriate provisional or permanent visa",
+      "Meet residence requirements",
+      "Pass citizenship test for citizenship applicants",
+    ],
+    additionalCosts: [
+      "Visa application fees",
+      "Citizenship application fees",
+      "Medical and police check fees",
+    ],
+  },
+  "student-visa-500": {
+    name: "Student Visa (Subclass 500)",
+    category: "Temporary Visa",
+    badges: [],
+    description:
+      "Allows international students to undertake full-time study at Australian educational institutions with options for part-time work and bringing dependents.",
+    processingTime: "4 to 8 weeks generally",
+    cost: "Base fee AUD 1,650 for main applicant",
+    streams: [
+      {
+        name: "Full-time Student",
+        description:
+          "For students enrolled full-time in primary, secondary, vocational, higher education or English language courses.",
+        requirements: [
+          "Enrolment in a registered full-time course",
+          "Demonstrate Genuine Temporary Entrant intention",
+          "Have sufficient financial capacity",
+          "Meet English language proficiency",
+          "Have Overseas Student Health Cover",
+        ],
+        benefits: [
+          "Study full-time in Australia",
+          "Work up to 48 hours per fortnight during course",
+          "Bring eligible family members",
+          "Multi-entry travel while visa is valid",
+        ],
+        color: "blue",
+      },
+    ],
+    eligibilityRequirements: [
+      "Acceptance at an Australian educational institution",
+      "Proof of financial capacity",
+      "English language proficiency as required",
+      "Adequate health insurance coverage",
+      "Meet health and character requirements",
+    ],
+    additionalCosts: [
+      "Medical examinations",
+      "Police certificates",
+      "Health insurance premiums",
+    ],
+  },
+  "temporary-graduate-visa-485": {
+    name: "Temporary Graduate Visa (Subclass 485)",
+    category: "Temporary Visa",
+    badges: [],
+    description:
+      "Allows international students who have recently graduated from Australian institutions to live, work, and study temporarily in Australia.",
+    processingTime: "Approximately 21 calendar days",
+    cost: "Visa application fee varies",
+    streams: [
+      {
+        name: "Post-Study Work Stream",
+        description:
+          "For graduates with higher education degrees giving 2 to 4 years temporary stay.",
+        requirements: [
+          "Completed eligible CRICOS-registered qualification",
+          "Be aged under 50",
+          "Meet English language proficiency",
+          "Meet health and character requirements",
+        ],
+        benefits: [
+          "Live and work in Australia temporarily",
+          "Gain work experience relevant to degree",
+          "Pathway to permanent residency through skilled visas",
+        ],
+        color: "blue",
+      },
+      {
+        name: "Graduate Work Stream",
+        description:
+          "For graduates with qualifications related to occupations on the skilled occupation list.",
+        requirements: [
+          "Completed eligible qualification",
+          "Occupation on Skilled Occupation List",
+          "Be aged under 50",
+          "Health and character requirements met",
+        ],
+        benefits: [
+          "Temporary stay to gain skilled work experience",
+          "Work and study rights",
+        ],
+        color: "green",
+      },
+    ],
+    eligibilityRequirements: [
+      "Completion of a CRICOS-registered course",
+      "Apply within 6 months of qualification",
+      "Adequate English and health standard",
+      "Meet age and other specified criteria",
+    ],
+    additionalCosts: [
+      "Application fees",
+      "Health examinations",
+      "Police checks",
+    ],
+  },
+  "visitor-visa-600": {
+    name: "Visitor Visa (Subclass 600)",
+    category: "Temporary Visa",
+    badges: [],
+    description:
+      "Allows visitors to travel to Australia for tourism, family visits, or business activities with different streams to suit various purposes and applicant locations.",
+    processingTime: {
+      "Tourist Stream": "20 to 33 days",
+      "Business Visitor Stream": "9 to 20 days",
+      "Sponsored Family Stream": "50 to 70 days",
+      "Frequent Traveller Stream": "5 to 18 days",
+      "Approved Destination Status": "2 to 5 days",
+    },
+    cost: {
+      "Tourist Stream (apply outside Australia)": "Around AUD 195",
+      "Tourist Stream (apply in Australia)": "Around AUD 490",
+      "Business Visitor Stream": "Around AUD 195",
+      "Approved Destination Status Stream": "Around AUD 195",
+      "Frequent Traveller Stream": "Around AUD 1,435",
+      "Sponsored Family Stream": "Around AUD 195",
+    },
+    streams: [
+      {
+        name: "Tourist Stream (Apply in Australia)",
+        description:
+          "For visitors in Australia wanting to extend their stay for leisure or family visits.",
+        requirements: [
+          "Genuine visitor intent",
+          "Sufficient funds to support stay",
+          "Meet health and character requirements",
+        ],
+        benefits: [
+          "Stay up to 12 months",
+          "Extend stay without leaving Australia",
+        ],
+        color: "blue",
+      },
+      {
+        name: "Tourist Stream (Apply outside Australia)",
+        description:
+          "Standard tourist visa for visitors outside Australia for leisure or family visits.",
+        requirements: [
+          "Genuine visitor intent",
+          "Proof of funds",
+          "Meet health and character requirements",
+        ],
+        benefits: ["Stay up to 12 months", "Multiple entries allowed"],
+        color: "green",
+      },
+      {
+        name: "Sponsored Family Stream",
+        description:
+          "For visitors sponsored by close family members in Australia.",
+        requirements: [
+          "Sponsorship by eligible Australian family",
+          "Genuine family visit intent",
+          "Sponsor meets income and eligibility criteria",
+          "Meet health and character requirements",
+        ],
+        benefits: ["Stay up to 12 months", "Sponsor support during stay"],
+        color: "purple",
+      },
+      {
+        name: "Business Visitor Stream",
+        description:
+          "For short-term business visits such as meetings and conferences without work.",
+        requirements: [
+          "Business purpose visit",
+          "Relevant professional background",
+          "Sufficient funds",
+          "Meet health and character requirements",
+        ],
+        benefits: ["Stay up to 3 months", "Attend business-related activities"],
+        color: "orange",
+      },
+      {
+        name: "Approved Destination Status Stream",
+        description:
+          "For Chinese nationals travelling as part of an approved tour group.",
+        requirements: [
+          "Participation in recognised tour group",
+          "Tourism purpose only",
+          "Proof of financial capacity",
+          "Meet health and character requirements",
+        ],
+        benefits: [
+          "Streamlined group processing",
+          "Stay duration per tour itinerary",
+        ],
+        color: "red",
+      },
+      {
+        name: "Frequent Traveller Stream",
+        description:
+          "For frequent Chinese travellers visiting for personal or business reasons.",
+        requirements: [
+          "Frequent travel history",
+          "Genuine short-term visits",
+          "Financial capacity proof",
+          "Meet health and character requirements",
+        ],
+        benefits: [
+          "Multiple entries over longer term",
+          "Convenient travel management",
+        ],
+        color: "cyan",
+      },
+    ],
+    eligibilityRequirements: [
+      "Genuine visitor intent",
+      "Health and character clearances",
+      "Adequate financial resources",
+      "Valid sponsorship where applicable",
+    ],
+    additionalCosts: [
+      "Medical examinations (if required)",
+      "Police clearances",
+      "Biometric collection fees",
+    ],
+  },
+  "visitor-visa-601": {
+    name: "Visitor Visa (Subclass 601) - Electronic Travel Authority (ETA)",
+    category: "Temporary Visa",
+    badges: ["ELECTRONIC VISA"],
+    description:
+      "An electronic visa allowing passport holders of eligible countries to stay in Australia for tourism or business for up to 3 months per visit within 12 months.",
+    processingTime: "Usually processed within one business day",
+    cost: "AUD 20 processing charge",
+    streams: [
+      {
+        name: "Electronic Travel Authority",
+        description:
+          "Allows multiple short visits for tourism or business activities without paid work.",
+        requirements: [
+          "Passport holder from eligible countries",
+          "Apply outside Australia",
+          "Genuine visitor intent",
+          "Meet health and character requirements",
+        ],
+        benefits: [
+          "Quick and easy electronic application",
+          "Stay up to 3 months per visit",
+          "Multiple entries allowed within 12 months",
+        ],
+        color: "blue",
+      },
+    ],
+    eligibilityRequirements: [
+      "Hold valid passport from eligible country",
+      "Be outside Australia when applying",
+      "Under 75 years old",
+      "Meet health and character requirements",
+      "Genuine intent to visit temporarily",
+    ],
+    additionalCosts: [],
+  },
+  "visitor-visa-651": {
+    name: "Visitor Visa (Subclass 651) - eVisitor",
+    category: "Temporary Visa",
+    badges: ["ELECTRONIC VISA"],
+    description:
+      "An electronic visa for citizens of eligible European countries to visit Australia for tourism or business for up to 3 months per visit within 12 months.",
+    processingTime: "Usually processed within one business day",
+    cost: "Free to apply",
+    streams: [
+      {
+        name: "eVisitor",
+        description:
+          "Suitable for eligible European passport holders visiting for tourism or business without paid work.",
+        requirements: [
+          "Citizen of eligible European country",
+          "Apply outside Australia",
+          "Genuine visitor purpose",
+          "Meet health and character standards",
+        ],
+        benefits: [
+          "Free and rapid online application",
+          "Stay up to 3 months per visit",
+          "Multiple entries allowed within 12 months",
+        ],
+        color: "green",
+      },
+    ],
+    eligibilityRequirements: [
+      "Eligible nationality",
+      "Apply from outside Australia",
+      "Health and character compliance",
+      "Genuine short-term visit intent",
+    ],
+    additionalCosts: [],
   },
 };
 
@@ -663,7 +1629,7 @@ export default function MigrationServiceDetails() {
                 <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
                   {service.name}
                 </h1>
-                <p className="text-lg text-gray-600 max-w-3xl">
+                <p className="hidden sm:block text-lg text-gray-600 max-w-3xl">
                   {service.description}
                 </p>
               </div>
@@ -690,7 +1656,7 @@ export default function MigrationServiceDetails() {
                     Service Overview
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="text-justify space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="flex items-center space-x-3">
                       <Clock className="h-5 w-5 text-blue-600" />
@@ -739,7 +1705,7 @@ export default function MigrationServiceDetails() {
                         {stream.name}
                       </CardTitle>
                     </CardHeader>
-                    <CardContent className="py-6">
+                    <CardContent className="text-justify py-6">
                       <p className="text-gray-700 mb-6">{stream.description}</p>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -805,7 +1771,7 @@ export default function MigrationServiceDetails() {
                     Eligibility Requirements
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="text-justify">
                   <div className="space-y-3">
                     {service.eligibilityRequirements.map(
                       (requirement, index) => (
@@ -815,6 +1781,25 @@ export default function MigrationServiceDetails() {
                         </div>
                       ),
                     )}
+                  </div>
+                </CardContent>
+              </Card>
+              {/* Additional Costs*/}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-xl text-teal-700 flex items-center">
+                    <DollarSign className="h-5 w-5 mr-2" />
+                    Additional Costs
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="text-justify">
+                  <div className="space-y-3">
+                    {service.additionalCosts.map((cost, index) => (
+                      <div key={index} className="flex items-start space-x-3">
+                        <CheckCircle className="h-5 w-5 text-teal-600 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">{cost}</span>
+                      </div>
+                    ))}
                   </div>
                 </CardContent>
               </Card>
