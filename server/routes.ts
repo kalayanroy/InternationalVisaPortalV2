@@ -32,6 +32,7 @@ import path from "path";
 import fs from "fs";
 import jwt from "jsonwebtoken";
 import * as mime from "mime-types";
+import bcrypt from "bcryptjs";
 
 // API endpoints for live data
 async function fetchWeatherData() {
@@ -813,7 +814,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Verify the Google JWT token
-      const { OAuth2Client } = require('google-auth-library');
+      const { OAuth2Client } = await import('google-auth-library');
       const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
       
       const ticket = await client.verifyIdToken({
@@ -873,7 +874,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Create new user
-      const bcrypt = require('bcryptjs');
       const newUser = await storage.createUser({
         username: name || email?.split('@')[0] || `google_${googleId}`,
         email: email || '',
@@ -902,7 +902,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       console.error("Google OAuth credential error:", error);
-      res.status(500).json({ message: "Google authentication failed" });
+      res.status(500).json({ message: "Google authentication failed", error: error.message });
     }
   });
 

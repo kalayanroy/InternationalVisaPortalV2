@@ -14,7 +14,8 @@ import {
 } from "@react-oauth/google";
 import { jwtDecode } from "jwt-decode";
 
-const clientId = "16113117260-k7abd5dejfvhrgacocemm6r5s8s5c3ri.apps.googleusercontent.com";
+const clientId =
+  "479741776884-7el6u9pr9vjmpqrlg020hqp8c0csjpok.apps.googleusercontent.com";
 import Header from "@/components/header";
 import websiteLogo from "@assets/logoForWebsite.png";
 import bgImage from "@assets/Extra-Section-1.jpg"; // <-- তোমার image path
@@ -69,35 +70,36 @@ function LoginForm() {
   const handleGoogleSuccess = async (credentialResponse: any) => {
     try {
       // Send the credential to your backend
-      const response = await fetch('/api/auth/google/callback', {
-        method: 'POST',
+      const response = await fetch("/api/auth/google/callback", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({ credential: credentialResponse.credential }),
       });
-
+      console.log("Google login response:", response);
       if (response.ok) {
         const data = await response.json();
         // Handle successful login
-        localStorage.setItem('token', data.token);
+        localStorage.setItem("token", data.token);
         toast({
           title: "Login Successful",
           description: "Welcome! You've been signed in with Google.",
         });
-        
+
         if (data.user?.role === "admin") {
           setLocation("/admin-dashboard");
         } else {
           setLocation("/");
         }
       } else {
-        throw new Error('Google login failed');
+        throw new Error("Google login failed");
       }
     } catch (error) {
       toast({
         title: "Google Login Failed",
-        description: "There was an error signing in with Google. Please try again.",
+        description:
+          "There was an error signing in with Google. Please try again.",
         variant: "destructive",
       });
     }
@@ -234,7 +236,7 @@ function LoginForm() {
                 onSuccess={handleGoogleSuccess}
                 onError={handleGoogleError}
                 size="large"
-                width="100%"
+                width={384}
                 text="signin_with"
                 shape="rectangular"
                 theme="outline"
