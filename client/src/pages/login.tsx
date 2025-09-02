@@ -77,29 +77,36 @@ function LoginForm() {
         },
         body: JSON.stringify({ credential: credentialResponse.credential }),
       });
-      console.log("Google login response:", response);
+
       if (response.ok) {
         const data = await response.json();
-        // Handle successful login
+        console.log("Google login response:", data);
+        
+        // Handle successful login - properly update authentication state
         localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+        
         toast({
           title: "Login Successful",
-          description: "Welcome! You've been signed in with Google.",
+          description: `Welcome ${data.user.firstName || data.user.username}! You've been signed in with Google.`,
         });
 
+        // Force page refresh to update authentication state
         if (data.user?.role === "admin") {
-          setLocation("/admin-dashboard");
+          window.location.href = "/admin-dashboard";
         } else {
-          setLocation("/");
+          window.location.href = "/";
         }
       } else {
-        throw new Error("Google login failed");
+        const errorData = await response.json();
+        console.error("Google login error:", errorData);
+        throw new Error(errorData.message || "Google login failed");
       }
     } catch (error) {
+      console.error("Google authentication error:", error);
       toast({
         title: "Google Login Failed",
-        description:
-          "There was an error signing in with Google. Please try again.",
+        description: error instanceof Error ? error.message : "There was an error signing in with Google. Please try again.",
         variant: "destructive",
       });
     }
