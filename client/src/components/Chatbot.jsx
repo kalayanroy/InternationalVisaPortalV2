@@ -1,16 +1,14 @@
 import { useEffect } from "react";
-import "./chatbot.css"; // আপনার CSS আলাদা ফাইলে রাখুন
+import { createChat } from "@n8n/chat";
+import "./chatbot.css";
 
 export default function Chatbot() {
   useEffect(() => {
-    // n8n chat load
-    import(
-      "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js"
-    ).then(({ createChat }) => {
-      let chatInstance;
+    // n8n chat load using installed package
+    let chatInstance;
 
-      setTimeout(() => {
-        chatInstance = createChat({
+    setTimeout(() => {
+      chatInstance = createChat({
           webhookUrl:
             "https://dtrconsultationanz.app.n8n.cloud/webhook/6e1fc8fa-b79b-4bba-9b8b-066b2560964c/chat",
           target: "#n8n-chat",
@@ -38,16 +36,16 @@ export default function Chatbot() {
           },
           enableStreaming: false,
           allowFileUploads: false,
-        });
-      }, 1000);
+      });
+    }, 1000);
 
-      // popup show
-      setTimeout(() => {
-        showVectorPopup();
-        startPopupCycle();
-      }, 2500);
+    // popup show
+    setTimeout(() => {
+      showVectorPopup();
+      startPopupCycle();
+    }, 2500);
 
-      function startPopupCycle() {
+    function startPopupCycle() {
         setInterval(() => {
           const popup = document.getElementById("vectorPopup");
           const chatWindow = document.querySelector(
@@ -105,7 +103,6 @@ export default function Chatbot() {
           }, 300);
         }
       };
-    });
   }, []);
 
   return (
