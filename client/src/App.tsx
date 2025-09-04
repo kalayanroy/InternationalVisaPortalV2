@@ -80,6 +80,7 @@ import CookiePolicy from "@/pages/cookie-policy";
 import NewCountry from "@/pages/new-country";
 import MissionVision from "@/pages/mission-vision";
 import CustomN8NChat from "@/components/CustomN8NChat";
+import ZapierChat from "@/components/ZapierChat.jsx";
 function Router() {
   return (
     <Switch>
@@ -239,6 +240,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <FloatingButton />
+        <ZapierChat />
         <CustomN8NChat /> {/* Custom n8n chatbot with Alex */}
         <Router />
       </TooltipProvider>
