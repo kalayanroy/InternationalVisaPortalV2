@@ -113,7 +113,10 @@ function Router() {
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       <Route path="/admin-dashboard" component={AdminDashboard} />
-      <Route path="/admin/student-portal/:studentId" component={StudentPortal} />
+      <Route
+        path="/admin/student-portal/:studentId"
+        component={StudentPortal}
+      />
       <Route path="/user-dashboard" component={UserDashboard} />
       <Route path="/student-application" component={StudentApplication} />
       <Route path="/add-university" component={AddUniversity} />
@@ -212,8 +215,8 @@ function App() {
   useEffect(() => {
     // Handle OAuth callback token (only redirect if it's a fresh OAuth callback)
     const urlParams = new URLSearchParams(window.location.search);
-    const tokenFromUrl = urlParams.get('token');
-    
+    const tokenFromUrl = urlParams.get("token");
+
     if (tokenFromUrl) {
       // This is a fresh OAuth callback, handle it
       const authData = initializeAuth();

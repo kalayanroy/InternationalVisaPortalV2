@@ -28,60 +28,110 @@
 @tailwind utilities;
 
 :root {
-  --background: 0 0% 100%; /* #FFFFFF */
-  --foreground: 225 15% 15%; /* #1F2937 */
-  --muted: 210 40% 98%; /* #F8FAFC */
-  --muted-foreground: 215 16% 47%; /* #64748B */
-  --popover: 0 0% 100%; /* #FFFFFF */
-  --popover-foreground: 225 15% 15%; /* #1F2937 */
-  --card: 0 0% 100%; /* #FFFFFF */
-  --card-foreground: 225 15% 15%; /* #1F2937 */
-  --border: 214 32% 91%; /* #E2E8F0 */
-  --input: 214 32% 91%; /* #E2E8F0 */
-  --primary: 188 59% 49%; /* #34b7c9 */
-  --primary-foreground: 0 0% 100%; /* #FFFFFF */
-  --secondary: 188 59% 49%; /* #34b7c9 */
-  --secondary-foreground: 0 0% 100%; /* #FFFFFF */
-  --accent: 188 59% 49%; /* #34b7c9 */
-  --accent-foreground: 0 0% 100%; /* #FFFFFF */
-  --main: 188 59% 49%; /* #34b7c9 */
-  --main-foreground: 0 0% 100%; /* #FFFFFF */
-  --navy: 188 59% 49%; /* #34b7c9 */
-  --navy-foreground: 0 0% 100%; /* #FFFFFF */
-  --destructive: 0 84.2% 60.2%; /* #EF4444 */
-  --destructive-foreground: 60 9.1% 97.8%; /* #FEFEFE */
-  --success: 142 76% 36%; /* #10B981 */
-  --ring: 188 59% 49%; /* #34b7c9 */
+  --background: 0 0% 100%;
+  /* #FFFFFF */
+  --foreground: 225 15% 15%;
+  /* #1F2937 */
+  --muted: 210 40% 98%;
+  /* #F8FAFC */
+  --muted-foreground: 215 16% 47%;
+  /* #64748B */
+  --popover: 0 0% 100%;
+  /* #FFFFFF */
+  --popover-foreground: 225 15% 15%;
+  /* #1F2937 */
+  --card: 0 0% 100%;
+  /* #FFFFFF */
+  --card-foreground: 225 15% 15%;
+  /* #1F2937 */
+  --border: 214 32% 91%;
+  /* #E2E8F0 */
+  --input: 214 32% 91%;
+  /* #E2E8F0 */
+  --primary: 188 59% 49%;
+  /* #34b7c9 */
+  --primary-foreground: 0 0% 100%;
+  /* #FFFFFF */
+  --secondary: 188 59% 49%;
+  /* #34b7c9 */
+  --secondary-foreground: 0 0% 100%;
+  /* #FFFFFF */
+  --accent: 188 59% 49%;
+  /* #34b7c9 */
+  --accent-foreground: 0 0% 100%;
+  /* #FFFFFF */
+  --main: 188 59% 49%;
+  /* #34b7c9 */
+  --main-foreground: 0 0% 100%;
+  /* #FFFFFF */
+  --navy: 188 59% 49%;
+  /* #34b7c9 */
+  --navy-foreground: 0 0% 100%;
+  /* #FFFFFF */
+  --destructive: 0 84.2% 60.2%;
+  /* #EF4444 */
+  --destructive-foreground: 60 9.1% 97.8%;
+  /* #FEFEFE */
+  --success: 142 76% 36%;
+  /* #10B981 */
+  --ring: 188 59% 49%;
+  /* #34b7c9 */
   --radius: 0.75rem;
 }
 
 .dark {
-  --background: 220 38% 8%; /* #0F172A */
-  --foreground: 210 40% 98%; /* #F8FAFC */
-  --muted: 220 38% 15%; /* #1E293B */
-  --muted-foreground: 215 20.2% 65.1%; /* #94A3B8 */
-  --popover: 220 38% 8%; /* #0F172A */
-  --popover-foreground: 210 40% 98%; /* #F8FAFC */
-  --card: 220 38% 8%; /* #0F172A */
-  --card-foreground: 210 40% 98%; /* #F8FAFC */
-  --border: 220 38% 15%; /* #1E293B */
-  --input: 220 38% 15%; /* #1E293B */
-  --primary: 188 59% 49%; /* #34b7c9 */
-  --primary-foreground: 0 0% 100%; /* #FFFFFF */
-  --secondary: 188 59% 49%; /* #34b7c9 */
-  --secondary-foreground: 0 0% 100%; /* #FFFFFF */
-  --accent: 188 59% 49%; /* #34b7c9 */
-  --accent-foreground: 220 38% 8%; /* #0F172A */
-  --gold: 45 100% 51%; /* #FFD700 */
-  --gold-foreground: 220 38% 8%; /* #0F172A */
-  --navy: 188 59% 49%; /* #34b7c9 */
-  --navy-foreground: 0 0% 100%; /* #FFFFFF */
-  --main: 188 59% 49%; /* #34b7c9 */
-  --main-foreground: 0 0% 100%; /* #FFFFFF */
-  --destructive: 0 62.8% 30.6%; /* #991B1B */
-  --destructive-foreground: 210 40% 98%; /* #F8FAFC */
-  --success: 142 76% 36%; /* #10B981 */
-  --ring: 212.7 26.8% 83.9%; /* #CBD5E1 */
+  --background: 220 38% 8%;
+  /* #0F172A */
+  --foreground: 210 40% 98%;
+  /* #F8FAFC */
+  --muted: 220 38% 15%;
+  /* #1E293B */
+  --muted-foreground: 215 20.2% 65.1%;
+  /* #94A3B8 */
+  --popover: 220 38% 8%;
+  /* #0F172A */
+  --popover-foreground: 210 40% 98%;
+  /* #F8FAFC */
+  --card: 220 38% 8%;
+  /* #0F172A */
+  --card-foreground: 210 40% 98%;
+  /* #F8FAFC */
+  --border: 220 38% 15%;
+  /* #1E293B */
+  --input: 220 38% 15%;
+  /* #1E293B */
+  --primary: 188 59% 49%;
+  /* #34b7c9 */
+  --primary-foreground: 0 0% 100%;
+  /* #FFFFFF */
+  --secondary: 188 59% 49%;
+  /* #34b7c9 */
+  --secondary-foreground: 0 0% 100%;
+  /* #FFFFFF */
+  --accent: 188 59% 49%;
+  /* #34b7c9 */
+  --accent-foreground: 220 38% 8%;
+  /* #0F172A */
+  --gold: 45 100% 51%;
+  /* #FFD700 */
+  --gold-foreground: 220 38% 8%;
+  /* #0F172A */
+  --navy: 188 59% 49%;
+  /* #34b7c9 */
+  --navy-foreground: 0 0% 100%;
+  /* #FFFFFF */
+  --main: 188 59% 49%;
+  /* #34b7c9 */
+  --main-foreground: 0 0% 100%;
+  /* #FFFFFF */
+  --destructive: 0 62.8% 30.6%;
+  /* #991B1B */
+  --destructive-foreground: 210 40% 98%;
+  /* #F8FAFC */
+  --success: 142 76% 36%;
+  /* #10B981 */
+  --ring: 212.7 26.8% 83.9%;
+  /* #CBD5E1 */
 }
 
 @layer base {
@@ -93,7 +143,8 @@
     @apply font-gotham antialiased bg-background text-foreground;
     font-family: "Gotham Narrow A", "Gotham Narrow B", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
-    padding-top: 96px; /* Account for header height on desktop */
+    padding-top: 96px;
+    /* Account for header height on desktop */
   }
 
   * {
@@ -136,36 +187,42 @@
   .scrollbar-thin:hover {
     scrollbar-color: rgba(156, 163, 175, 0.6) transparent;
   }
+
   * {
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
   }
-  
+
   *::-webkit-scrollbar {
-    display: none; /* Chrome, Safari and Opera */
+    display: none;
+    /* Chrome, Safari and Opera */
   }
-  
+
   /* Show scrollbar only on hover for specific containers */
   .hover-scrollbar:hover {
-    scrollbar-width: thin; /* Firefox */
-    -ms-overflow-style: auto; /* IE and Edge */
+    scrollbar-width: thin;
+    /* Firefox */
+    -ms-overflow-style: auto;
+    /* IE and Edge */
   }
-  
+
   .hover-scrollbar:hover::-webkit-scrollbar {
     display: block;
     width: 6px;
   }
-  
+
   .hover-scrollbar:hover::-webkit-scrollbar-track {
     background: #f1f5f9;
     border-radius: 3px;
   }
-  
+
   .hover-scrollbar:hover::-webkit-scrollbar-thumb {
     background: #14b8a6;
     border-radius: 3px;
   }
-  
+
   .hover-scrollbar:hover::-webkit-scrollbar-thumb:hover {
     background: #0d9488;
   }
@@ -174,22 +231,25 @@
   html {
     scrollbar-gutter: stable;
   }
-  
+
   /* Smooth modal transitions without layout shifts */
   body {
-    transition: none; /* Prevent transition effects during scroll lock */
+    transition: none;
+    /* Prevent transition effects during scroll lock */
   }
 
   /* Mobile-specific padding adjustment */
   @media (max-width: 768px) {
     body {
-      padding-top: 0px; /* Remove body padding, use component-level spacing */
+      padding-top: 0px;
+      /* Remove body padding, use component-level spacing */
     }
   }
 
   @media (max-width: 640px) {
     body {
-      padding-top: 0px; /* Remove body padding, use component-level spacing */
+      padding-top: 0px;
+      /* Remove body padding, use component-level spacing */
     }
   }
 
@@ -247,7 +307,12 @@
     scroll-behavior: smooth;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-playfair;
   }
 
@@ -260,7 +325,7 @@
   .font-inter {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
-  
+
   .font-playfair {
     font-family: 'Playfair Display', serif;
   }
@@ -460,52 +525,77 @@
 
   /* Partner Icons Sliding Animations */
   @keyframes slide-left {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-25%); }
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-25%);
+    }
   }
-  
+
   @keyframes slide-right {
-    0% { transform: translateX(-25%); }
-    100% { transform: translateX(0); }
+    0% {
+      transform: translateX(-25%);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
   }
-  
+
   @keyframes slide-in {
-    0% { opacity: 0; transform: translateY(20px); }
-    100% { opacity: 1; transform: translateY(0); }
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
-  
+
   @keyframes fade-in {
-    0% { opacity: 0; transform: scale(0.8); }
-    100% { opacity: 1; transform: scale(1); }
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
-  
+
   .animate-slide-left {
     animation: slide-left 30s linear infinite;
   }
-  
+
   .animate-slide-right {
     animation: slide-right 30s linear infinite;
   }
-  
+
   .animate-slide-in {
     animation: slide-in 0.6s ease-out;
   }
-  
+
   .animate-fade-in {
     animation: fade-in 0.2s ease-out;
   }
 
   @keyframes slide-up {
-    0% { 
-      opacity: 0; 
-      transform: translateY(60px) scale(0.95); 
+    0% {
+      opacity: 0;
+      transform: translateY(60px) scale(0.95);
     }
-    100% { 
-      opacity: 1; 
-      transform: translateY(0) scale(1); 
+
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
   }
-  
+
   .animate-slide-up {
     animation: slide-up 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     animation-fill-mode: forwards;
@@ -534,33 +624,82 @@
 
 /* Custom Background Animations */
 @keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33% { transform: translateY(-10px) rotate(1deg); }
-  66% { transform: translateY(5px) rotate(-1deg); }
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  33% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+
+  66% {
+    transform: translateY(5px) rotate(-1deg);
+  }
 }
 
 @keyframes drift {
-  0% { transform: translateX(0px) translateY(0px); }
-  25% { transform: translateX(5px) translateY(-5px); }
-  50% { transform: translateX(-3px) translateY(-10px); }
-  75% { transform: translateX(-8px) translateY(-5px); }
-  100% { transform: translateX(0px) translateY(0px); }
+  0% {
+    transform: translateX(0px) translateY(0px);
+  }
+
+  25% {
+    transform: translateX(5px) translateY(-5px);
+  }
+
+  50% {
+    transform: translateX(-3px) translateY(-10px);
+  }
+
+  75% {
+    transform: translateX(-8px) translateY(-5px);
+  }
+
+  100% {
+    transform: translateX(0px) translateY(0px);
+  }
 }
 
 @keyframes shimmer {
-  0% { opacity: 0.1; transform: scale(1); }
-  50% { opacity: 0.3; transform: scale(1.1); }
-  100% { opacity: 0.1; transform: scale(1); }
+  0% {
+    opacity: 0.1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.3;
+    transform: scale(1.1);
+  }
+
+  100% {
+    opacity: 0.1;
+    transform: scale(1);
+  }
 }
 
 @keyframes glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.1); }
-  50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.2), 0 0 60px rgba(147, 51, 234, 0.1); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.2), 0 0 60px rgba(147, 51, 234, 0.1);
+  }
 }
 
 @keyframes wave {
-  0%, 100% { transform: translateX(-50%) translateY(-50%) scale(1); }
-  50% { transform: translateX(-50%) translateY(-50%) scale(1.1); }
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(-50%) scale(1);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-50%) scale(1.1);
+  }
 }
 
 .animate-float {
@@ -585,19 +724,41 @@
 
 /* Enhanced Search Title Animations */
 @keyframes fade-in {
-  from { opacity: 0; transform: translateY(-20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes slide-up {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes expand {
-  0% { transform: scaleX(0); }
-  50% { transform: scaleX(1); }
-  100% { transform: scaleX(0.8); }
+  0% {
+    transform: scaleX(0);
+  }
+
+  50% {
+    transform: scaleX(1);
+  }
+
+  100% {
+    transform: scaleX(0.8);
+  }
 }
 
 .animate-fade-in {
@@ -611,4 +772,11 @@
 .animate-expand {
   animation: expand 2s ease-in-out infinite;
   transform-origin: center;
+}
+
+#n8n-chat {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
 }

@@ -9,33 +9,33 @@ export default function Chatbot() {
 
     setTimeout(() => {
       chatInstance = createChat({
-          webhookUrl:
-            "https://dtrconsultationanz.app.n8n.cloud/webhook/6e1fc8fa-b79b-4bba-9b8b-066b2560964c/chat",
-          target: "#n8n-chat",
-          mode: "window",
-          showWelcomeScreen: false,
-          loadPreviousSession: true,
-          defaultLanguage: "en",
-          initialMessages: [
-            "Hello! 👋",
-            "I'm Alex from DTR Consultation. How can I assist you with your consultation needs today?",
-          ],
-          i18n: {
-            en: {
-              title: "DTR Consultation - Your Expert Guide",
-              subtitle: "",
-              footer: "DTR Consultation",
-              getStarted: "Chat with Alex",
-              inputPlaceholder: "Ask Alex about our services...",
-            },
+        webhookUrl:
+          "https://dtrconsultationanz.app.n8n.cloud/webhook/6e1fc8fa-b79b-4bba-9b8b-066b2560964c/chat",
+        target: "#n8n-chat",
+        mode: "window",
+        showWelcomeScreen: false,
+        loadPreviousSession: true,
+        defaultLanguage: "en",
+        initialMessages: [
+          "Hello! 👋",
+          "I'm Alex from DTR Consultation. How can I assist you with your consultation needs today?",
+        ],
+        i18n: {
+          en: {
+            title: "DTR Consultation - Your Expert Guide",
+            subtitle: "",
+            footer: "DTR Consultation",
+            getStarted: "Chat with Alex",
+            inputPlaceholder: "Ask Alex about our services...",
           },
-          metadata: {
-            company: "DTR Consultation",
-            agent: "Alex",
-            location: "Australia",
-          },
-          enableStreaming: false,
-          allowFileUploads: false,
+        },
+        metadata: {
+          company: "DTR Consultation",
+          agent: "Alex",
+          location: "Australia",
+        },
+        enableStreaming: false,
+        allowFileUploads: false,
       });
     }, 1000);
 
@@ -46,63 +46,63 @@ export default function Chatbot() {
     }, 2500);
 
     function startPopupCycle() {
-        setInterval(() => {
-          const popup = document.getElementById("vectorPopup");
-          const chatWindow = document.querySelector(
-            ".n8n-chat-window:not([style*='display: none'])",
-          );
-
-          if (!chatWindow && popup && !popup.classList.contains("show")) {
-            showVectorPopup();
-          }
-        }, 120000);
-      }
-
-      function showVectorPopup() {
+      setInterval(() => {
         const popup = document.getElementById("vectorPopup");
-        if (popup) {
-          popup.classList.add("show", "slide-in");
+        const chatWindow = document.querySelector(
+          ".n8n-chat-window:not([style*='display: none'])",
+        );
 
-          setTimeout(() => {
-            if (popup.classList.contains("show")) {
-              popup.style.transform = "translateX(-100%) scale(0.9)";
-              popup.style.opacity = "0";
-              setTimeout(() => {
-                popup.classList.remove("show");
-              }, 300);
-            }
-          }, 10000);
+        if (!chatWindow && popup && !popup.classList.contains("show")) {
+          showVectorPopup();
         }
-      }
+      }, 120000);
+    }
 
-      window.openChat = function () {
-        const popup = document.getElementById("vectorPopup");
-        if (popup) {
-          popup.style.transform = "translateX(-100%) scale(0.9)";
-          popup.style.opacity = "0";
-          setTimeout(() => {
-            popup.classList.remove("show");
-          }, 300);
-        }
+    function showVectorPopup() {
+      const popup = document.getElementById("vectorPopup");
+      if (popup) {
+        popup.classList.add("show", "slide-in");
 
         setTimeout(() => {
-          const chatToggle = document.querySelector(
-            ".n8n-chat .chat-toggle, [data-testid='chat-toggle'], .chat-widget-toggle",
-          );
-          if (chatToggle) chatToggle.click();
-        }, 400);
-      };
+          if (popup.classList.contains("show")) {
+            popup.style.transform = "translateX(-100%) scale(0.9)";
+            popup.style.opacity = "0";
+            setTimeout(() => {
+              popup.classList.remove("show");
+            }, 300);
+          }
+        }, 10000);
+      }
+    }
 
-      window.closePopup = function () {
-        const popup = document.getElementById("vectorPopup");
-        if (popup) {
-          popup.style.transform = "translateX(-100%) scale(0.8)";
-          popup.style.opacity = "0";
-          setTimeout(() => {
-            popup.classList.remove("show");
-          }, 300);
-        }
-      };
+    window.openChat = function () {
+      const popup = document.getElementById("vectorPopup");
+      if (popup) {
+        popup.style.transform = "translateX(-100%) scale(0.9)";
+        popup.style.opacity = "0";
+        setTimeout(() => {
+          popup.classList.remove("show");
+        }, 300);
+      }
+
+      setTimeout(() => {
+        const chatToggle = document.querySelector(
+          ".n8n-chat .chat-toggle, [data-testid='chat-toggle'], .chat-widget-toggle",
+        );
+        if (chatToggle) chatToggle.click();
+      }, 400);
+    };
+
+    window.closePopup = function () {
+      const popup = document.getElementById("vectorPopup");
+      if (popup) {
+        popup.style.transform = "translateX(-100%) scale(0.8)";
+        popup.style.opacity = "0";
+        setTimeout(() => {
+          popup.classList.remove("show");
+        }, 300);
+      }
+    };
   }, []);
 
   return (
