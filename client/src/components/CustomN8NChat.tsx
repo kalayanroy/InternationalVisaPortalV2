@@ -1,8 +1,59 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { createChat } from "@n8n/chat";
 
 export default function CustomN8NChat() {
   const [isPopupShown, setIsPopupShown] = useState(false);
+
+  const showVectorPopup = useCallback(() => {
+    const popup = document.getElementById('vectorPopup');
+    if (popup && !popup.classList.contains('show')) {
+      console.log('Showing Alex popup!');
+      popup.classList.add('show', 'slide-in');
+      setIsPopupShown(true);
+      
+      // Auto-hide after 8 seconds if no interaction
+      setTimeout(() => {
+        if (popup.classList.contains('show')) {
+          popup.style.transform = 'translateY(10px) scale(0.95)';
+          popup.style.opacity = '0.8';
+          
+          // Add gentle pulse to get attention
+          const pulseInterval = setInterval(() => {
+            if (popup.classList.contains('show')) {
+              popup.style.transform = 'translateY(0) scale(1.02)';
+              setTimeout(() => {
+                popup.style.transform = 'translateY(0) scale(1)';
+              }, 200);
+            } else {
+              clearInterval(pulseInterval);
+            }
+          }, 4000);
+        }
+      }, 8000);
+    }
+  }, []);
+
+  const openChat = useCallback(() => {
+    const popup = document.getElementById('vectorPopup');
+    if (popup) {
+      popup.classList.remove('show');
+    }
+    setIsPopupShown(false);
+    
+    const chatToggle = document.querySelector('.n8n-chat button, [data-testid="chat-toggle"]') as HTMLElement;
+    if (chatToggle) {
+      chatToggle.style.display = 'block';
+      chatToggle.click();
+    }
+  }, []);
+
+  const hidePopup = useCallback(() => {
+    const popup = document.getElementById('vectorPopup');
+    if (popup) {
+      popup.classList.remove('show');
+    }
+    setIsPopupShown(false);
+  }, []);
 
   useEffect(() => {
     // Add custom styles
@@ -40,24 +91,8 @@ export default function CustomN8NChat() {
 
       .vector-popup.show {
         pointer-events: all;
-      }
-
-      .vector-popup.show {
         transform: translateY(0) scale(1);
         opacity: 1;
-      }
-
-      .vector-popup::before {
-        content: '';
-        position: absolute;
-        bottom: -10px;
-        right: 45px;
-        width: 0;
-        height: 0;
-        border-left: 10px solid transparent;
-        border-right: 10px solid transparent;
-        border-top: 10px solid #ffffff;
-        filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.1));
       }
 
       .popup-header {
@@ -67,29 +102,29 @@ export default function CustomN8NChat() {
         display: flex;
         align-items: center;
         gap: 12px;
-      }
-
-      .avatar-container {
         position: relative;
-        width: 50px;
-        height: 50px;
       }
 
-      .avatar-svg {
-        width: 100%;
-        height: 100%;
+      .popup-avatar {
+        width: 56px;
+        height: 56px;
         border-radius: 50%;
-        background: #ffffff;
-        padding: 8px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        background: linear-gradient(135deg, #3b82f6, #1e40af);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        position: relative;
+        overflow: visible;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
       }
 
       .avatar-wave {
         position: absolute;
-        top: -5px;
-        right: -5px;
+        top: -8px;
+        right: -8px;
         font-size: 20px;
-        animation: wave-gesture 2s ease-in-out infinite;
+        animation: wave-gesture 2s infinite ease-in-out;
       }
 
       .popup-content {
@@ -97,136 +132,134 @@ export default function CustomN8NChat() {
       }
 
       .popup-title {
-        font-size: 18px;
+        font-size: 16px;
         font-weight: 600;
         color: #1f2937;
         margin-bottom: 8px;
-        text-align: center;
       }
 
       .popup-subtitle {
         font-size: 13px;
         color: #6b7280;
         margin-bottom: 16px;
-        text-align: center;
         line-height: 1.4;
       }
 
       .services-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        gap: 8px;
         margin-bottom: 16px;
       }
 
       .service-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 8px;
         background: #f8fafc;
-        padding: 12px;
-        border-radius: 12px;
         border: 1px solid #e2e8f0;
-        text-align: center;
         transition: all 0.2s ease;
       }
 
       .service-item:hover {
-        background: #f1f5f9;
-        border-color: #2563eb;
+        background: #e0f2fe;
+        border-color: #0369a1;
         transform: translateY(-1px);
       }
 
       .service-icon {
-        font-size: 20px;
-        margin-bottom: 4px;
-        display: block;
+        font-size: 16px;
       }
 
       .service-title {
         font-size: 11px;
-        font-weight: 600;
+        font-weight: 500;
         color: #374151;
-        line-height: 1.2;
       }
 
       .features-list {
         background: #f8fafc;
-        padding: 12px;
         border-radius: 12px;
+        padding: 16px;
         margin-bottom: 16px;
-        border-left: 3px solid #2563eb;
       }
 
       .features-list h4 {
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 600;
         color: #1f2937;
         margin: 0 0 8px 0;
-      }
-
-      .features-list ul {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        font-size: 11px;
-        color: #4b5563;
-      }
-
-      .features-list li {
-        padding: 2px 0;
         display: flex;
         align-items: center;
         gap: 6px;
       }
 
-      .features-list li::before {
-        content: '✓';
-        color: #10b981;
-        font-weight: bold;
-        font-size: 10px;
+      .features-list ul {
+        margin: 0;
+        padding-left: 16px;
+        font-size: 11px;
+        color: #4b5563;
+      }
+
+      .features-list li {
+        margin-bottom: 4px;
+        line-height: 1.3;
       }
 
       .chat-button {
-        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        width: 100%;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
         color: white;
         border: none;
-        padding: 12px 24px;
-        border-radius: 25px;
-        font-weight: 600;
+        border-radius: 12px;
+        padding: 14px 20px;
         font-size: 14px;
+        font-weight: 600;
         cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
         transition: all 0.3s ease;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-        width: 100%;
         position: relative;
         overflow: hidden;
-      }
-
-      .chat-button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
       }
 
       .chat-button::before {
         content: '';
         position: absolute;
-        top: 50%;
+        top: 0;
         left: -100%;
         width: 100%;
         height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-        transform: translateY(-50%);
-        animation: shimmer 2s infinite;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.6s;
+      }
+
+      .chat-button:hover::before {
+        left: 100%;
+      }
+
+      .chat-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+      }
+
+      .chat-button:active {
+        transform: translateY(0);
       }
 
       .chat-icon {
-        display: inline-block;
-        margin-right: 8px;
-        animation: bounce-icon 2s ease-in-out infinite;
+        font-size: 16px;
+        animation: bounce-icon 2s infinite ease-in-out;
       }
 
       .close-popup {
         position: absolute;
         top: 12px;
-        right: 16px;
+        right: 12px;
         background: rgba(255, 255, 255, 0.2);
         border: none;
         color: white;
@@ -289,11 +322,6 @@ export default function CustomN8NChat() {
         }
       }
 
-      @keyframes shimmer {
-        0% { left: -100%; }
-        100% { left: 100%; }
-      }
-
       @keyframes slide-in {
         from {
           transform: translateX(100%) scale(0.8);
@@ -338,59 +366,54 @@ export default function CustomN8NChat() {
     `;
     document.head.appendChild(style);
 
-    let chatInstance: any;
-
     // Initialize n8n chat
-    setTimeout(() => {
-      chatInstance = createChat({
-        webhookUrl: 'https://dtrconsultationanz.app.n8n.cloud/webhook/6e1fc8fa-b79b-4bba-9b8b-066b2560964c/chat',
-        target: '#n8n-chat',
-        mode: 'window',
-        showWelcomeScreen: false,
-        loadPreviousSession: true,
-        defaultLanguage: 'en',
-        initialMessages: [
-          'Hello! 👋',
-          "I'm Alex from DTR Consultation. How can I assist you with your consultation needs today?"
-        ],
-        i18n: {
-          en: {
-            title: 'Alex',
-            subtitle: 'DTR Expert',
-            footer: 'DTR Consultation',
-            getStarted: 'Chat with Alex',
-            inputPlaceholder: 'Ask Alex about our services...'
-          }
-        },
-        metadata: {
-          company: 'DTR Consultation',
-          agent: 'Alex',
-          location: 'Australia'
-        },
-        enableStreaming: false,
-        allowFileUploads: false
-      });
+    const initTimer = setTimeout(() => {
+      try {
+        createChat({
+          webhookUrl: 'https://dtrconsultationanz.app.n8n.cloud/webhook/6e1fc8fa-b79b-4bba-9b8b-066b2560964c/chat',
+          target: '#n8n-chat',
+          mode: 'window',
+          showWelcomeScreen: false,
+          loadPreviousSession: true,
+          defaultLanguage: 'en',
+          initialMessages: [
+            'Hello! 👋',
+            "I'm Alex from DTR Consultation. How can I assist you with your consultation needs today?"
+          ],
+          i18n: {
+            en: {
+              title: 'Alex',
+              subtitle: 'DTR Expert',
+              footer: 'DTR Consultation',
+              getStarted: 'Chat with Alex',
+              inputPlaceholder: 'Ask Alex about our services...'
+            }
+          },
+          metadata: {
+            company: 'DTR Consultation',
+            agent: 'Alex',
+            location: 'Australia'
+          },
+          enableStreaming: false,
+          allowFileUploads: false
+        });
 
-      // Hide the default chat toggle initially
-      setTimeout(() => {
-        const defaultToggle = document.querySelector('.n8n-chat button, [data-testid="chat-toggle"]');
-        if (defaultToggle) {
-          (defaultToggle as HTMLElement).style.display = 'none';
-        }
-      }, 500);
+        // Hide the default chat toggle initially
+        setTimeout(() => {
+          const defaultToggle = document.querySelector('.n8n-chat button, [data-testid="chat-toggle"]') as HTMLElement;
+          if (defaultToggle) {
+            defaultToggle.style.display = 'none';
+          }
+        }, 500);
+      } catch (error) {
+        console.error('Error initializing n8n chat:', error);
+      }
     }, 1000);
 
-    // Show the vector popup after page loads (multiple attempts)
-    setTimeout(() => {
-      showVectorPopup();
-    }, 2000);
-    
-    setTimeout(() => {
-      showVectorPopup();
-    }, 4000);
-
-    // Force show popup after 10 seconds if still not visible
-    setTimeout(() => {
+    // Show popup after delays
+    const popup1 = setTimeout(showVectorPopup, 2000);
+    const popup2 = setTimeout(showVectorPopup, 4000);
+    const popup3 = setTimeout(() => {
       const popup = document.getElementById('vectorPopup');
       if (popup && !popup.classList.contains('show')) {
         console.log('Force showing Alex popup!');
@@ -398,129 +421,75 @@ export default function CustomN8NChat() {
       }
     }, 10000);
 
-    const showVectorPopup = () => {
-      const popup = document.getElementById('vectorPopup');
-      if (popup && !popup.classList.contains('show')) {
-        console.log('Showing Alex popup!'); // Debug log
-        popup.classList.add('show', 'slide-in');
-        setIsPopupShown(true);
-        
-        // Auto-hide after 8 seconds if no interaction
-        setTimeout(() => {
-          if (popup.classList.contains('show')) {
-            popup.style.transform = 'translateY(10px) scale(0.95)';
-            popup.style.opacity = '0.8';
-            
-            // Add gentle pulse to get attention
-            setInterval(() => {
-              if (popup.classList.contains('show')) {
-                popup.style.transform = 'translateY(0) scale(1.02)';
-                setTimeout(() => {
-                  popup.style.transform = 'translateY(0) scale(1)';
-                }, 200);
-              }
-            }, 4000);
-          }
-        }, 8000);
-      }
-    };
+    // Set global functions
+    (window as any).openChat = openChat;
+    (window as any).hidePopup = hidePopup;
 
-    // Global functions
-    (window as any).openChat = function() {
-      const popup = document.getElementById('vectorPopup');
-      const defaultToggle = document.querySelector('.n8n-chat button, [data-testid="chat-toggle"]');
+    // Show popup on hover over bottom right
+    const hoverTimer = setTimeout(() => {
+      const hoverArea = document.createElement('div');
+      hoverArea.style.cssText = `
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 150px;
+        height: 150px;
+        z-index: 9998;
+        pointer-events: all;
+      `;
       
-      // Hide popup with animation
-      if (popup) {
-        popup.style.transform = 'translateY(20px) scale(0.9)';
-        popup.style.opacity = '0';
-        setTimeout(() => {
-          popup.classList.remove('show');
-        }, 300);
-      }
-      
-      // Show and click the chat toggle
-      if (defaultToggle) {
-        (defaultToggle as HTMLElement).style.display = 'block';
-        setTimeout(() => {
-          (defaultToggle as HTMLElement).click();
-        }, 100);
-      }
-    };
-
-    (window as any).closePopup = function() {
-      const popup = document.getElementById('vectorPopup');
-      if (popup) {
-        popup.style.transform = 'translateX(100%) scale(0.8)';
-        popup.style.opacity = '0';
-        setTimeout(() => {
-          popup.classList.remove('show');
-          
-          // Show regular chat toggle
-          const defaultToggle = document.querySelector('.n8n-chat button, [data-testid="chat-toggle"]');
-          if (defaultToggle) {
-            (defaultToggle as HTMLElement).style.display = 'block';
-          }
-        }, 300);
-      }
-    };
-
-    // Show popup again when user hovers over bottom right corner
-    const handleMouseMove = (e: MouseEvent) => {
-      const windowWidth = window.innerWidth;
-      const windowHeight = window.innerHeight;
-      
-      // Check if mouse is in bottom right corner
-      if (e.clientX > windowWidth - 100 && e.clientY > windowHeight - 100) {
-        const popup = document.getElementById('vectorPopup');
-        if (popup && !popup.classList.contains('show') && isPopupShown) {
-          setTimeout(() => {
-            if (!document.querySelector('.n8n-chat-window:not([style*="display: none"])')) {
-              showVectorPopup();
-            }
-          }, 1000);
+      hoverArea.addEventListener('mouseenter', () => {
+        if (!isPopupShown) {
+          showVectorPopup();
         }
-      }
-    };
+      });
+      
+      document.body.appendChild(hoverArea);
+    }, 5000);
 
-    document.addEventListener('mousemove', handleMouseMove);
-
+    // Cleanup function
     return () => {
-      document.removeEventListener('mousemove', handleMouseMove);
-      if (chatInstance) {
-        const container = document.querySelector('#n8n-chat');
-        if (container) container.innerHTML = '';
+      clearTimeout(initTimer);
+      clearTimeout(popup1);
+      clearTimeout(popup2);
+      clearTimeout(popup3);
+      clearTimeout(hoverTimer);
+      
+      if (style.parentNode) {
+        style.parentNode.removeChild(style);
       }
     };
-  }, [isPopupShown]);
+  }, [showVectorPopup, openChat, hidePopup, isPopupShown]);
 
   return (
     <>
       <div id="n8n-chat"></div>
       
-      {/* Vector Popup Assistant */}
-      <div className="vector-popup" id="vectorPopup">
-        <button className="close-popup" onClick={() => (window as any).closePopup()}>×</button>
+      {/* Vector Popup */}
+      <div id="vectorPopup" className="vector-popup">
+        <button className="close-popup" onClick={hidePopup}>×</button>
         
         <div className="popup-header">
-          <div className="avatar-container">
-            {/* SVG Avatar */}
-            <svg className="avatar-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-              {/* Head */}
-              <circle cx="50" cy="35" r="18" fill="#fdbcb4"/>
+          <div className="popup-avatar">
+            <svg width="40" height="40" viewBox="0 0 100 100">
+              {/* Face */}
+              <circle cx="50" cy="40" r="20" fill="#fdbcb4"/>
               
               {/* Hair */}
-              <path d="M32 25 C32 15, 68 15, 68 25 C68 20, 65 18, 60 20 C55 15, 45 15, 40 20 C35 18, 32 20, 32 25" fill="#8B4513"/>
+              <path d="M30,25 Q50,15 70,25 Q75,30 70,35 Q50,30 30,35 Q25,30 30,25" fill="#8b4513"/>
               
               {/* Eyes */}
-              <circle cx="44" cy="32" r="2" fill="#2D3748"/>
-              <circle cx="56" cy="32" r="2" fill="#2D3748"/>
+              <circle cx="43" cy="38" r="2" fill="#000"/>
+              <circle cx="57" cy="38" r="2" fill="#000"/>
               
               {/* Smile */}
-              <path d="M45 38 Q50 42, 55 38" stroke="#2D3748" strokeWidth="1.5" fill="none"/>
+              <path d="M42,46 Q50,52 58,46" stroke="#000" strokeWidth="1.5" fill="none"/>
               
-              {/* Body/Suit */}
-              <rect x="35" y="50" width="30" height="35" rx="5" fill="#2563eb"/>
+              {/* Suit */}
+              <rect x="35" y="55" width="30" height="40" fill="#1e3a8a"/>
+              
+              {/* Shirt */}
+              <rect x="42" y="55" width="16" height="40" fill="#ffffff"/>
               
               {/* Tie */}
               <polygon points="48,55 52,55 51,70 49,70" fill="#dc2626"/>
@@ -579,7 +548,7 @@ export default function CustomN8NChat() {
             </ul>
           </div>
 
-          <button className="chat-button" onClick={() => (window as any).openChat()}>
+          <button className="chat-button" onClick={openChat}>
             <span className="chat-icon">💬</span>Start Chat with Alex
           </button>
         </div>
@@ -587,3 +556,5 @@ export default function CustomN8NChat() {
     </>
   );
 }
+
+export { CustomN8NChat };
