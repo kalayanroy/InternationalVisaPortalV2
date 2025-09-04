@@ -28,7 +28,7 @@ export default function FloatingButtons() {
         href={whatsappLink}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-5 right-5 bg-[#25D366] hover:bg-[#20b954] text-white p-4 rounded-full shadow-lg z-40 transition-all duration-300 hover:scale-110"
+        className="fixed bottom-20 right-5 bg-[#25D366] hover:bg-[#20b954] text-white p-4 rounded-full shadow-lg z-40 transition-all duration-300 hover:scale-110"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -65,7 +65,7 @@ export default function FloatingButtons() {
       </a>
 
       {/* Chatbot Button - positioned under WhatsApp button */}
-      <button
+      {/*<button
         onClick={() => setIsChatOpen(!isChatOpen)}
         className="fixed bottom-20 right-5 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white p-4 rounded-full shadow-lg z-30 transition-all duration-300 hover:scale-110"
       >
@@ -73,7 +73,7 @@ export default function FloatingButtons() {
       </button>
 
       {/* Chatbot Popup - positioned under other buttons */}
-      {isChatOpen && (
+      {/*{isChatOpen && (
         <div
           className="fixed bottom-36 right-5 bg-white shadow-2xl rounded-lg overflow-hidden z-20"
           style={{
@@ -96,7 +96,7 @@ export default function FloatingButtons() {
             }}
           ></zapier-interfaces-chatbot-embed>
         </div>
-      )}
+      )}*/}
     </>
   );
 }

@@ -782,6 +782,7 @@
 }
 
 /*! Package version @n8n/chat@0.50.0 */
+@charset "UTF-8";
 
 .n8n-chat pre code.hljs {
   display: block;
@@ -2915,8 +2916,8 @@ ul.user-stack-list li:hover {
   background: var(--chat--toggle--background);
   color: var(--chat--toggle--color);
   cursor: pointer;
-  width: var(--chat--toggle--width);
-  height: var(--chat--toggle--height);
+  width: 56px;
+  height: 56px;
   border-radius: var(--chat--toggle--border-radius, 50%);
   display: inline-flex;
   align-items: center;

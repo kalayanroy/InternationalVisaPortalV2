@@ -80,7 +80,7 @@ import CookiePolicy from "@/pages/cookie-policy";
 import NewCountry from "@/pages/new-country";
 import MissionVision from "@/pages/mission-vision";
 import CustomN8NChat from "@/components/CustomN8NChat";
-import ZapierChat from "@/components/ZapierChat.jsx";
+import ZapierChat from "@/components/ZapierChat";
 function Router() {
   return (
     <Switch>
