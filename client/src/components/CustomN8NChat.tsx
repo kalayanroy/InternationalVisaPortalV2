@@ -27,14 +27,19 @@ export default function CustomN8NChat() {
         width: 380px;
         background: #ffffff;
         border-radius: 20px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-        border: 1px solid rgba(37, 99, 235, 0.1);
-        z-index: 10000;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(37, 99, 235, 0.2);
+        z-index: 99999;
         transform: translateY(20px) scale(0.9);
         opacity: 0;
         transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         overflow: hidden;
         max-height: 500px;
+        pointer-events: none;
+      }
+
+      .vector-popup.show {
+        pointer-events: all;
       }
 
       .vector-popup.show {
@@ -375,36 +380,48 @@ export default function CustomN8NChat() {
       }, 500);
     }, 1000);
 
-    // Show the vector popup after page loads
+    // Show the vector popup after page loads (multiple attempts)
     setTimeout(() => {
       showVectorPopup();
-    }, 2500);
+    }, 2000);
+    
+    setTimeout(() => {
+      showVectorPopup();
+    }, 4000);
+
+    // Force show popup after 10 seconds if still not visible
+    setTimeout(() => {
+      const popup = document.getElementById('vectorPopup');
+      if (popup && !popup.classList.contains('show')) {
+        console.log('Force showing Alex popup!');
+        showVectorPopup();
+      }
+    }, 10000);
 
     const showVectorPopup = () => {
-      if (!isPopupShown) {
-        const popup = document.getElementById('vectorPopup');
-        if (popup) {
-          popup.classList.add('show', 'slide-in');
-          setIsPopupShown(true);
-          
-          // Auto-hide after 8 seconds if no interaction
-          setTimeout(() => {
-            if (popup.classList.contains('show')) {
-              popup.style.transform = 'translateY(10px) scale(0.95)';
-              popup.style.opacity = '0.8';
-              
-              // Add gentle pulse to get attention
-              setInterval(() => {
-                if (popup.classList.contains('show')) {
-                  popup.style.transform = 'translateY(0) scale(1.02)';
-                  setTimeout(() => {
-                    popup.style.transform = 'translateY(0) scale(1)';
-                  }, 200);
-                }
-              }, 4000);
-            }
-          }, 8000);
-        }
+      const popup = document.getElementById('vectorPopup');
+      if (popup && !popup.classList.contains('show')) {
+        console.log('Showing Alex popup!'); // Debug log
+        popup.classList.add('show', 'slide-in');
+        setIsPopupShown(true);
+        
+        // Auto-hide after 8 seconds if no interaction
+        setTimeout(() => {
+          if (popup.classList.contains('show')) {
+            popup.style.transform = 'translateY(10px) scale(0.95)';
+            popup.style.opacity = '0.8';
+            
+            // Add gentle pulse to get attention
+            setInterval(() => {
+              if (popup.classList.contains('show')) {
+                popup.style.transform = 'translateY(0) scale(1.02)';
+                setTimeout(() => {
+                  popup.style.transform = 'translateY(0) scale(1)';
+                }, 200);
+              }
+            }, 4000);
+          }
+        }, 8000);
       }
     };
 
