@@ -83,7 +83,7 @@ export default function FloatingButtons() {
             flexDirection: "column",
           }}
         >
-          {/*<zapier-interfaces-chatbot-embed
+          <zapier-interfaces-chatbot-embed
             is-popup="false"
             chatbot-id="cme7bt12a001twuhbvm9dk6jv"
             width="300px"
@@ -94,8 +94,7 @@ export default function FloatingButtons() {
               width: "100%",
               height: "100%",
             }}
-          ></zapier-interfaces-chatbot-embed>*/}
-          <Chatbot />
+          ></zapier-interfaces-chatbot-embed>
         </div>
       )}
     </>

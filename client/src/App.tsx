@@ -79,7 +79,7 @@ import TermsConditions from "@/pages/terms-conditions";
 import CookiePolicy from "@/pages/cookie-policy";
 import NewCountry from "@/pages/new-country";
 import MissionVision from "@/pages/mission-vision";
-import ZapierChatbotFloating from "@/components/ZapierChat";
+import CustomN8NChat from "@/components/CustomN8NChat";
 function Router() {
   return (
     <Switch>
@@ -239,7 +239,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <FloatingButton />
-        <ZapierChatbotFloating /> {/* Floating chatbot */}
+        <CustomN8NChat /> {/* Custom n8n chatbot with Alex */}
         <Router />
       </TooltipProvider>
     </QueryClientProvider>
