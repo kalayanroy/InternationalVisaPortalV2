@@ -198,10 +198,13 @@ export default function StudyDestinations() {
                 </div>
 
                 {/* Top Universities */}
-                <div>
+                {/* Top Universities */}
+                <div className="hidden md:block">
                   <div className="flex items-center gap-2 mb-2">
                     <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                    <span className="text-sm font-medium text-gray-700">Top Unis:</span>
+                    <span className="text-sm font-medium text-gray-700">
+                      Top Unis:
+                    </span>
                   </div>
                   <ul className="text-sm text-gray-600 space-y-1 ml-4">
                     {country.topUnis.map((uni, index) => (
@@ -215,7 +218,9 @@ export default function StudyDestinations() {
                   <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
                   <span className="text-sm">
                     <span className="font-medium text-gray-700">Tuition: </span>
-                    <span className="text-gray-600">{truncateText(country.tuition, 12)}</span>
+                    <span className="text-gray-600">
+                      {truncateText(country.tuition, 12)}
+                    </span>
                   </span>
                 </div>
 

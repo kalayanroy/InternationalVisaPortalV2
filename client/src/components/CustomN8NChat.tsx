@@ -422,6 +422,7 @@ export default function CustomN8NChat() {
           // Auto-hide after 8 seconds if no interaction
           setTimeout(() => {
             if (popup.classList.contains("show")) {
+              popup.style.visibility = "hidden";
               popup.style.transform = "translateY(10px) scale(0.95)";
               popup.style.opacity = "0.8";
 
