@@ -475,6 +475,13 @@ export default function FindPerfectMatch() {
     setShowResults(false);
   };
 
+  const truncateText = (text: string, length: number) => {
+    if (typeof window !== "undefined" && window.innerWidth < 640) {
+      return text.length > length ? text.slice(0, length) + "…" : text;
+    }
+    return text;
+  };
+
   const filteredData = getFilteredData();
 
   return (
@@ -735,32 +742,32 @@ export default function FindPerfectMatch() {
               </h3>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {allCountries.slice(0, 4).map((country) => (
                 <Card
                   key={country.code}
                   className="hover:shadow-lg transition-all duration-300 cursor-pointer group border-gray-200 hover:border-blue-300"
                   onClick={() => handleCountryClick(country.name)}
                 >
-                  <CardContent className="p-6">
+                  <CardContent className="p-4 md:p-6">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-3 md:gap-4">
                         <img
                           src={(country as any).logo}
                           alt={`${(country as any).logo} logo`}
                           width={80}
                           height={50}
-                          className="w12 h12 object-contain rounded-md"
+                          className="w-12 h-12 object-contain rounded-md"
                         />
                         <div>
-                          <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                          <h4 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors text-sm md:text-base">
                             {country.name}
                           </h4>
-                          <p className="text-sm text-blue-600 font-medium">
+                          <p className="text-xs text-blue-600 font-medium md:text-sm">
                             {country.universities}
                           </p>
-                          <p className="text-sm text-gray-600 mt-1">
-                            {country.description}
+                          <p className="text-xs text-gray-600 mt-1 md:text-sm">
+                            {truncateText(country.description, 50)}
                           </p>
                         </div>
                       </div>

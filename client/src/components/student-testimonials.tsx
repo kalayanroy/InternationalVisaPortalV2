@@ -224,18 +224,30 @@ export default function StudentTestimonials() {
         </div>
 
         {/* Statistics */}
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div className="mt-16 grid grid-cols-3 gap-4 text-center">
           <div className="space-y-2">
-            <div className="text-3xl font-bold text-blue-600">4.9/5</div>
-            <div className="text-sm text-gray-600">Average Rating</div>
+            <div className="text-2xl sm:text-3xl font-bold text-blue-600">
+              4.9/5
+            </div>
+            <div className="text-xs sm:text-sm text-gray-600">
+              Average Rating
+            </div>
           </div>
           <div className="space-y-2">
-            <div className="text-3xl font-bold text-green-600">2,500+</div>
-            <div className="text-sm text-gray-600">Happy Students</div>
+            <div className="text-2xl sm:text-3xl font-bold text-green-600">
+              2,500+
+            </div>
+            <div className="text-xs sm:text-sm text-gray-600">
+              Happy Students
+            </div>
           </div>
           <div className="space-y-2">
-            <div className="text-3xl font-bold text-purple-600">95%+</div>
-            <div className="text-sm text-gray-600">Recommendation Rate</div>
+            <div className="text-2xl sm:text-3xl font-bold text-purple-600">
+              95%+
+            </div>
+            <div className="text-xs sm:text-sm text-gray-600">
+              Recommendation Rate
+            </div>
           </div>
         </div>
       </div>

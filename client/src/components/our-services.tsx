@@ -137,7 +137,7 @@ export default function OurServices() {
             ${isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-12 scale-95"}
           `}
         >
-          <CardContent className="p-8">
+          <CardContent className="p-4 sm:p-8">
             {/* Icon */}
             <div
               className={`
@@ -171,7 +171,7 @@ export default function OurServices() {
             <div className="space-y-4">
               <h3
                 className={`
-                text-xl font-bold transition-all duration-300
+                text-lg sm:text-xl font-bold
                 ${
                   service.id === 1
                     ? "text-blue-800"
@@ -191,12 +191,12 @@ export default function OurServices() {
                 {service.title}
               </h3>
 
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-xs sm:text-sm text-gray-600">
                 {service.description}
               </p>
 
               {/* Features List */}
-              <div className="space-y-2 pt-2">
+              <div className="space-y-1 sm:space-y-2">
                 {service.features.map((feature, idx) => (
                   <div
                     key={idx}
@@ -260,7 +260,7 @@ export default function OurServices() {
         </div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {services.map((service, index) => (
             <ServiceCard key={service.id} service={service} index={index} />
           ))}

@@ -330,6 +330,35 @@ export default function CustomN8NChat() {
         opacity: 0.8 !important;
         line-height: 1.2 !important;
       }
+      /* Mobile Responsive Styling */
+      @media (max-width: 640px) {
+        /* n8n chat window */
+        .n8n-chat .chat-window,
+        .n8n-chat [data-testid="chat-window"],
+        .chat-window {
+          width: 80% !important;   /* ছোট করলাম */
+          height: 70% !important;  /* লম্বাও কমানো হলো */
+          bottom: 80px !important; /* toggle button এর সাথে overlap না করে */
+          right: 10px !important;
+          left:10px !important;
+          border-radius: 16px !important;
+        }
+
+        /* chat header compact */
+        .n8n-chat .chat-header,
+        .chat-window-header {
+          height: 35px !important;
+          padding: 6px 12px !important;
+        }
+
+        /* chat input ছোট */
+        .n8n-chat .chat-input,
+        .n8n-chat [data-testid="chat-input"] {
+          font-size: 14px !important;
+          padding: 8px 12px !important;
+        }
+      }
+
     `;
     document.head.appendChild(style);
 

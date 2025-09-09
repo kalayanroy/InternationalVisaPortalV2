@@ -122,6 +122,12 @@ const studyDestinations = [
     route: "/study-destinations",
   },
 ];
+const truncateText = (text: string, length: number) => {
+  if (typeof window !== "undefined" && window.innerWidth < 640) {
+    return text.length > length ? text.slice(0, length) + "…" : text;
+  }
+  return text;
+};
 
 export default function StudyDestinations() {
   return (
@@ -149,7 +155,7 @@ export default function StudyDestinations() {
         </div>
 
         {/* Country Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {studyDestinations.map((country) => (
             <Card
               key={country.code}
@@ -187,7 +193,7 @@ export default function StudyDestinations() {
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
                   <span className="text-sm font-medium">
-                    English: {country.englishReq}
+                    English: {truncateText(country.englishReq, 10)}
                   </span>
                 </div>
 
@@ -195,13 +201,11 @@ export default function StudyDestinations() {
                 <div>
                   <div className="flex items-center gap-2 mb-2">
                     <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                    <span className="text-sm font-medium text-gray-700">
-                      Top Unis:
-                    </span>
+                    <span className="text-sm font-medium text-gray-700">Top Unis:</span>
                   </div>
                   <ul className="text-sm text-gray-600 space-y-1 ml-4">
                     {country.topUnis.map((uni, index) => (
-                      <li key={index}>• {uni}</li>
+                      <li key={index}>• {truncateText(uni, 15)}</li>
                     ))}
                   </ul>
                 </div>
@@ -211,7 +215,7 @@ export default function StudyDestinations() {
                   <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
                   <span className="text-sm">
                     <span className="font-medium text-gray-700">Tuition: </span>
-                    <span className="text-gray-600">{country.tuition}</span>
+                    <span className="text-gray-600">{truncateText(country.tuition, 12)}</span>
                   </span>
                 </div>
 
