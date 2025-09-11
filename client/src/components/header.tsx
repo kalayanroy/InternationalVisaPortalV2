@@ -81,15 +81,25 @@ export default function Header() {
             <div className="flex items-center space-x-4 lg:space-x-6">
               <div className="flex items-center space-x-2">
                 <Phone className="h-4 w-4" />
-                <span className="hidden lg:inline">+ 1300 138 867</span>
-                <span className="lg:hidden">Call Us</span>
+                <a
+                  href="tel:+1300138867"
+                  className="hover:text-teal-600 transition-colors"
+                >
+                  <span className="hidden lg:inline">+1300 138 867</span>
+                  <span className="lg:hidden">Call Us</span>
+                </a>
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="h-4 w-4" />
-                <span className="hidden xl:inline">
-                  application@dtrconsultation.com
-                </span>
-                <span className="xl:hidden">Email</span>
+                <a
+                  href="mailto:application@dtrconsultation.com"
+                  className="hover:text-teal-600 transition-colors"
+                >
+                  <span className="hidden xl:inline">
+                    application@dtrconsultation.com
+                  </span>
+                  <span className="xl:hidden">Email</span>
+                </a>
               </div>
             </div>
             <div className="flex items-center">

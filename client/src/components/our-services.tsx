@@ -251,10 +251,10 @@ export default function OurServices() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
             Our Services
           </h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
             Comprehensive support for your study abroad journey
           </p>
         </div>
@@ -268,39 +268,41 @@ export default function OurServices() {
 
         {/* Bottom CTA */}
         <div className="text-center mt-16 px-4 sm:px-0 overflow-x-auto">
-          <div className="inline-flex items-center gap-4 sm:gap-8 bg-white rounded-2xl p-4 sm:p-8 shadow-xl min-w-max">
+          <div className="inline-flex items-center gap-3 sm:gap-6 bg-white rounded-2xl p-3 sm:p-6 shadow-xl min-w-max">
             <div className="text-center">
-              <div className="text-2xl sm:text-3xl font-bold text-blue-600">
+              <div className="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600">
                 15+
               </div>
-              <div className="text-xs sm:text-sm text-gray-600">
+              <div className="text-[10px] sm:text-xs md:text-sm text-gray-600">
                 Years Experience
               </div>
             </div>
-            <div className="w-px h-6 sm:h-12 bg-gray-200"></div>
+            <div className="w-px h-5 sm:h-10 bg-gray-200"></div>
             <div className="text-center">
-              <div className="text-2xl sm:text-3xl font-bold text-green-600">
+              <div className="text-xl sm:text-2xl md:text-3xl font-bold text-green-600">
                 10,000+
               </div>
-              <div className="text-xs sm:text-sm text-gray-600">
+              <div className="text-[10px] sm:text-xs md:text-sm text-gray-600">
                 Students Served
               </div>
             </div>
-            <div className="w-px h-6 sm:h-12 bg-gray-200"></div>
+            <div className="w-px h-5 sm:h-10 bg-gray-200"></div>
             <div className="text-center">
-              <div className="text-2xl sm:text-3xl font-bold text-purple-600">
+              <div className="text-xl sm:text-2xl md:text-3xl font-bold text-purple-600">
                 98%
               </div>
-              <div className="text-xs sm:text-sm text-gray-600">
+              <div className="text-[10px] sm:text-xs md:text-sm text-gray-600">
                 Success Rate
               </div>
             </div>
-            <div className="w-px h-6 sm:h-12 bg-gray-200"></div>
+            <div className="w-px h-5 sm:h-10 bg-gray-200"></div>
             <div className="text-center">
-              <div className="text-2xl sm:text-3xl font-bold text-orange-600">
+              <div className="text-xl sm:text-2xl md:text-3xl font-bold text-orange-600">
                 50+
               </div>
-              <div className="text-xs sm:text-sm text-gray-600">Countries</div>
+              <div className="text-[10px] sm:text-xs md:text-sm text-gray-600">
+                Countries
+              </div>
             </div>
           </div>
         </div>

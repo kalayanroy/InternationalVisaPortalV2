@@ -489,14 +489,15 @@ export default function FindPerfectMatch() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent mb-4">
             Find Your University
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
             Search universities, courses, and countries to discover your ideal
             study destination
           </p>
         </div>
+
 
         {/* Search Tabs */}
         <div className="flex justify-center mb-6">

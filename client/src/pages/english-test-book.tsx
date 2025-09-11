@@ -18,7 +18,7 @@ import {
   Target,
   MessageSquare,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import Header from "@/components/header";
 import { Switch, Route, useLocation } from "wouter";
 import heroImage from "@assets/English-Test.jpg";
@@ -68,6 +68,7 @@ export default function EnglishTestBook() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
@@ -148,19 +149,20 @@ export default function EnglishTestBook() {
     bookingMutation.mutate(data);
   };
 
-  const handleBookNow = (test: any) => {
+  const handleBookNow = useCallback((test: any) => {
     // Map test names to URL-friendly slugs
     const testSlugMap: { [key: string]: string } = {
-      "IELTS Academic": "ielts",
-      "TOEFL iBT": "toefl",
+      "IELTS": "ielts",
+      "TOEFL": "toefl", 
       "PTE Academic": "pte",
       "Duolingo English Test": "duolingo",
     };
 
     const slug = testSlugMap[test.name] || "ielts";
+    console.log('Navigating to:', `/english-test-book/${slug}`, 'for test:', test.name); // Debug log
     setLocation(`/english-test-book/${slug}`);
-  };
-  const availableTests = [
+  }, [setLocation]);
+  const availableTests = useMemo(() => [
     {
       name: "IELTS",
       description:
@@ -193,9 +195,9 @@ export default function EnglishTestBook() {
       color: "bg-cyan-500",
       logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
     },
-  ];
+  ], []);
 
-  const freeResources = [
+  const freeResources = useMemo(() => [
     {
       title: "IELTS Prep Kit",
       description:
@@ -229,9 +231,9 @@ export default function EnglishTestBook() {
       //"https://drive.google.com/file/d/1u-5kQMFgkUys07iTMSttjNPxrCQuOU2r/view",
       logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
     },
-  ];
+  ], []);
 
-  const paidCourses = [
+  const paidCourses = useMemo(() => [
     {
       title: "IELTS Express Crash Course",
       description:
@@ -264,9 +266,9 @@ export default function EnglishTestBook() {
       color: "bg-cyan-50 border-cyan-200",
       logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
     },
-  ];
+  ], []);
 
-  const testimonials = [
+  const testimonials = useMemo(() => [
     {
       name: "Sarah Johnson",
       test: "IELTS Score: 8.5",
@@ -291,13 +293,11 @@ export default function EnglishTestBook() {
       feedback:
         "The TOEFL intensive prep course exceeded my expectations. The strategies and practice materials were top-notch, and I achieved my dream score of 110. Highly recommended for serious students!",
     },
-  ];
+  ], []);
 
-  const [, setLocation] = useLocation();
-
-  const handleResourceClick = () => {
+  const handleResourceClick = useCallback(() => {
     setLocation("/resources");
-  };
+  }, [setLocation]);
 
   return (
     <>

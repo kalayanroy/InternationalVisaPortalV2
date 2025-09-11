@@ -28,7 +28,7 @@ export default function FloatingButtons() {
         href={whatsappLink}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-20 right-5 bg-[#25D366] hover:bg-[#20b954] text-white p-4 rounded-full shadow-lg z-40 transition-all duration-300 hover:scale-110"
+        className="fixed bottom-20 right-4 bg-[#25D366] hover:bg-[#20b954] text-white p-4 rounded-full shadow-lg z-40 transition-all duration-300 hover:scale-110"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

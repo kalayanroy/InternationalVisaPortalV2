@@ -409,7 +409,7 @@ export default function CustomN8NChat() {
 
     // Show the vector popup after page loads
     setTimeout(() => {
-      showVectorPopup();
+      //showVectorPopup();
     }, 2500);
 
     const showVectorPopup = () => {

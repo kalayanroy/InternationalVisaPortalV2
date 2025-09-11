@@ -11,7 +11,7 @@ import migrationServicesImage from "@assets/Migration-Services.jpg";
 import careerCounselingImage from "@assets/Career-Counselling.jpg";
 
 import mobileScreen from "@assets/Web_1.jpg";
-import mobileScreen2 from "@assets/Visa-Services_11.jpg";
+import mobileScreen2 from "@assets/Visa-Services_1.jpg";
 import mobileScreen1 from "@assets/Web.jpg";
 
 const slides = [
@@ -43,7 +43,7 @@ const slides = [
     badge: "Visa Services",
     primaryButtonLink: "/migration-service",
     secondaryButtonLink: "/migration-service",
-    mobileScreenImage: mobileScreen,
+    mobileScreenImage: mobileScreen2,
   },
   {
     id: 3,
@@ -182,7 +182,7 @@ export default function Hero() {
                 : currentSlideData.backgroundImage
             }
             alt={currentSlideData.title}
-            className="w-full h-full object-contain sm:object-cover"
+            className="w-full h-full object-cover"
           />
         </div>
       </div>

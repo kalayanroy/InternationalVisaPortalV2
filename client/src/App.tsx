@@ -201,7 +201,7 @@ function FloatingButton() {
           <button
             onClick={handleClick}
             className="bg-teal-600 hover:bg-teal-700 text-white
-          px-4 py-3 rounded-full shadow-2xl transition-all duration-300
+          px-4 py-4 rounded-full shadow-2xl transition-all duration-300
           font-semibold text-sm border-2 border-white/20 backdrop-blur-sm cursor-pointer flex items-center space-x-2"
           >
             <BookOpen className="w-6 h-6" /> {/* Icon */}
