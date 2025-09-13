@@ -449,6 +449,7 @@ export default function AdminDashboard() {
                                     size="sm"
                                     onClick={() => openStudentPortal(application)}
                                     className="bg-orange-600 hover:bg-orange-700"
+                                    data-testid={`button-view-application-${application.id}`}
                                   >
                                     <Eye className="h-4 w-4 mr-2" />
                                     View

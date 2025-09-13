@@ -557,7 +557,7 @@ export default function CustomN8NChat() {
       <div className="vector-popup" id="vectorPopup">
         <button
           className="close-popup"
-          onClick={() => (window as any).closePopup()}
+          onClick={() => hideVectorPopup()}
         >
           ×
         </button>

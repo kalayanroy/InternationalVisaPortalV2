@@ -69,7 +69,7 @@ export default function StudentPortal() {
 
   // Fetch student application details
   const { data: studentData, isLoading: studentLoading } = useQuery<StudentApplication>({
-    queryKey: [`/api/admin/applications/${studentId}`],
+    queryKey: [`/api/student-applications/${studentId}`],
     enabled: isAuthenticated && isAdmin && !!studentId,
   });
 
