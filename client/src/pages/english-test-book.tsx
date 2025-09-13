@@ -149,151 +149,173 @@ export default function EnglishTestBook() {
     bookingMutation.mutate(data);
   };
 
-  const handleBookNow = useCallback((test: any) => {
-    // Map test names to URL-friendly slugs
-    const testSlugMap: { [key: string]: string } = {
-      "IELTS": "ielts",
-      "TOEFL": "toefl", 
-      "PTE Academic": "pte",
-      "Duolingo English Test": "duolingo",
-    };
+  const handleBookNow = useCallback(
+    (test: any) => {
+      // Map test names to URL-friendly slugs
+      const testSlugMap: { [key: string]: string } = {
+        IELTS: "ielts",
+        TOEFL: "toefl",
+        "PTE Academic": "pte",
+        "Duolingo English Test": "duolingo",
+      };
 
-    const slug = testSlugMap[test.name] || "ielts";
-    console.log('Navigating to:', `/english-test-book/${slug}`, 'for test:', test.name); // Debug log
-    setLocation(`/english-test-book/${slug}`);
-  }, [setLocation]);
-  const availableTests = useMemo(() => [
-    {
-      name: "IELTS",
-      description:
-        "International English Language Testing System for academic and general purposes worldwide",
-      icon: <BookOpen className="h-8 w-8" />,
-      color: "bg-cyan-500",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/IELTS_logo.svg/1920px-IELTS_logo.svg.png",
+      const slug = testSlugMap[test.name] || "ielts";
+      console.log(
+        "Navigating to:",
+        `/english-test-book/${slug}`,
+        "for test:",
+        test.name,
+      ); // Debug log
+      setLocation(`/english-test-book/${slug}`);
     },
-    {
-      name: "PTE Academic",
-      description:
-        "Pearson Test of English Academic for university admissions and visa applications",
-      icon: <BarChart3 className="h-8 w-8" />,
-      color: "bg-cyan-500",
-      logo: "https://edubenchmark.com/blog/wp-content/uploads/2018/08/pte-test-do.webp",
-    },
-    {
-      name: "TOEFL",
-      description:
-        "Test of English as a Foreign Language for academic institutions worldwide",
-      icon: <CheckCircle className="h-8 w-8" />,
-      color: "bg-cyan-500",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/TOEFL_Logo.svg/1200px-TOEFL_Logo.svg.png?20140125030623",
-    },
-    {
-      name: "Duolingo English Test",
-      description:
-        "Convenient online English proficiency test accepted by universities globally",
-      icon: <Star className="h-8 w-8" />,
-      color: "bg-cyan-500",
-      logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
-    },
-  ], []);
+    [setLocation],
+  );
+  const availableTests = useMemo(
+    () => [
+      {
+        name: "IELTS",
+        description:
+          "International English Language Testing System for academic and general purposes worldwide",
+        icon: <BookOpen className="h-8 w-8" />,
+        color: "bg-cyan-500",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/IELTS_logo.svg/1920px-IELTS_logo.svg.png",
+      },
+      {
+        name: "PTE Academic",
+        description:
+          "Pearson Test of English Academic for university admissions and visa applications",
+        icon: <BarChart3 className="h-8 w-8" />,
+        color: "bg-cyan-500",
+        logo: "https://edubenchmark.com/blog/wp-content/uploads/2018/08/pte-test-do.webp",
+      },
+      {
+        name: "TOEFL",
+        description:
+          "Test of English as a Foreign Language for academic institutions worldwide",
+        icon: <CheckCircle className="h-8 w-8" />,
+        color: "bg-cyan-500",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/TOEFL_Logo.svg/1200px-TOEFL_Logo.svg.png?20140125030623",
+      },
+      {
+        name: "Duolingo English Test",
+        description:
+          "Convenient online English proficiency test accepted by universities globally",
+        icon: <Star className="h-8 w-8" />,
+        color: "bg-cyan-500",
+        logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
+      },
+    ],
+    [],
+  );
 
-  const freeResources = useMemo(() => [
-    {
-      title: "IELTS Prep Kit",
-      description:
-        "Complete practice tests, writing samples, and speaking tips for all modules",
-      icon: <FileText className="h-8 w-8" />,
-      sourceLink: `${iletsFile}`,
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/IELTS_logo.svg/1920px-IELTS_logo.svg.png",
-    },
-    {
-      title: "PTE Study Guide",
-      description: "Comprehensive guide with mock tests and proven strategies",
-      icon: <Star className="h-8 w-8" />,
-      sourceLink: `${pteFile}`,
-      //pteFile,
-      logo: "https://edubenchmark.com/blog/wp-content/uploads/2018/08/pte-test-do.webp",
-    },
-    {
-      title: "TOEFL Essentials",
-      description:
-        "Essential vocabulary lists and practice questions for all sections",
-      icon: <BookOpen className="h-8 w-8" />,
-      sourceLink:
-        "https://bayanebartar.org/file-dl/library/TOFEL1/Essential-Words-for-the-TOEFL-7th/Essential-Words-For-The-TOEFL-th.pdf",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/TOEFL_Logo.svg/1200px-TOEFL_Logo.svg.png?20140125030623",
-    },
-    {
-      title: "Duolingo Prep",
-      description: "Quick preparation guide and sample tests for fast results",
-      icon: <CheckCircle className="h-8 w-8" />,
-      sourceLink: `${duolingoFile}`,
-      //"https://drive.google.com/file/d/1u-5kQMFgkUys07iTMSttjNPxrCQuOU2r/view",
-      logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
-    },
-  ], []);
+  const freeResources = useMemo(
+    () => [
+      {
+        title: "IELTS Prep Kit",
+        description:
+          "Complete practice tests, writing samples, and speaking tips for all modules",
+        icon: <FileText className="h-8 w-8" />,
+        sourceLink: `${iletsFile}`,
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/IELTS_logo.svg/1920px-IELTS_logo.svg.png",
+      },
+      {
+        title: "PTE Study Guide",
+        description:
+          "Comprehensive guide with mock tests and proven strategies",
+        icon: <Star className="h-8 w-8" />,
+        sourceLink: `${pteFile}`,
+        //pteFile,
+        logo: "https://edubenchmark.com/blog/wp-content/uploads/2018/08/pte-test-do.webp",
+      },
+      {
+        title: "TOEFL Essentials",
+        description:
+          "Essential vocabulary lists and practice questions for all sections",
+        icon: <BookOpen className="h-8 w-8" />,
+        sourceLink:
+          "https://bayanebartar.org/file-dl/library/TOFEL1/Essential-Words-for-the-TOEFL-7th/Essential-Words-For-The-TOEFL-th.pdf",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/TOEFL_Logo.svg/1200px-TOEFL_Logo.svg.png?20140125030623",
+      },
+      {
+        title: "Duolingo Prep",
+        description:
+          "Quick preparation guide and sample tests for fast results",
+        icon: <CheckCircle className="h-8 w-8" />,
+        sourceLink: `${duolingoFile}`,
+        //"https://drive.google.com/file/d/1u-5kQMFgkUys07iTMSttjNPxrCQuOU2r/view",
+        logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
+      },
+    ],
+    [],
+  );
 
-  const paidCourses = useMemo(() => [
-    {
-      title: "IELTS Express Crash Course",
-      description:
-        "Intensive 2-week course covering all four skills with personalized feedback and expert guidance",
-      price: "$50",
-      color: "bg-cyan-50 border-cyan-200",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/IELTS_logo.svg/1920px-IELTS_logo.svg.png",
-    },
-    {
-      title: "PTE Academic Masterclass",
-      description:
-        "Comprehensive course with AI-powered practice sessions and expert guidance for guaranteed results",
-      price: "$45",
-      color: "bg-cyan-50 border-cyan-200",
-      logo: "https://edubenchmark.com/blog/wp-content/uploads/2018/08/pte-test-do.webp",
-    },
-    {
-      title: "TOEFL iBT Intensive Prep",
-      description:
-        "Complete preparation with full-length practice tests and proven strategies for high scores",
-      price: "$55",
-      color: "bg-cyan-50 border-cyan-200",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/TOEFL_Logo.svg/1200px-TOEFL_Logo.svg.png?20140125030623",
-    },
-    {
-      title: "Duolingo 7-Day Challenge",
-      description:
-        "Fast-track preparation with daily practice sessions, tips, and mock tests for quick success",
-      price: "$35",
-      color: "bg-cyan-50 border-cyan-200",
-      logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
-    },
-  ], []);
+  const paidCourses = useMemo(
+    () => [
+      {
+        title: "IELTS Express Crash Course",
+        description:
+          "Intensive 2-week course covering all four skills with personalized feedback and expert guidance",
+        price: "$50",
+        color: "bg-cyan-50 border-cyan-200",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/IELTS_logo.svg/1920px-IELTS_logo.svg.png",
+      },
+      {
+        title: "PTE Academic Masterclass",
+        description:
+          "Comprehensive course with AI-powered practice sessions and expert guidance for guaranteed results",
+        price: "$45",
+        color: "bg-cyan-50 border-cyan-200",
+        logo: "https://edubenchmark.com/blog/wp-content/uploads/2018/08/pte-test-do.webp",
+      },
+      {
+        title: "TOEFL iBT Intensive Prep",
+        description:
+          "Complete preparation with full-length practice tests and proven strategies for high scores",
+        price: "$55",
+        color: "bg-cyan-50 border-cyan-200",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/TOEFL_Logo.svg/1200px-TOEFL_Logo.svg.png?20140125030623",
+      },
+      {
+        title: "Duolingo 7-Day Challenge",
+        description:
+          "Fast-track preparation with daily practice sessions, tips, and mock tests for quick success",
+        price: "$35",
+        color: "bg-cyan-50 border-cyan-200",
+        logo: "https://www.nafsa.org/sites/default/files/styles/partner_logo/public/media/image/DET-Logo-3.png?itok=kk-mW2Ql",
+      },
+    ],
+    [],
+  );
 
-  const testimonials = useMemo(() => [
-    {
-      name: "Sarah Johnson",
-      test: "IELTS Score: 8.5",
-      initial: "S",
-      color: "bg-cyan-500",
-      feedback:
-        "DTR Consultancy's preparation course was exceptional. The personalized feedback and comprehensive practice tests helped me achieve my target score for university admission in just 3 weeks!",
-    },
-    {
-      name: "M Arafat",
-      test: "PTE Score: 79",
-      initial: "M",
-      color: "bg-cyan-500",
-      feedback:
-        "The PTE Masterclass was incredibly comprehensive and well-structured. I improved my score by 20 points and successfully got my visa approved. The AI-powered practice was a game-changer!",
-    },
-    {
-      name: "Aisha Patel",
-      test: "TOEFL Score: 110",
-      initial: "A",
-      color: "bg-cyan-500",
-      feedback:
-        "The TOEFL intensive prep course exceeded my expectations. The strategies and practice materials were top-notch, and I achieved my dream score of 110. Highly recommended for serious students!",
-    },
-  ], []);
+  const testimonials = useMemo(
+    () => [
+      {
+        name: "Sarah Johnson",
+        test: "IELTS Score: 8.5",
+        initial: "S",
+        color: "bg-cyan-500",
+        feedback:
+          "DTR Consultancy's preparation course was exceptional. The personalized feedback and comprehensive practice tests helped me achieve my target score for university admission in just 3 weeks!",
+      },
+      {
+        name: "M Arafat",
+        test: "PTE Score: 79",
+        initial: "M",
+        color: "bg-cyan-500",
+        feedback:
+          "The PTE Masterclass was incredibly comprehensive and well-structured. I improved my score by 20 points and successfully got my visa approved. The AI-powered practice was a game-changer!",
+      },
+      {
+        name: "Aisha Patel",
+        test: "TOEFL Score: 110",
+        initial: "A",
+        color: "bg-cyan-500",
+        feedback:
+          "The TOEFL intensive prep course exceeded my expectations. The strategies and practice materials were top-notch, and I achieved my dream score of 110. Highly recommended for serious students!",
+      },
+    ],
+    [],
+  );
 
   const handleResourceClick = useCallback(() => {
     setLocation("/resources");
@@ -305,54 +327,53 @@ export default function EnglishTestBook() {
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
         <div
-          className="relative h-[70vh] overflow-hidden text-white py-16 pt-20 mt-0 bg-cover bg-center bg-no-repeat"
+          className="relative h-[40vh] sm:h-[60vh] lg:h-[70vh] overflow-hidden text-white py-10 sm:py-16 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-            imageRendering: "auto",
+            backgroundImage: `linear-gradient(rgba(6,182,212,0.3), rgba(14,165,233,0.3)), url(${heroImage})`,
           }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center h-full">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center h-full">
               {/* Left Side Content */}
               <div className="text-left">
-                <h1 className="text-4xl text-black md:text-6xl font-bold mb-6 leading-tight">
+                <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-black mb-3 leading-snug">
                   Master Your English Test
                 </h1>
 
-                <p className="text-xl mb-8 text-black/90 leading-relaxed max-w-lg">
+                <p className="text-sm sm:hidden text-black/90 mb-6 max-w-md leading-relaxed">
+                  Expert guidance to prepare for IELTS, TOEFL, PTE & Duolingo.
+                </p>
+
+                <p className="hidden sm:block text-base md:text-lg text-black/90 mb-6 max-w-md leading-relaxed">
                   Comprehensive preparation resources and expert guidance for
                   IELTS, TOEFL, PTE, and Duolingo English Test.
                 </p>
 
-                <div className="flex flex-col sm:flex-row gap-4 mb-12">
+                <div className="flex flex-col sm:flex-row sm:gap-3 gap-2 items-start sm:items-start">
                   <Button
                     onClick={() => {
                       document
                         .getElementById("available-tests")
-                        ?.scrollIntoView({
-                          behavior: "smooth",
-                        });
+                        ?.scrollIntoView({ behavior: "smooth" });
                     }}
-                    size="lg"
-                    className="bg-white text-black hover:bg-white-100 hover:text-teal-600 px-8 py-4 text-lg font-semibold"
+                    size="sm"
+                    className="w-1/2 sm:w-auto bg-white text-black hover:bg-gray-100 hover:text-teal-600 px-6 py-3 text-sm sm:text-base font-semibold shadow-md"
                   >
                     Book Test Now
                   </Button>
+
                   <Button
                     onClick={handleResourceClick}
-                    size="lg"
+                    size="sm"
                     variant="outline"
-                    className="border-white text-black hover:bg-white hover:text-teal-600 px-8 py-4 text-lg font-semibold"
+                    className="w-1/2 sm:w-auto border-white text-black hover:bg-white hover:text-teal-600 px-6 py-3 text-sm sm:text-base font-semibold"
                   >
                     Free Resources
                   </Button>
                 </div>
               </div>
 
-              {/* Right Side - Empty space for background image */}
+              {/* Right Side (empty for bg image) */}
               <div className="hidden lg:block"></div>
             </div>
           </div>

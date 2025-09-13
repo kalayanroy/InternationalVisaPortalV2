@@ -1594,7 +1594,7 @@ export default function MigrationServiceDetails() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gray-50 pt-8">
+      <div className="min-h-screen bg-gray-50 pt-12 lg:pt-8">
         {/* Breadcrumb */}
         <div className="bg-white border-b">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -1612,33 +1612,65 @@ export default function MigrationServiceDetails() {
         </div>
 
         {/* Header Section */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 py-8">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="flex items-center space-x-3 mb-4">
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 py-8 h-[40vh] lg:h-auto">
+          <div className="max-w-7xl mx-auto px-6 lg:px-8 h-full flex items-center">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              {/* Left Content */}
+              <div className="flex flex-col space-y-4 text-center lg:text-left">
+                {/* Badges */}
+                <div className="flex flex-wrap justify-center lg:justify-start gap-2">
                   {service.badges.map((badge, index) => (
                     <Badge
                       key={index}
-                      className={`${index === 0 ? "bg-blue-100 text-blue-800" : "bg-green-100 text-green-800"}`}
+                      className={`${
+                        index === 0
+                          ? "bg-blue-100 text-blue-800"
+                          : "bg-green-100 text-green-800"
+                      }`}
                     >
                       {badge}
                     </Badge>
                   ))}
                 </div>
-                <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+
+                {/* Title */}
+                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
                   {service.name}
                 </h1>
-                <p className="hidden sm:block text-lg text-gray-600 max-w-3xl">
+
+                {/* Description */}
+                <p className="text-base sm:text-lg text-gray-600 max-w-xl mx-auto lg:mx-0">
                   {service.description}
                 </p>
+
+                {/* Back Button (mobile bottom) */}
+                <div className="lg:hidden">
+                  <Link href="/migration-service">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="text-sm transform transition-transform duration-200 hover:scale-105"
+                    >
+                      <ArrowLeft className="h-4 w-4 mr-2" />
+                      Back to Services
+                    </Button>
+                  </Link>
+                </div>
               </div>
-              <Link href="/migration-service">
-                <Button variant="outline" size="sm">
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  Back to Services
-                </Button>
-              </Link>
+
+              {/* Back Button (desktop right) */}
+              <div className="hidden lg:block self-start">
+                <Link href="/migration-service">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="text-sm transform transition-transform duration-200 hover:scale-105"
+                  >
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Back to Services
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
