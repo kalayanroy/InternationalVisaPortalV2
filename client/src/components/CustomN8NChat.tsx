@@ -29,7 +29,7 @@ export default function CustomN8NChat() {
         border-radius: 20px;
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
         border: 1px solid rgba(37, 99, 235, 0.1);
-        z-index: 10000;
+        z-index: 1000;
         transform: translateY(20px) scale(0.9);
         opacity: 0;
         transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -385,6 +385,7 @@ export default function CustomN8NChat() {
             footer: "DTR Consultation",
             getStarted: "Chat with Alex",
             inputPlaceholder: "Ask Alex about our services...",
+            closeButtonTooltip: "Close chat",
           },
         },
         metadata: {
