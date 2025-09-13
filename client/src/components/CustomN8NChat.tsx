@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { createChat } from "@n8n/chat";
 
 export default function CustomN8NChat() {
   const [isPopupShown, setIsPopupShown] = useState(false);
+  const chatInitialized = useRef(false);
+  const chatInstance = useRef<any>(null);
 
   useEffect(() => {
     // Add custom styles
@@ -362,11 +364,15 @@ export default function CustomN8NChat() {
     `;
     document.head.appendChild(style);
 
-    let chatInstance: any;
+    // Prevent duplicate initialization
+    if (chatInitialized.current) return;
+    chatInitialized.current = true;
 
     // Initialize n8n chat
     setTimeout(() => {
-      chatInstance = createChat({
+      if (chatInstance.current) return; // Additional guard
+      
+      const instance = createChat({
         webhookUrl:
           "https://dtrconsultationanz.app.n8n.cloud/webhook/6e1fc8fa-b79b-4bba-9b8b-066b2560964c/chat",
         target: "#n8n-chat",
@@ -396,8 +402,10 @@ export default function CustomN8NChat() {
         enableStreaming: false,
         allowFileUploads: false,
       });
+      
+      chatInstance.current = instance;
 
-      // Hide the default chat toggle initially
+      // Hide the default chat toggle initially and add pointer-events management
       setTimeout(() => {
         const defaultToggle = document.querySelector(
           '.n8n-chat button, [data-testid="chat-toggle"]',
@@ -405,8 +413,30 @@ export default function CustomN8NChat() {
         if (defaultToggle) {
           (defaultToggle as HTMLElement).style.display = "none";
         }
+        
+        // Add pointer-events management for mobile click fix
+        const chatContainer = document.querySelector('.n8n-chat');
+        if (chatContainer) {
+          (chatContainer as HTMLElement).style.pointerEvents = 'none';
+          // Only enable pointer events on the toggle button
+          const toggleBtn = chatContainer.querySelector('[data-testid="chat-toggle"]');
+          if (toggleBtn) {
+            (toggleBtn as HTMLElement).style.pointerEvents = 'auto';
+          }
+        }
       }, 500);
     }, 1000);
+
+    // Cleanup function
+    return () => {
+      if (chatInstance.current && typeof chatInstance.current.unmount === 'function') {
+        chatInstance.current.unmount();
+      } else if (chatInstance.current && typeof chatInstance.current.destroy === 'function') {
+        chatInstance.current.destroy();
+      }
+      chatInitialized.current = false;
+      chatInstance.current = null;
+    };
 
     // Show the vector popup after page loads
     setTimeout(() => {
