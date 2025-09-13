@@ -10,9 +10,11 @@ import studyAbroadImage from "@assets/Study-Abroad.jpg";
 import migrationServicesImage from "@assets/Migration-Services.jpg";
 import careerCounselingImage from "@assets/Career-Counselling.jpg";
 
-import mobileScreen from "@assets/Web_1.jpg";
-import mobileScreen2 from "@assets/Visa-Services_1.jpg";
-import mobileScreen1 from "@assets/Web.jpg";
+import mobileScreen from "@assets/Success_stories512.jpg";
+import mobileScreen2 from "@assets/Visa_Services512.jpg";
+import mobileScreen3 from "@assets/Study_Abroad512.jpg";
+import mobileScreen4 from "@assets/Migration_Services512.jpg";
+import mobileScreen5 from "@assets/Career_Counselling512.jpg";
 
 const slides = [
   {
@@ -58,7 +60,7 @@ const slides = [
     badge: "Study Abroad",
     primaryButtonLink: "/study-destinations",
     secondaryButtonLink: "/study-destinations",
-    mobileScreenImage: mobileScreen,
+    mobileScreenImage: mobileScreen3,
   },
   {
     id: 4,
@@ -73,7 +75,7 @@ const slides = [
     badge: "Migration Services",
     primaryButtonLink: "/migration-service",
     secondaryButtonLink: "/migration-service",
-    mobileScreenImage: mobileScreen,
+    mobileScreenImage: mobileScreen4,
   },
   {
     id: 5,
@@ -88,7 +90,7 @@ const slides = [
     badge: "Career Counseling",
     primaryButtonLink: "/consultation",
     secondaryButtonLink: "/contact-fixed",
-    mobileScreenImage: mobileScreen,
+    mobileScreenImage: mobileScreen5,
   },
 ];
 
