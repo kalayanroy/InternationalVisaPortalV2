@@ -82,10 +82,10 @@ export default function Header() {
               <div className="flex items-center space-x-2">
                 <Phone className="h-4 w-4" />
                 <a
-                  href="tel: 1300138867"
+                  href="tel:+1300138867"
                   className="hover:text-teal-600 transition-colors"
                 >
-                  <span className="hidden lg:inline">1300 138 867</span>
+                  <span className="hidden lg:inline">+1300 138 867</span>
                   <span className="lg:hidden">Call Us</span>
                 </a>
               </div>
@@ -475,7 +475,7 @@ export default function Header() {
               {/* Mobile Contact Info - Only for larger mobile screens */}
               <div className="hidden sm:flex items-center space-x-3 mr-2">
                 <a
-                  href="tel: 1300138867"
+                  href="tel:+1300138867"
                   className="flex items-center text-xs text-gray-600 hover:text-teal-600"
                 >
                   <Phone className="h-3 w-3 mr-1" />
@@ -577,11 +577,11 @@ export default function Header() {
             <div className="border-b border-gray-100 pb-3 mb-3 sm:hidden">
               <div className="grid grid-cols-1 gap-2 text-xs text-gray-600">
                 <a
-                  href="tel: 1300138867"
+                  href="tel:+1300138867"
                   className="flex items-center space-x-2 hover:text-teal-600 p-2 hover:bg-gray-50 rounded"
                 >
                   <Phone className="h-3 w-3 text-teal-600" />
-                  <span> 1300 138 867</span>
+                  <span>+ 1300 138 867</span>
                 </a>
                 <a
                   href="mailto:application@dtrconsultation.com"
