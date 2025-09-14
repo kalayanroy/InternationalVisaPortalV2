@@ -472,6 +472,14 @@ export default function CustomN8NChat() {
       }
     };
 
+    const hideVectorPopup = () => {
+      const popup = document.getElementById("vectorPopup");
+      if (popup) {
+        popup.classList.remove("show", "slide-in");
+        setIsPopupShown(false);
+      }
+    };
+
     // Global functions
     (window as any).openChat = function () {
       const popup = document.getElementById("vectorPopup");
