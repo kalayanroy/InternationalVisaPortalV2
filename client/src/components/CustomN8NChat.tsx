@@ -21,27 +21,15 @@ export default function CustomN8NChat() {
         --chat--header--padding: 8px 16px;
       }
 
-      /* Vector Popup Assistant */
+      /* Vector Popup Assistant - mobile friendly */
       .vector-popup {
-        position: fixed;
-        bottom: 120px;
-        right: 20px;
-        width: 380px;
-        background: #ffffff;
-        border-radius: 20px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-        border: 1px solid rgba(37, 99, 235, 0.1);
-        z-index: 1000;
-        transform: translateY(20px) scale(0.9);
-        opacity: 0;
-        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        overflow: hidden;
-        max-height: 500px;
+        pointer-events: none;
+        visibility: hidden;
       }
 
       .vector-popup.show {
-        transform: translateY(0) scale(1);
-        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
       }
 
       .vector-popup::before {
