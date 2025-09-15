@@ -370,14 +370,14 @@ export default function AustraliaUniversities() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                 <div className="text-left">
-                  <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight">
+                  <h1 className="text-xl xs:text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 md:mb-6 leading-tight">
                     Study in Australia with
                     <br />
                     DTR Consultancy
                   </h1>
 
-                  {/* Description: hidden on mobile */}
-                  <p className="hidden sm:block text-base md:text-lg lg:text-xl text-white mb-6 sm:mb-8 leading-relaxed max-w-xl">
+                  {/* Description: visible on mobile with smaller text */}
+                  <p className="text-sm xs:text-base sm:text-lg md:text-xl text-white/90 mb-4 sm:mb-6 md:mb-8 leading-relaxed max-w-xl">
                     Your trusted partner for international education and migration services in
                     Australia. Turn your dreams into reality with world-class education.
                   </p>
@@ -387,7 +387,8 @@ export default function AustraliaUniversities() {
                     <Button
                       onClick={handleClick}
                       size="sm" // smaller on mobile
-                      className="bg-black hover:bg-gray-800 text-white px-4 py-2 text-sm font-semibold rounded-full sm:px-8 sm:py-3 sm:text-lg"
+                      className="bg-black hover:bg-gray-800 text-white px-6 py-3 text-sm xs:px-8 xs:py-4 xs:text-base sm:text-lg font-semibold rounded-full transition-all duration-200 hover:scale-105 shadow-lg touch-manipulation"
+                      data-testid="button-consultation"
                     >
                       Get Free Consultation
                     </Button>
@@ -399,18 +400,18 @@ export default function AustraliaUniversities() {
         </div>
 
         {/* Popular Courses Section */}
-        <div className="bg-white py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+        <div className="bg-white py-8 sm:py-12 md:py-16">
+          <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+            <div className="text-center mb-8 sm:mb-10 md:mb-12">
+              <h2 className="text-2xl xs:text-3xl sm:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
                 Popular Courses in Australia
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-base sm:text-lg text-gray-600">
                 Discover the most sought-after programs for international
                 students
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {popularCourses.map((course, index) => {
                 const IconComponent = course.icon;
                 return (
@@ -423,7 +424,7 @@ export default function AustraliaUniversities() {
                       <div className="mx-auto mb-4 p-4 bg-teal-100 rounded-full w-fit">
                         <IconComponent className="h-8 w-8 text-teal-600" />
                       </div>
-                      <CardTitle className="text-lg min-h-[48px] flex items-center justify-center text-center">
+                      <CardTitle className="text-base sm:text-lg min-h-[40px] sm:min-h-[48px] flex items-center justify-center text-center">
                         {course.title}
                       </CardTitle>
                     </CardHeader>
@@ -451,33 +452,33 @@ export default function AustraliaUniversities() {
         </div>
 
         {/* Admission Requirements Section */}
-        <div className="bg-gray-50 py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+        <div className="bg-gray-50 py-8 sm:py-12 md:py-16">
+          <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+            <div className="text-center mb-8 sm:mb-10 md:mb-12">
+              <h2 className="text-2xl xs:text-3xl sm:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
                 Admission Requirements
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-base sm:text-lg text-gray-600">
                 Everything you need to know for your application
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
               {admissionRequirements.map((requirement, index) => (
                 <Card
                   key={index}
                   className="border-gray-200 hover:shadow-lg transition-shadow text-center"
                 >
-                  <CardHeader className="pb-4">
-                    <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4 text-gray-600">
+                  <CardHeader className="pb-3 sm:pb-4">
+                    <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4 text-gray-600">
                       {requirement.icon}
                     </div>
-                    <CardTitle className="text-lg text-gray-900">
+                    <CardTitle className="text-sm sm:text-base md:text-lg text-gray-900 leading-tight">
                       {requirement.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                       {requirement.description}
                     </p>
                   </CardContent>
@@ -488,25 +489,25 @@ export default function AustraliaUniversities() {
         </div>
 
         {/* Top Universities Section */}
-        <div className="bg-white py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+        <div className="bg-white py-8 sm:py-12 md:py-16">
+          <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+            <div className="text-center mb-8 sm:mb-10 md:mb-12">
+              <h2 className="text-2xl xs:text-3xl sm:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
                 Top Australian Universities
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-base sm:text-lg text-gray-600">
                 Partner with world-renowned institutions
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {topUniversities.map((university, index) => (
                 <Card
                   key={index}
                   className={`${university.color} hover:shadow-lg transition-shadow`}
                 >
-                  <CardHeader className="text-center">
-                    <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center mx-auto mb-4 overflow-hidden border border-gray-200">
+                  <CardHeader className="text-center pb-3 sm:pb-4">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4 overflow-hidden border border-gray-200">
                       {university.universityLogo ? (
                         <img
                           src={university.universityLogo}
@@ -531,7 +532,7 @@ export default function AustraliaUniversities() {
                         {university.code}
                       </div>
                     </div>
-                    <CardTitle className="text-lg text-gray-900">
+                    <CardTitle className="text-base sm:text-lg text-gray-900 leading-tight">
                       {university.name}
                     </CardTitle>
                     <p className="text-sm text-gray-600">
