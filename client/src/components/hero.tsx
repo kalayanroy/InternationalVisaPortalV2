@@ -97,7 +97,6 @@ const slides = [
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set());
   const [isMobile, setIsMobile] = useState(false);
 
   // Detect mobile view
@@ -107,45 +106,6 @@ export default function Hero() {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-
-  // Preload image
-  const preloadImage = useCallback(
-    (src: string, index: number) => {
-      return new Promise<void>((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-          setLoadedImages((prev) => new Set(Array.from(prev).concat(index)));
-          resolve();
-        };
-        img.onerror = () => resolve();
-        img.decoding = "async";
-        img.fetchPriority = index === currentSlide ? "high" : "low";
-        img.src = src;
-      });
-    },
-    [currentSlide],
-  );
-
-  // Preload current + next image
-  useEffect(() => {
-    const currentIndex = currentSlide;
-    const nextIndex = (currentSlide + 1) % slides.length;
-
-    preloadImage(slides[currentIndex].backgroundImage, currentIndex);
-
-    setTimeout(() => {
-      preloadImage(slides[nextIndex].backgroundImage, nextIndex);
-    }, 100);
-  }, [currentSlide, preloadImage]);
-
-  // Preload all on mount
-  useEffect(() => {
-    slides.forEach((slide, index) => {
-      setTimeout(() => {
-        preloadImage(slide.backgroundImage, index);
-      }, index * 200);
-    });
-  }, [preloadImage]);
 
   // Auto slide
   useEffect(() => {
@@ -169,10 +129,6 @@ export default function Hero() {
       className="relative h-[40vh] md:h-[70vh] overflow-hidden mt-8"
       style={{ contain: "layout style paint" }}
     >
-      {/* Loading placeholder */}
-      {!loadedImages.has(currentSlide) && (
-        <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-teal-100 to-cyan-100 animate-pulse z-0" />
-      )}
 
       {/* Background Image */}
       <div className="absolute inset-0 w-full h-full z-0">
@@ -185,6 +141,9 @@ export default function Hero() {
             }
             alt={currentSlideData.title}
             className="w-full h-full object-cover"
+            loading={currentSlide === 0 ? "eager" : "lazy"}
+            fetchPriority={currentSlide === 0 ? "high" : "low"}
+            decoding="sync"
           />
         </div>
       </div>
