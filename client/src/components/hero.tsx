@@ -142,24 +142,12 @@ export default function Hero() {
             alt={currentSlideData.title}
             className="w-full h-full object-cover"
             loading={currentSlide === 0 ? "eager" : "lazy"}
-            fetchPriority={currentSlide === 0 ? "high" : "low"}
+            {...{ fetchpriority: currentSlide === 0 ? "high" : "low" }}
             decoding="sync"
           />
         </div>
       </div>
 
-      {/* Prefetch other images */}
-      {slides.map(
-        (slide, index) =>
-          index !== currentSlide && (
-            <link
-              key={index}
-              rel="prefetch"
-              href={slide.backgroundImage}
-              as="image"
-            />
-          ),
-      )}
 
       {/* Content */}
       <div className="relative z-10 h-full flex items-center">
