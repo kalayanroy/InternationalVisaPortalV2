@@ -27,11 +27,23 @@ import {
 import Header from "@/components/header";
 import { Switch, Route, useLocation } from "wouter";
 import heroImage from "@assets/Australia_1_1.jpg";
-import { useEffect } from "react";
+import mobileImage from "@assets/Australia512.jpg";
+import { useState, useEffect } from "react";
 
 export default function AustraliaUniversities() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+  }, []);
+
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkScreen = () => {
+      setIsMobile(window.innerWidth < 640); // sm breakpoint
+    };
+    checkScreen();
+    window.addEventListener("resize", checkScreen);
+    return () => window.removeEventListener("resize", checkScreen);
   }, []);
 
   const popularCourses = [
@@ -345,9 +357,11 @@ export default function AustraliaUniversities() {
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
         <div
-          className="relative h-[70vh] overflow-hidden text-white py-20 mt-02 bg-cover bg-center bg-no-repeat"
+          className="relative h-[40vh] md:h-[70vh] overflow-hidden text-white py-20 mt-2 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${heroImage})`,
+            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${
+              isMobile ? mobileImage : heroImage
+            })`,
             backgroundSize: "cover",
             backgroundPosition: "center center",
           }}
@@ -355,28 +369,25 @@ export default function AustraliaUniversities() {
           <div className="relative z-10 h-full flex items-center">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
-                {/* Left Content */}
                 <div className="text-left">
-                  {/* Title */}
                   <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight">
                     Study in Australia with
                     <br />
                     DTR Consultancy
                   </h1>
 
-                  {/* Description (short on mobile) */}
-                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white mb-6 sm:mb-8 leading-relaxed max-w-xl">
-                    Your trusted partner for international education and
-                    migration services in Australia. Turn your dreams into
-                    reality with world-class education.
+                  {/* Description: hidden on mobile */}
+                  <p className="hidden sm:block text-base md:text-lg lg:text-xl text-white mb-6 sm:mb-8 leading-relaxed max-w-xl">
+                    Your trusted partner for international education and migration services in
+                    Australia. Turn your dreams into reality with world-class education.
                   </p>
 
                   {/* Buttons */}
-                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
+                  <div className="flex justify-start">
                     <Button
                       onClick={handleClick}
-                      size="lg"
-                      className="bg-black hover:bg-gray-800 text-white px-8 py-3 text-lg font-semibold rounded-full"
+                      size="sm" // smaller on mobile
+                      className="bg-black hover:bg-gray-800 text-white px-4 py-2 text-sm font-semibold rounded-full sm:px-8 sm:py-3 sm:text-lg"
                     >
                       Get Free Consultation
                     </Button>

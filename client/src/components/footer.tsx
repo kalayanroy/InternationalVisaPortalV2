@@ -131,7 +131,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center">
                 <span className="mr-3 text-primary">📞</span>
-                <span>+ 1300 138 867</span>
+                <span> 1300 138 867</span>
               </div>
               <div className="flex items-center">
                 <span className="mr-3 text-primary">📞</span>
