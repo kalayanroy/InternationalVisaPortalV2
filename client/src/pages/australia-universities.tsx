@@ -387,7 +387,7 @@ export default function AustraliaUniversities() {
                     <Button
                       onClick={handleClick}
                       size="sm" // smaller on mobile
-                      className="bg-black hover:bg-gray-800 text-white px-6 py-3 text-sm xs:px-8 xs:py-4 xs:text-base sm:text-lg font-semibold rounded-full transition-all duration-200 hover:scale-105 shadow-lg touch-manipulation"
+                      className="bg-black hover:bg-gray-800 text-white min-h-[44px] px-6 py-3 text-sm xs:px-8 xs:py-4 xs:text-base sm:text-lg font-semibold rounded-full transition-all duration-200 hover:scale-105 shadow-lg touch-manipulation"
                       data-testid="button-consultation"
                     >
                       Get Free Consultation
@@ -478,7 +478,7 @@ export default function AustraliaUniversities() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    <p className="text-sm text-gray-600 leading-relaxed">
                       {requirement.description}
                     </p>
                   </CardContent>
@@ -556,23 +556,23 @@ export default function AustraliaUniversities() {
         </div>
 
         {/* Why Choose Australia Section */}
-        <div className="bg-white py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div className="bg-white py-8 sm:py-12 md:py-16">
+          <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-start">
               {/* World-Class Education System - Left Side */}
-              <div className="bg-teal-50 rounded-2xl p-8">
-                <div className="flex items-start space-x-4 mb-6">
-                  <div className="w-12 h-12 bg-gray-900 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <GraduationCap className="h-6 w-6 text-white" />
+              <div className="bg-teal-50 rounded-2xl p-4 sm:p-6 md:p-8">
+                <div className="flex items-start space-x-3 sm:space-x-4 mb-4 sm:mb-6">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gray-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <GraduationCap className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4 leading-tight">
                       World-Class Education System
                     </h3>
                   </div>
                 </div>
 
-                <p className="text-gray-700 mb-6 leading-relaxed">
+                <p className="text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 leading-relaxed">
                   Australia is home to 8 of the world's top 100 universities and
                   offers internationally recognized qualifications that are
                   valued by employers worldwide.
@@ -581,27 +581,27 @@ export default function AustraliaUniversities() {
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">
+                    <span className="text-sm md:text-base text-gray-700 leading-relaxed">
                       Innovative teaching methods and cutting-edge research
                       facilities
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">
+                    <span className="text-sm md:text-base text-gray-700 leading-relaxed">
                       Strong industry connections and practical learning
                       opportunities
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">
+                    <span className="text-sm md:text-base text-gray-700 leading-relaxed">
                       Globally recognized degrees and qualifications
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">
+                    <span className="text-sm md:text-base text-gray-700 leading-relaxed">
                       English-speaking environment for international students
                     </span>
                   </div>
@@ -715,25 +715,25 @@ export default function AustraliaUniversities() {
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">
+                    <span className="text-sm md:text-base text-gray-700 leading-relaxed">
                       Work up to 20 hours per week during studies
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">
+                    <span className="text-sm md:text-base text-gray-700 leading-relaxed">
                       Full-time work during semester breaks
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">
+                    <span className="text-sm md:text-base text-gray-700 leading-relaxed">
                       Post-study work visa for 2-4 years after graduation
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">
+                    <span className="text-sm md:text-base text-gray-700 leading-relaxed">
                       Pathway to permanent residency for skilled graduates
                     </span>
                   </div>
@@ -769,25 +769,25 @@ export default function AustraliaUniversities() {
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">
+                    <span className="text-sm md:text-base text-gray-700 leading-relaxed">
                       Safe and welcoming environment for international students
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">
+                    <span className="text-sm md:text-base text-gray-700 leading-relaxed">
                       Multicultural society with students from 200+ countries
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">
+                    <span className="text-sm md:text-base text-gray-700 leading-relaxed">
                       Beautiful beaches, national parks, and outdoor activities
                     </span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">
+                    <span className="text-sm md:text-base text-gray-700 leading-relaxed">
                       Modern cities with excellent public transport and
                       healthcare
                     </span>
