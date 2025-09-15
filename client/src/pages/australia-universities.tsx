@@ -370,16 +370,17 @@ export default function AustraliaUniversities() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                 <div className="text-left">
-                  <h1 className="text-xl xs:text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 md:mb-6 leading-tight">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight">
                     Study in Australia with
                     <br />
                     DTR Consultancy
                   </h1>
 
-                  {/* Description: visible on mobile with smaller text */}
-                  <p className="text-sm xs:text-base sm:text-lg md:text-xl text-white/90 mb-4 sm:mb-6 md:mb-8 leading-relaxed max-w-xl">
-                    Your trusted partner for international education and migration services in
-                    Australia. Turn your dreams into reality with world-class education.
+                  {/* Description: hidden on mobile */}
+                  <p className="hidden sm:block text-base md:text-lg lg:text-xl text-white mb-6 sm:mb-8 leading-relaxed max-w-xl">
+                    Your trusted partner for international education and
+                    migration services in Australia. Turn your dreams into
+                    reality with world-class education.
                   </p>
 
                   {/* Buttons */}
@@ -387,8 +388,7 @@ export default function AustraliaUniversities() {
                     <Button
                       onClick={handleClick}
                       size="sm" // smaller on mobile
-                      className="bg-black hover:bg-gray-800 text-white min-h-[44px] px-6 py-3 text-sm xs:px-8 xs:py-4 xs:text-base sm:text-lg font-semibold rounded-full transition-all duration-200 hover:scale-105 shadow-lg touch-manipulation"
-                      data-testid="button-consultation"
+                      className="bg-black hover:bg-gray-800 text-white px-4 py-2 text-sm font-semibold rounded-full sm:px-8 sm:py-3 sm:text-lg"
                     >
                       Get Free Consultation
                     </Button>
@@ -500,7 +500,8 @@ export default function AustraliaUniversities() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {/* 👇 grid-cols-2 on mobile, then 3 on large */}
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {topUniversities.map((university, index) => (
                 <Card
                   key={index}
@@ -514,7 +515,6 @@ export default function AustraliaUniversities() {
                           alt={university.name}
                           className="w-30 h-30 object-contain"
                           onError={(e) => {
-                            // Fallback to code display if logo fails to load
                             const target = e.target as HTMLElement;
                             target.style.display = "none";
                             const fallback =

@@ -3415,6 +3415,10 @@ export default function FindCourses() {
   const [selectedIntakeYear, setSelectedIntakeYear] = useState("");
   const [selectedCountry, setSelectedCountry] = useState("");
   const [showFilters, setShowFilters] = useState(false);
+  
+  // State for pagination
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
   // Options for react-select dropdowns
   const countryOptions = [
@@ -3478,7 +3482,13 @@ export default function FindCourses() {
     setSelectedIntakeMonth("");
     setSelectedIntakeYear("");
     setSelectedCountry("");
+    setCurrentPage(1); // Reset to first page when filters change
   };
+
+  // Reset to first page when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, selectedFaculties, selectedStudyLevel, selectedIntakeMonth, selectedIntakeYear, selectedCountry]);
 
   const filteredUniversities = universities.filter((uni) => {
     // Search query filter
@@ -3521,6 +3531,27 @@ export default function FindCourses() {
       matchesCountry
     );
   });
+
+  // Pagination calculations
+  const totalPages = Math.ceil(filteredUniversities.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const currentPageUniversities = filteredUniversities.slice(startIndex, endIndex);
+
+  // Pagination handlers
+  const handlePrevPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   return (
     <>
@@ -3826,6 +3857,11 @@ export default function FindCourses() {
                       ({filteredUniversities.length} Results)
                     </span>
                   </h2>
+                  {totalPages > 1 && (
+                    <div className="text-sm text-gray-500">
+                      Page {currentPage} of {totalPages} (Showing {startIndex + 1}-{Math.min(endIndex, filteredUniversities.length)} of {filteredUniversities.length})
+                    </div>
+                  )}
                 </div>
 
                 {/* Active Filters Display */}
@@ -3903,9 +3939,9 @@ export default function FindCourses() {
               </div>
 
               {/* University Cards Grid */}
-              {filteredUniversities.length > 0 && (
+              {currentPageUniversities.length > 0 && (
                 <div className="grid gap-6 md:grid-cols-2">
-                  {filteredUniversities.map((university) => (
+                  {currentPageUniversities.map((university) => (
                     <Card
                       key={university.id}
                       className="overflow-hidden hover:shadow-lg transition-shadow duration-300 border-l-4 border-l-teal-500 flex flex-col h-full"
@@ -4015,18 +4051,37 @@ export default function FindCourses() {
                 </div>
               )}
 
-              {/* Load More Button */}
-              {/*{filteredUniversities.length > 6 && (
-                <div className="text-center mt-8">
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="border-teal-200 text-teal-700 hover:bg-teal-50 hover:text-black"
-                  >
-                    Load More Universities
-                  </Button>
+              {/* Pagination Controls */}
+              {totalPages > 1 && (
+                <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-200">
+                  <div className="flex items-center gap-4">
+                    <Button
+                      variant="outline"
+                      onClick={handlePrevPage}
+                      disabled={currentPage === 1}
+                      className="border-teal-200 text-teal-700 hover:bg-teal-50 hover:text-black disabled:opacity-50 disabled:cursor-not-allowed"
+                      data-testid="button-prev-page"
+                    >
+                      Previous
+                    </Button>
+                    <span className="text-sm text-gray-600">
+                      Page {currentPage} of {totalPages}
+                    </span>
+                    <Button
+                      variant="outline"
+                      onClick={handleNextPage}
+                      disabled={currentPage === totalPages}
+                      className="border-teal-200 text-teal-700 hover:bg-teal-50 hover:text-black disabled:opacity-50 disabled:cursor-not-allowed"
+                      data-testid="button-next-page"
+                    >
+                      Next
+                    </Button>
+                  </div>
+                  <div className="text-sm text-gray-500">
+                    Showing {startIndex + 1}-{Math.min(endIndex, filteredUniversities.length)} of {filteredUniversities.length} universities
+                  </div>
                 </div>
-              )}*/}
+              )}
             </div>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   BookOpen,
   Laptop,
@@ -28,10 +28,22 @@ import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import heroImage from "@assets/US_1_1.jpg";
+import mobileImage from "@assets/US_512.jpg";
 export default function USAUniversity() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
   }, []);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkScreen = () => {
+      setIsMobile(window.innerWidth < 640); // sm breakpoint
+    };
+    checkScreen();
+    window.addEventListener("resize", checkScreen);
+    return () => window.removeEventListener("resize", checkScreen);
+  }, []);
+
   const popularCourses = [
     {
       title: "Business Administration",
@@ -491,9 +503,11 @@ export default function USAUniversity() {
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
         <div
-          className="relative h-[70vh] overflow-hidden text-white py-20 mt-05 bg-cover bg-center bg-no-repeat"
+          className="relative h-[40vh] md:h-[70vh] overflow-hidden text-white py-20 mt-05 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${heroImage})`,
+            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${
+              isMobile ? mobileImage : heroImage
+            })`,
             backgroundSize: "cover",
             backgroundPosition: "center center",
           }}
@@ -503,26 +517,25 @@ export default function USAUniversity() {
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                 {/* Left Content */}
                 <div className="text-left">
-                  {/* Title */}
-                  <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-bold text-black mb-4 sm:mb-6 leading-tight">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight">
                     Study in USA with
                     <br />
                     DTR Consultancy
                   </h1>
 
-                  {/* Description (short on mobile) */}
-                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-black/90 mb-6 sm:mb-8 leading-relaxed max-w-xl">
+                  {/* Description: hidden on mobile */}
+                  <p className="hidden sm:block text-base md:text-lg lg:text-xl text-white mb-6 sm:mb-8 leading-relaxed max-w-xl">
                     Your trusted partner for international education and
                     migration services in United States. Turn your dreams into
                     reality with world-class education.
                   </p>
 
                   {/* Buttons */}
-                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
+                  <div className="flex justify-start">
                     <Button
                       onClick={handleClick}
-                      size="lg"
-                      className="bg-black hover:bg-gray-800 text-white px-8 py-3 text-lg font-semibold rounded-full"
+                      size="sm" // smaller on mobile
+                      className="bg-black hover:bg-gray-800 text-white px-4 py-2 text-sm font-semibold rounded-full sm:px-8 sm:py-3 sm:text-lg"
                     >
                       Get Free Consultation
                     </Button>
@@ -582,33 +595,33 @@ export default function USAUniversity() {
         </div>
 
         {/* Admission Requirements Section */}
-        <div className="bg-gray-50 py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+        <div className="bg-gray-50 py-8 sm:py-12 md:py-16">
+          <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+            <div className="text-center mb-8 sm:mb-10 md:mb-12">
+              <h2 className="text-2xl xs:text-3xl sm:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
                 Admission Requirements
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-base sm:text-lg text-gray-600">
                 Everything you need to know for your application
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
               {admissionRequirements.map((requirement, index) => (
                 <Card
                   key={index}
                   className="border-gray-200 hover:shadow-lg transition-shadow text-center"
                 >
-                  <CardHeader className="pb-4">
-                    <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4 text-gray-600">
+                  <CardHeader className="pb-3 sm:pb-4">
+                    <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4 text-gray-600">
                       {requirement.icon}
                     </div>
-                    <CardTitle className="text-lg text-gray-900">
+                    <CardTitle className="text-sm sm:text-base md:text-lg text-gray-900 leading-tight">
                       {requirement.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-gray-600 leading-relaxed">
                       {requirement.description}
                     </p>
                   </CardContent>
@@ -617,34 +630,33 @@ export default function USAUniversity() {
             </div>
           </div>
         </div>
-
         {/* Top Universities Section */}
-        <div className="bg-white py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+        <div className="bg-white py-8 sm:py-12 md:py-16">
+          <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+            <div className="text-center mb-8 sm:mb-10 md:mb-12">
+              <h2 className="text-2xl xs:text-3xl sm:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
                 Top United States(USA) Universities
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-base sm:text-lg text-gray-600">
                 Partner with world-renowned institutions
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* 👇 grid-cols-2 on mobile, then 3 on large */}
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {topUniversities.map((university, index) => (
                 <Card
                   key={index}
                   className={`${university.color} hover:shadow-lg transition-shadow`}
                 >
-                  <CardHeader className="text-center">
-                    <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center mx-auto mb-4 overflow-hidden border border-gray-200">
+                  <CardHeader className="text-center pb-3 sm:pb-4">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4 overflow-hidden border border-gray-200">
                       {university.universityLogo ? (
                         <img
                           src={university.universityLogo}
                           alt={university.name}
                           className="w-30 h-30 object-contain"
                           onError={(e) => {
-                            // Fallback to code display if logo fails to load
                             const target = e.target as HTMLElement;
                             target.style.display = "none";
                             const fallback =
@@ -662,7 +674,7 @@ export default function USAUniversity() {
                         {university.code}
                       </div>
                     </div>
-                    <CardTitle className="text-lg text-gray-900">
+                    <CardTitle className="text-base sm:text-lg text-gray-900 leading-tight">
                       {university.name}
                     </CardTitle>
                     <p className="text-sm text-gray-600">
