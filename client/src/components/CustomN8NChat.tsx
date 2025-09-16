@@ -1,18 +1,8 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { createChat } from "@n8n/chat";
 
 export default function CustomN8NChat() {
   const [isPopupShown, setIsPopupShown] = useState(false);
-  const chatInitialized = useRef(false);
-  const chatInstance = useRef<any>(null);
-
-  const hideVectorPopup = () => {
-    const popup = document.getElementById("vectorPopup");
-    if (popup) {
-      popup.classList.remove("show", "slide-in");
-      setIsPopupShown(false);
-    }
-  };
 
   useEffect(() => {
     // Add custom styles
@@ -29,15 +19,37 @@ export default function CustomN8NChat() {
         --chat--header--padding: 8px 16px;
       }
 
-      /* Vector Popup Assistant - mobile friendly */
+      /* Vector Popup Assistant */
       .vector-popup {
-        pointer-events: none;
-        visibility: hidden;
+        position: fixed;
+        bottom: 120px;
+        right: 20px;
+        width: 380px;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(37, 99, 235, 0.1);
+        z-index: 10000;
+        transform: translateY(20px) scale(0.9);
+        opacity: 0;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow: hidden;
+        max-height: 500px;
       }
-
+/* Mobile view */
+@media (max-width: 600px) {
+  .vector-popup {
+  position: fixed;
+    
+    bottom: 90px;           /* স্ক্রিনের নিচের দিকে একটু উপরে রাখবে */
+    right: 10px;             /* স্ক্রিনের ডান দিকে কাছাকাছি রাখবে */
+    max-height: 400px;       /* height কমাবে */
+    border-radius: 16px;     /* ছোট border-radius */
+  }
+}
       .vector-popup.show {
-        pointer-events: auto;
-        visibility: visible;
+        transform: translateY(0) scale(1);
+        opacity: 1;
       }
 
       .vector-popup::before {
@@ -334,18 +346,17 @@ export default function CustomN8NChat() {
         .n8n-chat .chat-window,
         .n8n-chat [data-testid="chat-window"],
         .chat-window {
-          width: 80% !important;   /* ছোট করলাম */
+          width: 90% !important;   /* ছোট করলাম */
           height: 70% !important;  /* লম্বাও কমানো হলো */
           bottom: 80px !important; /* toggle button এর সাথে overlap না করে */
           right: 10px !important;
-          left:10px !important;
           border-radius: 16px !important;
         }
 
         /* chat header compact */
         .n8n-chat .chat-header,
         .chat-window-header {
-          height: 35px !important;
+          height: 45px !important;
           padding: 6px 12px !important;
         }
 
@@ -356,19 +367,15 @@ export default function CustomN8NChat() {
           padding: 8px 12px !important;
         }
       }
-
+      
     `;
     document.head.appendChild(style);
 
-    // Prevent duplicate initialization
-    if (chatInitialized.current) return;
-    chatInitialized.current = true;
+    let chatInstance: any;
 
     // Initialize n8n chat
     setTimeout(() => {
-      if (chatInstance.current) return; // Additional guard
-
-      const instance = createChat({
+      chatInstance = createChat({
         webhookUrl:
           "https://dtrconsultationanz.app.n8n.cloud/webhook/6e1fc8fa-b79b-4bba-9b8b-066b2560964c/chat",
         target: "#n8n-chat",
@@ -387,7 +394,6 @@ export default function CustomN8NChat() {
             footer: "DTR Consultation",
             getStarted: "Chat with Alex",
             inputPlaceholder: "Ask Alex about our services...",
-            closeButtonTooltip: "Close chat",
           },
         },
         metadata: {
@@ -399,9 +405,7 @@ export default function CustomN8NChat() {
         allowFileUploads: false,
       });
 
-      chatInstance.current = instance;
-
-      // Hide the default chat toggle initially and add pointer-events management
+      // Hide the default chat toggle initially
       setTimeout(() => {
         const defaultToggle = document.querySelector(
           '.n8n-chat button, [data-testid="chat-toggle"]',
@@ -409,42 +413,12 @@ export default function CustomN8NChat() {
         if (defaultToggle) {
           (defaultToggle as HTMLElement).style.display = "none";
         }
-
-        // Add pointer-events management for mobile click fix
-        const chatContainer = document.querySelector(".n8n-chat");
-        if (chatContainer) {
-          (chatContainer as HTMLElement).style.pointerEvents = "none";
-          // Only enable pointer events on the toggle button
-          const toggleBtn = chatContainer.querySelector(
-            '[data-testid="chat-toggle"]',
-          );
-          if (toggleBtn) {
-            (toggleBtn as HTMLElement).style.pointerEvents = "auto";
-          }
-        }
       }, 500);
     }, 1000);
 
-    // Cleanup function
-    return () => {
-      if (
-        chatInstance.current &&
-        typeof chatInstance.current.unmount === "function"
-      ) {
-        chatInstance.current.unmount();
-      } else if (
-        chatInstance.current &&
-        typeof chatInstance.current.destroy === "function"
-      ) {
-        chatInstance.current.destroy();
-      }
-      chatInitialized.current = false;
-      chatInstance.current = null;
-    };
-
     // Show the vector popup after page loads
     setTimeout(() => {
-      //showVectorPopup();
+      showVectorPopup();
     }, 2500);
 
     const showVectorPopup = () => {
@@ -457,7 +431,6 @@ export default function CustomN8NChat() {
           // Auto-hide after 8 seconds if no interaction
           setTimeout(() => {
             if (popup.classList.contains("show")) {
-              //popup.style.visibility = "hidden";
               popup.style.transform = "translateY(10px) scale(0.95)";
               popup.style.opacity = "0.8";
 
@@ -475,7 +448,6 @@ export default function CustomN8NChat() {
         }
       }
     };
-
 
     // Global functions
     (window as any).openChat = function () {
@@ -560,7 +532,10 @@ export default function CustomN8NChat() {
 
       {/* Vector Popup Assistant */}
       <div className="vector-popup" id="vectorPopup">
-        <button className="close-popup" onClick={() => hideVectorPopup()}>
+        <button
+          className="close-popup"
+          onClick={() => (window as any).closePopup()}
+        >
           ×
         </button>
 
