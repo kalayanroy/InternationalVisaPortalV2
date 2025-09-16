@@ -6,6 +6,14 @@ export default function CustomN8NChat() {
   const chatInitialized = useRef(false);
   const chatInstance = useRef<any>(null);
 
+  const hideVectorPopup = () => {
+    const popup = document.getElementById("vectorPopup");
+    if (popup) {
+      popup.classList.remove("show", "slide-in");
+      setIsPopupShown(false);
+    }
+  };
+
   useEffect(() => {
     // Add custom styles
     const style = document.createElement("style");
@@ -468,13 +476,6 @@ export default function CustomN8NChat() {
       }
     };
 
-    const hideVectorPopup = () => {
-      const popup = document.getElementById("vectorPopup");
-      if (popup) {
-        popup.classList.remove("show", "slide-in");
-        setIsPopupShown(false);
-      }
-    };
 
     // Global functions
     (window as any).openChat = function () {
