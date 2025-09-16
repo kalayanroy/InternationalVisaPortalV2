@@ -40,7 +40,7 @@ export default function CustomN8NChat() {
 @media (max-width: 600px) {
   .vector-popup {
   position: fixed;
-    
+    width: 330px;          /* ছোট width */
     bottom: 90px;           /* স্ক্রিনের নিচের দিকে একটু উপরে রাখবে */
     right: 10px;             /* স্ক্রিনের ডান দিকে কাছাকাছি রাখবে */
     max-height: 400px;       /* height কমাবে */
