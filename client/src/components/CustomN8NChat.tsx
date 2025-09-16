@@ -359,7 +359,7 @@ export default function CustomN8NChat() {
     // Initialize n8n chat
     setTimeout(() => {
       if (chatInstance.current) return; // Additional guard
-      
+
       const instance = createChat({
         webhookUrl:
           "https://dtrconsultationanz.app.n8n.cloud/webhook/6e1fc8fa-b79b-4bba-9b8b-066b2560964c/chat",
@@ -390,7 +390,7 @@ export default function CustomN8NChat() {
         enableStreaming: false,
         allowFileUploads: false,
       });
-      
+
       chatInstance.current = instance;
 
       // Hide the default chat toggle initially and add pointer-events management
@@ -401,15 +401,17 @@ export default function CustomN8NChat() {
         if (defaultToggle) {
           (defaultToggle as HTMLElement).style.display = "none";
         }
-        
+
         // Add pointer-events management for mobile click fix
-        const chatContainer = document.querySelector('.n8n-chat');
+        const chatContainer = document.querySelector(".n8n-chat");
         if (chatContainer) {
-          (chatContainer as HTMLElement).style.pointerEvents = 'none';
+          (chatContainer as HTMLElement).style.pointerEvents = "none";
           // Only enable pointer events on the toggle button
-          const toggleBtn = chatContainer.querySelector('[data-testid="chat-toggle"]');
+          const toggleBtn = chatContainer.querySelector(
+            '[data-testid="chat-toggle"]',
+          );
           if (toggleBtn) {
-            (toggleBtn as HTMLElement).style.pointerEvents = 'auto';
+            (toggleBtn as HTMLElement).style.pointerEvents = "auto";
           }
         }
       }, 500);
@@ -417,9 +419,15 @@ export default function CustomN8NChat() {
 
     // Cleanup function
     return () => {
-      if (chatInstance.current && typeof chatInstance.current.unmount === 'function') {
+      if (
+        chatInstance.current &&
+        typeof chatInstance.current.unmount === "function"
+      ) {
         chatInstance.current.unmount();
-      } else if (chatInstance.current && typeof chatInstance.current.destroy === 'function') {
+      } else if (
+        chatInstance.current &&
+        typeof chatInstance.current.destroy === "function"
+      ) {
         chatInstance.current.destroy();
       }
       chatInitialized.current = false;
@@ -441,7 +449,7 @@ export default function CustomN8NChat() {
           // Auto-hide after 8 seconds if no interaction
           setTimeout(() => {
             if (popup.classList.contains("show")) {
-              popup.style.visibility = "hidden";
+              //popup.style.visibility = "hidden";
               popup.style.transform = "translateY(10px) scale(0.95)";
               popup.style.opacity = "0.8";
 
@@ -551,10 +559,7 @@ export default function CustomN8NChat() {
 
       {/* Vector Popup Assistant */}
       <div className="vector-popup" id="vectorPopup">
-        <button
-          className="close-popup"
-          onClick={() => hideVectorPopup()}
-        >
+        <button className="close-popup" onClick={() => hideVectorPopup()}>
           ×
         </button>
 
