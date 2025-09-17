@@ -337,9 +337,9 @@ export default function StudentPortalView() {
                 <div className="h-6 w-px bg-gray-300" />
                 <div>
                   <h1 className="text-xl font-bold text-gray-900">
-                    Student Portal
+                    Student Details
                   </h1>
-                  <p className="text-sm text-gray-600">Name</p>
+                  <p className="text-sm text-gray-600">{studentData?.firstName} {studentData?.lastName}</p>
                 </div>
               </div>
 
@@ -443,7 +443,7 @@ export default function StudentPortalView() {
                     <TabsTrigger value="consultations">
                       Consultation
                     </TabsTrigger>
-                    <TabsTrigger value="conversions">Conversion</TabsTrigger>
+                    <TabsTrigger value="conversations">Conversations</TabsTrigger>
                     <TabsTrigger value="notices">Notices</TabsTrigger>
                     <TabsTrigger value="resources">Resource</TabsTrigger>
                     <TabsTrigger value="files">File</TabsTrigger>
@@ -507,31 +507,45 @@ export default function StudentPortalView() {
                             <TableHead>Topic</TableHead>
                             <TableHead>Date</TableHead>
                             <TableHead>Duration</TableHead>
+                            <TableHead>Status</TableHead>
                             <TableHead className="text-right">
                               Actions
                             </TableHead>
                           </TableRow>
                         </TableHeader>
-                        <TableBody></TableBody>
+                        <TableBody>
+                          <TableRow>
+                            <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                              No consultations found for this user
+                            </TableCell>
+                          </TableRow>
+                        </TableBody>
                       </Table>
                     </div>
                   </TabsContent>
 
-                  {/* Conversions Tab */}
-                  <TabsContent value="conversions">
+                  {/* Conversations Tab */}
+                  <TabsContent value="conversations">
                     <div className="rounded-lg border">
                       <Table>
                         <TableHeader>
                           <TableRow>
-                            <TableHead>From</TableHead>
-                            <TableHead>To</TableHead>
+                            <TableHead>Subject</TableHead>
+                            <TableHead>Last Message</TableHead>
                             <TableHead>Date</TableHead>
+                            <TableHead>Status</TableHead>
                             <TableHead className="text-right">
                               Actions
                             </TableHead>
                           </TableRow>
                         </TableHeader>
-                        <TableBody></TableBody>
+                        <TableBody>
+                          <TableRow>
+                            <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                              No conversations found for this user
+                            </TableCell>
+                          </TableRow>
+                        </TableBody>
                       </Table>
                     </div>
                   </TabsContent>
@@ -545,12 +559,19 @@ export default function StudentPortalView() {
                             <TableHead>Title</TableHead>
                             <TableHead>Date</TableHead>
                             <TableHead>Priority</TableHead>
+                            <TableHead>Read Status</TableHead>
                             <TableHead className="text-right">
                               Actions
                             </TableHead>
                           </TableRow>
                         </TableHeader>
-                        <TableBody></TableBody>
+                        <TableBody>
+                          <TableRow>
+                            <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                              No notices found for this user
+                            </TableCell>
+                          </TableRow>
+                        </TableBody>
                       </Table>
                     </div>
                   </TabsContent>
@@ -563,13 +584,20 @@ export default function StudentPortalView() {
                           <TableRow>
                             <TableHead>Name</TableHead>
                             <TableHead>Type</TableHead>
-                            <TableHead>Size</TableHead>
+                            <TableHead>Category</TableHead>
+                            <TableHead>Date Added</TableHead>
                             <TableHead className="text-right">
                               Actions
                             </TableHead>
                           </TableRow>
                         </TableHeader>
-                        <TableBody></TableBody>
+                        <TableBody>
+                          <TableRow>
+                            <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                              No resources found for this user
+                            </TableCell>
+                          </TableRow>
+                        </TableBody>
                       </Table>
                     </div>
                   </TabsContent>
@@ -582,13 +610,20 @@ export default function StudentPortalView() {
                           <TableRow>
                             <TableHead>Name</TableHead>
                             <TableHead>Type</TableHead>
+                            <TableHead>Size</TableHead>
                             <TableHead>Uploaded</TableHead>
                             <TableHead className="text-right">
                               Actions
                             </TableHead>
                           </TableRow>
                         </TableHeader>
-                        <TableBody></TableBody>
+                        <TableBody>
+                          <TableRow>
+                            <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                              No files found for this user
+                            </TableCell>
+                          </TableRow>
+                        </TableBody>
                       </Table>
                     </div>
                   </TabsContent>
