@@ -51,7 +51,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
-import type { StudentApplication, User } from "@shared/schema";
+import type { StudentApplication, User, Consultation } from "@shared/schema";
 
 export default function StudentPortalView() {
   useEffect(() => {
@@ -79,13 +79,8 @@ export default function StudentPortalView() {
   // Get student ID from URL parameters
   const studentId = params.studentId;
   // Fetch student application details
-  const { data: studentData, isLoading: studentLoading } = useQuery<User>({
+  const { data: studentData, isLoading: studentLoading, isError: studentError } = useQuery<User>({
     queryKey: [`/api/users/${studentId}`],
-    queryFn: async () => {
-      const res = await fetch(`/api/users/${studentId}`);
-      if (!res.ok) throw new Error("Failed to fetch user");
-      return res.json();
-    },
     enabled: isAuthenticated && isAdmin && !!studentId,
   });
 
@@ -94,6 +89,16 @@ export default function StudentPortalView() {
       queryKey: [`/api/student-applications-user/${studentId}`],
       enabled: isAuthenticated && isAdmin && !!studentId,
     });
+
+  // Fetch consultations for the student
+  const { data: studentConsultations = [], isLoading: consultationsLoading, isError: consultationsError } =
+    useQuery<Consultation[]>({
+      queryKey: [`/api/consultations-user/${studentId}`],
+      enabled: isAuthenticated && isAdmin && !!studentId,
+    });
+
+  // Separate pagination state for consultations
+  const [consultationsPage, setConsultationsPage] = useState(1);
   console.log(studentData);
   // Menu items configuration
   const menuItems = [
@@ -339,7 +344,11 @@ export default function StudentPortalView() {
                   <h1 className="text-xl font-bold text-gray-900">
                     Student Details
                   </h1>
-                  <p className="text-sm text-gray-600">{studentData?.firstName} {studentData?.lastName}</p>
+                  {studentError ? (
+                    <p className="text-sm text-red-600">Failed to load student information</p>
+                  ) : (
+                    <p className="text-sm text-gray-600">{studentData?.firstName} {studentData?.lastName}</p>
+                  )}
                 </div>
               </div>
 
@@ -506,7 +515,7 @@ export default function StudentPortalView() {
                           <TableRow>
                             <TableHead>Topic</TableHead>
                             <TableHead>Date</TableHead>
-                            <TableHead>Duration</TableHead>
+                            <TableHead>Time</TableHead>
                             <TableHead>Status</TableHead>
                             <TableHead className="text-right">
                               Actions
@@ -514,13 +523,64 @@ export default function StudentPortalView() {
                           </TableRow>
                         </TableHeader>
                         <TableBody>
-                          <TableRow>
-                            <TableCell colSpan={5} className="text-center py-6 text-gray-500">
-                              No consultations found for this user
-                            </TableCell>
-                          </TableRow>
+                          {consultationsLoading ? (
+                            <TableRow>
+                              <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                                Loading consultations...
+                              </TableCell>
+                            </TableRow>
+                          ) : consultationsError ? (
+                            <TableRow>
+                              <TableCell colSpan={5} className="text-center py-6 text-red-500">
+                                Failed to load consultations. Please try again.
+                              </TableCell>
+                            </TableRow>
+                          ) : studentConsultations && studentConsultations.length > 0 ? (
+                            paginate(studentConsultations, consultationsPage).map((consultation: Consultation) => (
+                              <TableRow key={consultation.id}>
+                                <TableCell className="font-medium">
+                                  {consultation.consultationType || 'General Consultation'}
+                                </TableCell>
+                                <TableCell>{consultation.preferredDate}</TableCell>
+                                <TableCell>{consultation.preferredTime}</TableCell>
+                                <TableCell>
+                                  <span
+                                    className={`rounded-full px-2 py-1 text-xs font-medium ${
+                                      consultation.status === 'completed'
+                                        ? 'bg-green-100 text-green-800'
+                                        : consultation.status === 'confirmed'
+                                        ? 'bg-blue-100 text-blue-800'
+                                        : consultation.status === 'cancelled'
+                                        ? 'bg-red-100 text-red-800'
+                                        : 'bg-yellow-100 text-yellow-800'
+                                    }`}
+                                  >
+                                    {consultation.status || 'pending'}
+                                  </span>
+                                </TableCell>
+                                <TableCell className="text-right">
+                                  <Button variant="ghost" size="sm" data-testid={`button-view-consultation-${consultation.id}`}>
+                                    <Eye className="h-4 w-4" />
+                                  </Button>
+                                </TableCell>
+                              </TableRow>
+                            ))
+                          ) : (
+                            <TableRow>
+                              <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                                No consultations found for this user
+                              </TableCell>
+                            </TableRow>
+                          )}
                         </TableBody>
                       </Table>
+                      {studentConsultations && studentConsultations.length > 0 && (
+                        renderPagination(
+                          consultationsPage,
+                          studentConsultations.length,
+                          setConsultationsPage,
+                        )
+                      )}
                     </div>
                   </TabsContent>
 

@@ -1598,6 +1598,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     },
   );
 
+  // Get consultations for specific user (for admin viewing)
+  app.get(
+    "/api/consultations-user/:id",
+    authenticateToken,
+    requireAdmin,
+    async (req: any, res) => {
+      try {
+        const consultations = await storage.getUserConsultations(
+          parseInt(req.params.id),
+        );
+        res.json(consultations);
+      } catch (error) {
+        console.error("Error fetching user consultations:", error);
+        res
+          .status(500)
+          .json({ message: "Failed to fetch user consultations" });
+      }
+    },
+  );
+
   app.patch(
     "/api/student-applications/:id/status",
     authenticateToken,
