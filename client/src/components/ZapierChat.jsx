@@ -15,7 +15,7 @@ export default function FloatingButtons() {
   }, []);
 
   // WhatsApp settings
-  const phoneNumber = "8801814226688"; // এখানে তোমার নাম্বার বসাও
+  const phoneNumber = "61420959371"; // এখানে তোমার নাম্বার বসাও
   const message = "Hello! I need more information.";
   const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
     message,

@@ -1,4 +1,5 @@
 import { FaCalendarCheck } from "react-icons/fa"; // React Icons ব্যবহার করছি
+import React, { useState } from "react";
 import {
   BookOpen,
   FileText,
@@ -55,6 +56,7 @@ import Register from "@/pages/register";
 import AdminDashboard from "@/pages/admin-dashboard";
 import UserDashboard from "@/pages/user-dashboard";
 import StudentPortal from "@/pages/student-portal";
+import StudentPortalView from "@/pages/student-portal-view";
 import StudentApplication from "@/pages/student-application";
 import AddUniversity from "@/pages/add-university";
 import AttachmentSystem from "@/pages/attachment-system";
@@ -117,6 +119,10 @@ function Router() {
       <Route
         path="/admin/student-portal/:studentId"
         component={StudentPortal}
+      />
+      <Route
+        path="/admin/student-portal-view/:studentId"
+        component={StudentPortalView}
       />
       <Route path="/user-dashboard" component={UserDashboard} />
       <Route path="/student-application" component={StudentApplication} />
@@ -213,6 +219,7 @@ function FloatingButton() {
 }
 
 function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   useEffect(() => {
     // Handle OAuth callback token (only redirect if it's a fresh OAuth callback)
     const urlParams = new URLSearchParams(window.location.search);
@@ -224,6 +231,7 @@ function App() {
       if (authData?.token) {
         // Token is already stored in localStorage by initializeAuth
         if (authData.isAdmin) {
+          // Redirect to admin dashboard
           window.location.href = "/admin-dashboard";
         } else {
           window.location.href = "/user-dashboard";

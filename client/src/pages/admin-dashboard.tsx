@@ -68,7 +68,9 @@ import {
   Globe,
   X,
 } from "lucide-react";
+import ReactSelect from "react-select";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { RemoveScroll } from "react-remove-scroll";
 import { format } from "date-fns";
 import type {
   StudentApplication,
@@ -97,16 +99,33 @@ export default function AdminDashboard() {
   const [userSearchTerm, setUserSearchTerm] = useState("");
   const [selectedUserRole, setSelectedUserRole] = useState("all");
   const [isCreateUserOpen, setIsCreateUserOpen] = useState(false);
-  
-  // Pagination states
-  const [currentPage, setCurrentPage] = useState(1);
-  const [usersPerPage] = useState(10);
   const [isEditUserOpen, setIsEditUserOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<UserType | null>(null);
   const [isPasswordResetOpen, setIsPasswordResetOpen] = useState(false);
   const [passwordResetUser, setPasswordResetUser] = useState<UserType | null>(
     null,
   );
+  useEffect(() => {
+    if (isEditUserOpen) {
+      const scrollbarWidth =
+        window.innerWidth - document.documentElement.clientWidth;
+      // শুধু তখনই apply করো যদি scrollbarWidth > 0
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
+      document.body.style.overflow = "hidden"; // scroll lock
+    } else {
+      document.body.style.paddingRight = "";
+      document.body.style.overflow = ""; // scroll unlock
+    }
+
+    // Cleanup on unmount
+    return () => {
+      document.body.style.paddingRight = "";
+      document.body.style.overflow = "";
+    };
+  }, [isEditUserOpen]);
+
   const [newUserData, setNewUserData] = useState({
     username: "",
     email: "",
@@ -282,18 +301,6 @@ export default function AdminDashboard() {
     return matchesSearch && matchesRole;
   });
 
-  // Pagination calculations
-  const totalUsers = filteredUsers.length;
-  const totalPages = Math.ceil(totalUsers / usersPerPage);
-  const startIndex = (currentPage - 1) * usersPerPage;
-  const endIndex = startIndex + usersPerPage;
-  const currentUsers = filteredUsers.slice(startIndex, endIndex);
-
-  // Reset to page 1 when search/filter changes
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [userSearchTerm, selectedUserRole]);
-
   const handleEditUser = (user: UserType) => {
     setEditingUser(user);
     setEditUserData({
@@ -391,7 +398,11 @@ export default function AdminDashboard() {
       description: "Book applications",
     },
   ];
-
+  const roles = [
+    { value: "all", label: "All Roles" },
+    { value: "admin", label: "Admin" },
+    { value: "user", label: "User" },
+  ];
   // Logout function
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -426,6 +437,10 @@ export default function AdminDashboard() {
   // Open student portal
   const openStudentPortal = (student: StudentApplication) => {
     setLocation(`/admin/student-portal/${student.id}`);
+  };
+  // Open student View
+  const openStudentPortalView = (user: UserType) => {
+    setLocation(`/admin/student-portal-view/${user.id}`);
   };
 
   // Show loading state
@@ -807,9 +822,11 @@ export default function AdminDashboard() {
                               <Users className="h-5 w-5" />
                               User Management
                             </span>
+
                             <Dialog
                               open={isCreateUserOpen}
                               onOpenChange={setIsCreateUserOpen}
+                              modal={false}
                             >
                               <DialogTrigger asChild>
                                 <Button>
@@ -817,7 +834,14 @@ export default function AdminDashboard() {
                                   Create User
                                 </Button>
                               </DialogTrigger>
-                              <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-md" data-testid="dialog-create-user">
+                              {/* custom backdrop */}
+                              {isCreateUserOpen && (
+                                <div
+                                  className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
+                                  onClick={() => setIsCreateUserOpen(false)}
+                                />
+                              )}
+                              <DialogContent>
                                 <DialogHeader>
                                   <DialogTitle>Create New User</DialogTitle>
                                   <DialogDescription>
@@ -969,19 +993,13 @@ export default function AdminDashboard() {
                               />
                             </div>
                             <div className="w-full sm:w-48">
-                              <Select
-                                value={selectedUserRole}
-                                onValueChange={setSelectedUserRole}
-                              >
-                                <SelectTrigger>
-                                  <SelectValue placeholder="Filter by role" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="all">All Roles</SelectItem>
-                                  <SelectItem value="user">Users</SelectItem>
-                                  <SelectItem value="admin">Admins</SelectItem>
-                                </SelectContent>
-                              </Select>
+                              <ReactSelect
+                                options={roles}
+                                defaultValue={roles[0]}
+                                onChange={(selected) =>
+                                  setSelectedUserRole(selected?.value || "all")
+                                }
+                              />
                             </div>
                           </div>
 
@@ -1002,7 +1020,7 @@ export default function AdminDashboard() {
                                 </TableRow>
                               </TableHeader>
                               <TableBody>
-                                {currentUsers.map((user) => (
+                                {filteredUsers.map((user) => (
                                   <TableRow key={user.id}>
                                     <TableCell className="font-medium">
                                       {user.firstName} {user.lastName}
@@ -1040,6 +1058,15 @@ export default function AdminDashboard() {
                                         <Button
                                           variant="outline"
                                           size="sm"
+                                          onClick={() =>
+                                            openStudentPortalView(user)
+                                          }
+                                        >
+                                          View
+                                        </Button>
+                                        {/*<Button
+                                          variant="outline"
+                                          size="sm"
                                           onClick={() => handleEditUser(user)}
                                         >
                                           Edit
@@ -1054,7 +1081,7 @@ export default function AdminDashboard() {
                                           Reset Password
                                         </Button>
                                         {user.id !== 1 && (
-                                          <Button
+                                   <Button
                                             variant="destructive"
                                             size="sm"
                                             onClick={() =>
@@ -1065,8 +1092,8 @@ export default function AdminDashboard() {
                                             }
                                           >
                                             Delete
-                                          </Button>
-                                        )}
+                                          </Button>*
+                                        )}*/}
                                       </div>
                                     </TableCell>
                                   </TableRow>
@@ -1084,112 +1111,22 @@ export default function AdminDashboard() {
                               </div>
                             )}
                           </div>
-
-                          {/* Pagination Controls */}
-                          {totalPages > 1 && (
-                            <div className="flex items-center justify-between px-6 py-4 bg-gray-50 border-t">
-                              <div className="flex-1 flex justify-between sm:hidden">
-                                <Button
-                                  onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-                                  disabled={currentPage === 1}
-                                  variant="outline"
-                                  size="sm"
-                                  data-testid="button-previous-page-mobile"
-                                >
-                                  Previous
-                                </Button>
-                                <Button
-                                  onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-                                  disabled={currentPage === totalPages}
-                                  variant="outline"
-                                  size="sm"
-                                  data-testid="button-next-page-mobile"
-                                >
-                                  Next
-                                </Button>
-                              </div>
-                              <div className="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
-                                <div>
-                                  <p className="text-sm text-gray-700" data-testid="text-pagination-info">
-                                    Showing <span className="font-medium">{startIndex + 1}</span> to{' '}
-                                    <span className="font-medium">{Math.min(endIndex, totalUsers)}</span> of{' '}
-                                    <span className="font-medium">{totalUsers}</span> users
-                                  </p>
-                                </div>
-                                <div>
-                                  <nav className="isolate inline-flex -space-x-px rounded-md shadow-sm" aria-label="Pagination">
-                                    <Button
-                                      onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-                                      disabled={currentPage === 1}
-                                      variant="outline"
-                                      size="sm"
-                                      className="relative inline-flex items-center rounded-l-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0"
-                                      data-testid="button-previous-page"
-                                    >
-                                      <span className="sr-only">Previous</span>
-                                      <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                        <path fillRule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clipRule="evenodd" />
-                                      </svg>
-                                    </Button>
-                                    
-                                    {[...Array(totalPages)].map((_, index) => {
-                                      const page = index + 1;
-                                      if (
-                                        page === 1 ||
-                                        page === totalPages ||
-                                        (page >= currentPage - 2 && page <= currentPage + 2)
-                                      ) {
-                                        return (
-                                          <Button
-                                            key={page}
-                                            onClick={() => setCurrentPage(page)}
-                                            variant={currentPage === page ? "default" : "outline"}
-                                            size="sm"
-                                            className="relative inline-flex items-center px-4 py-2 text-sm font-semibold"
-                                            data-testid={`button-page-${page}`}
-                                          >
-                                            {page}
-                                          </Button>
-                                        );
-                                      } else if (
-                                        page === currentPage - 3 ||
-                                        page === currentPage + 3
-                                      ) {
-                                        return (
-                                          <span key={page} className="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-gray-700 ring-1 ring-inset ring-gray-300 focus:outline-offset-0">
-                                            ...
-                                          </span>
-                                        );
-                                      }
-                                      return null;
-                                    })}
-                                    
-                                    <Button
-                                      onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-                                      disabled={currentPage === totalPages}
-                                      variant="outline"
-                                      size="sm"
-                                      className="relative inline-flex items-center rounded-r-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0"
-                                      data-testid="button-next-page"
-                                    >
-                                      <span className="sr-only">Next</span>
-                                      <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                        <path fillRule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clipRule="evenodd" />
-                                      </svg>
-                                    </Button>
-                                  </nav>
-                                </div>
-                              </div>
-                            </div>
-                          )}
                         </CardContent>
                       </Card>
 
                       <Dialog
                         open={isEditUserOpen}
                         onOpenChange={setIsEditUserOpen}
+                        modal={false}
                       >
-                        <DialogContent>
+                        {/* custom backdrop */}
+                        {isEditUserOpen && (
+                          <div
+                            className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
+                            onClick={() => setIsEditUserOpen(false)}
+                          />
+                        )}
+                        <DialogContent className="z-50">
                           <DialogHeader>
                             <DialogTitle>Edit User</DialogTitle>
                             <DialogDescription>
@@ -1291,30 +1228,6 @@ export default function AdminDashboard() {
                       </Dialog>
                     </>
                   )}
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>
-                        {
-                          menuItems.find((item) => item.id === activeSection)
-                            ?.label
-                        }
-                      </CardTitle>
-                      <CardDescription>
-                        {
-                          menuItems.find((item) => item.id === activeSection)
-                            ?.description
-                        }
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="text-center py-8">
-                        <p className="text-gray-500">
-                          Content for {activeSection} section will be
-                          implemented here
-                        </p>
-                      </div>
-                    </CardContent>
-                  </Card>
                 </div>
               )}
           </div>

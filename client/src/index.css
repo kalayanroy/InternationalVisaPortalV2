@@ -28,6 +28,8 @@
 @tailwind components;
 @tailwind utilities;
 
+
+
 :root {
   --background: 0 0% 100%;
   /* #FFFFFF */
@@ -144,7 +146,7 @@
     @apply font-gotham antialiased bg-background text-foreground;
     font-family: "Gotham Narrow A", "Gotham Narrow B", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
-    padding-top: 96px;
+    padding-top: 0px;
     /* Account for header height on desktop */
   }
 
@@ -231,6 +233,7 @@
   /* Ensure stable scrollbar space to prevent layout shift */
   html {
     scrollbar-gutter: stable;
+    overflow-y: scroll;
   }
 
   /* Smooth modal transitions without layout shifts */
