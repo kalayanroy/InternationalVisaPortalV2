@@ -295,7 +295,10 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getUserByGoogleId(googleId: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.googleId, googleId));
+    const [user] = await db
+      .select()
+      .from(users)
+      .where(eq(users.googleId, googleId));
     return user || undefined;
   }
 
@@ -338,12 +341,12 @@ export class DatabaseStorage implements IStorage {
     try {
       const user = await this.getUserByUsername(credentials.username);
       if (!user) {
-        console.log('User not found:', credentials.username);
+        console.log("User not found:", credentials.username);
         return null;
       }
 
       if (!user.isActive) {
-        console.log('User is not active:', credentials.username);
+        console.log("User is not active:", credentials.username);
         return null;
       }
 
@@ -351,16 +354,19 @@ export class DatabaseStorage implements IStorage {
         credentials.password,
         user.password,
       );
-      
+
       if (!isValidPassword) {
-        console.log('Invalid password for user:', credentials.username);
+        console.log("Invalid password for user:", credentials.username);
         return null;
       }
 
-      console.log('User authenticated successfully:', { id: user.id, role: user.role });
+      console.log("User authenticated successfully:", {
+        id: user.id,
+        role: user.role,
+      });
       return user;
     } catch (error) {
-      console.error('Authentication error:', error);
+      console.error("Authentication error:", error);
       return null;
     }
   }
@@ -1296,6 +1302,34 @@ export class DatabaseStorage implements IStorage {
       })
       .from(consultations)
       .leftJoin(users, eq(consultations.userId, users.id))
+      .orderBy(desc(consultations.createdAt));
+  }
+  async getAllConsultationsByUserId(userId: number): Promise<Consultation[]> {
+    return await db
+      .select({
+        id: consultations.id,
+        userId: consultations.userId,
+        preferredDate: consultations.preferredDate,
+        preferredTime: consultations.preferredTime,
+        consultationType: consultations.consultationType,
+        message: consultations.message,
+        status: consultations.status,
+        meetingLink: consultations.meetingLink,
+        meetingNotes: consultations.meetingNotes,
+        createdAt: consultations.createdAt,
+        confirmedAt: consultations.confirmedAt,
+        completedAt: consultations.completedAt,
+        updatedAt: consultations.updatedAt,
+        user: {
+          id: users.id,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          email: users.email,
+        },
+      })
+      .from(consultations)
+      .leftJoin(users, eq(consultations.userId, users.id))
+      .where(eq(consultations.userId, userId))
       .orderBy(desc(consultations.createdAt));
   }
 

@@ -21,6 +21,8 @@ const bookingFormSchema = z.object({
   studyLevel: z.string().min(1, "Please select your study level"),
   targetScore: z.string().optional(),
   message: z.string().optional(),
+  testType: z.string().optional(),
+  bookTitle: z.string().optional(),
 });
 
 type BookingFormData = z.infer<typeof bookingFormSchema>;
@@ -171,8 +173,6 @@ const testDetails = {
 };
 
 export default function EnglishTestBookingDetails() {
-  const [selectedTest, setSelectedTest] = useState<any>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const { testType } = useParams();
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -224,8 +224,8 @@ export default function EnglishTestBookingDetails() {
       console.log("Submitting booking data:", data);
       return await apiRequest("POST", "/api/english-book-applications", {
         ...data,
-        bookTitle: selectedTest.name,
-        testType: selectedTest.name,
+        bookTitle: test.name,
+        testType: test.name,
       });
     },
     onSuccess: () => {
@@ -235,7 +235,6 @@ export default function EnglishTestBookingDetails() {
           "Your English test book application has been submitted successfully.",
       });
       form.reset();
-      setIsModalOpen(false);
       queryClient.invalidateQueries({
         queryKey: ["/api/english-book-applications"],
       });
@@ -608,10 +607,10 @@ export default function EnglishTestBookingDetails() {
                       <Button
                         type="button"
                         variant="outline"
-                        onClick={() => setIsModalOpen(false)}
+                        onClick={() => form.reset()}
                         className="flex-1"
                       >
-                        Cancel
+                        Reset
                       </Button>
                       <Button
                         type="submit"

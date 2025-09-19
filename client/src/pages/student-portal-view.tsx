@@ -79,7 +79,11 @@ export default function StudentPortalView() {
   // Get student ID from URL parameters
   const studentId = params.studentId;
   // Fetch student application details
-  const { data: studentData, isLoading: studentLoading, isError: studentError } = useQuery<User>({
+  const {
+    data: studentData,
+    isLoading: studentLoading,
+    isError: studentError,
+  } = useQuery<User>({
     queryKey: [`/api/users/${studentId}`],
     enabled: isAuthenticated && isAdmin && !!studentId,
   });
@@ -91,11 +95,14 @@ export default function StudentPortalView() {
     });
 
   // Fetch consultations for the student
-  const { data: studentConsultations = [], isLoading: consultationsLoading, isError: consultationsError } =
-    useQuery<Consultation[]>({
-      queryKey: [`/api/consultations-user/${studentId}`],
-      enabled: isAuthenticated && isAdmin && !!studentId,
-    });
+  const {
+    data: studentConsultations = [],
+    isLoading: consultationsLoading,
+    isError: consultationsError,
+  } = useQuery<Consultation[]>({
+    queryKey: [`/api/consultations-user/${studentId}`],
+    enabled: isAuthenticated && isAdmin && !!studentId,
+  });
 
   // Separate pagination state for consultations
   const [consultationsPage, setConsultationsPage] = useState(1);
@@ -315,17 +322,6 @@ export default function StudentPortalView() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
-      {/* Desktop Sidebar */}
-      <div className="hidden lg:block w-80 fixed inset-y-0 left-0 z-30">
-        <Sidebar />
-      </div>
-
-      {/* Mobile Menu */}
-      <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-        <SheetContent side="left" className="p-0 w-80">
-          <Sidebar />
-        </SheetContent>
-      </Sheet>
       <div className="flex-1 lg:ml-80">
         <div className="bg-white border-b border-gray-200 sticky top-0 z-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -345,9 +341,13 @@ export default function StudentPortalView() {
                     Student Details
                   </h1>
                   {studentError ? (
-                    <p className="text-sm text-red-600">Failed to load student information</p>
+                    <p className="text-sm text-red-600">
+                      Failed to load student information
+                    </p>
                   ) : (
-                    <p className="text-sm text-gray-600">{studentData?.firstName} {studentData?.lastName}</p>
+                    <p className="text-sm text-gray-600">
+                      {studentData?.firstName} {studentData?.lastName}
+                    </p>
                   )}
                 </div>
               </div>
@@ -452,7 +452,9 @@ export default function StudentPortalView() {
                     <TabsTrigger value="consultations">
                       Consultation
                     </TabsTrigger>
-                    <TabsTrigger value="conversations">Conversations</TabsTrigger>
+                    <TabsTrigger value="conversations">
+                      Conversations
+                    </TabsTrigger>
                     <TabsTrigger value="notices">Notices</TabsTrigger>
                     <TabsTrigger value="resources">Resource</TabsTrigger>
                     <TabsTrigger value="files">File</TabsTrigger>
@@ -525,41 +527,60 @@ export default function StudentPortalView() {
                         <TableBody>
                           {consultationsLoading ? (
                             <TableRow>
-                              <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                              <TableCell
+                                colSpan={5}
+                                className="text-center py-6 text-gray-500"
+                              >
                                 Loading consultations...
                               </TableCell>
                             </TableRow>
                           ) : consultationsError ? (
                             <TableRow>
-                              <TableCell colSpan={5} className="text-center py-6 text-red-500">
+                              <TableCell
+                                colSpan={5}
+                                className="text-center py-6 text-red-500"
+                              >
                                 Failed to load consultations. Please try again.
                               </TableCell>
                             </TableRow>
-                          ) : studentConsultations && studentConsultations.length > 0 ? (
-                            paginate(studentConsultations, consultationsPage).map((consultation: Consultation) => (
+                          ) : studentConsultations &&
+                            studentConsultations.length > 0 ? (
+                            paginate(
+                              studentConsultations,
+                              consultationsPage,
+                            ).map((consultation: Consultation) => (
                               <TableRow key={consultation.id}>
                                 <TableCell className="font-medium">
-                                  {consultation.consultationType || 'General Consultation'}
+                                  {consultation.consultationType ||
+                                    "General Consultation"}
                                 </TableCell>
-                                <TableCell>{consultation.preferredDate}</TableCell>
-                                <TableCell>{consultation.preferredTime}</TableCell>
+                                <TableCell>
+                                  {consultation.preferredDate}
+                                </TableCell>
+                                <TableCell>
+                                  {consultation.preferredTime}
+                                </TableCell>
                                 <TableCell>
                                   <span
                                     className={`rounded-full px-2 py-1 text-xs font-medium ${
-                                      consultation.status === 'completed'
-                                        ? 'bg-green-100 text-green-800'
-                                        : consultation.status === 'confirmed'
-                                        ? 'bg-blue-100 text-blue-800'
-                                        : consultation.status === 'cancelled'
-                                        ? 'bg-red-100 text-red-800'
-                                        : 'bg-yellow-100 text-yellow-800'
+                                      consultation.status === "completed"
+                                        ? "bg-green-100 text-green-800"
+                                        : consultation.status === "confirmed"
+                                          ? "bg-blue-100 text-blue-800"
+                                          : consultation.status === "cancelled"
+                                            ? "bg-red-100 text-red-800"
+                                            : "bg-yellow-100 text-yellow-800"
                                     }`}
                                   >
-                                    {consultation.status || 'pending'}
+                                    {consultation.status || "pending"}
                                   </span>
                                 </TableCell>
                                 <TableCell className="text-right">
-                                  <Button variant="ghost" size="sm" data-testid={`button-view-consultation-${consultation.id}`}>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    data-testid={`button-view-consultation-${consultation.id}`}
+                                  >
                                     <Eye className="h-4 w-4" />
                                   </Button>
                                 </TableCell>
@@ -567,20 +588,23 @@ export default function StudentPortalView() {
                             ))
                           ) : (
                             <TableRow>
-                              <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                              <TableCell
+                                colSpan={5}
+                                className="text-center py-6 text-gray-500"
+                              >
                                 No consultations found for this user
                               </TableCell>
                             </TableRow>
                           )}
                         </TableBody>
                       </Table>
-                      {studentConsultations && studentConsultations.length > 0 && (
+                      {studentConsultations &&
+                        studentConsultations.length > 0 &&
                         renderPagination(
                           consultationsPage,
                           studentConsultations.length,
                           setConsultationsPage,
-                        )
-                      )}
+                        )}
                     </div>
                   </TabsContent>
 
@@ -601,7 +625,10 @@ export default function StudentPortalView() {
                         </TableHeader>
                         <TableBody>
                           <TableRow>
-                            <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                            <TableCell
+                              colSpan={5}
+                              className="text-center py-6 text-gray-500"
+                            >
                               No conversations found for this user
                             </TableCell>
                           </TableRow>
@@ -627,7 +654,10 @@ export default function StudentPortalView() {
                         </TableHeader>
                         <TableBody>
                           <TableRow>
-                            <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                            <TableCell
+                              colSpan={5}
+                              className="text-center py-6 text-gray-500"
+                            >
                               No notices found for this user
                             </TableCell>
                           </TableRow>
@@ -653,7 +683,10 @@ export default function StudentPortalView() {
                         </TableHeader>
                         <TableBody>
                           <TableRow>
-                            <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                            <TableCell
+                              colSpan={5}
+                              className="text-center py-6 text-gray-500"
+                            >
                               No resources found for this user
                             </TableCell>
                           </TableRow>
@@ -679,7 +712,10 @@ export default function StudentPortalView() {
                         </TableHeader>
                         <TableBody>
                           <TableRow>
-                            <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                            <TableCell
+                              colSpan={5}
+                              className="text-center py-6 text-gray-500"
+                            >
                               No files found for this user
                             </TableCell>
                           </TableRow>

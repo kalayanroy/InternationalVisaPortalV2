@@ -143,15 +143,7 @@ export default function Header() {
                         </Link>
                       </DropdownMenuItem>
                     )}
-                    <DropdownMenuItem>
-                      <Link
-                        href="/admin-dashboardOther"
-                        className="flex items-center w-full"
-                      >
-                        <Settings className="h-4 w-4 mr-2" />
-                        Admin Dashboard Other
-                      </Link>
-                    </DropdownMenuItem>
+
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                       className="text-red-600"

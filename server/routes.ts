@@ -1611,9 +1611,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         res.json(consultations);
       } catch (error) {
         console.error("Error fetching user consultations:", error);
-        res
-          .status(500)
-          .json({ message: "Failed to fetch user consultations" });
+        res.status(500).json({ message: "Failed to fetch user consultations" });
       }
     },
   );
@@ -3496,6 +3494,23 @@ Generated on: ${new Date().toLocaleString()}
       }
     },
   );
+  // Admin consultation routes
+  app.get(
+    "/api/admin/consultations/:userId",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const userId = parseInt(req.params.userId, 10);
+        const consultations = await storage.getAllConsultationsByUserId(userId);
+        console.log(consultations);
+        res.json(consultations);
+      } catch (error) {
+        console.error("Error fetching admin consultations:", error);
+        res.status(500).json({ message: "Failed to fetch consultations" });
+      }
+    },
+  );
 
   app.patch(
     "/api/admin/consultations/:id",
@@ -3791,6 +3806,7 @@ Generated on: ${new Date().toLocaleString()}
   // English Book Applications Routes
   app.post("/api/english-book-applications", async (req, res) => {
     try {
+      console.log("Received data:", req.body);
       const validatedData = insertEnglishBookApplicationSchema.parse(req.body);
       console.log("Validated data:", validatedData);
       const application =
