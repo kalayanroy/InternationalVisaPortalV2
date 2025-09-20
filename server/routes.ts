@@ -3260,6 +3260,23 @@ Generated on: ${new Date().toLocaleString()}
     },
   );
 
+  app.get(
+    "/api/admin/document-messages/:userId",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const userId = parseInt(req.params.userId, 10);
+        const messages = await storage.getAllDocumentMessagesByUserId(userId);
+        console.log("Fetched document messages:", messages);
+        res.json(messages);
+      } catch (error) {
+        console.error("Error fetching document messages:", error);
+        res.status(500).json({ message: "Failed to fetch document messages" });
+      }
+    },
+  );
+
   app.post(
     "/api/admin/document-messages",
     authenticateToken,

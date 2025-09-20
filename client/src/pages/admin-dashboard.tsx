@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useAuthState } from "@/hooks/useAuth";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
+import { format } from "date-fns";
 import {
   Home,
   Users,
@@ -27,6 +28,8 @@ import {
   Download,
   XCircle,
   Calendar,
+  Send,
+  Upload,
 } from "lucide-react";
 import type {
   StudentApplication,
@@ -62,6 +65,7 @@ const AdminDashboard = () => {
   const [activeMenu, setActiveMenu] = useState("home");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedUserId, setSelectedUserId] = useState(null);
+  const [selectedResourceId, setSelectedResourceId] = useState(null);
   const { user, isAuthenticated, isAdmin, isLoading } = useAuthState();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
@@ -78,14 +82,141 @@ const AdminDashboard = () => {
     queryKey: ["/api/admin/users"],
     enabled: isAuthenticated && isAdmin,
   });
+  const documentFields = [
+    { key: "passportDocument", label: "Passport Document" },
+    { key: "academicDocuments", label: "Academic Documents" },
+    { key: "cvResume", label: "CV/Resume" },
+    { key: "statementOfPurpose", label: "Statement of Purpose" },
+    { key: "experienceLetters", label: "Experience Letters" },
+    { key: "englishTestScore", label: "English Test Score" },
+    { key: "nationalIdDoc", label: "National ID Document" },
+    { key: "passportPhoto", label: "Passport Photo" },
+    { key: "birthCertificate", label: "Birth Certificate" },
+    { key: "financialDocuments", label: "Financial Documents" },
+    { key: "additionalDocuments", label: "Additional Documents" },
+  ];
+
+  // User resource requests data
+  const [userResourceRequests, setUserResourceRequests] = useState({
+    1: [
+      {
+        id: 1,
+        title: "User Manual Guide",
+        category: "Documentation",
+        requestDate: "2024-03-15",
+        status: "Pending",
+        priority: "High",
+        description: "Complete user guide for system navigation",
+      },
+      {
+        id: 2,
+        title: "API Documentation",
+        category: "Technical",
+        requestDate: "2024-03-14",
+        status: "Approved",
+        priority: "Medium",
+        description: "REST API documentation with examples",
+      },
+      {
+        id: 3,
+        title: "Training Materials",
+        category: "Training",
+        requestDate: "2024-03-13",
+        status: "Completed",
+        priority: "Low",
+        description: "Video tutorials and exercises",
+      },
+    ],
+    4: [
+      {
+        id: 4,
+        title: "Quick Start Guide",
+        category: "Documentation",
+        requestDate: "2024-03-16",
+        status: "Pending",
+        priority: "High",
+        description: "Getting started guide for new users",
+      },
+      {
+        id: 5,
+        title: "Privacy Policy Update",
+        category: "Legal",
+        requestDate: "2024-03-15",
+        status: "Approved",
+        priority: "Medium",
+        description: "Updated privacy policy document",
+      },
+      {
+        id: 6,
+        title: "Best Practices Manual",
+        category: "Training",
+        requestDate: "2024-03-12",
+        status: "Completed",
+        priority: "Medium",
+        description: "Industry best practices guide",
+      },
+    ],
+  });
+
+  // Fetch English book applications for admin management
+  const { data: englishBookApplications = [] } = useQuery<any[]>({
+    queryKey: ["/api/english-book-applications"],
+    enabled: isAuthenticated && isAdmin,
+  });
 
   // User Details View Component
   const UserDetailsView = ({ userId, onBack }) => {
     const [activeTab, setActiveTab] = useState("applications");
     const [open, setOpen] = useState(false);
+    const [selectedUser, setSelectedUser] = useState<UserType | null>(null);
+    const [documentRequestData, setDocumentRequestData] = useState({
+      subject: "",
+      message: "",
+      requestedDocuments: [] as string[],
+    });
+    const [showUploadModal, setShowUploadModal] = useState(false);
+    const [userDocuments, setUserDocuments] = useState<any>(null);
 
     const user = allUsers.find((u) => u.id === userId);
     if (!user) return null;
+
+    const resourceRequests = userResourceRequests[userId] || [];
+
+    const getStatusColor = (status) => {
+      const colors = {
+        Pending: "bg-yellow-100 text-yellow-800",
+        Approved: "bg-blue-100 text-blue-800",
+        Completed: "bg-green-100 text-green-800",
+        Rejected: "bg-red-100 text-red-800",
+      };
+      return colors[status] || "bg-gray-100 text-gray-800";
+    };
+
+    const getPriorityColor = (priority) => {
+      const colors = {
+        High: "bg-red-50 text-red-700 border-red-200",
+        Medium: "bg-orange-50 text-orange-700 border-orange-200",
+        Low: "bg-green-50 text-green-700 border-green-200",
+      };
+      return colors[priority] || "bg-gray-50 text-gray-700 border-gray-200";
+    };
+
+    const handleStatusChange = (resourceId, newStatus) => {
+      if (newStatus === "Completed") {
+        setSelectedResourceId(resourceId);
+        setShowUploadModal(true);
+      } else {
+        setUserResourceRequests((prev) => {
+          const updated = { ...prev };
+          updated[userId] = updated[userId].map((resource) =>
+            resource.id === resourceId
+              ? { ...resource, status: newStatus }
+              : resource,
+          );
+          return updated;
+        });
+      }
+    };
 
     // Fetch all consultations by UserId for admin management
     const { data: consultationsUser = [] } = useQuery<any[]>({
@@ -109,7 +240,7 @@ const AdminDashboard = () => {
       queryKey: [`/api/student-applications-user/${userId}`],
       enabled: isAuthenticated && isAdmin && !!userId,
     });
-    //console.log(studentDataApplication);
+    console.log(studentDataApplication);
     const [selectedApplication, setSelectedApplication] =
       useState<StudentApplication | null>(null);
     const [statusUpdateData, setStatusUpdateData] = useState({
@@ -245,6 +376,79 @@ const AdminDashboard = () => {
     const [summaryOpen, setSummaryOpen] = useState(false);
     const [selectedSummary, setSelectedSummary] = useState<any>(null);
 
+    // Send document request mutation
+    const sendDocumentRequestMutation = useMutation({
+      mutationFn: async ({
+        userId,
+        applicationId,
+        subject,
+        message,
+        requestedDocuments,
+      }: {
+        userId: number;
+        applicationId?: number;
+        subject: string;
+        message: string;
+        requestedDocuments: string[];
+      }) => {
+        const token = localStorage.getItem("token");
+        const response = await fetch("/api/admin/document-messages", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            userId,
+            applicationId,
+            subject,
+            message,
+            requestedDocuments,
+            messageType: "document_request",
+          }),
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(
+            errorData.message || "Failed to send document request",
+          );
+        }
+
+        return response.json();
+      },
+      onSuccess: () => {
+        toast({
+          title: "Document Request Sent",
+          description: "Document request sent successfully and user notified.",
+        });
+        queryClient.invalidateQueries({
+          queryKey: ["/api/admin/document-messages"],
+        });
+        setSelectedUser(null);
+        setDocumentRequestData({
+          subject: "",
+          message: "",
+          requestedDocuments: [],
+        });
+      },
+      onError: (error: Error) => {
+        toast({
+          title: "Request Failed",
+          description: error.message,
+          variant: "destructive",
+        });
+      },
+    });
+
+    // Fetch document messages
+    const { data: documentMessages = [] } = useQuery<DocumentMessage[]>({
+      queryKey: [`/api/admin/document-messages/${userId}`],
+      enabled: isAuthenticated && isAdmin,
+    });
+    ///api/admin/consultations/${userId}
+    console.log(documentMessages);
+
     const tabs = [
       {
         id: "applications",
@@ -259,7 +463,12 @@ const AdminDashboard = () => {
         count: consultationsUser?.length,
       },
       { id: "resources", label: "Resources", icon: Home, count: 5 },
-      { id: "files", label: "Files", icon: FileText, count: 7 },
+      {
+        id: "files",
+        label: "Files",
+        icon: FileText,
+        count: studentDataApplication?.length,
+      },
       { id: "notices", label: "Notices", icon: Bell, count: 4 },
       {
         id: "conversations",
@@ -735,6 +944,427 @@ const AdminDashboard = () => {
               ))}
             </div>
           );
+        case "resources":
+          return (
+            <div className="text-center py-12">
+              <div className="text-gray-400 mb-4">
+                <FileText className="w-16 h-16 mx-auto" />
+              </div>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">
+                Coming Soon
+              </h3>
+              <p className="text-gray-600">
+                This section is under development.
+              </p>
+            </div>
+          );
+        case "files":
+          return (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="text-xl font-bold text-gray-900">
+                  User Applications Files
+                </h3>
+                <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">
+                  {studentDataApplication?.length} Total
+                </span>
+              </div>
+              {studentDataApplication?.map((app) =>
+                (() => {
+                  // 👉 Calculation
+                  const totalFiles = documentFields.length;
+                  const submittedFiles = documentFields.filter(
+                    (field) => app[field.key as keyof StudentApplication],
+                  ).length;
+                  const missingFiles = totalFiles - submittedFiles;
+
+                  // 👉 JSX
+                  return (
+                    <div
+                      key={app.id}
+                      className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all duration-300 hover:border-blue-300"
+                    >
+                      <div className="flex justify-between items-start mb-4">
+                        <div>
+                          <h4 className="font-semibold text-gray-900 text-lg">
+                            {app.preferredCourse}
+                          </h4>
+                          <div className="flex space-x-4 mt-1">
+                            <p className="text-sm text-gray-600">
+                              Total Files:
+                              <span className="ml-1 px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
+                                {totalFiles}
+                              </span>
+                            </p>
+                            <p className="text-sm text-gray-600">
+                              Missing Files:
+                              <span className="ml-1 px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm font-medium">
+                                {missingFiles}
+                              </span>
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="text-right">
+                          <span
+                            className={`px-3 py-1 rounded-full text-xs font-medium ${
+                              app.status === "pending"
+                                ? "bg-yellow-100 text-yellow-800"
+                                : app.status === "approved"
+                                  ? "bg-green-100 text-green-800"
+                                  : "bg-blue-100 text-blue-800"
+                            }`}
+                          >
+                            {app.status}
+                          </span>
+                          <p className="text-xs text-gray-500 mt-2">
+                            {app.createdAt &&
+                              new Date(app.createdAt).toLocaleDateString(
+                                "en-GB",
+                                {
+                                  day: "2-digit",
+                                  month: "short",
+                                  year: "numeric",
+                                },
+                              )}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex space-x-2">
+                          {/* View Details Dialog */}
+                          <Dialog
+                            open={open}
+                            onOpenChange={setOpen}
+                            modal={false}
+                          >
+                            <DialogTrigger asChild>
+                              <Button
+                                className="px-4 py-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors text-sm font-medium"
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  setSelectedApplication(app);
+                                  setOpen(true);
+                                }}
+                              >
+                                <Eye className="h-4 w-4 mr-1" />
+                                View Details
+                              </Button>
+                            </DialogTrigger>
+
+                            {/* custom backdrop */}
+                            {open && (
+                              <div
+                                className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
+                                onClick={() => setOpen(false)}
+                              />
+                            )}
+
+                            <DialogContent
+                              className="max-w-4xl max-h-[80vh] overflow-y-auto z-50"
+                              onInteractOutside={(e) => e.preventDefault()}
+                            >
+                              <DialogHeader>
+                                <DialogTitle>
+                                  Application Details - {app.fullName}
+                                </DialogTitle>
+                                <DialogDescription>
+                                  Complete application information and uploaded
+                                  documents
+                                </DialogDescription>
+                              </DialogHeader>
+                              {selectedApplication && (
+                                <ApplicationDetailsView
+                                  application={selectedApplication}
+                                />
+                              )}
+                            </DialogContent>
+                          </Dialog>
+
+                          {/* Update Status Dialog */}
+                          {missingFiles > 0 && (
+                            <Dialog>
+                              <DialogTrigger asChild>
+                                <Button
+                                  variant="destructive"
+                                  size="sm"
+                                  onClick={() => {
+                                    setSelectedApplication(app);
+                                    setStatusUpdateData({
+                                      status: "documents_required",
+                                      message: "",
+                                    });
+                                  }}
+                                >
+                                  <MessageSquare className="h-4 w-4 mr-1" />
+                                  Request
+                                </Button>
+                              </DialogTrigger>
+
+                              <DialogContent className="w-[95vw] max-w-lg md:max-w-2xl lg:max-w-3xl max-h-[85vh] overflow-y-auto rounded-xl">
+                                <DialogHeader>
+                                  <DialogTitle>Missing Documents</DialogTitle>
+                                  <DialogDescription>
+                                    The following documents are missing for{" "}
+                                    <span className="font-semibold">
+                                      {app.fullName}
+                                    </span>
+                                    .
+                                  </DialogDescription>
+                                </DialogHeader>
+
+                                {/* Missing Files List */}
+                                <div>
+                                  <h3 className="font-semibold text-lg mb-3">
+                                    Missing Documents
+                                  </h3>
+                                  <div className="grid grid-cols-1 md:grid-cols-1 gap-3">
+                                    {documentFields
+                                      .filter(
+                                        (field) =>
+                                          !app[
+                                            field.key as keyof StudentApplication
+                                          ],
+                                      )
+                                      .map((field) => (
+                                        <div
+                                          key={field.key}
+                                          className="flex items-center justify-between p-3 border rounded-lg"
+                                        >
+                                          <div className="flex items-center gap-2">
+                                            <FileText className="h-4 w-4" />
+                                            <span className="text-sm">
+                                              {field.label}
+                                            </span>
+                                          </div>
+                                          <div className="flex items-center gap-2">
+                                            <Badge
+                                              variant="secondary"
+                                              className="text-xs"
+                                            >
+                                              <XCircle className="h-3 w-3 mr-1" />
+                                              Missing
+                                            </Badge>
+                                            <Button
+                                              variant="outline"
+                                              size="sm"
+                                              className="text-xs h-6"
+                                              onClick={() => {
+                                                sendDocumentRequestMutation.mutate(
+                                                  {
+                                                    userId: app.userId,
+                                                    applicationId: app.id,
+                                                    subject: `Missing Document Request: ${field.label}`,
+                                                    message: `We noticed that your ${field.label} is missing from your application. Please upload this document at your earliest convenience to proceed with your application.`,
+                                                    requestedDocuments: [
+                                                      field.label,
+                                                    ],
+                                                  },
+                                                );
+                                              }}
+                                              disabled={
+                                                sendDocumentRequestMutation.isPending
+                                              }
+                                            >
+                                              {sendDocumentRequestMutation.isPending
+                                                ? "..."
+                                                : "Request"}
+                                            </Button>
+                                          </div>
+                                        </div>
+                                      ))}
+                                  </div>
+                                </div>
+
+                                {/* Custom Message */}
+                                <div className="mt-4">
+                                  <Label htmlFor="message">
+                                    Notification Message
+                                  </Label>
+                                  <Textarea
+                                    id="message"
+                                    placeholder="Please upload the missing documents to proceed with your application."
+                                    value={statusUpdateData.message}
+                                    onChange={(e) =>
+                                      setStatusUpdateData((prev) => ({
+                                        ...prev,
+                                        message: e.target.value,
+                                      }))
+                                    }
+                                    rows={4}
+                                  />
+                                </div>
+
+                                {/* Request Button */}
+                                <div className="flex justify-end mt-4">
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => {
+                                      const missingDocs: string[] = [];
+                                      documentFields.forEach((field) => {
+                                        const hasDocument =
+                                          app[
+                                            field.key as keyof StudentApplication
+                                          ];
+                                        if (!hasDocument) {
+                                          missingDocs.push(field.label);
+                                        }
+                                      });
+
+                                      sendDocumentRequestMutation.mutate({
+                                        userId: app.userId,
+                                        applicationId: app.id,
+                                        subject: `Missing Documents Required - ${missingDocs.length} documents`,
+                                        message: `We have reviewed your application and found that the following documents are missing: ${missingDocs.join(", ")}. Please upload these documents to proceed with your application process.`,
+                                        requestedDocuments: missingDocs,
+                                      });
+                                    }}
+                                    className="flex items-center gap-2"
+                                    disabled={
+                                      sendDocumentRequestMutation.isPending
+                                    }
+                                  >
+                                    <Send className="h-3 w-3" />
+                                    {sendDocumentRequestMutation.isPending
+                                      ? "Sending..."
+                                      : "Request Missing Documents"}
+                                  </Button>
+                                </div>
+                              </DialogContent>
+                            </Dialog>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Messages */}
+                      <div className="space-y-3 max-h-96 overflow-y-auto pt-2">
+                        {documentMessages
+                          .filter(
+                            (message) =>
+                              message.senderType === "user" &&
+                              message.applicationId === app.id,
+                          )
+                          .sort(
+                            (a, b) =>
+                              new Date(b.createdAt).getTime() -
+                              new Date(a.createdAt).getTime(),
+                          )
+                          .slice(0, 10)
+                          .map((message) => (
+                            <div
+                              key={message.id}
+                              className="border rounded-lg p-3 bg-blue-50 border-blue-200"
+                            >
+                              <div className="flex items-center justify-between mb-2">
+                                <h5 className="font-medium text-sm">
+                                  {message.subject}
+                                </h5>
+                                <div className="flex items-center gap-1">
+                                  <Badge variant="outline" className="text-xs">
+                                    Response
+                                  </Badge>
+                                  <span className="text-xs text-gray-500">
+                                    {format(
+                                      new Date(message.createdAt),
+                                      "MMM dd",
+                                    )}
+                                  </span>
+                                </div>
+                              </div>
+                              <p className="text-xs text-gray-700 mb-2">
+                                {message.message}
+                              </p>
+
+                              {/* Uploaded files */}
+                              {message.attachments &&
+                                message.attachments.length > 0 && (
+                                  <div className="text-xs text-green-700 bg-green-50 p-2 rounded mt-2">
+                                    <strong>
+                                      Uploaded Files (
+                                      {message.attachments.length}):
+                                    </strong>
+                                    <div className="mt-1 space-y-1">
+                                      {message.attachments.map(
+                                        (file, index) => (
+                                          <div
+                                            key={index}
+                                            className="flex items-center gap-2"
+                                          >
+                                            <FileText className="h-3 w-3" />
+                                            <span className="text-xs">
+                                              {file}
+                                            </span>
+                                            <Button
+                                              variant="ghost"
+                                              size="sm"
+                                              className="h-4 w-4 p-0"
+                                              onClick={() => {
+                                                const token =
+                                                  localStorage.getItem("token");
+                                                const fileUrl = `/api/files/applications/${message.userId}/${encodeURIComponent(file)}`;
+                                                window.open(
+                                                  `${fileUrl}?token=${token}`,
+                                                  "_blank",
+                                                );
+                                              }}
+                                            >
+                                              <Download className="h-3 w-3" />
+                                            </Button>
+                                          </div>
+                                        ),
+                                      )}
+                                    </div>
+                                  </div>
+                                )}
+
+                              {/* Action buttons */}
+                              <div className="flex justify-end gap-2 mt-2">
+                                {message.status !== "completed" && (
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    className="text-xs h-6"
+                                    onClick={() =>
+                                      updateMessageStatusMutation.mutate({
+                                        messageId: message.id,
+                                        status: "viewed",
+                                      })
+                                    }
+                                  >
+                                    <Eye className="h-3 w-3 mr-1" />
+                                    Mark as Viewed
+                                  </Button>
+                                )}
+                                {message.status === "viewed" && (
+                                  <Button
+                                    variant="default"
+                                    size="sm"
+                                    className="text-xs h-6"
+                                    onClick={() =>
+                                      updateMessageStatusMutation.mutate({
+                                        messageId: message.id,
+                                        status: "completed",
+                                      })
+                                    }
+                                  >
+                                    <CheckCircle className="h-3 w-3 mr-1" />
+                                    Mark as Complete
+                                  </Button>
+                                )}
+                              </div>
+                            </div>
+                          ))}
+                      </div>
+                    </div>
+                  );
+                })(),
+              )}
+            </div>
+          );
+
         default:
           return (
             <div className="text-center py-12">
@@ -1022,13 +1652,13 @@ const AdminDashboard = () => {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <h2 className="text-2xl font-bold text-gray-900">Users Management</h2>
-          <button
+          {/*<button
             onClick={handleCreateUser}
             className="flex items-center px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 shadow-md hover:shadow-lg"
           >
             <Plus className="w-4 h-4 mr-2" />
             Create User
-          </button>
+          </button>*/}
         </div>
 
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">

@@ -2,9 +2,11 @@ import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
@@ -16,22 +18,20 @@ import {
   Calendar,
   FileText,
   Bell,
+  User,
+  Phone,
+  Mail,
   Clock,
   CheckCircle,
   AlertCircle,
+  BookOpen,
+  MapPin,
   GraduationCap,
   Settings,
+  Save,
   Eye,
-  EyeOff,
-  Menu,
-  X,
-  Home,
-  FolderOpen,
   Download,
   ExternalLink,
-  File,
-  Image,
-  FileType,
 } from "lucide-react";
 
 interface Application {
@@ -49,19 +49,6 @@ interface Application {
   preferredIntake: string;
   budget: number;
   budgetCurrency: string;
-  // Document fields
-  passportDocument?: string;
-  academicDocuments?: string;
-  testScore?: string;
-  cvDocument?: string;
-  sopDocument?: string;
-  experienceDocument?: string;
-  nationalIdDocument?: string;
-  photoDocument?: string;
-  birthCertificateDocument?: string;
-  financialDocuments?: string;
-  additionalDocuments?: string;
-  additionalDocumentsMetadata?: any;
 }
 
 interface Notice {
@@ -100,27 +87,12 @@ interface DocumentRequest {
   read: boolean;
   attachments?: string[];
 }
-import websiteLogo from "@assets/logoForWebsite.png";
 
 export default function UserDashboard() {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
-
   const { toast } = useToast();
   const { user: authUser, isAuthenticated, isLoading } = useAuthState();
   const [, setLocation] = useLocation();
   const [user, setUser] = useState<UserProfile | null>(null);
-
-  useEffect(() => {
-    if (authUser) {
-      setUser(authUser as UserProfile);
-    }
-  }, [authUser]);
-
-  // Mobile sidebar state
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("overview");
 
   // Redirect to login if not authenticated
   useEffect(() => {
@@ -134,7 +106,6 @@ export default function UserDashboard() {
       return;
     }
   }, [isAuthenticated, isLoading, toast, setLocation]);
-
   const [consultationForm, setConsultationForm] = useState({
     preferredDate: "",
     preferredTime: "",
@@ -142,97 +113,159 @@ export default function UserDashboard() {
     message: "",
   });
 
+  const [documentRequestFiles, setDocumentRequestFiles] = useState<{[key: number]: File[]}>({});
+  const [documentRequestMessages, setDocumentRequestMessages] = useState<{[key: number]: string}>({});
+  const [selectedApplication, setSelectedApplication] = useState<Application | null>(null);
+
   // Profile settings state
   const [profileFormData, setProfileFormData] = useState({
-    firstName: user?.firstName || "",
-    lastName: user?.lastName || "",
-    username: user?.username || "",
+    firstName: user?.firstName || '',
+    lastName: user?.lastName || '',
+    username: user?.username || '',
   });
 
-  // Password change state
   const [passwordFormData, setPasswordFormData] = useState({
-    currentPassword: "",
-    newPassword: "",
-    confirmPassword: "",
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: '',
   });
 
-  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
-  const [showNewPassword, setShowNewPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
-  // Password reset state
-  const [resetPasswordData, setResetPasswordData] = useState({
-    newPassword: "",
-    confirmPassword: "",
+  const [emailFormData, setEmailFormData] = useState({
+    newEmail: user?.email || '',
   });
-
-  const [showResetNewPassword, setShowResetNewPassword] = useState(false);
-  const [showResetConfirmPassword, setShowResetConfirmPassword] =
-    useState(false);
 
   // Update profile data when user data loads
   React.useEffect(() => {
     if (user) {
       setProfileFormData({
-        firstName: user.firstName || "",
-        lastName: user.lastName || "",
-        username: user.username || "",
+        firstName: user.firstName || '',
+        lastName: user.lastName || '',
+        username: user.username || '',
+      });
+      setEmailFormData({
+        newEmail: user.email || '',
       });
     }
   }, [user]);
 
-  // API Queries
+  // Mark notice as read mutation
+  const markNoticeAsReadMutation = useMutation({
+    mutationFn: async (noticeId: number) => {
+      console.log("Calling API to mark notice as read:", noticeId);
+      return await apiRequest("POST", `/api/user/notices/${noticeId}/mark-read`);
+    },
+    onSuccess: (data, noticeId) => {
+      console.log("Successfully marked notice as read:", noticeId);
+      queryClient.invalidateQueries({ queryKey: ["/api/user/notices"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/user/notices/unread-count"] });
+    },
+    onError: (error, noticeId) => {
+      console.error("Error marking notice as read:", error, noticeId);
+      toast({
+        title: "Error",
+        description: "Failed to mark notice as read",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Mark all notices as read mutation
+  const markAllNoticesAsReadMutation = useMutation({
+    mutationFn: async () => {
+      return await apiRequest("POST", "/api/user/notices/mark-all-read");
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/user/notices"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/user/notices/unread-count"] });
+      toast({
+        title: "Success",
+        description: "All notices marked as read",
+      });
+    },
+  });
+
+  // Mark document request as read mutation
+  const markDocumentAsReadMutation = useMutation({
+    mutationFn: async (messageId: number) => {
+      return await apiRequest("POST", `/api/user/document-requests/${messageId}/mark-read`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests/unread-count"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests/pending-count"] });
+    },
+  });
+
+  // Mark all document requests as read mutation
+  const markAllDocumentRequestsAsReadMutation = useMutation({
+    mutationFn: async () => {
+      return await apiRequest("POST", "/api/user/document-requests/mark-all-read");
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests/unread-count"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests/pending-count"] });
+      toast({
+        title: "Success",
+        description: "All document requests marked as read",
+      });
+    },
+  });
+
+  // Get user profile
   const { data: profileData, isLoading: profileLoading } = useQuery({
     queryKey: ["/api/auth/user"],
     retry: false,
   });
 
-  const { data: applications = [], isLoading: applicationsLoading } = useQuery<
-    Application[]
-  >({
+  // Get user applications
+  const { data: applications = [], isLoading: applicationsLoading } = useQuery<Application[]>({
     queryKey: ["/api/user/applications"],
     retry: false,
   });
 
+  // Get notices
   const { data: notices = [], isLoading: noticesLoading } = useQuery<Notice[]>({
     queryKey: ["/api/user/notices"],
     retry: false,
   });
 
+  // Get unread notice count
   const { data: unreadNoticeData } = useQuery<{ count: number }>({
     queryKey: ["/api/user/notices/unread-count"],
     retry: false,
   });
 
+  const unreadNoticeCount = unreadNoticeData?.count || 0;
+
+  // Get unread document requests count
   const { data: unreadDocumentData } = useQuery<{ count: number }>({
     queryKey: ["/api/user/document-requests/unread-count"],
     retry: false,
   });
 
-  const { data: pendingDocumentData } = useQuery<{
-    viewedPending: number;
-    totalPending: number;
-  }>({
+  const unreadDocumentCount = unreadDocumentData?.count || 0;
+
+  // Get pending document requests count (viewed but not uploaded)
+  const { data: pendingDocumentData } = useQuery<{ viewedPending: number; totalPending: number }>({
     queryKey: ["/api/user/document-requests/pending-count"],
     retry: false,
   });
 
-  const { data: documentRequests = [], isLoading: documentRequestsLoading } =
-    useQuery<DocumentRequest[]>({
-      queryKey: ["/api/user/document-requests"],
-      retry: false,
-    });
-
-  const { data: consultations = [], isLoading: consultationsLoading } =
-    useQuery<any[]>({
-      queryKey: ["/api/user/consultations"],
-      retry: false,
-    });
-
-  const unreadNoticeCount = unreadNoticeData?.count || 0;
-  const unreadDocumentCount = unreadDocumentData?.count || 0;
   const pendingDocumentCount = pendingDocumentData?.viewedPending || 0;
   const totalPendingDocumentCount = pendingDocumentData?.totalPending || 0;
+
+  // Get document requests
+  const { data: documentRequests = [], isLoading: documentRequestsLoading } = useQuery<DocumentRequest[]>({
+    queryKey: ["/api/user/document-requests"],
+    retry: false,
+  });
+
+  // Get user consultations
+  const { data: consultations = [], isLoading: consultationsLoading } = useQuery<any[]>({
+    queryKey: ["/api/user/consultations"],
+    retry: false,
+  });
 
   useEffect(() => {
     if (profileData) {
@@ -240,7 +273,7 @@ export default function UserDashboard() {
     }
   }, [profileData]);
 
-  // Mutations
+  // Book consultation mutation
   const bookConsultationMutation = useMutation({
     mutationFn: async (data: any) => {
       return await apiRequest("POST", "/api/user/book-consultation", data);
@@ -267,12 +300,77 @@ export default function UserDashboard() {
     },
   });
 
+
+
+  // Create sample applications mutation
+  const createSampleApplicationsMutation = useMutation({
+    mutationFn: async () => {
+      return await apiRequest("POST", "/api/user/create-sample-applications", {});
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success",
+        description: "Sample applications created successfully!",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/user/applications"] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to create sample applications",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Upload documents for document request mutation
+  const uploadDocumentRequestMutation = useMutation({
+    mutationFn: async ({ requestId, files, message }: { requestId: number; files: File[]; message: string }) => {
+      const token = localStorage.getItem("token");
+      const formData = new FormData();
+
+      files.forEach(file => {
+        formData.append('documents', file);
+      });
+      formData.append('message', message);
+
+      const response = await fetch(`/api/user/document-requests/${requestId}/upload`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to upload documents");
+      }
+
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success",
+        description: "Documents uploaded successfully!",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/user/document-requests/pending-count"] });
+      setDocumentRequestFiles({});
+      setDocumentRequestMessages({});
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to upload documents",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Enhanced profile management mutations
   const updateProfileMutation = useMutation({
-    mutationFn: async (data: {
-      firstName: string;
-      lastName: string;
-      username: string;
-    }) => {
+    mutationFn: async (data: { firstName: string; lastName: string; username: string }) => {
       return await apiRequest("PUT", "/api/user/profile", data);
     },
     onSuccess: () => {
@@ -292,10 +390,7 @@ export default function UserDashboard() {
   });
 
   const changePasswordMutation = useMutation({
-    mutationFn: async (data: {
-      currentPassword: string;
-      newPassword: string;
-    }) => {
+    mutationFn: async (data: { currentPassword: string; newPassword: string }) => {
       return await apiRequest("PUT", "/api/user/password", data);
     },
     onSuccess: () => {
@@ -303,11 +398,7 @@ export default function UserDashboard() {
         title: "Success",
         description: "Password changed successfully!",
       });
-      setPasswordFormData({
-        currentPassword: "",
-        newPassword: "",
-        confirmPassword: "",
-      });
+      setPasswordFormData({ currentPassword: '', newPassword: '', confirmPassword: '' });
     },
     onError: (error: any) => {
       toast({
@@ -318,45 +409,26 @@ export default function UserDashboard() {
     },
   });
 
-  const resetPasswordMutation = useMutation({
-    mutationFn: async (data: { newPassword: string }) => {
-      return await apiRequest("POST", "/api/user/reset-password", data);
+  const updateEmailMutation = useMutation({
+    mutationFn: async (data: { newEmail: string }) => {
+      return await apiRequest("PUT", "/api/user/email", data);
     },
     onSuccess: () => {
       toast({
         title: "Success",
-        description: "Password reset successfully!",
+        description: "Email updated successfully!",
       });
-      setResetPasswordData({
-        newPassword: "",
-        confirmPassword: "",
-      });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
     },
     onError: (error: any) => {
       toast({
         title: "Error",
-        description: error.message || "Failed to reset password",
+        description: error.message || "Failed to update email",
         variant: "destructive",
       });
     },
   });
 
-  const markNoticeAsReadMutation = useMutation({
-    mutationFn: async (noticeId: number) => {
-      return await apiRequest(
-        "POST",
-        `/api/user/notices/${noticeId}/mark-read`,
-      );
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/user/notices"] });
-      queryClient.invalidateQueries({
-        queryKey: ["/api/user/notices/unread-count"],
-      });
-    },
-  });
-
-  // Helper functions
   const handleBookConsultation = (e: React.FormEvent) => {
     e.preventDefault();
     if (!consultationForm.preferredDate || !consultationForm.preferredTime) {
@@ -370,82 +442,7 @@ export default function UserDashboard() {
     bookConsultationMutation.mutate(consultationForm);
   };
 
-  const handleChangePassword = (e: React.FormEvent) => {
-    e.preventDefault();
 
-    // Validation
-    if (
-      !passwordFormData.currentPassword ||
-      !passwordFormData.newPassword ||
-      !passwordFormData.confirmPassword
-    ) {
-      toast({
-        title: "Error",
-        description: "Please fill in all password fields",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (passwordFormData.newPassword.length < 6) {
-      toast({
-        title: "Error",
-        description: "New password must be at least 6 characters long",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (passwordFormData.newPassword !== passwordFormData.confirmPassword) {
-      toast({
-        title: "Error",
-        description: "New passwords do not match",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    changePasswordMutation.mutate({
-      currentPassword: passwordFormData.currentPassword,
-      newPassword: passwordFormData.newPassword,
-    });
-  };
-
-  const handleResetPassword = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    // Validation
-    if (!resetPasswordData.newPassword || !resetPasswordData.confirmPassword) {
-      toast({
-        title: "Error",
-        description: "Please fill in all password reset fields",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (resetPasswordData.newPassword.length < 6) {
-      toast({
-        title: "Error",
-        description: "New password must be at least 6 characters long",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (resetPasswordData.newPassword !== resetPasswordData.confirmPassword) {
-      toast({
-        title: "Error",
-        description: "Passwords do not match",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    resetPasswordMutation.mutate({
-      newPassword: resetPasswordData.newPassword,
-    });
-  };
 
   const getStatusColor = (status: string) => {
     switch (status?.toLowerCase()) {
@@ -477,246 +474,59 @@ export default function UserDashboard() {
     }
   };
 
-  // Helper function to get document list for an application
-  const getApplicationDocuments = (application: Application) => {
-    const documents: { name: string; filename: string; type: string }[] = [];
-
-    const documentFields = [
-      {
-        field: "passportDocument",
-        name: "Passport Document",
-        type: "document",
-      },
-      {
-        field: "academicDocuments",
-        name: "Academic Documents",
-        type: "document",
-      },
-
-      { field: "englishTestScore", name: "Test Score", type: "document" },
-      { field: "cvResume", name: "CV/Resume", type: "document" },
-      {
-        field: "statementOfPurpose",
-        name: "Statement of purpose(SOP)",
-        type: "document",
-      },
-      {
-        field: "experienceLetters",
-        name: "Experience Documents",
-        type: "document",
-      },
-      { field: "nationalIdDoc", name: "National ID", type: "document" },
-      { field: "passportPhoto", name: "Passport Photo", type: "image" },
-      {
-        field: "birthCertificate",
-        name: "Birth Certificate",
-        type: "document",
-      },
-      {
-        field: "financialDocuments",
-        name: "Financial Documents",
-        type: "document",
-      },
-      {
-        field: "additionalDocuments",
-        name: "Additional Documents",
-        type: "document",
-      },
-    ];
-
-    documentFields.forEach(({ field, name, type }) => {
-      const fieldValue = application[field as keyof Application] as string;
-      if (fieldValue) {
-        // Handle comma-separated filenames for multiple files
-        const filenames = fieldValue
-          .split(",")
-          .map((f) => f.trim())
-          .filter((f) => f);
-        filenames.forEach((filename, index) => {
-          documents.push({
-            name: filenames.length > 1 ? `${name} (${index + 1})` : name,
-            filename,
-            type,
-          });
-        });
-      }
-    });
-
-    // Handle additional documents with metadata
-    if (application.additionalDocumentsMetadata) {
-      try {
-        const metadata = application.additionalDocumentsMetadata; // no JSON.parse
-
-        if (Array.isArray(metadata)) {
-          metadata.forEach((meta: any) => {
-            if (meta.files && Array.isArray(meta.files)) {
-              meta.files.forEach((filename: string, index: number) => {
-                documents.push({
-                  name: `${meta.name || meta.documentType || "Document"} (${index + 1})`,
-                  filename,
-                  type: "document",
-                });
-              });
-            }
-          });
-        }
-      } catch (error) {
-        console.error("Error handling additional documents metadata:", error);
-      }
-    }
-
-    return documents;
-  };
-
-  // Helper function to get file icon
-  const getFileIcon = (filename: string, type: string) => {
-    if (type === "image" || /\.(jpg|jpeg|png|gif)$/i.test(filename)) {
-      return <Image className="h-5 w-5 text-blue-600" />;
-    }
-    return <FileType className="h-5 w-5 text-gray-600" />;
-  };
-
-  // Helper function to handle file download
-  const handleFileDownload = async (filename: string, documentName: string) => {
-    if (!authUser?.id) {
-      toast({
-        title: "Error",
-        description: "User not authenticated",
-        variant: "destructive",
-      });
-      return;
-    }
-
+  const handleDownloadApplication = async (applicationId: number) => {
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(
-        `/api/files/applications/${authUser.id}/${filename}`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/octet-stream",
-          },
+      const response = await fetch(`/api/user/applications/${applicationId}/download`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        throw new Error("Failed to download application");
       }
 
-      // Create blob from response
+      // Get the filename from the response headers
+      const contentDisposition = response.headers.get("content-disposition");
+      const filename = contentDisposition 
+        ? contentDisposition.split("filename=")[1]?.replace(/"/g, "") 
+        : `application-${applicationId}.pdf`;
+
+      // Create blob and download
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
-
-      // Create download link
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      // Clean up blob URL
+      const a = document.createElement("a");
+      a.style.display = "none";
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
       window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
 
       toast({
-        title: "Download Started",
-        description: `Downloading ${documentName}`,
+        title: "Success",
+        description: "Application downloaded successfully",
       });
-    } catch (error) {
-      console.error("Download failed:", error);
-      toast({
-        title: "Download Failed",
-        description: `Failed to download ${documentName}`,
-        variant: "destructive",
-      });
-    }
-  };
-
-  // Helper function to handle file preview
-  const handleFilePreview = async (filename: string) => {
-    if (!authUser?.id) {
+    } catch (error: any) {
       toast({
         title: "Error",
-        description: "User not authenticated",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    try {
-      const token = localStorage.getItem("token");
-      const response = await fetch(
-        `/api/files/applications/${authUser.id}/${filename}`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
-      );
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      // Create blob from response
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-
-      // Open in new tab
-      const newTab = window.open(url, "_blank");
-      if (!newTab) {
-        toast({
-          title: "Preview Failed",
-          description: "Popup blocked! Please allow popups for this site.",
-          variant: "destructive",
-        });
-      }
-
-      // Clean up blob URL after a delay
-      setTimeout(() => {
-        window.URL.revokeObjectURL(url);
-      }, 1000);
-    } catch (error) {
-      console.error("Preview failed:", error);
-      toast({
-        title: "Preview Failed",
-        description: `Failed to preview file: ${filename}`,
+        description: error.message || "Failed to download application",
         variant: "destructive",
       });
     }
   };
-
-  // Navigation menu items
-  const menuItems = [
-    { id: "overview", label: "Overview", icon: Home },
-    { id: "consultation", label: "Book Consultation", icon: Calendar },
-    { id: "applications", label: "Application Status", icon: FileText },
-    { id: "file-management", label: "File Management", icon: File },
-    {
-      id: "document-requests",
-      label: "Document Requests",
-      icon: FolderOpen,
-      badge: totalPendingDocumentCount,
-    },
-    {
-      id: "notices",
-      label: "Notice Board",
-      icon: Bell,
-      badge: unreadNoticeCount,
-    },
-    { id: "profile", label: "Profile Settings", icon: Settings },
-  ];
 
   if (profileLoading) {
     return (
       <>
         <Header />
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 pt-20 flex items-center justify-center">
+        <div className="min-h-screen bg-gray-50 pt-20 flex items-center justify-center">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-teal-600 mx-auto mb-4"></div>
-            <p className="text-gray-600 font-medium">Loading dashboard...</p>
+            <p className="text-gray-600">Loading dashboard...</p>
           </div>
         </div>
       </>
@@ -726,1307 +536,1026 @@ export default function UserDashboard() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 pt-5">
-        <div className="flex">
-          {/* Mobile Menu Overlay */}
-          {sidebarOpen && (
-            <div
-              className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
-              onClick={() => setSidebarOpen(false)}
-            />
-          )}
-
-          {/* Sidebar */}
-          <div
-            className={`
-            fixed top-[120px] left-0 z-40
-    w-72 h-[calc(100vh-120px)] 
-    bg-white shadow-xl
-    transform transition-transform duration-300 ease-in-out
-            ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
-            lg:translate-x-0
-            border-r border-gray-200
-          `}
-          >
-            <div className="p-6 border-b border-gray-200">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2
-                    className="text-xl font-bold text-gray-900"
-                    style={{
-                      fontFamily:
-                        "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                    }}
-                  >
-                    Welcome back!
-                  </h2>
-                  <p
-                    className="text-sm text-gray-600 mt-1"
-                    style={{
-                      fontFamily:
-                        "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                    }}
-                  >
-                    {user?.firstName} {user?.lastName}
-                  </p>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="lg:hidden"
-                  onClick={() => setSidebarOpen(false)}
-                >
-                  <X className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-
-            <nav className="p-4 space-y-2 overflow-y-auto h-[calc(100vh-140px)]">
-              {menuItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => {
-                      setActiveTab(item.id);
-                      setSidebarOpen(false);
-                    }}
-                    className={`
-                      w-full flex items-center justify-between px-4 py-3 rounded-lg text-left
-                      transition-all duration-200 hover:bg-gray-50 group
-                      ${
-                        activeTab === item.id
-                          ? "bg-teal-50 text-teal-700 border-r-4 border-teal-600"
-                          : "text-gray-700 hover:text-teal-600"
-                      }
-                    `}
-                    style={{
-                      fontFamily:
-                        "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                    }}
-                  >
-                    <div className="flex items-center space-x-3">
-                      <Icon
-                        className={`h-5 w-5 ${activeTab === item.id ? "text-teal-600" : "text-gray-500 group-hover:text-teal-600"}`}
-                      />
-                      <span className="font-medium">{item.label}</span>
-                    </div>
-                    {item.badge && item.badge > 0 && (
-                      <Badge className="bg-red-500 text-white text-xs px-2 py-0.5 min-w-[20px] h-5 rounded-full">
-                        {item.badge}
-                      </Badge>
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
+      <div className="min-h-screen bg-gray-50 pt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {/* Welcome Section */}
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">
+              Welcome back, {user?.firstName}!
+            </h1>
+            <p className="text-gray-600">
+              Manage your applications, book consultations, and stay updated with your education journey.
+            </p>
           </div>
 
-          {/* Main Content */}
-          <div
-            className={`flex-1 transition-all duration-300 ${sidebarOpen ? "lg:ml-0" : "lg:ml-72"} min-h-screen bg-cover bg-center`}
-            style={{
-              backgroundImage: `absolute inset-0 bg-no-repeat bg-center bg-contain opacity-20 pointer-events-none, url(${websiteLogo})`,
-            }}
-          >
-            {/* Mobile Header */}
-            <div className="lg:hidden bg-white border-b border-gray-200 px-4 pt-12 pb-4">
-              <div className="flex items-center justify-between">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setSidebarOpen(true)}
-                >
-                  <Menu className="h-5 w-5" />
-                </Button>
-                <h1
-                  className="text-lg font-semibold text-gray-900"
-                  style={{
-                    fontFamily:
-                      "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                  }}
-                >
-                  {menuItems.find((item) => item.id === activeTab)?.label}
-                </h1>
-                <div className="w-10" />
+          <Tabs defaultValue="overview" className="space-y-6">
+            <TabsList className="grid w-full grid-cols-6">
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="consultation">Book Consultation</TabsTrigger>
+              <TabsTrigger value="applications">Application Status</TabsTrigger>
+              <TabsTrigger value="document-requests" className="relative">
+                Document Requests
+                {totalPendingDocumentCount > 0 && (
+                  <Badge className="ml-2 bg-orange-500 text-white text-xs px-1.5 py-0.5 min-w-[20px] h-5 rounded-full">
+                    {totalPendingDocumentCount}
+                  </Badge>
+                )}
+              </TabsTrigger>
+              <TabsTrigger value="notices" className="relative">
+                Notice Board
+                {unreadNoticeCount > 0 && (
+                  <Badge className="ml-2 bg-red-500 text-white text-xs px-1.5 py-0.5 min-w-[20px] h-5 rounded-full">
+                    {unreadNoticeCount}
+                  </Badge>
+                )}
+              </TabsTrigger>
+              <TabsTrigger value="profile">Profile Settings</TabsTrigger>
+            </TabsList>
+
+            {/* Overview Tab */}
+            <TabsContent value="overview" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card>
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Total Applications</CardTitle>
+                    <FileText className="h-4 w-4 text-muted-foreground" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">{applications.length}</div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Pending Applications</CardTitle>
+                    <Clock className="h-4 w-4 text-muted-foreground" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">
+                      {applications.filter((app: Application) => app.status === "pending").length}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Approved Applications</CardTitle>
+                    <CheckCircle className="h-4 w-4 text-muted-foreground" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">
+                      {applications.filter((app: Application) => app.status === "approved").length}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Unread Notices</CardTitle>
+                    <Bell className="h-4 w-4 text-muted-foreground" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">
+                      {notices.filter((notice: Notice) => !notice.isRead).length}
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
-            </div>
 
-            {/* Content Area */}
-            <div className="p-4 lg:p-8">
-              {/* Overview Content */}
-              {activeTab === "overview" && (
-                <div className="space-y-6">
-                  <div className="hidden lg:block mb-8">
-                    <h1
-                      className="text-3xl font-bold text-gray-900 mb-2"
-                      style={{
-                        fontFamily:
-                          "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                      }}
-                    >
-                      Welcome back, {user?.firstName}!
-                    </h1>
-                    <p
-                      className="text-gray-600"
-                      style={{
-                        fontFamily:
-                          "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                      }}
-                    >
-                      Manage your applications, book consultations, and stay
-                      updated with your education journey.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-                    <Card className="bg-white shadow-sm border-0 hover:shadow-md transition-shadow duration-200">
-                      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle
-                          className="text-sm font-medium text-gray-600"
-                          style={{
-                            fontFamily:
-                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                          }}
-                        >
-                          Total Applications
-                        </CardTitle>
-                        <FileText className="h-5 w-5 text-teal-600" />
-                      </CardHeader>
-                      <CardContent>
-                        <div
-                          className="text-2xl font-bold text-gray-900"
-                          style={{
-                            fontFamily:
-                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                          }}
-                        >
-                          {applications.length}
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    <Card className="bg-white shadow-sm border-0 hover:shadow-md transition-shadow duration-200">
-                      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle
-                          className="text-sm font-medium text-gray-600"
-                          style={{
-                            fontFamily:
-                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                          }}
-                        >
-                          Pending Applications
-                        </CardTitle>
-                        <Clock className="h-5 w-5 text-yellow-600" />
-                      </CardHeader>
-                      <CardContent>
-                        <div
-                          className="text-2xl font-bold text-gray-900"
-                          style={{
-                            fontFamily:
-                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                          }}
-                        >
-                          {
-                            applications.filter(
-                              (app: Application) => app.status === "pending",
-                            ).length
-                          }
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    <Card className="bg-white shadow-sm border-0 hover:shadow-md transition-shadow duration-200">
-                      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle
-                          className="text-sm font-medium text-gray-600"
-                          style={{
-                            fontFamily:
-                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                          }}
-                        >
-                          Approved Applications
-                        </CardTitle>
-                        <CheckCircle className="h-5 w-5 text-green-600" />
-                      </CardHeader>
-                      <CardContent>
-                        <div
-                          className="text-2xl font-bold text-gray-900"
-                          style={{
-                            fontFamily:
-                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                          }}
-                        >
-                          {
-                            applications.filter(
-                              (app: Application) => app.status === "approved",
-                            ).length
-                          }
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    <Card className="bg-white shadow-sm border-0 hover:shadow-md transition-shadow duration-200">
-                      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle
-                          className="text-sm font-medium text-gray-600"
-                          style={{
-                            fontFamily:
-                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                          }}
-                        >
-                          Consultations
-                        </CardTitle>
-                        <Calendar className="h-5 w-5 text-blue-600" />
-                      </CardHeader>
-                      <CardContent>
-                        <div
-                          className="text-2xl font-bold text-gray-900"
-                          style={{
-                            fontFamily:
-                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                          }}
-                        >
-                          {consultations.length}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-
-                  {/* Quick Actions */}
-                  <Card className="bg-white shadow-sm border-0">
-                    <CardHeader>
-                      <CardTitle
-                        className="text-lg font-semibold text-gray-900"
-                        style={{
-                          fontFamily:
-                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                        }}
-                      >
-                        Quick Actions
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <Button
-                          onClick={() => setActiveTab("consultation")}
-                          className="flex items-center justify-center space-x-2 h-12 bg-teal-600 hover:bg-teal-700 transition-colors duration-200"
-                          style={{
-                            fontFamily:
-                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                          }}
-                        >
-                          <Calendar className="h-4 w-4" />
-                          <span>Book Consultation</span>
+              {/* Recent Applications */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Recent Applications</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {applicationsLoading ? (
+                    <div className="text-center py-4">Loading applications...</div>
+                  ) : applications.length === 0 ? (
+                    <div className="text-center py-8">
+                      <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                      <p className="text-gray-600">No applications yet</p>
+                      <div className="flex flex-col space-y-2 mt-4">
+                        <Button className="bg-teal-600 hover:bg-teal-700">
+                          Start New Application
                         </Button>
-                        <Button
-                          onClick={() => setActiveTab("applications")}
-                          variant="outline"
-                          className="flex items-center justify-center space-x-2 h-12 border-teal-600 text-teal-600 hover:bg-teal-50 hover:text-black transition-colors duration-200"
-                          style={{
-                            fontFamily:
-                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                          }}
+                        <Button 
+                          variant="outline" 
+                          onClick={() => createSampleApplicationsMutation.mutate()}
+                          disabled={createSampleApplicationsMutation.isPending}
                         >
-                          <FileText className="h-4 w-4" />
-                          <span>View Applications</span>
-                        </Button>
-                        <Button
-                          onClick={() => setActiveTab("profile")}
-                          variant="outline"
-                          className="flex items-center justify-center space-x-2 h-12 border-gray-300 text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200"
-                          style={{
-                            fontFamily:
-                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                          }}
-                        >
-                          <Settings className="h-4 w-4" />
-                          <span>Profile Settings</span>
+                          {createSampleApplicationsMutation.isPending ? "Creating..." : "Create Sample Applications"}
                         </Button>
                       </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              )}
-
-              {/* Book Consultation Content */}
-              {activeTab === "consultation" && (
-                <div className="space-y-6">
-                  <Card className="bg-white shadow-sm border-0">
-                    <CardHeader>
-                      <CardTitle
-                        className="flex items-center space-x-2 text-lg font-semibold text-gray-900"
-                        style={{
-                          fontFamily:
-                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                        }}
-                      >
-                        <Calendar className="h-5 w-5 text-teal-600" />
-                        <span>Book a Consultation</span>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <form
-                        onSubmit={handleBookConsultation}
-                        className="space-y-6"
-                      >
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          <div>
-                            <Label
-                              htmlFor="preferredDate"
-                              style={{
-                                fontFamily:
-                                  "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                              }}
-                            >
-                              Preferred Date
-                            </Label>
-                            <Input
-                              id="preferredDate"
-                              type="date"
-                              value={consultationForm.preferredDate}
-                              onChange={(e) =>
-                                setConsultationForm({
-                                  ...consultationForm,
-                                  preferredDate: e.target.value,
-                                })
-                              }
-                              min={new Date().toISOString().split("T")[0]}
-                              required
-                            />
-                          </div>
-                          <div>
-                            <Label
-                              htmlFor="preferredTime"
-                              style={{
-                                fontFamily:
-                                  "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                              }}
-                            >
-                              Preferred Time
-                            </Label>
-                            <Input
-                              id="preferredTime"
-                              type="time"
-                              value={consultationForm.preferredTime}
-                              onChange={(e) =>
-                                setConsultationForm({
-                                  ...consultationForm,
-                                  preferredTime: e.target.value,
-                                })
-                              }
-                              required
-                            />
-                          </div>
-                        </div>
-                        <div>
-                          <Label
-                            htmlFor="message"
-                            style={{
-                              fontFamily:
-                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                            }}
-                          >
-                            Message (Optional)
-                          </Label>
-                          <Textarea
-                            id="message"
-                            value={consultationForm.message}
-                            onChange={(e) =>
-                              setConsultationForm({
-                                ...consultationForm,
-                                message: e.target.value,
-                              })
-                            }
-                            placeholder="Any specific topics you'd like to discuss..."
-                            rows={4}
-                          />
-                        </div>
-                        <Button
-                          type="submit"
-                          disabled={bookConsultationMutation.isPending}
-                          className="w-full bg-teal-600 hover:bg-teal-700 transition-colors duration-200"
-                          style={{
-                            fontFamily:
-                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                          }}
-                        >
-                          {bookConsultationMutation.isPending
-                            ? "Booking..."
-                            : "Book Consultation"}
-                        </Button>
-                      </form>
-                    </CardContent>
-                  </Card>
-                </div>
-              )}
-
-              {/* Applications Content */}
-              {activeTab === "applications" && (
-                <div className="space-y-6">
-                  <Card className="bg-white shadow-sm border-0">
-                    <CardHeader>
-                      <CardTitle
-                        className="text-lg font-semibold text-gray-900"
-                        style={{
-                          fontFamily:
-                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                        }}
-                      >
-                        Your Applications
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      {applicationsLoading ? (
-                        <div className="text-center py-8">
-                          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600 mx-auto mb-4"></div>
-                          <p className="text-gray-600">
-                            Loading applications...
-                          </p>
-                        </div>
-                      ) : applications.length === 0 ? (
-                        <div className="text-center py-12">
-                          <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                          <p
-                            className="text-gray-600 mb-4"
-                            style={{
-                              fontFamily:
-                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                            }}
-                          >
-                            No applications found
-                          </p>
-                          <Button
-                            onClick={() => setLocation("/student-application")}
-                            className="bg-teal-600 hover:bg-teal-700"
-                            style={{
-                              fontFamily:
-                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                            }}
-                          >
-                            Start New Application
-                          </Button>
-                        </div>
-                      ) : (
-                        <div className="space-y-4">
-                          {applications.map((application: Application) => (
-                            <div
-                              key={application.id}
-                              className="flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-gray-200 rounded-lg hover:shadow-sm transition-shadow duration-200"
-                            >
-                              <div className="flex items-center space-x-4 mb-3 sm:mb-0">
-                                <GraduationCap className="h-8 w-8 text-teal-600 flex-shrink-0" />
-                                <div>
-                                  <h4
-                                    className="font-medium text-gray-900"
-                                    style={{
-                                      fontFamily:
-                                        "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                    }}
-                                  >
-                                    {application.preferredCourse}
-                                  </h4>
-                                  <p
-                                    className="text-sm text-gray-600"
-                                    style={{
-                                      fontFamily:
-                                        "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                    }}
-                                  >
-                                    {application.preferredCountries}
-                                  </p>
-                                  <p className="text-xs text-gray-500">
-                                    Applied:{" "}
-                                    {new Date(
-                                      application.createdAt,
-                                    ).toLocaleDateString()}
-                                  </p>
-                                </div>
-                              </div>
-                              <Badge
-                                className={getStatusColor(application.status)}
-                              >
-                                {getStatusIcon(application.status)}
-                                <span className="ml-1 capitalize">
-                                  {application.status.replace("_", " ")}
-                                </span>
-                              </Badge>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {applications.slice(0, 3).map((application: Application) => (
+                        <div key={application.id} className="flex items-center justify-between p-4 border rounded-lg">
+                          <div className="flex items-center space-x-4">
+                            <GraduationCap className="h-8 w-8 text-teal-600" />
+                            <div>
+                              <h4 className="font-medium">{application.preferredCourse}</h4>
+                              <p className="text-sm text-gray-600">{application.preferredCountries}</p>
                             </div>
-                          ))}
+                          </div>
+                          <Badge className={getStatusColor(application.status)}>
+                            {getStatusIcon(application.status)}
+                            <span className="ml-1 capitalize">{application.status}</span>
+                          </Badge>
                         </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                </div>
-              )}
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
 
-              {/* File Management Content */}
-              {activeTab === "file-management" && (
-                <div className="space-y-6">
-                  <Card className="bg-white shadow-sm border-0">
-                    <CardHeader>
-                      <CardTitle
-                        className="text-lg font-semibold text-gray-900"
-                        style={{
-                          fontFamily:
-                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                        }}
+            {/* Book Consultation Tab */}
+            <TabsContent value="consultation" className="space-y-6">
+              {/* Book New Consultation */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <Calendar className="h-5 w-5" />
+                    <span>Book a Consultation</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <form onSubmit={handleBookConsultation} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <Label htmlFor="preferredDate">Preferred Date</Label>
+                        <Input
+                          id="preferredDate"
+                          type="date"
+                          value={consultationForm.preferredDate}
+                          onChange={(e) =>
+                            setConsultationForm({ ...consultationForm, preferredDate: e.target.value })
+                          }
+                          min={new Date().toISOString().split("T")[0]}
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="preferredTime">Preferred Time</Label>
+                        <Input
+                          id="preferredTime"
+                          type="time"
+                          value={consultationForm.preferredTime}
+                          onChange={(e) =>
+                            setConsultationForm({ ...consultationForm, preferredTime: e.target.value })
+                          }
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label htmlFor="consultationType">Consultation Type</Label>
+                      <select
+                        id="consultationType"
+                        value={consultationForm.consultationType}
+                        onChange={(e) =>
+                          setConsultationForm({ ...consultationForm, consultationType: e.target.value })
+                        }
+                        className="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-teal-500 focus:border-teal-500"
                       >
-                        File Management
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      {applicationsLoading ? (
-                        <div className="text-center py-8">
-                          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600 mx-auto mb-4"></div>
-                          <p className="text-gray-600">Loading files...</p>
-                        </div>
-                      ) : applications.length === 0 ? (
-                        <div className="text-center py-12">
-                          <File className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                          <p
-                            className="text-gray-600"
-                            style={{
-                              fontFamily:
-                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                            }}
-                          >
-                            No applications with files found
-                          </p>
-                        </div>
-                      ) : (
-                        <div className="space-y-6">
-                          {applications.map((application: Application) => {
-                            const documents =
-                              getApplicationDocuments(application);
-                            if (documents.length === 0) return null;
+                        <option value="general">General Consultation</option>
+                        <option value="university">University Selection</option>
+                        <option value="visa">Visa Guidance</option>
+                        <option value="application">Application Review</option>
+                        <option value="document">Document Preparation</option>
+                      </select>
+                    </div>
 
-                            return (
-                              <div
-                                key={application.id}
-                                className="border border-gray-200 rounded-lg p-6"
-                              >
-                                <div className="flex items-center justify-between mb-4">
-                                  <div>
-                                    <h3
-                                      className="text-lg font-semibold text-gray-900 mb-1"
-                                      style={{
-                                        fontFamily:
-                                          "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                      }}
-                                    >
-                                      {application.preferredCourse}
-                                    </h3>
-                                    <p
-                                      className="text-sm text-gray-600"
-                                      style={{
-                                        fontFamily:
-                                          "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                      }}
-                                    >
-                                      {documents.length} document
-                                      {documents.length > 1 ? "s" : ""} uploaded
-                                    </p>
-                                  </div>
-                                  <div className="flex items-center space-x-2">
-                                    {getStatusIcon(application.status)}
-                                    <span
-                                      className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(application.status)}`}
-                                      style={{
-                                        fontFamily:
-                                          "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                      }}
-                                    >
-                                      {application.status
-                                        .replace("_", " ")
-                                        .toUpperCase()}
-                                    </span>
-                                  </div>
+                    <div>
+                      <Label htmlFor="message">Additional Message (Optional)</Label>
+                      <Textarea
+                        id="message"
+                        placeholder="Tell us about your specific needs or questions..."
+                        value={consultationForm.message}
+                        onChange={(e) =>
+                          setConsultationForm({ ...consultationForm, message: e.target.value })
+                        }
+                        rows={4}
+                      />
+                    </div>
+
+                    <Button
+                      type="submit"
+                      className="w-full bg-teal-600 hover:bg-teal-700"
+                      disabled={bookConsultationMutation.isPending}
+                    >
+                      {bookConsultationMutation.isPending ? "Booking..." : "Book Consultation"}
+                    </Button>
+                  </form>
+                </CardContent>
+              </Card>
+
+              {/* My Consultations List */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <Clock className="h-5 w-5" />
+                    <span>My Consultations</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {consultationsLoading ? (
+                    <div className="flex items-center justify-center py-8">
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600"></div>
+                    </div>
+                  ) : consultations.length === 0 ? (
+                    <div className="text-center py-8 text-gray-500">
+                      <Calendar className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                      <p>No consultations booked yet.</p>
+                      <p className="text-sm">Book your first consultation above!</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {consultations.map((consultation: any) => (
+                        <div key={consultation.id} className="border rounded-lg p-4">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <div className="flex items-center space-x-2 mb-2">
+                                <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                                  consultation.status === 'confirmed' 
+                                    ? 'bg-green-100 text-green-800'
+                                    : consultation.status === 'completed'
+                                    ? 'bg-blue-100 text-blue-800'
+                                    : consultation.status === 'cancelled'
+                                    ? 'bg-red-100 text-red-800'
+                                    : 'bg-yellow-100 text-yellow-800'
+                                }`}>
+                                  {consultation.status.charAt(0).toUpperCase() + consultation.status.slice(1)}
+                                </span>
+                                <span className="text-sm text-gray-500">
+                                  {consultation.consultationType.charAt(0).toUpperCase() + consultation.consultationType.slice(1)}
+                                </span>
+                              </div>
+
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+                                <div className="flex items-center space-x-2">
+                                  <Calendar className="h-4 w-4 text-gray-400" />
+                                  <span className="text-sm">{consultation.preferredDate}</span>
                                 </div>
+                                <div className="flex items-center space-x-2">
+                                  <Clock className="h-4 w-4 text-gray-400" />
+                                  <span className="text-sm">{consultation.preferredTime}</span>
+                                </div>
+                              </div>
 
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                                  {documents.map((document, index) => (
-                                    <div
-                                      key={`${application.id}-${index}`}
-                                      className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
-                                    >
-                                      <div className="flex items-start justify-between mb-3">
-                                        <div className="flex items-start space-x-3">
-                                          {getFileIcon(
-                                            document.filename,
-                                            document.type,
-                                          )}
-                                          <div>
-                                            <h4
-                                              className="font-medium text-gray-900 text-sm"
-                                              style={{
-                                                fontFamily:
-                                                  "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                              }}
-                                            >
-                                              {document.name}
-                                            </h4>
-                                            <p
-                                              className="text-xs text-gray-500 mt-1"
-                                              style={{
-                                                fontFamily:
-                                                  "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                              }}
-                                            >
-                                              {document.filename}
-                                            </p>
-                                          </div>
-                                        </div>
-                                      </div>
+                              {consultation.message && (
+                                <p className="text-sm text-gray-600 mb-3">
+                                  <strong>Message:</strong> {consultation.message}
+                                </p>
+                              )}
 
-                                      <div className="flex space-x-2">
-                                        <Button
-                                          size="sm"
-                                          variant="outline"
-                                          onClick={() =>
-                                            handleFilePreview(document.filename)
-                                          }
-                                          className="flex-1 text-xs"
-                                          style={{
-                                            fontFamily:
-                                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                          }}
-                                        >
-                                          <ExternalLink className="h-3 w-3 mr-1" />
-                                          Preview
-                                        </Button>
-                                        <Button
-                                          size="sm"
-                                          variant="outline"
-                                          onClick={() =>
-                                            handleFileDownload(
-                                              document.filename,
-                                              document.name,
-                                            )
-                                          }
-                                          className="flex-1 text-xs"
-                                          style={{
-                                            fontFamily:
-                                              "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                          }}
-                                        >
-                                          <Download className="h-3 w-3 mr-1" />
-                                          Download
-                                        </Button>
-                                      </div>
+                              {consultation.meetingNotes && (
+                                <p className="text-sm text-gray-600 mb-3">
+                                  <strong>Admin Notes:</strong> {consultation.meetingNotes}
+                                </p>
+                              )}
+
+                              {consultation.meetingLink && (
+                                <div className="mt-3 p-3 bg-green-50 border border-green-200 rounded-lg">
+                                  <div className="flex items-center justify-between">
+                                    <div>
+                                      <p className="text-sm font-medium text-green-800 mb-1">
+                                        Meeting Link Available
+                                      </p>
+                                      <p className="text-xs text-green-600">
+                                        Click to join your consultation meeting
+                                      </p>
                                     </div>
-                                  ))}
+                                    <a
+                                      href={consultation.meetingLink}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center px-3 py-2 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700 transition-colors"
+                                    >
+                                      Join Meeting
+                                      <ExternalLink className="ml-2 h-4 w-4" />
+                                    </a>
+                                  </div>
                                 </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                </div>
-              )}
+                              )}
+                            </div>
+                          </div>
 
-              {/* Document Requests Content */}
-              {activeTab === "document-requests" && (
-                <div className="space-y-6">
-                  <Card className="bg-white shadow-sm border-0">
-                    <CardHeader>
-                      <CardTitle
-                        className="text-lg font-semibold text-gray-900"
-                        style={{
-                          fontFamily:
-                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                        }}
-                      >
-                        Document Requests
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      {documentRequestsLoading ? (
-                        <div className="text-center py-8">
-                          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600 mx-auto mb-4"></div>
-                          <p className="text-gray-600">
-                            Loading document requests...
-                          </p>
+                          <div className="mt-3 pt-3 border-t border-gray-100">
+                            <p className="text-xs text-gray-500">
+                              Booked on {new Date(consultation.createdAt).toLocaleDateString()}
+                              {consultation.confirmedAt && (
+                                <span> • Confirmed on {new Date(consultation.confirmedAt).toLocaleDateString()}</span>
+                              )}
+                              {consultation.completedAt && (
+                                <span> • Completed on {new Date(consultation.completedAt).toLocaleDateString()}</span>
+                              )}
+                            </p>
+                          </div>
                         </div>
-                      ) : documentRequests.length === 0 ? (
-                        <div className="text-center py-12">
-                          <FolderOpen className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                          <p
-                            className="text-gray-600"
-                            style={{
-                              fontFamily:
-                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                            }}
-                          >
-                            No document requests found
-                          </p>
-                        </div>
-                      ) : (
-                        <div className="space-y-4">
-                          {documentRequests.map((request: DocumentRequest) => (
-                            <div
-                              key={request.id}
-                              className={`p-4 border rounded-lg ${!request.read ? "bg-blue-50 border-blue-200" : "border-gray-200"}`}
-                            >
-                              <div className="flex items-start justify-between mb-3">
-                                <h4
-                                  className="font-medium text-gray-900"
-                                  style={{
-                                    fontFamily:
-                                      "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                  }}
-                                >
-                                  {request.subject}
-                                </h4>
-                                <Badge
-                                  variant={
-                                    request.status === "pending"
-                                      ? "destructive"
-                                      : "default"
-                                  }
-                                >
-                                  {request.status}
-                                </Badge>
-                              </div>
-                              <p
-                                className="text-sm text-gray-600 mb-3"
-                                style={{
-                                  fontFamily:
-                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                }}
-                              >
-                                {request.message}
-                              </p>
-                              {request.requestedDocuments &&
-                                request.requestedDocuments.length > 0 && (
-                                  <div className="mb-3">
-                                    <p className="text-sm font-medium text-gray-700 mb-2">
-                                      Requested Documents:
-                                    </p>
-                                    <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
-                                      {request.requestedDocuments.map(
-                                        (doc, index) => (
-                                          <li key={index}>{doc}</li>
-                                        ),
-                                      )}
-                                    </ul>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Application Status Tab */}
+            <TabsContent value="applications" className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <FileText className="h-5 w-5" />
+                    <span>Application Status</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {applicationsLoading ? (
+                    <div className="text-center py-8">Loading applications...</div>
+                  ) : applications.length === 0 ? (
+                    <div className="text-center py-8">
+                      <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                      <p className="text-gray-600 mb-4">No applications submitted yet</p>
+                      <Button className="bg-teal-600 hover:bg-teal-700">
+                        Start New Application
+                      </Button>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {applications.map((application: Application) => (
+                        <Card key={application.id} className="border-l-4 border-l-teal-500">
+                          <CardContent className="pt-6">
+                            <div className="flex items-start justify-between">
+                              <div className="space-y-2">
+                                <div className="flex items-center space-x-2">
+                                  <h4 className="font-semibold text-lg">{application.preferredCourse}</h4>
+                                  <Badge className={getStatusColor(application.status)}>
+                                    {getStatusIcon(application.status)}
+                                    <span className="ml-1 capitalize">{application.status}</span>
+                                  </Badge>
+                                </div>
+                                <div className="flex items-center text-sm text-gray-600 space-x-4">
+                                  <div className="flex items-center space-x-1">
+                                    <MapPin className="h-4 w-4" />
+                                    <span>{application.preferredCountries}</span>
+                                  </div>
+                                  <div className="flex items-center space-x-1">
+                                    <Calendar className="h-4 w-4" />
+                                    <span>Applied on {new Date(application.createdAt).toLocaleDateString()}</span>
+                                  </div>
+                                </div>
+                                {application.submittedDocuments && application.submittedDocuments.length > 0 && (
+                                  <div className="flex items-center space-x-1 text-sm text-green-600">
+                                    <CheckCircle className="h-4 w-4" />
+                                    <span>{application.submittedDocuments.length} documents submitted</span>
                                   </div>
                                 )}
-                              <p className="text-xs text-gray-500">
-                                Requested:{" "}
-                                {new Date(
-                                  request.createdAt,
-                                ).toLocaleDateString()}
-                              </p>
+                              </div>
+                              <div className="flex space-x-2">
+                                <Button 
+                                  variant="outline" 
+                                  size="sm"
+                                  onClick={() => setSelectedApplication(application)}
+                                >
+                                  <Eye className="h-4 w-4 mr-1" />
+                                  View Details
+                                </Button>
+                                <Button 
+                                  variant="outline" 
+                                  size="sm"
+                                  onClick={() => handleDownloadApplication(application.id)}
+                                >
+                                  <Download className="h-4 w-4 mr-1" />
+                                  Download
+                                </Button>
+                              </div>
                             </div>
-                          ))}
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                </div>
-              )}
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
 
-              {/* Notices Content */}
-              {activeTab === "notices" && (
-                <div className="space-y-6">
-                  <Card className="bg-white shadow-sm border-0">
-                    <CardHeader>
-                      <CardTitle
-                        className="text-lg font-semibold text-gray-900"
-                        style={{
-                          fontFamily:
-                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                        }}
-                      >
-                        Notice Board
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      {noticesLoading ? (
-                        <div className="text-center py-8">
-                          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600 mx-auto mb-4"></div>
-                          <p className="text-gray-600">Loading notices...</p>
-                        </div>
-                      ) : notices.length === 0 ? (
-                        <div className="text-center py-12">
-                          <Bell className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                          <p
-                            className="text-gray-600"
-                            style={{
-                              fontFamily:
-                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                            }}
-                          >
-                            No notices available
+            {/* Document Requests Tab */}
+            <TabsContent value="document-requests" className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="flex items-center space-x-2">
+                      <FileText className="h-5 w-5" />
+                      <span>Document Requests from Admin</span>
+                      <div className="flex space-x-2">
+                        {unreadDocumentCount > 0 && (
+                          <Badge className="bg-red-500 text-white">
+                            {unreadDocumentCount} new
+                          </Badge>
+                        )}
+                        {pendingDocumentCount > 0 && (
+                          <Badge className="bg-orange-500 text-white">
+                            {pendingDocumentCount} pending upload
+                          </Badge>
+                        )}
+                      </div>
+                    </CardTitle>
+                    <div className="flex space-x-2">
+                      {unreadDocumentCount > 0 && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => markAllDocumentRequestsAsReadMutation.mutate()}
+                          disabled={markAllDocumentRequestsAsReadMutation.isPending}
+                        >
+                          Mark All as Read
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  {documentRequestsLoading ? (
+                    <div className="text-center py-4">Loading document requests...</div>
+                  ) : documentRequests.length === 0 ? (
+                    <div className="text-center py-8">
+                      <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                      <p className="text-gray-600">No document requests</p>
+                      <p className="text-sm text-gray-500">When admin requests additional documents, they will appear here.</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-6">
+                      {(unreadDocumentCount > 0 || pendingDocumentCount > 0) && (
+                        <div className="bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-lg p-3 mb-4">
+                          <p className="text-sm text-gray-700">
+                            💡 <strong>Status Guide:</strong> 
+                            <span className="ml-2 text-red-700">Red = New requests (click to mark as read)</span>
+                            <span className="mx-2">•</span>
+                            <span className="text-orange-700">Orange = Viewed but need document upload</span>
+                            <span className="mx-2">•</span>
+                            <span className="text-green-700">Green = Completed</span>
                           </p>
                         </div>
-                      ) : (
-                        <div className="space-y-4">
-                          {notices.map((notice: Notice) => (
-                            <div
-                              key={notice.id}
-                              className={`p-4 border rounded-lg ${!notice.isRead ? "bg-blue-50 border-blue-200" : "border-gray-200"}`}
-                              onClick={() =>
-                                !notice.isRead &&
-                                markNoticeAsReadMutation.mutate(notice.id)
+                      )}
+                      {documentRequests.map((request: DocumentRequest) => (
+                        <div 
+                          key={request.id} 
+                          className={`cursor-pointer transition-colors hover:bg-gray-50 border rounded-lg p-6 ${
+                            !request.read && request.messageType === 'document_request' 
+                              ? "border-l-4 border-l-red-500 bg-red-50/20" 
+                              : request.read && request.status !== 'completed' && request.messageType === 'document_request'
+                              ? "border-l-4 border-l-orange-500 bg-orange-50/20"
+                              : ""
+                          }`}
+                          onClick={() => {
+                            if (!request.read && request.messageType === 'document_request') {
+                              markDocumentAsReadMutation.mutate(request.id);
+                            }
+                          }}
+                        >
+                          <div className="flex items-start justify-between mb-4">
+                            <div>
+                              <h3 className={`font-semibold text-lg ${
+                                !request.read && request.messageType === 'document_request' ? "text-red-800" : 
+                                request.read && request.status !== 'completed' && request.messageType === 'document_request' ? "text-orange-800" : ""
+                              }`}>
+                                {request.subject}
+                              </h3>
+                              <p className="text-sm text-gray-500">
+                                Requested on {new Date(request.createdAt).toLocaleDateString()}
+                              </p>
+                            </div>
+                            <Badge 
+                              className={
+                                request.status === 'completed' ? 'bg-green-100 text-green-800' :
+                                !request.read && request.messageType === 'document_request' ? 'bg-red-500 text-white' :
+                                request.read && request.status !== 'completed' && request.messageType === 'document_request' ? 'bg-orange-500 text-white' :
+                                'bg-blue-100 text-blue-800'
                               }
                             >
-                              <div className="flex items-start justify-between mb-2">
-                                <h4
-                                  className="font-medium text-gray-900"
-                                  style={{
-                                    fontFamily:
-                                      "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                  }}
-                                >
-                                  {notice.title}
-                                </h4>
-                                <Badge
-                                  variant={
-                                    notice.type === "warning"
-                                      ? "destructive"
-                                      : notice.type === "success"
-                                        ? "default"
-                                        : "secondary"
-                                  }
-                                >
-                                  {notice.type}
-                                </Badge>
+                              {request.status === 'completed' ? 'Completed' :
+                               !request.read && request.messageType === 'document_request' ? 'New' :
+                               request.read && request.status !== 'completed' && request.messageType === 'document_request' ? 'Pending Upload' :
+                               'Viewed'}
+                            </Badge>
+                          </div>
+
+                          <div className="mb-4">
+                            <p className="text-gray-700 mb-3">{request.message}</p>
+
+                            {request.requestedDocuments && request.requestedDocuments.length > 0 && (
+                              <div>
+                                <h4 className="font-medium mb-2">Requested Documents:</h4>
+                                <ul className="list-disc list-inside text-sm text-gray-600">
+                                  {request.requestedDocuments.map((doc, index) => (
+                                    <li key={index}>{doc}</li>
+                                  ))}
+                                </ul>
                               </div>
-                              <p
-                                className="text-sm text-gray-600 mb-3"
-                                style={{
-                                  fontFamily:
-                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                }}
-                              >
-                                {notice.message}
-                              </p>
-                              <p className="text-xs text-gray-500">
-                                {new Date(
-                                  notice.createdAt,
-                                ).toLocaleDateString()}
+                            )}
+                          </div>
+
+                          {request.status !== 'completed' && request.messageType === 'document_request' && (
+                            <div className="mt-4 p-4 bg-gray-50 rounded-lg">
+                              <h4 className="font-medium mb-3">Upload Documents</h4>
+
+                              <div className="space-y-4">
+                                <div>
+                                  <Label htmlFor={`files-${request.id}`}>Select Documents</Label>
+                                  <Input
+                                    id={`files-${request.id}`}
+                                    type="file"
+                                    multiple
+                                    accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.txt"
+                                    onChange={(e) => {
+                                      if (e.target.files) {
+                                        setDocumentRequestFiles(prev => ({
+                                          ...prev,
+                                          [request.id]: Array.from(e.target.files!)
+                                        }));
+                                      }
+                                    }}
+                                    className="mt-1"
+                                  />
+                                  <p className="text-xs text-gray-500 mt-1">
+                                    Supported formats: PDF, JPG, PNG, DOC, DOCX, TXT (Max 10MB each)
+                                  </p>
+                                </div>
+
+                                <div>
+                                  <Label htmlFor={`message-${request.id}`}>Additional Message (Optional)</Label>
+                                  <Textarea
+                                    id={`message-${request.id}`}
+                                    placeholder="Any additional information about the uploaded documents..."
+                                    value={documentRequestMessages[request.id] || ''}
+                                    onChange={(e) => {
+                                      setDocumentRequestMessages(prev => ({
+                                        ...prev,
+                                        [request.id]: e.target.value
+                                      }));
+                                    }}
+                                    className="mt-1"
+                                  />
+                                </div>
+
+                                <Button
+                                  onClick={() => {
+                                    const files = documentRequestFiles[request.id];
+                                    const message = documentRequestMessages[request.id] || '';
+
+                                    if (!files || files.length === 0) {
+                                      toast({
+                                        title: "Error",
+                                        description: "Please select at least one document to upload",
+                                        variant: "destructive",
+                                      });
+                                      return;
+                                    }
+
+                                    uploadDocumentRequestMutation.mutate({
+                                      requestId: request.id,
+                                      files,
+                                      message
+                                    });
+                                  }}
+                                  disabled={uploadDocumentRequestMutation.isPending}
+                                  className="bg-teal-600 hover:bg-teal-700"
+                                >
+                                  {uploadDocumentRequestMutation.isPending ? 'Uploading...' : 'Upload Documents'}
+                                </Button>
+
+                                {documentRequestFiles[request.id] && documentRequestFiles[request.id].length > 0 && (
+                                  <div className="mt-2">
+                                    <p className="text-sm text-gray-600">
+                                      Selected files: {documentRequestFiles[request.id].map(f => f.name).join(', ')}
+                                    </p>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          )}
+
+                          {request.attachments && request.attachments.length > 0 && (
+                            <div className="mt-4 p-3 bg-blue-50 border-l-4 border-blue-400">
+                              <p className="text-sm text-blue-700">
+                                <strong>Uploaded Documents:</strong> {request.attachments.length} file(s) uploaded
                               </p>
                             </div>
-                          ))}
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Notice Board Tab */}
+            <TabsContent value="notices" className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="flex items-center space-x-2">
+                      <Bell className="h-5 w-5" />
+                      <span>Notice Board</span>
+                      {unreadNoticeCount > 0 && (
+                        <Badge className="bg-red-500 text-white">
+                          {unreadNoticeCount} unread
+                        </Badge>
+                      )}
+                    </CardTitle>
+                    {unreadNoticeCount > 0 && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => markAllNoticesAsReadMutation.mutate()}
+                        disabled={markAllNoticesAsReadMutation.isPending}
+                      >
+                        Mark All as Read
+                      </Button>
+                    )}
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  {noticesLoading ? (
+                    <div className="text-center py-8">Loading notices...</div>
+                  ) : notices.length === 0 ? (
+                    <div className="text-center py-8">
+                      <Bell className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                      <p className="text-gray-600">No notices available</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {unreadNoticeCount > 0 && (
+                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
+                          <p className="text-sm text-blue-700">
+                            💡 <strong>Tip:</strong> Click on unread notices (highlighted in blue) to mark them as read.
+                          </p>
                         </div>
                       )}
-                    </CardContent>
-                  </Card>
-                </div>
-              )}
-
-              {/* Profile Settings Content */}
-              {activeTab === "profile" && (
-                <div className="space-y-6">
-                  <Card className="bg-white shadow-sm border-0">
-                    <CardHeader>
-                      <CardTitle
-                        className="text-lg font-semibold text-gray-900"
-                        style={{
-                          fontFamily:
-                            "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                        }}
-                      >
-                        Profile Settings
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="space-y-6">
-                        <div>
-                          <h3
-                            className="text-base font-medium text-gray-900 mb-4"
-                            style={{
-                              fontFamily:
-                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                            }}
-                          >
-                            Personal Information
-                          </h3>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                              <Label
-                                htmlFor="firstName"
-                                style={{
-                                  fontFamily:
-                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                }}
-                              >
-                                First Name
-                              </Label>
-                              <Input
-                                id="firstName"
-                                value={profileFormData.firstName}
-                                onChange={(e) =>
-                                  setProfileFormData({
-                                    ...profileFormData,
-                                    firstName: e.target.value,
-                                  })
-                                }
-                              />
-                            </div>
-                            <div>
-                              <Label
-                                htmlFor="lastName"
-                                style={{
-                                  fontFamily:
-                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                }}
-                              >
-                                Last Name
-                              </Label>
-                              <Input
-                                id="lastName"
-                                value={profileFormData.lastName}
-                                onChange={(e) =>
-                                  setProfileFormData({
-                                    ...profileFormData,
-                                    lastName: e.target.value,
-                                  })
-                                }
-                              />
-                            </div>
-                            <div>
-                              <Label
-                                htmlFor="username"
-                                style={{
-                                  fontFamily:
-                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                }}
-                              >
-                                Username
-                              </Label>
-                              <Input
-                                id="username"
-                                value={profileFormData.username}
-                                onChange={(e) =>
-                                  setProfileFormData({
-                                    ...profileFormData,
-                                    username: e.target.value,
-                                  })
-                                }
-                              />
-                            </div>
-                            <div>
-                              <Label
-                                htmlFor="email"
-                                style={{
-                                  fontFamily:
-                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                }}
-                              >
-                                Email
-                              </Label>
-                              <Input
-                                id="email"
-                                type="email"
-                                value={user?.email || ""}
-                                disabled
-                                className="bg-gray-50"
-                              />
-                            </div>
-                          </div>
-                          <Button
-                            onClick={() =>
-                              updateProfileMutation.mutate(profileFormData)
+                      {notices.map((notice: Notice) => (
+                        <Card 
+                          key={notice.id} 
+                          className={`cursor-pointer transition-colors hover:bg-gray-50 ${
+                            !notice.isRead ? "border-l-4 border-l-blue-500 bg-blue-50/30" : ""
+                          }`}
+                          onClick={() => {
+                            console.log("Notice clicked:", notice.id, "isRead:", notice.isRead);
+                            if (!notice.isRead) {
+                              console.log("Marking notice as read:", notice.id);
+                              markNoticeAsReadMutation.mutate(notice.id);
                             }
-                            disabled={updateProfileMutation.isPending}
-                            className="mt-4 bg-teal-600 hover:bg-teal-700"
-                            style={{
-                              fontFamily:
-                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                            }}
-                          >
-                            {updateProfileMutation.isPending
-                              ? "Updating..."
-                              : "Update Profile"}
-                          </Button>
+                          }}
+                        >
+                          <CardContent className="pt-4">
+                            <div className="flex items-start justify-between">
+                              <div className="flex-1">
+                                <div className="flex items-center space-x-2 mb-2">
+                                  <h4 className={`font-semibold ${!notice.isRead ? "text-blue-800" : ""}`}>
+                                    {notice.title}
+                                  </h4>
+                                  {!notice.isRead && (
+                                    <Badge className="bg-blue-500 text-white text-xs">New</Badge>
+                                  )}
+                                </div>
+                                <p className="text-gray-600 mb-2">{notice.message}</p>
+                                <p className="text-xs text-gray-500">
+                                  {new Date(notice.createdAt).toLocaleDateString()}
+                                </p>
+                              </div>
+                              {notice.type === "warning" && (
+                                <AlertCircle className="h-5 w-5 text-yellow-500 mt-1" />
+                              )}
+                              {notice.type === "success" && (
+                                <CheckCircle className="h-5 w-5 text-green-500 mt-1" />
+                              )}
+                              {notice.type === "info" && (
+                                <Bell className="h-5 w-5 text-blue-500 mt-1" />
+                              )}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Profile Settings Tab */}
+            <TabsContent value="profile" className="space-y-6">
+              <div className="grid gap-6">
+                {/* Personal Information Section */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center space-x-2">
+                      <User className="h-5 w-5" />
+                      <span>Personal Information</span>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    {user && (
+                      <form onSubmit={(e) => {
+                        e.preventDefault();
+                        updateProfileMutation.mutate(profileFormData);
+                      }} className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div>
+                            <Label htmlFor="firstName">First Name</Label>
+                            <Input
+                              id="firstName"
+                              value={profileFormData.firstName}
+                              onChange={(e) => setProfileFormData({ ...profileFormData, firstName: e.target.value })}
+                              required
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="lastName">Last Name</Label>
+                            <Input
+                              id="lastName"
+                              value={profileFormData.lastName}
+                              onChange={(e) => setProfileFormData({ ...profileFormData, lastName: e.target.value })}
+                              required
+                            />
+                          </div>
                         </div>
 
-                        {/* Password Change Section */}
-                        <div className="border-t pt-6 mt-6">
-                          <h3
-                            className="text-base font-medium text-gray-900 mb-4"
-                            style={{
-                              fontFamily:
-                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                            }}
-                          >
-                            Change Password
-                          </h3>
-                          <form
-                            onSubmit={handleChangePassword}
-                            className="space-y-4"
-                          >
-                            <div>
-                              <Label
-                                htmlFor="currentPassword"
-                                style={{
-                                  fontFamily:
-                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                }}
-                              >
-                                Current Password
-                              </Label>
-                              <div className="relative">
-                                <Input
-                                  id="currentPassword"
-                                  type={
-                                    showCurrentPassword ? "text" : "password"
-                                  }
-                                  value={passwordFormData.currentPassword}
-                                  onChange={(e) =>
-                                    setPasswordFormData({
-                                      ...passwordFormData,
-                                      currentPassword: e.target.value,
-                                    })
-                                  }
-                                  className="pr-10"
-                                />
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="sm"
-                                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                                  onClick={() =>
-                                    setShowCurrentPassword(!showCurrentPassword)
-                                  }
-                                >
-                                  {showCurrentPassword ? (
-                                    <EyeOff className="h-4 w-4 text-gray-400" />
-                                  ) : (
-                                    <Eye className="h-4 w-4 text-gray-400" />
-                                  )}
-                                </Button>
-                              </div>
-                            </div>
-                            <div>
-                              <Label
-                                htmlFor="newPassword"
-                                style={{
-                                  fontFamily:
-                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                }}
-                              >
-                                New Password
-                              </Label>
-                              <div className="relative">
-                                <Input
-                                  id="newPassword"
-                                  type={showNewPassword ? "text" : "password"}
-                                  value={passwordFormData.newPassword}
-                                  onChange={(e) =>
-                                    setPasswordFormData({
-                                      ...passwordFormData,
-                                      newPassword: e.target.value,
-                                    })
-                                  }
-                                  className="pr-10"
-                                />
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="sm"
-                                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                                  onClick={() =>
-                                    setShowNewPassword(!showNewPassword)
-                                  }
-                                >
-                                  {showNewPassword ? (
-                                    <EyeOff className="h-4 w-4 text-gray-400" />
-                                  ) : (
-                                    <Eye className="h-4 w-4 text-gray-400" />
-                                  )}
-                                </Button>
-                              </div>
-                              <p className="text-xs text-gray-500 mt-1">
-                                Password must be at least 6 characters long
-                              </p>
-                            </div>
-                            <div>
-                              <Label
-                                htmlFor="confirmPassword"
-                                style={{
-                                  fontFamily:
-                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                }}
-                              >
-                                Confirm New Password
-                              </Label>
-                              <div className="relative">
-                                <Input
-                                  id="confirmPassword"
-                                  type={
-                                    showConfirmPassword ? "text" : "password"
-                                  }
-                                  value={passwordFormData.confirmPassword}
-                                  onChange={(e) =>
-                                    setPasswordFormData({
-                                      ...passwordFormData,
-                                      confirmPassword: e.target.value,
-                                    })
-                                  }
-                                  className="pr-10"
-                                />
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="sm"
-                                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                                  onClick={() =>
-                                    setShowConfirmPassword(!showConfirmPassword)
-                                  }
-                                >
-                                  {showConfirmPassword ? (
-                                    <EyeOff className="h-4 w-4 text-gray-400" />
-                                  ) : (
-                                    <Eye className="h-4 w-4 text-gray-400" />
-                                  )}
-                                </Button>
-                              </div>
-                            </div>
-                            <Button
-                              type="submit"
-                              disabled={changePasswordMutation.isPending}
-                              className="bg-orange-600 hover:bg-orange-700 text-white"
-                              style={{
-                                fontFamily:
-                                  "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                              }}
-                            >
-                              {changePasswordMutation.isPending
-                                ? "Changing Password..."
-                                : "Change Password"}
-                            </Button>
-                          </form>
+                        <div>
+                          <Label htmlFor="username">Username</Label>
+                          <Input
+                            id="username"
+                            value={profileFormData.username}
+                            onChange={(e) => setProfileFormData({ ...profileFormData, username: e.target.value })}
+                            required
+                          />
                         </div>
 
-                        {/* Password Reset Section */}
-                        {/*<div className="border-t pt-6 mt-6">
-                          <h3
-                            className="text-base font-medium text-gray-900 mb-2"
-                            style={{
-                              fontFamily:
-                                "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                            }}
-                          >
-                            Reset Password
-                          </h3>
-                          <p className="text-sm text-gray-600 mb-4">
-                            Reset your password without needing your current password. Use this if you've forgotten your current password.
-                          </p>
-                          <form onSubmit={handleResetPassword} className="space-y-4">
-                            <div>
-                              <Label
-                                htmlFor="resetNewPassword"
-                                style={{
-                                  fontFamily:
-                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                }}
-                              >
-                                New Password
-                              </Label>
-                              <div className="relative">
-                                <Input
-                                  id="resetNewPassword"
-                                  type={showResetNewPassword ? "text" : "password"}
-                                  value={resetPasswordData.newPassword}
-                                  onChange={(e) =>
-                                    setResetPasswordData({
-                                      ...resetPasswordData,
-                                      newPassword: e.target.value,
-                                    })
-                                  }
-                                  className="pr-10"
-                                />
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="sm"
-                                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                                  onClick={() => setShowResetNewPassword(!showResetNewPassword)}
-                                >
-                                  {showResetNewPassword ? (
-                                    <EyeOff className="h-4 w-4 text-gray-400" />
-                                  ) : (
-                                    <Eye className="h-4 w-4 text-gray-400" />
-                                  )}
-                                </Button>
-                              </div>
-                              <p className="text-xs text-gray-500 mt-1">
-                                Password must be at least 6 characters long
-                              </p>
-                            </div>
-                            <div>
-                              <Label
-                                htmlFor="resetConfirmPassword"
-                                style={{
-                                  fontFamily:
-                                    "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                                }}
-                              >
-                                Confirm New Password
-                              </Label>
-                              <div className="relative">
-                                <Input
-                                  id="resetConfirmPassword"
-                                  type={showResetConfirmPassword ? "text" : "password"}
-                                  value={resetPasswordData.confirmPassword}
-                                  onChange={(e) =>
-                                    setResetPasswordData({
-                                      ...resetPasswordData,
-                                      confirmPassword: e.target.value,
-                                    })
-                                  }
-                                  className="pr-10"
-                                />
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="sm"
-                                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                                  onClick={() => setShowResetConfirmPassword(!showResetConfirmPassword)}
-                                >
-                                  {showResetConfirmPassword ? (
-                                    <EyeOff className="h-4 w-4 text-gray-400" />
-                                  ) : (
-                                    <Eye className="h-4 w-4 text-gray-400" />
-                                  )}
-                                </Button>
-                              </div>
-                            </div>
-                            <div className="bg-yellow-50 border border-yellow-200 rounded-md p-3">
-                              <p className="text-sm text-yellow-800">
-                                <strong>Warning:</strong> This will reset your password immediately without requiring your current password. Make sure you remember the new password.
-                              </p>
-                            </div>
-                            <Button
-                              type="submit"
-                              disabled={resetPasswordMutation.isPending}
-                              className="bg-red-600 hover:bg-red-700 text-white"
-                              style={{
-                                fontFamily:
-                                  "Gotham Narrow A, Gotham Narrow B, Oswald, Work Sans, sans-serif",
-                              }}
-                            >
-                              {resetPasswordMutation.isPending
-                                ? "Resetting Password..."
-                                : "Reset Password"}
-                            </Button>
-                          </form>
-                        </div>*/}
+                        <Button
+                          type="submit"
+                          className="bg-teal-600 hover:bg-teal-700"
+                          disabled={updateProfileMutation.isPending}
+                        >
+                          <Save className="h-4 w-4 mr-2" />
+                          {updateProfileMutation.isPending ? "Updating..." : "Update Profile"}
+                        </Button>
+                      </form>
+                    )}
+                  </CardContent>
+                </Card>
+
+                {/* Email Update Section */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center space-x-2">
+                      <Mail className="h-5 w-5" />
+                      <span>Email Address</span>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <form onSubmit={(e) => {
+                      e.preventDefault();
+                      updateEmailMutation.mutate(emailFormData);
+                    }} className="space-y-6">
+                      <div>
+                        <Label htmlFor="currentEmail">Current Email</Label>
+                        <Input
+                          id="currentEmail"
+                          type="email"
+                          value={user?.email || ''}
+                          disabled
+                          className="bg-gray-100"
+                        />
                       </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              )}
-            </div>
-          </div>
+
+                      <div>
+                        <Label htmlFor="newEmail">New Email Address</Label>
+                        <Input
+                          id="newEmail"
+                          type="email"
+                          value={emailFormData.newEmail}
+                          onChange={(e) => setEmailFormData({ ...emailFormData, newEmail: e.target.value })}
+                          required
+                        />
+                      </div>
+
+                      <Button
+                        type="submit"
+                        className="bg-blue-600 hover:bg-blue-700"
+                        disabled={updateEmailMutation.isPending || emailFormData.newEmail === user?.email}
+                      >
+                        <Mail className="h-4 w-4 mr-2" />
+                        {updateEmailMutation.isPending ? "Updating..." : "Update Email"}
+                      </Button>
+                    </form>
+                  </CardContent>
+                </Card>
+
+                {/* Password Change Section */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center space-x-2">
+                      <Settings className="h-5 w-5" />
+                      <span>Change Password</span>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <form onSubmit={(e) => {
+                      e.preventDefault();
+                      if (passwordFormData.newPassword !== passwordFormData.confirmPassword) {
+                        toast({
+                          title: "Error",
+                          description: "New passwords do not match",
+                          variant: "destructive",
+                        });
+                        return;
+                      }
+                      changePasswordMutation.mutate({
+                        currentPassword: passwordFormData.currentPassword,
+                        newPassword: passwordFormData.newPassword,
+                      });
+                    }} className="space-y-6">
+                      <div>
+                        <Label htmlFor="currentPassword">Current Password</Label>
+                        <Input
+                          id="currentPassword"
+                          type="password"
+                          value={passwordFormData.currentPassword}
+                          onChange={(e) => setPasswordFormData({ ...passwordFormData, currentPassword: e.target.value })}
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <Label htmlFor="newPassword">New Password</Label>
+                        <Input
+                          id="newPassword"
+                          type="password"
+                          value={passwordFormData.newPassword}
+                          onChange={(e) => setPasswordFormData({ ...passwordFormData, newPassword: e.target.value })}
+                          required
+                          minLength={6}
+                        />
+                        <p className="text-xs text-gray-500 mt-1">Password must be at least 6 characters long</p>
+                      </div>
+
+                      <div>
+                        <Label htmlFor="confirmPassword">Confirm New Password</Label>
+                        <Input
+                          id="confirmPassword"
+                          type="password"
+                          value={passwordFormData.confirmPassword}
+                          onChange={(e) => setPasswordFormData({ ...passwordFormData, confirmPassword: e.target.value })}
+                          required
+                          minLength={6}
+                        />
+                      </div>
+
+                      <Button
+                        type="submit"
+                        className="bg-red-600 hover:bg-red-700"
+                        disabled={changePasswordMutation.isPending || !passwordFormData.currentPassword || !passwordFormData.newPassword || !passwordFormData.confirmPassword}
+                      >
+                        <Settings className="h-4 w-4 mr-2" />
+                        {changePasswordMutation.isPending ? "Changing..." : "Change Password"}
+                      </Button>
+                    </form>
+                  </CardContent>
+                </Card>
+
+                {/* Account Information Display */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center space-x-2">
+                      <User className="h-5 w-5" />
+                      <span>Account Information</span>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <Label>Account Type</Label>
+                        <p className="text-sm text-gray-600 mt-1 capitalize">
+                          {user?.role || 'Student'}
+                        </p>
+                      </div>
+                      <div>
+                        <Label>Member Since</Label>
+                        <p className="text-sm text-gray-600 mt-1">
+                          {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Unknown'}
+                        </p>
+                      </div>
+                      <div>
+                        <Label>Last Updated</Label>
+                        <p className="text-sm text-gray-600 mt-1">
+                          {user?.updatedAt ? new Date(user.updatedAt).toLocaleDateString() : 'Unknown'}
+                        </p>
+                      </div>
+                      <div>
+                        <Label>User ID</Label>
+                        <p className="text-sm text-gray-600 mt-1">
+                          #{user?.id}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
+
+      {/* Application Details Dialog */}
+      {selectedApplication && (
+        <Dialog open={!!selectedApplication} onOpenChange={() => setSelectedApplication(null)}>
+          <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Application Details</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-6">
+              {/* Personal Information */}
+              <div>
+                <h3 className="text-lg font-semibold mb-3">Personal Information</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <span className="font-medium">Full Name:</span>
+                    <p className="text-gray-600">{selectedApplication.fullName}</p>
+                  </div>
+                  <div>
+                    <span className="font-medium">Email:</span>
+                    <p className="text-gray-600">{selectedApplication.email}</p>
+                  </div>
+                  <div>
+                    <span className="font-medium">Contact Number:</span>
+                    <p className="text-gray-600">{selectedApplication.contactNumber}</p>
+                  </div>
+                  <div>
+                    <span className="font-medium">Status:</span>
+                    <Badge className={getStatusColor(selectedApplication.status)}>
+                      {getStatusIcon(selectedApplication.status)}
+                      <span className="ml-1 capitalize">{selectedApplication.status}</span>
+                    </Badge>
+                  </div>
+                </div>
+              </div>
+
+              {/* Academic Information */}
+              <div>
+                <h3 className="text-lg font-semibold mb-3">Academic Information</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <span className="font-medium">Preferred Countries:</span>
+                    <p className="text-gray-600">{selectedApplication.preferredCountries}</p>
+                  </div>
+                  <div>
+                    <span className="font-medium">Preferred Course:</span>
+                    <p className="text-gray-600">{selectedApplication.preferredCourse}</p>
+                  </div>
+                  <div>
+                    <span className="font-medium">Study Level:</span>
+                    <p className="text-gray-600">{selectedApplication.studyLevel}</p>
+                  </div>
+                  <div>
+                    <span className="font-medium">Preferred Intake:</span>
+                    <p className="text-gray-600">{selectedApplication.preferredIntake}</p>
+                  </div>
+                  <div>
+                    <span className="font-medium">Budget:</span>
+                    <p className="text-gray-600">{selectedApplication.budgetCurrency} {selectedApplication.budget?.toLocaleString()}</p>
+                  </div>
+                  <div>
+                    <span className="font-medium">Application Date:</span>
+                    <p className="text-gray-600">{new Date(selectedApplication.createdAt).toLocaleDateString()}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Submitted Documents */}
+              {selectedApplication.submittedDocuments && (
+                <div>
+                  <h3 className="text-lg font-semibold mb-3">Submitted Documents</h3>
+                  <div className="text-sm">
+                    <p className="text-gray-600">{selectedApplication.submittedDocuments}</p>
+                  </div>
+                </div>
+              )}
+
+              {/* Action Buttons */}
+              <div className="flex justify-end space-x-2 pt-4 border-t">
+                <Button variant="outline" onClick={() => setSelectedApplication(null)}>
+                  Close
+                </Button>
+                <Button onClick={() => handleDownloadApplication(selectedApplication.id)}>
+                  <Download className="h-4 w-4 mr-2" />
+                  Download Application
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
     </>
   );
 }

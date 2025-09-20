@@ -859,8 +859,8 @@ export default function AdminDashboard() {
         title: "Success",
         description: "English book application status updated successfully",
       });
-      queryClient.invalidateQueries({ 
-        queryKey: ["/api/english-book-applications"] 
+      queryClient.invalidateQueries({
+        queryKey: ["/api/english-book-applications"],
       });
     },
     onError: (error: Error) => {
@@ -1172,7 +1172,9 @@ export default function AdminDashboard() {
                   Student Applications
                 </TabsTrigger>
                 <TabsTrigger value="inquiries">General Inquiries</TabsTrigger>
-                <TabsTrigger value="english-books">English Test Books</TabsTrigger>
+                <TabsTrigger value="english-books">
+                  English Test Books
+                </TabsTrigger>
                 <TabsTrigger value="consultations">Consultations</TabsTrigger>
                 <TabsTrigger value="documents">Document Management</TabsTrigger>
                 <TabsTrigger value="users">User Management</TabsTrigger>
@@ -1689,7 +1691,8 @@ export default function AdminDashboard() {
                   <CardHeader>
                     <CardTitle>English Test Book Applications</CardTitle>
                     <CardDescription>
-                      Manage English test book applications and update booking status
+                      Manage English test book applications and update booking
+                      status
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -1700,7 +1703,8 @@ export default function AdminDashboard() {
                           No English book applications
                         </h3>
                         <p className="mt-1 text-sm text-gray-500">
-                          No English test book applications have been submitted yet.
+                          No English test book applications have been submitted
+                          yet.
                         </p>
                       </div>
                     ) : (
@@ -1730,7 +1734,9 @@ export default function AdminDashboard() {
                                     {application.testType}
                                   </Badge>
                                 </TableCell>
-                                <TableCell>{application.preferredDate}</TableCell>
+                                <TableCell>
+                                  {application.preferredDate}
+                                </TableCell>
                                 <TableCell>{application.studyLevel}</TableCell>
                                 <TableCell>
                                   <Badge
@@ -1738,10 +1744,10 @@ export default function AdminDashboard() {
                                       application.status === "confirmed"
                                         ? "default"
                                         : application.status === "completed"
-                                        ? "default"
-                                        : application.status === "cancelled"
-                                        ? "destructive"
-                                        : "secondary"
+                                          ? "default"
+                                          : application.status === "cancelled"
+                                            ? "destructive"
+                                            : "secondary"
                                     }
                                   >
                                     <div className="flex items-center gap-1">
@@ -1780,10 +1786,18 @@ export default function AdminDashboard() {
                                       <SelectValue />
                                     </SelectTrigger>
                                     <SelectContent>
-                                      <SelectItem value="pending">Pending</SelectItem>
-                                      <SelectItem value="confirmed">Confirmed</SelectItem>
-                                      <SelectItem value="completed">Completed</SelectItem>
-                                      <SelectItem value="cancelled">Cancelled</SelectItem>
+                                      <SelectItem value="pending">
+                                        Pending
+                                      </SelectItem>
+                                      <SelectItem value="confirmed">
+                                        Confirmed
+                                      </SelectItem>
+                                      <SelectItem value="completed">
+                                        Completed
+                                      </SelectItem>
+                                      <SelectItem value="cancelled">
+                                        Cancelled
+                                      </SelectItem>
                                     </SelectContent>
                                   </Select>
                                 </TableCell>

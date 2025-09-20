@@ -261,6 +261,7 @@ export interface IStorage {
   createEnglishBookApplication(
     application: InsertEnglishBookApplication,
   ): Promise<EnglishBookApplication>;
+  
   getEnglishBookApplications(): Promise<EnglishBookApplication[]>;
   updateEnglishBookApplicationStatus(
     id: number,
@@ -1025,6 +1026,15 @@ export class DatabaseStorage implements IStorage {
     return await db
       .select()
       .from(documentMessages)
+      .orderBy(desc(documentMessages.createdAt));
+  }
+  async getAllDocumentMessagesByUserId(
+    userId: number,
+  ): Promise<DocumentMessage[]> {
+    return await db
+      .select()
+      .from(documentMessages)
+      .where(eq(documentMessages.userId, userId))
       .orderBy(desc(documentMessages.createdAt));
   }
 
