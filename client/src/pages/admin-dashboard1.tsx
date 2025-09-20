@@ -58,6 +58,8 @@ import {
   FolderOpen,
   User,
   Mail,
+  Search,
+  RefreshCw,
 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
@@ -137,7 +139,8 @@ export default function AdminDashboard() {
     useState(false);
 
   // User Notification Creation States
-  const [isCreateNotificationOpen, setIsCreateNotificationOpen] = useState(false);
+  const [isCreateNotificationOpen, setIsCreateNotificationOpen] =
+    useState(false);
   const [notificationFormData, setNotificationFormData] = useState({
     userId: "",
     title: "",
@@ -146,7 +149,8 @@ export default function AdminDashboard() {
   });
 
   // Chat Communication States
-  const [selectedConversation, setSelectedConversation] = useState<ChatConversation | null>(null);
+  const [selectedConversation, setSelectedConversation] =
+    useState<ChatConversation | null>(null);
   const [newMessage, setNewMessage] = useState("");
   const [chatSearchTerm, setChatSearchTerm] = useState("");
 
@@ -215,22 +219,30 @@ export default function AdminDashboard() {
   });
 
   // Fetch chat conversations for admin management
-  const { data: chatConversations = [], isLoading: conversationsLoading } = useQuery<ChatConversation[]>({
-    queryKey: ["/api/admin/chat/conversations"],
-    enabled: isAuthenticated && isAdmin,
-  });
+  const { data: chatConversations = [], isLoading: conversationsLoading } =
+    useQuery<ChatConversation[]>({
+      queryKey: ["/api/admin/chat/conversations"],
+      enabled: isAuthenticated && isAdmin,
+    });
 
   // Fetch chat messages for selected conversation
-  const { data: chatMessages = [], isLoading: messagesLoading, refetch: refetchMessages } = useQuery<ChatMessage[]>({
+  const {
+    data: chatMessages = [],
+    isLoading: messagesLoading,
+    refetch: refetchMessages,
+  } = useQuery<ChatMessage[]>({
     queryKey: ["/api/chat/messages", selectedConversation?.id],
     queryFn: async () => {
       if (!selectedConversation?.id) return [];
       const token = localStorage.getItem("token");
-      const response = await fetch(`/api/chat/messages/${selectedConversation.id}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        `/api/chat/messages/${selectedConversation.id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
       if (!response.ok) {
         throw new Error("Failed to fetch messages");
       }
@@ -435,7 +447,13 @@ export default function AdminDashboard() {
 
   // Send chat message mutation
   const sendMessageMutation = useMutation({
-    mutationFn: async ({ conversationId, message }: { conversationId: number; message: string }) => {
+    mutationFn: async ({
+      conversationId,
+      message,
+    }: {
+      conversationId: number;
+      message: string;
+    }) => {
       const token = localStorage.getItem("token");
       const response = await fetch("/api/chat/messages", {
         method: "POST",
@@ -461,8 +479,12 @@ export default function AdminDashboard() {
         title: "Message Sent",
         description: "Your message has been sent successfully.",
       });
-      queryClient.invalidateQueries({ queryKey: ["/api/chat/messages", selectedConversation?.id] });
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/chat/conversations"] });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/chat/messages", selectedConversation?.id],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/admin/chat/conversations"],
+      });
       setNewMessage("");
     },
     onError: (error: Error) => {
@@ -4142,12 +4164,16 @@ export default function AdminDashboard() {
                       {conversationsLoading ? (
                         <div className="text-center py-4">
                           <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2" />
-                          <p className="text-sm text-gray-500">Loading conversations...</p>
+                          <p className="text-sm text-gray-500">
+                            Loading conversations...
+                          </p>
                         </div>
                       ) : chatConversations.length === 0 ? (
                         <div className="text-center py-8">
                           <MessageCircle className="h-12 w-12 mx-auto mb-4 text-gray-300" />
-                          <p className="text-sm text-gray-500">No conversations yet</p>
+                          <p className="text-sm text-gray-500">
+                            No conversations yet
+                          </p>
                         </div>
                       ) : (
                         <ScrollArea className="h-[600px]">
@@ -4155,21 +4181,35 @@ export default function AdminDashboard() {
                             {chatConversations
                               .filter((conv) => {
                                 if (!chatSearchTerm) return true;
-                                const user = allUsers.find(u => u.id === conv.userId);
-                                return user && (
-                                  user.firstName?.toLowerCase().includes(chatSearchTerm.toLowerCase()) ||
-                                  user.lastName?.toLowerCase().includes(chatSearchTerm.toLowerCase()) ||
-                                  user.email?.toLowerCase().includes(chatSearchTerm.toLowerCase())
+                                const user = allUsers.find(
+                                  (u) => u.id === conv.userId,
+                                );
+                                return (
+                                  user &&
+                                  (user.firstName
+                                    ?.toLowerCase()
+                                    .includes(chatSearchTerm.toLowerCase()) ||
+                                    user.lastName
+                                      ?.toLowerCase()
+                                      .includes(chatSearchTerm.toLowerCase()) ||
+                                    user.email
+                                      ?.toLowerCase()
+                                      .includes(chatSearchTerm.toLowerCase()))
                                 );
                               })
                               .map((conversation) => {
-                                const user = allUsers.find(u => u.id === conversation.userId);
-                                const isSelected = selectedConversation?.id === conversation.id;
-                                
+                                const user = allUsers.find(
+                                  (u) => u.id === conversation.userId,
+                                );
+                                const isSelected =
+                                  selectedConversation?.id === conversation.id;
+
                                 return (
                                   <div
                                     key={conversation.id}
-                                    onClick={() => setSelectedConversation(conversation)}
+                                    onClick={() =>
+                                      setSelectedConversation(conversation)
+                                    }
                                     className={`p-4 border rounded-lg cursor-pointer transition-colors ${
                                       isSelected
                                         ? "bg-blue-50 border-blue-200"
@@ -4185,20 +4225,32 @@ export default function AdminDashboard() {
                                       <div className="flex-1 min-w-0">
                                         <div className="flex items-center gap-2">
                                           <p className="font-medium text-sm">
-                                            {user ? `${user.firstName} ${user.lastName}` : `User #${conversation.userId}`}
+                                            {user
+                                              ? `${user.firstName} ${user.lastName}`
+                                              : `User #${conversation.userId}`}
                                           </p>
                                           <Badge
-                                            variant={conversation.status === 'active' ? 'default' : 'secondary'}
+                                            variant={
+                                              conversation.status === "active"
+                                                ? "default"
+                                                : "secondary"
+                                            }
                                             className="text-xs"
                                           >
                                             {conversation.status}
                                           </Badge>
                                         </div>
                                         <p className="text-sm text-gray-500 truncate">
-                                          {user?.email || 'No email'}
+                                          {user?.email || "No email"}
                                         </p>
                                         <p className="text-xs text-gray-400 mt-1">
-                                          Last message: {format(new Date(conversation.lastMessageAt), "MMM dd, HH:mm")}
+                                          Last message:{" "}
+                                          {format(
+                                            new Date(
+                                              conversation.lastMessageAt,
+                                            ),
+                                            "MMM dd, HH:mm",
+                                          )}
                                         </p>
                                       </div>
                                     </div>
@@ -4216,24 +4268,28 @@ export default function AdminDashboard() {
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
                         <MessageSquare className="h-5 w-5" />
-                        {selectedConversation ? (
-                          (() => {
-                            const user = allUsers.find(u => u.id === selectedConversation.userId);
-                            return user ? `Chat with ${user.firstName} ${user.lastName}` : "Chat";
-                          })()
-                        ) : (
-                          "Select a conversation"
-                        )}
+                        {selectedConversation
+                          ? (() => {
+                              const user = allUsers.find(
+                                (u) => u.id === selectedConversation.userId,
+                              );
+                              return user
+                                ? `Chat with ${user.firstName} ${user.lastName}`
+                                : "Chat";
+                            })()
+                          : "Select a conversation"}
                       </CardTitle>
                       <CardDescription>
-                        {selectedConversation ? (
-                          (() => {
-                            const user = allUsers.find(u => u.id === selectedConversation.userId);
-                            return user ? `${user.email} • ID: ${user.id}` : `User ID: ${selectedConversation.userId}`;
-                          })()
-                        ) : (
-                          "Choose a conversation from the list to start chatting"
-                        )}
+                        {selectedConversation
+                          ? (() => {
+                              const user = allUsers.find(
+                                (u) => u.id === selectedConversation.userId,
+                              );
+                              return user
+                                ? `${user.email} • ID: ${user.id}`
+                                : `User ID: ${selectedConversation.userId}`;
+                            })()
+                          : "Choose a conversation from the list to start chatting"}
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -4245,7 +4301,8 @@ export default function AdminDashboard() {
                               No conversation selected
                             </h3>
                             <p className="text-gray-500">
-                              Choose a conversation from the list to view messages and reply
+                              Choose a conversation from the list to view
+                              messages and reply
                             </p>
                           </div>
                         </div>
@@ -4256,48 +4313,75 @@ export default function AdminDashboard() {
                             {messagesLoading ? (
                               <div className="text-center py-4">
                                 <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2" />
-                                <p className="text-sm text-gray-500">Loading messages...</p>
+                                <p className="text-sm text-gray-500">
+                                  Loading messages...
+                                </p>
                               </div>
                             ) : chatMessages.length === 0 ? (
                               <div className="text-center py-8">
                                 <MessageSquare className="h-12 w-12 mx-auto mb-4 text-gray-300" />
-                                <p className="text-sm text-gray-500">No messages yet. Start the conversation!</p>
+                                <p className="text-sm text-gray-500">
+                                  No messages yet. Start the conversation!
+                                </p>
                               </div>
                             ) : (
                               <div className="space-y-4">
                                 {chatMessages.map((message) => {
-                                  const isAdmin = message.senderType === 'admin';
-                                  const sender = allUsers.find(u => u.id === message.senderId);
-                                  
+                                  const isAdmin =
+                                    message.senderType === "admin";
+                                  const sender = allUsers.find(
+                                    (u) => u.id === message.senderId,
+                                  );
+
                                   return (
                                     <div
                                       key={message.id}
-                                      className={`flex ${isAdmin ? 'justify-end' : 'justify-start'}`}
+                                      className={`flex ${isAdmin ? "justify-end" : "justify-start"}`}
                                     >
-                                      <div className={`max-w-[70%] ${isAdmin ? 'order-2' : 'order-1'}`}>
+                                      <div
+                                        className={`max-w-[70%] ${isAdmin ? "order-2" : "order-1"}`}
+                                      >
                                         <div
                                           className={`rounded-lg p-3 ${
                                             isAdmin
-                                              ? 'bg-blue-500 text-white ml-auto'
-                                              : 'bg-gray-100 text-gray-900'
+                                              ? "bg-blue-500 text-white ml-auto"
+                                              : "bg-gray-100 text-gray-900"
                                           }`}
                                         >
-                                          <p className="text-sm whitespace-pre-wrap">{message.message}</p>
+                                          <p className="text-sm whitespace-pre-wrap">
+                                            {message.message}
+                                          </p>
                                         </div>
-                                        <div className={`flex items-center gap-2 mt-1 text-xs text-gray-500 ${
-                                          isAdmin ? 'justify-end' : 'justify-start'
-                                        }`}>
+                                        <div
+                                          className={`flex items-center gap-2 mt-1 text-xs text-gray-500 ${
+                                            isAdmin
+                                              ? "justify-end"
+                                              : "justify-start"
+                                          }`}
+                                        >
                                           <span>
-                                            {sender ? (isAdmin ? 'Admin' : `${sender.firstName} ${sender.lastName}`) : 'Unknown'}
+                                            {sender
+                                              ? isAdmin
+                                                ? "Admin"
+                                                : `${sender.firstName} ${sender.lastName}`
+                                              : "Unknown"}
                                           </span>
                                           <span>•</span>
                                           <span>
-                                            {format(new Date(message.createdAt), "MMM dd, HH:mm")}
+                                            {format(
+                                              new Date(message.createdAt),
+                                              "MMM dd, HH:mm",
+                                            )}
                                           </span>
                                           {!message.read && !isAdmin && (
                                             <>
                                               <span>•</span>
-                                              <Badge variant="secondary" className="text-xs">Unread</Badge>
+                                              <Badge
+                                                variant="secondary"
+                                                className="text-xs"
+                                              >
+                                                Unread
+                                              </Badge>
                                             </>
                                           )}
                                         </div>
@@ -4317,9 +4401,12 @@ export default function AdminDashboard() {
                               onChange={(e) => setNewMessage(e.target.value)}
                               className="min-h-[80px]"
                               onKeyDown={(e) => {
-                                if (e.key === 'Enter' && e.ctrlKey) {
+                                if (e.key === "Enter" && e.ctrlKey) {
                                   e.preventDefault();
-                                  if (newMessage.trim() && selectedConversation) {
+                                  if (
+                                    newMessage.trim() &&
+                                    selectedConversation
+                                  ) {
                                     sendMessageMutation.mutate({
                                       conversationId: selectedConversation.id,
                                       message: newMessage.trim(),
@@ -4334,14 +4421,20 @@ export default function AdminDashboard() {
                               </p>
                               <Button
                                 onClick={() => {
-                                  if (newMessage.trim() && selectedConversation) {
+                                  if (
+                                    newMessage.trim() &&
+                                    selectedConversation
+                                  ) {
                                     sendMessageMutation.mutate({
                                       conversationId: selectedConversation.id,
                                       message: newMessage.trim(),
                                     });
                                   }
                                 }}
-                                disabled={!newMessage.trim() || sendMessageMutation.isPending}
+                                disabled={
+                                  !newMessage.trim() ||
+                                  sendMessageMutation.isPending
+                                }
                                 className="bg-blue-600 hover:bg-blue-700"
                               >
                                 {sendMessageMutation.isPending ? (

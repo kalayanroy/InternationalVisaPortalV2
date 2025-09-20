@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 import { Request, Response, NextFunction } from "express";
 import { storage } from "./storage";
+import { User } from "@shared/schema";
 
 const JWT_SECRET =
   process.env.JWT_SECRET ||
@@ -8,12 +9,7 @@ const JWT_SECRET =
 const JWT_EXPIRES_IN = "7d";
 
 export interface AuthRequest extends Request {
-  user?: {
-    id: number;
-    username: string;
-    email: string;
-    role: string;
-  };
+  user?: User;
 }
 
 export const generateToken = (
@@ -75,12 +71,7 @@ export const authenticateToken = async (
       return res.status(403).json({ message: "User not found" });
     }
 
-    req.user = {
-      id: user.id,
-      username: user.username,
-      email: user.email || "",
-      role: user.role,
-    };
+    req.user = user;
 
     console.log("User authenticated successfully:", {
       id: user.id,

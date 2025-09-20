@@ -48,6 +48,7 @@
     "@types/bcryptjs": "^2.4.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/memoizee": "^0.4.12",
+    "@types/mime-types": "^3.0.1",
     "@types/multer": "^2.0.0",
     "@types/passport-google-oauth20": "^2.0.16",
     "bcryptjs": "^3.0.2",
