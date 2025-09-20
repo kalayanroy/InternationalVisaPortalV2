@@ -3174,6 +3174,40 @@ Generated on: ${new Date().toLocaleString()}
     },
   );
 
+  // Admin create user-specific notification
+  app.post(
+    "/api/admin/notifications",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const { userId, title, message, type } = req.body;
+
+        if (!userId || !title || !message) {
+          return res.status(400).json({ 
+            message: "User ID, title, and message are required" 
+          });
+        }
+
+        const notification = await storage.createNotification({
+          userId: parseInt(userId),
+          title,
+          message,
+          type: type || "general",
+          read: false,
+        });
+
+        res.status(201).json({
+          message: "Notification sent successfully",
+          notification,
+        });
+      } catch (error) {
+        console.error("Error creating user notification:", error);
+        res.status(500).json({ message: "Failed to send notification" });
+      }
+    },
+  );
+
   // Admin delete notification
   app.delete(
     "/api/admin/notifications/:id",
