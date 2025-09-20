@@ -1,5 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import {
   generateToken,
@@ -33,6 +34,7 @@ import fs from "fs";
 import jwt from "jsonwebtoken";
 import * as mime from "mime-types";
 import bcrypt from "bcryptjs";
+import { chatConversations, chatMessages, insertChatConversationSchema, insertChatMessageSchema } from "@shared/schema";
 
 // API endpoints for live data
 async function fetchWeatherData() {
@@ -3989,6 +3991,148 @@ Generated on: ${new Date().toLocaleString()}
     },
   );
 
+  // Chat API endpoints
+  // Get or create conversation for a user
+  app.get("/api/chat/conversation", authenticateToken, async (req: AuthRequest, res) => {
+    try {
+      const userId = req.user!.id;
+      let conversation = await storage.getChatConversationByUserId(userId);
+      
+      if (!conversation) {
+        conversation = await storage.createChatConversation({ userId });
+      }
+      
+      res.json({ success: true, conversation });
+    } catch (error) {
+      console.error("Failed to get conversation:", error);
+      res.status(500).json({ success: false, message: "Failed to get conversation" });
+    }
+  });
+
+  // Get messages for a conversation
+  app.get("/api/chat/messages/:conversationId", authenticateToken, async (req: AuthRequest, res) => {
+    try {
+      const conversationId = parseInt(req.params.conversationId);
+      const messages = await storage.getChatMessages(conversationId);
+      res.json({ success: true, messages });
+    } catch (error) {
+      console.error("Failed to get messages:", error);
+      res.status(500).json({ success: false, message: "Failed to get messages" });
+    }
+  });
+
+  // Send a message
+  app.post("/api/chat/messages", authenticateToken, async (req: AuthRequest, res) => {
+    try {
+      const { conversationId, message, messageType = "text" } = req.body;
+      const senderId = req.user!.id;
+      const senderType = req.user!.role === "admin" ? "admin" : "user";
+
+      const newMessage = await storage.createChatMessage({
+        conversationId,
+        senderId,
+        senderType,
+        message,
+        messageType,
+        read: false,
+      });
+
+      // Update conversation last message time
+      await storage.updateChatConversationLastMessage(conversationId);
+
+      // Broadcast to WebSocket clients
+      broadcastToConversation(conversationId, {
+        type: "new_message",
+        message: newMessage
+      });
+
+      res.json({ success: true, message: newMessage });
+    } catch (error) {
+      console.error("Failed to send message:", error);
+      res.status(500).json({ success: false, message: "Failed to send message" });
+    }
+  });
+
+  // Admin: Get all conversations
+  app.get("/api/admin/chat/conversations", authenticateToken, requireAdmin, async (req: AuthRequest, res) => {
+    try {
+      const conversations = await storage.getAllChatConversations();
+      res.json({ success: true, conversations });
+    } catch (error) {
+      console.error("Failed to get conversations:", error);
+      res.status(500).json({ success: false, message: "Failed to get conversations" });
+    }
+  });
+
+  // Mark messages as read
+  app.patch("/api/chat/messages/:conversationId/read", authenticateToken, async (req: AuthRequest, res) => {
+    try {
+      const conversationId = parseInt(req.params.conversationId);
+      await storage.markChatMessagesAsRead(conversationId, req.user!.id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to mark messages as read:", error);
+      res.status(500).json({ success: false, message: "Failed to mark messages as read" });
+    }
+  });
+
   const httpServer = createServer(app);
+
+  // WebSocket server for real-time chat
+  const wss = new WebSocketServer({ server: httpServer });
+  const clients = new Map<string, WebSocket>();
+
+  function broadcastToConversation(conversationId: number, data: any) {
+    clients.forEach((ws, clientId) => {
+      if (ws.readyState === WebSocket.OPEN) {
+        const clientData = JSON.parse(clientId);
+        if (clientData.conversationId === conversationId) {
+          ws.send(JSON.stringify(data));
+        }
+      }
+    });
+  }
+
+  wss.on("connection", (ws, req) => {
+    console.log("New WebSocket connection");
+    
+    ws.on("message", async (message) => {
+      try {
+        const data = JSON.parse(message.toString());
+        
+        if (data.type === "join_conversation") {
+          const { token, conversationId } = data;
+          
+          // Verify JWT token
+          const decoded = jwt.verify(token, process.env.JWT_SECRET || "fallback-secret") as any;
+          const user = await storage.getUserById(decoded.userId);
+          
+          if (user) {
+            const clientId = JSON.stringify({ userId: user.id, conversationId });
+            clients.set(clientId, ws);
+            
+            ws.send(JSON.stringify({
+              type: "connection_confirmed",
+              userId: user.id,
+              conversationId
+            }));
+          }
+        }
+      } catch (error) {
+        console.error("WebSocket message error:", error);
+        ws.send(JSON.stringify({ type: "error", message: "Invalid message format" }));
+      }
+    });
+
+    ws.on("close", () => {
+      // Remove client from map
+      clients.forEach((client, clientId) => {
+        if (client === ws) {
+          clients.delete(clientId);
+        }
+      });
+    });
+  });
+
   return httpServer;
 }

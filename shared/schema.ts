@@ -577,3 +577,48 @@ export const insertDestinationBookingSchema = createInsertSchema(destinationBook
 
 export type InsertDestinationBooking = z.infer<typeof insertDestinationBookingSchema>;
 export type DestinationBooking = typeof destinationBookings.$inferSelect;
+
+// Chat Conversations table - one conversation per user-admin pair
+export const chatConversations = pgTable("chat_conversations", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  adminId: integer("admin_id").references(() => users.id, { onDelete: "cascade" }), // null = any admin can respond
+  status: varchar("status", { length: 20 }).default("active").notNull(), // 'active', 'closed', 'archived'
+  lastMessageAt: timestamp("last_message_at").defaultNow().notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (table) => ({
+  // Unique constraint to prevent duplicate conversations per user
+  uniqueUserConversation: unique("unique_user_conversation").on(table.userId),
+}));
+
+export const insertChatConversationSchema = createInsertSchema(chatConversations).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  lastMessageAt: true,
+});
+
+export type InsertChatConversation = z.infer<typeof insertChatConversationSchema>;
+export type ChatConversation = typeof chatConversations.$inferSelect;
+
+// Chat Messages table - individual messages within conversations
+export const chatMessages = pgTable("chat_messages", {
+  id: serial("id").primaryKey(),
+  conversationId: integer("conversation_id").references(() => chatConversations.id, { onDelete: "cascade" }).notNull(),
+  senderId: integer("sender_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  senderType: varchar("sender_type", { length: 10 }).notNull(), // 'user' or 'admin'
+  message: text("message").notNull(),
+  messageType: varchar("message_type", { length: 20 }).default("text").notNull(), // 'text', 'file', 'system'
+  attachments: text("attachments").array(), // Array of file URLs if any
+  read: boolean("read").default(false).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertChatMessageSchema = createInsertSchema(chatMessages).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertChatMessage = z.infer<typeof insertChatMessageSchema>;
+export type ChatMessage = typeof chatMessages.$inferSelect;
