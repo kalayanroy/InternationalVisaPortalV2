@@ -4078,61 +4078,12 @@ Generated on: ${new Date().toLocaleString()}
 
   const httpServer = createServer(app);
 
-  // WebSocket server for real-time chat
-  const wss = new WebSocketServer({ server: httpServer });
-  const clients = new Map<string, WebSocket>();
-
+  // TODO: WebSocket server for real-time chat (temporarily disabled due to Vite conflict)
+  // Will be re-enabled after implementing proper WebSocket integration
   function broadcastToConversation(conversationId: number, data: any) {
-    clients.forEach((ws, clientId) => {
-      if (ws.readyState === WebSocket.OPEN) {
-        const clientData = JSON.parse(clientId);
-        if (clientData.conversationId === conversationId) {
-          ws.send(JSON.stringify(data));
-        }
-      }
-    });
+    // Placeholder for WebSocket broadcasting
+    console.log(`Broadcasting to conversation ${conversationId}:`, data);
   }
-
-  wss.on("connection", (ws, req) => {
-    console.log("New WebSocket connection");
-    
-    ws.on("message", async (message) => {
-      try {
-        const data = JSON.parse(message.toString());
-        
-        if (data.type === "join_conversation") {
-          const { token, conversationId } = data;
-          
-          // Verify JWT token
-          const decoded = jwt.verify(token, process.env.JWT_SECRET || "fallback-secret") as any;
-          const user = await storage.getUserById(decoded.userId);
-          
-          if (user) {
-            const clientId = JSON.stringify({ userId: user.id, conversationId });
-            clients.set(clientId, ws);
-            
-            ws.send(JSON.stringify({
-              type: "connection_confirmed",
-              userId: user.id,
-              conversationId
-            }));
-          }
-        }
-      } catch (error) {
-        console.error("WebSocket message error:", error);
-        ws.send(JSON.stringify({ type: "error", message: "Invalid message format" }));
-      }
-    });
-
-    ws.on("close", () => {
-      // Remove client from map
-      clients.forEach((client, clientId) => {
-        if (client === ws) {
-          clients.delete(clientId);
-        }
-      });
-    });
-  });
 
   return httpServer;
 }

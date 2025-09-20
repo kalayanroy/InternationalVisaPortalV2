@@ -49,6 +49,7 @@ import {
   Eye,
   Download,
   MessageSquare,
+  MessageCircle,
   CheckCircle,
   XCircle,
   Clock,
@@ -66,6 +67,8 @@ import type {
   Notification,
   DocumentMessage,
   EnglishBookApplication,
+  ChatConversation,
+  ChatMessage,
 } from "@shared/schema";
 
 export default function AdminDashboard() {
@@ -142,6 +145,11 @@ export default function AdminDashboard() {
     type: "general",
   });
 
+  // Chat Communication States
+  const [selectedConversation, setSelectedConversation] = useState<ChatConversation | null>(null);
+  const [newMessage, setNewMessage] = useState("");
+  const [chatSearchTerm, setChatSearchTerm] = useState("");
+
   // Fetch all student applications
   const { data: applications = [], isLoading: applicationsLoading } = useQuery<
     StudentApplication[]
@@ -204,6 +212,33 @@ export default function AdminDashboard() {
   const { data: notificationHistory = [] } = useQuery<Notification[]>({
     queryKey: ["/api/admin/notifications"],
     enabled: isAuthenticated && isAdmin,
+  });
+
+  // Fetch chat conversations for admin management
+  const { data: chatConversations = [], isLoading: conversationsLoading } = useQuery<ChatConversation[]>({
+    queryKey: ["/api/admin/chat/conversations"],
+    enabled: isAuthenticated && isAdmin,
+  });
+
+  // Fetch chat messages for selected conversation
+  const { data: chatMessages = [], isLoading: messagesLoading, refetch: refetchMessages } = useQuery<ChatMessage[]>({
+    queryKey: ["/api/chat/messages", selectedConversation?.id],
+    queryFn: async () => {
+      if (!selectedConversation?.id) return [];
+      const token = localStorage.getItem("token");
+      const response = await fetch(`/api/chat/messages/${selectedConversation.id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (!response.ok) {
+        throw new Error("Failed to fetch messages");
+      }
+      const data = await response.json();
+      return data.success ? data.messages : [];
+    },
+    enabled: Boolean(isAuthenticated && isAdmin && selectedConversation?.id),
+    refetchInterval: 3000, // Poll every 3 seconds for basic real-time updates
   });
 
   // Fetch English book applications for admin management
@@ -388,6 +423,47 @@ export default function AdminDashboard() {
         message: "",
         type: "general",
       });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Send Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Send chat message mutation
+  const sendMessageMutation = useMutation({
+    mutationFn: async ({ conversationId, message }: { conversationId: number; message: string }) => {
+      const token = localStorage.getItem("token");
+      const response = await fetch("/api/chat/messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          conversationId,
+          message,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to send message");
+      }
+
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Message Sent",
+        description: "Your message has been sent successfully.",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/chat/messages", selectedConversation?.id] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/chat/conversations"] });
+      setNewMessage("");
     },
     onError: (error: Error) => {
       toast({
@@ -1247,6 +1323,7 @@ export default function AdminDashboard() {
                 <TabsTrigger value="users">User Management</TabsTrigger>
                 <TabsTrigger value="notices">Notice Board</TabsTrigger>
                 <TabsTrigger value="notifications">Notifications</TabsTrigger>
+                <TabsTrigger value="communication">Communication</TabsTrigger>
               </TabsList>
 
               <TabsContent value="applications" className="space-y-4">
@@ -4035,6 +4112,252 @@ export default function AdminDashboard() {
                     )}
                   </DialogContent>
                 </Dialog>
+              </TabsContent>
+
+              <TabsContent value="communication" className="space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  {/* Conversations List */}
+                  <Card className="lg:col-span-1">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <MessageCircle className="h-5 w-5" />
+                        User Conversations
+                      </CardTitle>
+                      <CardDescription>
+                        Active chat conversations with users
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      {/* Search conversations */}
+                      <div className="relative mb-4">
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                        <Input
+                          placeholder="Search conversations..."
+                          value={chatSearchTerm}
+                          onChange={(e) => setChatSearchTerm(e.target.value)}
+                          className="pl-10"
+                        />
+                      </div>
+
+                      {conversationsLoading ? (
+                        <div className="text-center py-4">
+                          <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2" />
+                          <p className="text-sm text-gray-500">Loading conversations...</p>
+                        </div>
+                      ) : chatConversations.length === 0 ? (
+                        <div className="text-center py-8">
+                          <MessageCircle className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                          <p className="text-sm text-gray-500">No conversations yet</p>
+                        </div>
+                      ) : (
+                        <ScrollArea className="h-[600px]">
+                          <div className="space-y-2">
+                            {chatConversations
+                              .filter((conv) => {
+                                if (!chatSearchTerm) return true;
+                                const user = allUsers.find(u => u.id === conv.userId);
+                                return user && (
+                                  user.firstName?.toLowerCase().includes(chatSearchTerm.toLowerCase()) ||
+                                  user.lastName?.toLowerCase().includes(chatSearchTerm.toLowerCase()) ||
+                                  user.email?.toLowerCase().includes(chatSearchTerm.toLowerCase())
+                                );
+                              })
+                              .map((conversation) => {
+                                const user = allUsers.find(u => u.id === conversation.userId);
+                                const isSelected = selectedConversation?.id === conversation.id;
+                                
+                                return (
+                                  <div
+                                    key={conversation.id}
+                                    onClick={() => setSelectedConversation(conversation)}
+                                    className={`p-4 border rounded-lg cursor-pointer transition-colors ${
+                                      isSelected
+                                        ? "bg-blue-50 border-blue-200"
+                                        : "hover:bg-gray-50 border-gray-200"
+                                    }`}
+                                  >
+                                    <div className="flex items-start gap-3">
+                                      <div className="flex-shrink-0">
+                                        <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                          <User className="h-5 w-5 text-blue-600" />
+                                        </div>
+                                      </div>
+                                      <div className="flex-1 min-w-0">
+                                        <div className="flex items-center gap-2">
+                                          <p className="font-medium text-sm">
+                                            {user ? `${user.firstName} ${user.lastName}` : `User #${conversation.userId}`}
+                                          </p>
+                                          <Badge
+                                            variant={conversation.status === 'active' ? 'default' : 'secondary'}
+                                            className="text-xs"
+                                          >
+                                            {conversation.status}
+                                          </Badge>
+                                        </div>
+                                        <p className="text-sm text-gray-500 truncate">
+                                          {user?.email || 'No email'}
+                                        </p>
+                                        <p className="text-xs text-gray-400 mt-1">
+                                          Last message: {format(new Date(conversation.lastMessageAt), "MMM dd, HH:mm")}
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                          </div>
+                        </ScrollArea>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  {/* Chat Messages */}
+                  <Card className="lg:col-span-2">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <MessageSquare className="h-5 w-5" />
+                        {selectedConversation ? (
+                          (() => {
+                            const user = allUsers.find(u => u.id === selectedConversation.userId);
+                            return user ? `Chat with ${user.firstName} ${user.lastName}` : "Chat";
+                          })()
+                        ) : (
+                          "Select a conversation"
+                        )}
+                      </CardTitle>
+                      <CardDescription>
+                        {selectedConversation ? (
+                          (() => {
+                            const user = allUsers.find(u => u.id === selectedConversation.userId);
+                            return user ? `${user.email} • ID: ${user.id}` : `User ID: ${selectedConversation.userId}`;
+                          })()
+                        ) : (
+                          "Choose a conversation from the list to start chatting"
+                        )}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      {!selectedConversation ? (
+                        <div className="h-[500px] flex items-center justify-center">
+                          <div className="text-center">
+                            <MessageSquare className="h-16 w-16 mx-auto mb-4 text-gray-300" />
+                            <h3 className="text-lg font-medium text-gray-900 mb-2">
+                              No conversation selected
+                            </h3>
+                            <p className="text-gray-500">
+                              Choose a conversation from the list to view messages and reply
+                            </p>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="space-y-4">
+                          {/* Messages Display */}
+                          <ScrollArea className="h-[400px] border rounded-lg p-4">
+                            {messagesLoading ? (
+                              <div className="text-center py-4">
+                                <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2" />
+                                <p className="text-sm text-gray-500">Loading messages...</p>
+                              </div>
+                            ) : chatMessages.length === 0 ? (
+                              <div className="text-center py-8">
+                                <MessageSquare className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                                <p className="text-sm text-gray-500">No messages yet. Start the conversation!</p>
+                              </div>
+                            ) : (
+                              <div className="space-y-4">
+                                {chatMessages.map((message) => {
+                                  const isAdmin = message.senderType === 'admin';
+                                  const sender = allUsers.find(u => u.id === message.senderId);
+                                  
+                                  return (
+                                    <div
+                                      key={message.id}
+                                      className={`flex ${isAdmin ? 'justify-end' : 'justify-start'}`}
+                                    >
+                                      <div className={`max-w-[70%] ${isAdmin ? 'order-2' : 'order-1'}`}>
+                                        <div
+                                          className={`rounded-lg p-3 ${
+                                            isAdmin
+                                              ? 'bg-blue-500 text-white ml-auto'
+                                              : 'bg-gray-100 text-gray-900'
+                                          }`}
+                                        >
+                                          <p className="text-sm whitespace-pre-wrap">{message.message}</p>
+                                        </div>
+                                        <div className={`flex items-center gap-2 mt-1 text-xs text-gray-500 ${
+                                          isAdmin ? 'justify-end' : 'justify-start'
+                                        }`}>
+                                          <span>
+                                            {sender ? (isAdmin ? 'Admin' : `${sender.firstName} ${sender.lastName}`) : 'Unknown'}
+                                          </span>
+                                          <span>•</span>
+                                          <span>
+                                            {format(new Date(message.createdAt), "MMM dd, HH:mm")}
+                                          </span>
+                                          {!message.read && !isAdmin && (
+                                            <>
+                                              <span>•</span>
+                                              <Badge variant="secondary" className="text-xs">Unread</Badge>
+                                            </>
+                                          )}
+                                        </div>
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </ScrollArea>
+
+                          {/* Message Input */}
+                          <div className="space-y-3">
+                            <Textarea
+                              placeholder="Type your reply..."
+                              value={newMessage}
+                              onChange={(e) => setNewMessage(e.target.value)}
+                              className="min-h-[80px]"
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' && e.ctrlKey) {
+                                  e.preventDefault();
+                                  if (newMessage.trim() && selectedConversation) {
+                                    sendMessageMutation.mutate({
+                                      conversationId: selectedConversation.id,
+                                      message: newMessage.trim(),
+                                    });
+                                  }
+                                }
+                              }}
+                            />
+                            <div className="flex items-center justify-between">
+                              <p className="text-sm text-gray-500">
+                                Press Ctrl + Enter to send quickly
+                              </p>
+                              <Button
+                                onClick={() => {
+                                  if (newMessage.trim() && selectedConversation) {
+                                    sendMessageMutation.mutate({
+                                      conversationId: selectedConversation.id,
+                                      message: newMessage.trim(),
+                                    });
+                                  }
+                                }}
+                                disabled={!newMessage.trim() || sendMessageMutation.isPending}
+                                className="bg-blue-600 hover:bg-blue-700"
+                              >
+                                {sendMessageMutation.isPending ? (
+                                  <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
+                                ) : (
+                                  <Send className="h-4 w-4 mr-2" />
+                                )}
+                                Send Reply
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
               </TabsContent>
             </Tabs>
           </div>

@@ -61,6 +61,12 @@ import {
   destinationBookings,
   type DestinationBooking,
   type InsertDestinationBooking,
+  chatConversations,
+  chatMessages,
+  type ChatConversation,
+  type InsertChatConversation,
+  type ChatMessage,
+  type InsertChatMessage,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, not, sql, and, isNull, ne } from "drizzle-orm";
@@ -273,6 +279,16 @@ export interface IStorage {
     booking: InsertDestinationBooking,
   ): Promise<DestinationBooking>;
   getAllDestinationBookings(): Promise<DestinationBooking[]>;
+
+  // Chat operations
+  getChatConversationByUserId(userId: number): Promise<ChatConversation | undefined>;
+  createChatConversation(conversation: InsertChatConversation): Promise<ChatConversation>;
+  getAllChatConversations(): Promise<ChatConversation[]>;
+  updateChatConversationLastMessage(conversationId: number): Promise<void>;
+  
+  getChatMessages(conversationId: number): Promise<ChatMessage[]>;
+  createChatMessage(message: InsertChatMessage): Promise<ChatMessage>;
+  markChatMessagesAsRead(conversationId: number, userId: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1665,6 +1681,68 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(destinationBookings)
       .orderBy(desc(destinationBookings.createdAt));
+  }
+
+  // Chat operations
+  async getChatConversationByUserId(userId: number): Promise<ChatConversation | undefined> {
+    const [conversation] = await db
+      .select()
+      .from(chatConversations)
+      .where(eq(chatConversations.userId, userId));
+    return conversation || undefined;
+  }
+
+  async createChatConversation(conversation: InsertChatConversation): Promise<ChatConversation> {
+    const [newConversation] = await db
+      .insert(chatConversations)
+      .values(conversation)
+      .returning();
+    return newConversation;
+  }
+
+  async getAllChatConversations(): Promise<ChatConversation[]> {
+    return await db
+      .select()
+      .from(chatConversations)
+      .orderBy(desc(chatConversations.lastMessageAt));
+  }
+
+  async updateChatConversationLastMessage(conversationId: number): Promise<void> {
+    await db
+      .update(chatConversations)
+      .set({ 
+        lastMessageAt: new Date(),
+        updatedAt: new Date()
+      })
+      .where(eq(chatConversations.id, conversationId));
+  }
+
+  async getChatMessages(conversationId: number): Promise<ChatMessage[]> {
+    return await db
+      .select()
+      .from(chatMessages)
+      .where(eq(chatMessages.conversationId, conversationId))
+      .orderBy(chatMessages.createdAt);
+  }
+
+  async createChatMessage(message: InsertChatMessage): Promise<ChatMessage> {
+    const [newMessage] = await db
+      .insert(chatMessages)
+      .values(message)
+      .returning();
+    return newMessage;
+  }
+
+  async markChatMessagesAsRead(conversationId: number, userId: number): Promise<void> {
+    await db
+      .update(chatMessages)
+      .set({ read: true })
+      .where(
+        and(
+          eq(chatMessages.conversationId, conversationId),
+          ne(chatMessages.senderId, userId)
+        )
+      );
   }
 }
 
