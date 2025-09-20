@@ -4024,9 +4024,22 @@ Generated on: ${new Date().toLocaleString()}
   // Send a message
   app.post("/api/chat/messages", authenticateToken, async (req: AuthRequest, res) => {
     try {
-      const { conversationId, message, messageType = "text" } = req.body;
+      let { conversationId, message, messageType = "text" } = req.body;
       const senderId = req.user!.id;
       const senderType = req.user!.role === "admin" ? "admin" : "user";
+
+      // If no conversationId provided, get or create conversation for user
+      if (!conversationId && senderType === "user") {
+        let conversation = await storage.getChatConversationByUserId(senderId);
+        if (!conversation) {
+          conversation = await storage.createChatConversation({ userId: senderId });
+        }
+        conversationId = conversation.id;
+      }
+
+      if (!conversationId) {
+        return res.status(400).json({ success: false, message: "Conversation ID is required" });
+      }
 
       const newMessage = await storage.createChatMessage({
         conversationId,
