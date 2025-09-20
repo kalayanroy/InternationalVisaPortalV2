@@ -32,6 +32,8 @@ import {
   Eye,
   Download,
   ExternalLink,
+  MessageSquare,
+  Send,
 } from "lucide-react";
 
 interface Application {
@@ -88,6 +90,29 @@ interface DocumentRequest {
   attachments?: string[];
 }
 
+interface ChatConversation {
+  id: number;
+  userId: number;
+  userName?: string;
+  userEmail?: string;
+  status: string;
+  lastMessageAt: string;
+  lastMessage?: string;
+  unreadCount?: number;
+  createdAt: string;
+}
+
+interface ChatMessage {
+  id: number;
+  conversationId: number;
+  senderId: number;
+  senderType: string;
+  message: string;
+  messageType: string;
+  createdAt: string;
+  readAt?: string;
+}
+
 export default function UserDashboard() {
   const { toast } = useToast();
   const { user: authUser, isAuthenticated, isLoading } = useAuthState();
@@ -133,6 +158,11 @@ export default function UserDashboard() {
   const [emailFormData, setEmailFormData] = useState({
     newEmail: user?.email || '',
   });
+
+  // Chat state management
+  const [userConversation, setUserConversation] = useState<ChatConversation | null>(null);
+  const [newMessage, setNewMessage] = useState("");
+  const [isLoadingMessages, setIsLoadingMessages] = useState(false);
 
   // Update profile data when user data loads
   React.useEffect(() => {
@@ -267,11 +297,45 @@ export default function UserDashboard() {
     retry: false,
   });
 
+  // Get or create user's chat conversation
+  const { data: conversationData, isLoading: conversationLoading } = useQuery({
+    queryKey: ["/api/chat/conversation"],
+    retry: false,
+  });
+
+  // Get chat messages for user's conversation
+  const { data: chatMessages = [], isLoading: messagesLoading, refetch: refetchMessages } = useQuery<ChatMessage[]>({
+    queryKey: ["/api/chat/messages", userConversation?.id],
+    queryFn: async () => {
+      if (!userConversation?.id) return [];
+      const token = localStorage.getItem("token");
+      const response = await fetch(`/api/chat/messages/${userConversation.id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (!response.ok) {
+        throw new Error("Failed to fetch messages");
+      }
+      const data = await response.json();
+      return data.success ? data.messages : [];
+    },
+    enabled: Boolean(userConversation?.id),
+    refetchInterval: 3000, // Poll every 3 seconds for real-time updates
+  });
+
   useEffect(() => {
     if (profileData) {
       setUser(profileData as UserProfile);
     }
   }, [profileData]);
+
+  // Set conversation when data loads
+  useEffect(() => {
+    if (conversationData) {
+      setUserConversation(conversationData);
+    }
+  }, [conversationData]);
 
   // Book consultation mutation
   const bookConsultationMutation = useMutation({
@@ -429,6 +493,26 @@ export default function UserDashboard() {
     },
   });
 
+  // Send message mutation
+  const sendMessageMutation = useMutation({
+    mutationFn: async (messageData: { conversationId?: number; message: string }) => {
+      return await apiRequest("POST", "/api/chat/messages", messageData);
+    },
+    onSuccess: () => {
+      setNewMessage("");
+      refetchMessages();
+      queryClient.invalidateQueries({ queryKey: ["/api/chat/conversation"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/chat/messages", userConversation?.id] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to send message",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleBookConsultation = (e: React.FormEvent) => {
     e.preventDefault();
     if (!consultationForm.preferredDate || !consultationForm.preferredTime) {
@@ -440,6 +524,23 @@ export default function UserDashboard() {
       return;
     }
     bookConsultationMutation.mutate(consultationForm);
+  };
+
+  const handleSendMessage = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newMessage.trim()) {
+      toast({
+        title: "Error",
+        description: "Please enter a message",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    sendMessageMutation.mutate({
+      conversationId: userConversation?.id,
+      message: newMessage.trim(),
+    });
   };
 
 
@@ -549,7 +650,7 @@ export default function UserDashboard() {
           </div>
 
           <Tabs defaultValue="overview" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-6">
+            <TabsList className="grid w-full grid-cols-7">
               <TabsTrigger value="overview">Overview</TabsTrigger>
               <TabsTrigger value="consultation">Book Consultation</TabsTrigger>
               <TabsTrigger value="applications">Application Status</TabsTrigger>
@@ -560,6 +661,10 @@ export default function UserDashboard() {
                     {totalPendingDocumentCount}
                   </Badge>
                 )}
+              </TabsTrigger>
+              <TabsTrigger value="communication" className="relative">
+                <MessageSquare className="h-4 w-4 mr-1" />
+                Communication
               </TabsTrigger>
               <TabsTrigger value="notices" className="relative">
                 Notice Board
@@ -1238,6 +1343,101 @@ export default function UserDashboard() {
                           </CardContent>
                         </Card>
                       ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Communication Tab */}
+            <TabsContent value="communication" className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <MessageSquare className="h-5 w-5" />
+                    <span>Communication with Admin</span>
+                  </CardTitle>
+                  <p className="text-sm text-gray-600">
+                    Send messages to our admin team and get help with your applications.
+                  </p>
+                </CardHeader>
+                <CardContent>
+                  {conversationLoading ? (
+                    <div className="text-center py-8">
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600 mx-auto mb-4"></div>
+                      <p className="text-gray-600">Loading conversation...</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-6">
+                      {/* Chat Messages */}
+                      <div className="border rounded-lg">
+                        <div className="bg-gray-50 px-4 py-3 border-b">
+                          <h3 className="font-medium text-gray-900">Message History</h3>
+                        </div>
+                        <div className="h-80 overflow-y-auto p-4 space-y-4" data-testid="chat-messages">
+                          {messagesLoading ? (
+                            <div className="text-center py-4">
+                              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-teal-600 mx-auto mb-2"></div>
+                              <p className="text-sm text-gray-600">Loading messages...</p>
+                            </div>
+                          ) : chatMessages.length === 0 ? (
+                            <div className="text-center py-8">
+                              <MessageSquare className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                              <p className="text-gray-600">No messages yet</p>
+                              <p className="text-sm text-gray-500">Start a conversation by sending a message below.</p>
+                            </div>
+                          ) : (
+                            chatMessages.map((message: ChatMessage) => (
+                              <div
+                                key={message.id}
+                                className={`flex ${message.senderType === 'user' ? 'justify-end' : 'justify-start'}`}
+                              >
+                                <div
+                                  className={`max-w-[70%] rounded-lg px-4 py-2 ${
+                                    message.senderType === 'user'
+                                      ? 'bg-teal-600 text-white'
+                                      : 'bg-gray-100 text-gray-900'
+                                  }`}
+                                  data-testid={`message-${message.id}`}
+                                >
+                                  <p className="text-sm">{message.message}</p>
+                                  <p className={`text-xs mt-1 ${
+                                    message.senderType === 'user' ? 'text-teal-100' : 'text-gray-500'
+                                  }`}>
+                                    {message.senderType === 'user' ? 'You' : 'Admin'} • {' '}
+                                    {new Date(message.createdAt).toLocaleString()}
+                                  </p>
+                                </div>
+                              </div>
+                            ))
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Send Message Form */}
+                      <form onSubmit={handleSendMessage} className="space-y-4">
+                        <div>
+                          <Label htmlFor="message">Send a Message</Label>
+                          <Textarea
+                            id="message"
+                            value={newMessage}
+                            onChange={(e) => setNewMessage(e.target.value)}
+                            placeholder="Type your message here..."
+                            className="mt-1"
+                            data-testid="input-message"
+                            disabled={sendMessageMutation.isPending}
+                          />
+                        </div>
+                        <Button
+                          type="submit"
+                          className="bg-teal-600 hover:bg-teal-700"
+                          disabled={sendMessageMutation.isPending || !newMessage.trim()}
+                          data-testid="button-send-message"
+                        >
+                          <Send className="h-4 w-4 mr-2" />
+                          {sendMessageMutation.isPending ? "Sending..." : "Send Message"}
+                        </Button>
+                      </form>
                     </div>
                   )}
                 </CardContent>

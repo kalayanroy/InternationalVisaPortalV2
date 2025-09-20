@@ -4178,85 +4178,89 @@ export default function AdminDashboard() {
                       ) : (
                         <ScrollArea className="h-[600px]">
                           <div className="space-y-2">
-                            {chatConversations
-                              .filter((conv) => {
-                                if (!chatSearchTerm) return true;
-                                const user = allUsers.find(
-                                  (u) => u.id === conv.userId,
-                                );
-                                return (
-                                  user &&
-                                  (user.firstName
-                                    ?.toLowerCase()
-                                    .includes(chatSearchTerm.toLowerCase()) ||
-                                    user.lastName
+                            {Array.isArray(chatConversations) &&
+                              chatConversations
+                                .filter((conv) => {
+                                  if (!chatSearchTerm) return true;
+                                  const user = allUsers.find(
+                                    (u) => u.id === conv.userId,
+                                  );
+                                  return (
+                                    user &&
+                                    (user.firstName
                                       ?.toLowerCase()
                                       .includes(chatSearchTerm.toLowerCase()) ||
-                                    user.email
-                                      ?.toLowerCase()
-                                      .includes(chatSearchTerm.toLowerCase()))
-                                );
-                              })
-                              .map((conversation) => {
-                                const user = allUsers.find(
-                                  (u) => u.id === conversation.userId,
-                                );
-                                const isSelected =
-                                  selectedConversation?.id === conversation.id;
+                                      user.lastName
+                                        ?.toLowerCase()
+                                        .includes(
+                                          chatSearchTerm.toLowerCase(),
+                                        ) ||
+                                      user.email
+                                        ?.toLowerCase()
+                                        .includes(chatSearchTerm.toLowerCase()))
+                                  );
+                                })
+                                .map((conversation) => {
+                                  const user = allUsers.find(
+                                    (u) => u.id === conversation.userId,
+                                  );
+                                  const isSelected =
+                                    selectedConversation?.id ===
+                                    conversation.id;
 
-                                return (
-                                  <div
-                                    key={conversation.id}
-                                    onClick={() =>
-                                      setSelectedConversation(conversation)
-                                    }
-                                    className={`p-4 border rounded-lg cursor-pointer transition-colors ${
-                                      isSelected
-                                        ? "bg-blue-50 border-blue-200"
-                                        : "hover:bg-gray-50 border-gray-200"
-                                    }`}
-                                  >
-                                    <div className="flex items-start gap-3">
-                                      <div className="flex-shrink-0">
-                                        <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                                          <User className="h-5 w-5 text-blue-600" />
+                                  return (
+                                    <div
+                                      key={conversation.id}
+                                      onClick={() =>
+                                        setSelectedConversation(conversation)
+                                      }
+                                      className={`p-4 border rounded-lg cursor-pointer transition-colors ${
+                                        isSelected
+                                          ? "bg-blue-50 border-blue-200"
+                                          : "hover:bg-gray-50 border-gray-200"
+                                      }`}
+                                    >
+                                      <div className="flex items-start gap-3">
+                                        <div className="flex-shrink-0">
+                                          <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                            <User className="h-5 w-5 text-blue-600" />
+                                          </div>
                                         </div>
-                                      </div>
-                                      <div className="flex-1 min-w-0">
-                                        <div className="flex items-center gap-2">
-                                          <p className="font-medium text-sm">
-                                            {user
-                                              ? `${user.firstName} ${user.lastName}`
-                                              : `User #${conversation.userId}`}
+                                        <div className="flex-1 min-w-0">
+                                          <div className="flex items-center gap-2">
+                                            <p className="font-medium text-sm">
+                                              {user
+                                                ? `${user.firstName} ${user.lastName}`
+                                                : `User #${conversation.userId}`}
+                                            </p>
+                                            <Badge
+                                              variant={
+                                                conversation.status === "active"
+                                                  ? "default"
+                                                  : "secondary"
+                                              }
+                                              className="text-xs"
+                                            >
+                                              {conversation.status}
+                                            </Badge>
+                                          </div>
+                                          <p className="text-sm text-gray-500 truncate">
+                                            {user?.email || "No email"}
                                           </p>
-                                          <Badge
-                                            variant={
-                                              conversation.status === "active"
-                                                ? "default"
-                                                : "secondary"
-                                            }
-                                            className="text-xs"
-                                          >
-                                            {conversation.status}
-                                          </Badge>
+                                          <p className="text-xs text-gray-400 mt-1">
+                                            Last message:{" "}
+                                            {format(
+                                              new Date(
+                                                conversation.lastMessageAt,
+                                              ),
+                                              "MMM dd, HH:mm",
+                                            )}
+                                          </p>
                                         </div>
-                                        <p className="text-sm text-gray-500 truncate">
-                                          {user?.email || "No email"}
-                                        </p>
-                                        <p className="text-xs text-gray-400 mt-1">
-                                          Last message:{" "}
-                                          {format(
-                                            new Date(
-                                              conversation.lastMessageAt,
-                                            ),
-                                            "MMM dd, HH:mm",
-                                          )}
-                                        </p>
                                       </div>
                                     </div>
-                                  </div>
-                                );
-                              })}
+                                  );
+                                })}
                           </div>
                         </ScrollArea>
                       )}
