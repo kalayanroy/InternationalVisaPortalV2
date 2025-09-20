@@ -224,7 +224,7 @@ export default function AdminDashboard() {
       queryKey: ["/api/admin/chat/conversations"],
       enabled: isAuthenticated && isAdmin,
     });
-
+  console.log("Chat Conversations:", chatConversations);
   // Fetch chat messages for selected conversation
   const {
     data: chatMessages = [],

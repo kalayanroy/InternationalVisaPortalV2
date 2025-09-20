@@ -34,7 +34,12 @@ import fs from "fs";
 import jwt from "jsonwebtoken";
 import * as mime from "mime-types";
 import bcrypt from "bcryptjs";
-import { chatConversations, chatMessages, insertChatConversationSchema, insertChatMessageSchema } from "@shared/schema";
+import {
+  chatConversations,
+  chatMessages,
+  insertChatConversationSchema,
+  insertChatMessageSchema,
+} from "@shared/schema";
 
 // API endpoints for live data
 async function fetchWeatherData() {
@@ -3186,8 +3191,8 @@ Generated on: ${new Date().toLocaleString()}
         const { userId, title, message, type } = req.body;
 
         if (!userId || !title || !message) {
-          return res.status(400).json({ 
-            message: "User ID, title, and message are required" 
+          return res.status(400).json({
+            message: "User ID, title, and message are required",
           });
         }
 
@@ -3993,101 +3998,138 @@ Generated on: ${new Date().toLocaleString()}
 
   // Chat API endpoints
   // Get or create conversation for a user
-  app.get("/api/chat/conversation", authenticateToken, async (req: AuthRequest, res) => {
-    try {
-      const userId = req.user!.id;
-      let conversation = await storage.getChatConversationByUserId(userId);
-      
-      if (!conversation) {
-        conversation = await storage.createChatConversation({ userId });
+  app.get(
+    "/api/chat/conversation",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const userId = req.user!.id;
+        let conversation = await storage.getChatConversationByUserId(userId);
+
+        if (!conversation) {
+          conversation = await storage.createChatConversation({ userId });
+        }
+
+        res.json({ success: true, conversation });
+      } catch (error) {
+        console.error("Failed to get conversation:", error);
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get conversation" });
       }
-      
-      res.json({ success: true, conversation });
-    } catch (error) {
-      console.error("Failed to get conversation:", error);
-      res.status(500).json({ success: false, message: "Failed to get conversation" });
-    }
-  });
+    },
+  );
 
   // Get messages for a conversation
-  app.get("/api/chat/messages/:conversationId", authenticateToken, async (req: AuthRequest, res) => {
-    try {
-      const conversationId = parseInt(req.params.conversationId);
-      const messages = await storage.getChatMessages(conversationId);
-      res.json({ success: true, messages });
-    } catch (error) {
-      console.error("Failed to get messages:", error);
-      res.status(500).json({ success: false, message: "Failed to get messages" });
-    }
-  });
+  app.get(
+    "/api/chat/messages/:conversationId",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const conversationId = parseInt(req.params.conversationId);
+        const messages = await storage.getChatMessages(conversationId);
+        res.json({ success: true, messages });
+      } catch (error) {
+        console.error("Failed to get messages:", error);
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get messages" });
+      }
+    },
+  );
 
   // Send a message
-  app.post("/api/chat/messages", authenticateToken, async (req: AuthRequest, res) => {
-    try {
-      let { conversationId, message, messageType = "text" } = req.body;
-      const senderId = req.user!.id;
-      const senderType = req.user!.role === "admin" ? "admin" : "user";
+  app.post(
+    "/api/chat/messages",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        let { conversationId, message, messageType = "text" } = req.body;
+        const senderId = req.user!.id;
+        const senderType = req.user!.role === "admin" ? "admin" : "user";
 
-      // If no conversationId provided, get or create conversation for user
-      if (!conversationId && senderType === "user") {
-        let conversation = await storage.getChatConversationByUserId(senderId);
-        if (!conversation) {
-          conversation = await storage.createChatConversation({ userId: senderId });
+        // If no conversationId provided, get or create conversation for user
+        if (!conversationId && senderType === "user") {
+          let conversation =
+            await storage.getChatConversationByUserId(senderId);
+          if (!conversation) {
+            conversation = await storage.createChatConversation({
+              userId: senderId,
+            });
+          }
+          conversationId = conversation.id;
         }
-        conversationId = conversation.id;
+
+        if (!conversationId) {
+          return res
+            .status(400)
+            .json({ success: false, message: "Conversation ID is required" });
+        }
+
+        const newMessage = await storage.createChatMessage({
+          conversationId,
+          senderId,
+          senderType,
+          message,
+          messageType,
+          read: false,
+        });
+
+        // Update conversation last message time
+        await storage.updateChatConversationLastMessage(conversationId);
+
+        // Broadcast to WebSocket clients
+        broadcastToConversation(conversationId, {
+          type: "new_message",
+          message: newMessage,
+        });
+
+        res.json({ success: true, message: newMessage });
+      } catch (error) {
+        console.error("Failed to send message:", error);
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to send message" });
       }
-
-      if (!conversationId) {
-        return res.status(400).json({ success: false, message: "Conversation ID is required" });
-      }
-
-      const newMessage = await storage.createChatMessage({
-        conversationId,
-        senderId,
-        senderType,
-        message,
-        messageType,
-        read: false,
-      });
-
-      // Update conversation last message time
-      await storage.updateChatConversationLastMessage(conversationId);
-
-      // Broadcast to WebSocket clients
-      broadcastToConversation(conversationId, {
-        type: "new_message",
-        message: newMessage
-      });
-
-      res.json({ success: true, message: newMessage });
-    } catch (error) {
-      console.error("Failed to send message:", error);
-      res.status(500).json({ success: false, message: "Failed to send message" });
-    }
-  });
+    },
+  );
 
   // Admin: Get all conversations
-  app.get("/api/admin/chat/conversations", authenticateToken, requireAdmin, async (req: AuthRequest, res) => {
-    try {
-      const conversations = await storage.getAllChatConversations();
-      res.json({ success: true, conversations });
-    } catch (error) {
-      console.error("Failed to get conversations:", error);
-      res.status(500).json({ success: false, message: "Failed to get conversations" });
-    }
-  });
+  app.get(
+    "/api/admin/chat/conversations",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const conversations = await storage.getAllChatConversations();
+        res.json(conversations);
+        //res.json({ success: true, conversations });
+      } catch (error) {
+        console.error("Failed to get conversations:", error);
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get conversations" });
+      }
+    },
+  );
 
   // Mark messages as read
-  app.patch("/api/chat/messages/:conversationId/read", authenticateToken, async (req: AuthRequest, res) => {
-    try {
-      const conversationId = parseInt(req.params.conversationId);
-      await storage.markChatMessagesAsRead(conversationId, req.user!.id);
-      res.json({ success: true });
-    } catch (error) {
-      console.error("Failed to mark messages as read:", error);
-      res.status(500).json({ success: false, message: "Failed to mark messages as read" });
-    }
-  });
+  app.patch(
+    "/api/chat/messages/:conversationId/read",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const conversationId = parseInt(req.params.conversationId);
+        await storage.markChatMessagesAsRead(conversationId, req.user!.id);
+        res.json({ success: true });
+      } catch (error) {
+        console.error("Failed to mark messages as read:", error);
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to mark messages as read" });
+      }
+    },
+  );
 
   const httpServer = createServer(app);
 

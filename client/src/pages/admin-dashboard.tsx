@@ -30,6 +30,11 @@ import {
   Calendar,
   Send,
   Upload,
+  File,
+  Check,
+  Mail,
+  MessageCircle,
+  RefreshCw,
 } from "lucide-react";
 import type {
   StudentApplication,
@@ -37,6 +42,8 @@ import type {
   Notification,
   DocumentMessage,
   EnglishBookApplication,
+  ChatConversation,
+  ChatMessage,
 } from "@shared/schema";
 import {
   Dialog,
@@ -53,9 +60,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -76,6 +91,12 @@ const AdminDashboard = () => {
     status: "",
     message: "",
   });
+
+  // Chat Communication States
+  const [selectedConversation, setSelectedConversation] =
+    useState<ChatConversation | null>(null);
+  const [newMessage, setNewMessage] = useState("");
+  const [chatSearchTerm, setChatSearchTerm] = useState("");
 
   // Fetch all users for user management
   const { data: allUsers = [] } = useQuery<UserType[]>({
@@ -157,11 +178,301 @@ const AdminDashboard = () => {
       },
     ],
   });
+  // Fetch all general inquiries for admin management
+  const { data: generalInquiries = [], isLoading: inquiriesLoading } = useQuery<
+    any[]
+  >({
+    queryKey: ["/api/general-inquiries"],
+    enabled: isAuthenticated && isAdmin,
+  });
 
   // Fetch English book applications for admin management
   const { data: englishBookApplications = [] } = useQuery<any[]>({
     queryKey: ["/api/english-book-applications"],
     enabled: isAuthenticated && isAdmin,
+  });
+
+  // Fetch all notices for admin management
+  const { data: notices = [] } = useQuery<any[]>({
+    queryKey: ["/api/admin/notices"],
+    enabled: isAuthenticated && isAdmin,
+  });
+
+  // Notice board state
+  const [newNotice, setNewNotice] = useState({
+    title: "",
+    message: "",
+    type: "info",
+  });
+  const [editingNotice, setEditingNotice] = useState<any>(null);
+
+  // Create notice mutation
+  const createNoticeMutation = useMutation({
+    mutationFn: async (noticeData: {
+      title: string;
+      message: string;
+      type: string;
+    }) => {
+      const token = localStorage.getItem("token");
+      const response = await fetch("/api/admin/notices", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(noticeData),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to create notice");
+      }
+
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success",
+        description: "Notice created successfully",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/notices"] });
+      setNewNotice({ title: "", message: "", type: "info" });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Update notice mutation
+  const updateNoticeMutation = useMutation({
+    mutationFn: async ({
+      noticeId,
+      updates,
+    }: {
+      noticeId: number;
+      updates: any;
+    }) => {
+      const token = localStorage.getItem("token");
+      const response = await fetch(`/api/admin/notices/${noticeId}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(updates),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to update notice");
+      }
+
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success",
+        description: "Notice updated successfully",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/notices"] });
+      setEditingNotice(null);
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Delete notice mutation
+  const deleteNoticeMutation = useMutation({
+    mutationFn: async (noticeId: number) => {
+      const token = localStorage.getItem("token");
+      const response = await fetch(`/api/admin/notices/${noticeId}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to delete notice");
+      }
+
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success",
+        description: "Notice deleted successfully",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/notices"] });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Fetch all student applications
+  const { data: applications = [], isLoading: applicationsLoading } = useQuery<
+    StudentApplication[]
+  >({
+    queryKey: ["/api/admin/applications"],
+    enabled: isAuthenticated && isAdmin,
+  });
+
+  // Send chat message mutation
+  const sendMessageMutation = useMutation({
+    mutationFn: async ({
+      conversationId,
+      message,
+    }: {
+      conversationId: number;
+      message: string;
+    }) => {
+      const token = localStorage.getItem("token");
+      const response = await fetch("/api/chat/messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          conversationId,
+          message,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to send message");
+      }
+
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Message Sent",
+        description: "Your message has been sent successfully.",
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/chat/messages", selectedConversation?.id],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["/api/admin/chat/conversations"],
+      });
+      setNewMessage("");
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Send Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Fetch chat conversations for admin management
+  const { data: chatConversations = [], isLoading: conversationsLoading } =
+    useQuery<ChatConversation[]>({
+      queryKey: ["/api/admin/chat/conversations"],
+      enabled: isAuthenticated && isAdmin,
+    });
+  console.log("Chat Conversations:", chatConversations);
+  // Fetch chat messages for selected conversation
+  const {
+    data: chatMessages = [],
+    isLoading: messagesLoading,
+    refetch: refetchMessages,
+  } = useQuery<ChatMessage[]>({
+    queryKey: ["/api/chat/messages", selectedConversation?.id],
+    queryFn: async () => {
+      if (!selectedConversation?.id) return [];
+      const token = localStorage.getItem("token");
+      const response = await fetch(
+        `/api/chat/messages/${selectedConversation.id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+      if (!response.ok) {
+        throw new Error("Failed to fetch messages");
+      }
+      const data = await response.json();
+      return data.success ? data.messages : [];
+    },
+    enabled: Boolean(isAuthenticated && isAdmin && selectedConversation?.id),
+    refetchInterval: 3000, // Poll every 3 seconds for basic real-time updates
+  });
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { logout } = useAuthState();
+
+  const handleLogout = () => {
+    logout();
+    setIsMenuOpen(false);
+  };
+
+  // Update application status mutation
+  const updateStatusMutation = useMutation({
+    mutationFn: async ({
+      applicationId,
+      status,
+      message,
+    }: {
+      applicationId: number;
+      status: string;
+      message: string;
+    }) => {
+      const token = localStorage.getItem("token");
+      const response = await fetch(
+        `/api/admin/applications/${applicationId}/status`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ status, message }),
+        },
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to update status");
+      }
+
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Status Updated",
+        description:
+          "Application status updated and user notified successfully.",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/applications"] });
+      setSelectedApplication(null);
+      setStatusUpdateData({ status: "", message: "" });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Update Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
   });
 
   // User Details View Component
@@ -462,19 +773,19 @@ const AdminDashboard = () => {
         icon: MessageSquare,
         count: consultationsUser?.length,
       },
-      { id: "resources", label: "Resources", icon: Home, count: 5 },
+      { id: "resources", label: "Resources", icon: Home, count: 0 },
       {
         id: "files",
         label: "Files",
         icon: FileText,
         count: studentDataApplication?.length,
       },
-      { id: "notices", label: "Notices", icon: Bell, count: 4 },
+      { id: "notices", label: "Notices", icon: Bell, count: 0 },
       {
         id: "conversations",
         label: "Conversations",
         icon: MessageSquare,
-        count: 8,
+        count: 0,
       },
     ];
 
@@ -1902,9 +2213,21 @@ const AdminDashboard = () => {
     { id: "users", icon: Users, label: "Users", badge: allUsers.length },
     { id: "applications", icon: FileText, label: "Applications", badge: "5" },
     {
-      id: "consultation",
+      id: "Communication",
       icon: MessageSquare,
-      label: "Consultation",
+      label: "Communication",
+      badge: "3",
+    },
+    {
+      id: "Inquiries",
+      icon: Home,
+      label: "General Inquiries",
+      badge: "3",
+    },
+    {
+      id: "Notices",
+      icon: Bell,
+      label: "Notices",
       badge: "3",
     },
     { id: "profile", icon: User, label: "Profile", badge: null },
@@ -2052,28 +2375,928 @@ const AdminDashboard = () => {
               Applications
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {[1, 2, 3, 4, 5, 6].map((item) => (
+              {applications.map((application: StudentApplication) => (
                 <div
-                  key={item}
+                  key={application.id}
                   className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
                 >
                   <h3 className="font-semibold text-gray-900 mb-2">
-                    Application #{item}
+                    Application #{application.id}
                   </h3>
                   <p className="text-sm text-gray-600 mb-3">
-                    Submitted by User {item}
+                    Submitted by {application.fullName}
                   </p>
                   <div className="flex justify-between items-center">
                     <span className="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs">
                       Pending
                     </span>
-                    <button className="text-blue-600 hover:text-blue-800 text-sm">
-                      View Details
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setSelectedApplication(application)}
+                          >
+                            <Eye className="h-4 w-4" />
+                            View
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+                          <DialogHeader>
+                            <DialogTitle>
+                              Application Details - {application.fullName}
+                            </DialogTitle>
+                            <DialogDescription>
+                              Complete application information and uploaded
+                              documents
+                            </DialogDescription>
+                          </DialogHeader>
+                          {selectedApplication && (
+                            <ApplicationDetailsView
+                              application={selectedApplication}
+                            />
+                          )}
+                        </DialogContent>
+                      </Dialog>
+
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button
+                            variant="default"
+                            size="sm"
+                            onClick={() => {
+                              setSelectedApplication(application);
+                              setStatusUpdateData({
+                                status: application.status || "",
+                                message: "",
+                              });
+                            }}
+                          >
+                            <MessageSquare className="h-4 w-4" />
+                            Update
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                          <DialogHeader>
+                            <DialogTitle>Update Application Status</DialogTitle>
+                            <DialogDescription>
+                              Update the status and send a notification to{" "}
+                              {application.fullName}
+                            </DialogDescription>
+                          </DialogHeader>
+                          <div className="space-y-4">
+                            <div>
+                              <Label htmlFor="status">Status</Label>
+                              <Select
+                                value={statusUpdateData.status}
+                                onValueChange={(value) =>
+                                  setStatusUpdateData((prev) => ({
+                                    ...prev,
+                                    status: value,
+                                  }))
+                                }
+                              >
+                                <SelectTrigger>
+                                  <SelectValue placeholder="Select status" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="pending">
+                                    Pending
+                                  </SelectItem>
+                                  <SelectItem value="under_review">
+                                    Under Review
+                                  </SelectItem>
+                                  <SelectItem value="documents_required">
+                                    Documents Required
+                                  </SelectItem>
+                                  <SelectItem value="approved">
+                                    Approved
+                                  </SelectItem>
+                                  <SelectItem value="rejected">
+                                    Rejected
+                                  </SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div>
+                              <Label htmlFor="message">
+                                Notification Message
+                              </Label>
+                              <Textarea
+                                id="message"
+                                placeholder="Enter a message to send to the student..."
+                                value={statusUpdateData.message}
+                                onChange={(e) =>
+                                  setStatusUpdateData((prev) => ({
+                                    ...prev,
+                                    message: e.target.value,
+                                  }))
+                                }
+                                rows={4}
+                              />
+                            </div>
+                            <div className="flex justify-end gap-2">
+                              <Button
+                                variant="outline"
+                                onClick={() => setSelectedApplication(null)}
+                              >
+                                Cancel
+                              </Button>
+                              <Button
+                                onClick={() =>
+                                  updateStatusMutation.mutate({
+                                    applicationId: application.id,
+                                    status: statusUpdateData.status,
+                                    message: statusUpdateData.message,
+                                  })
+                                }
+                                disabled={
+                                  updateStatusMutation.isPending ||
+                                  !statusUpdateData.status
+                                }
+                              >
+                                {updateStatusMutation.isPending
+                                  ? "Updating..."
+                                  : "Update & Notify"}
+                              </Button>
+                            </div>
+                          </div>
+                        </DialogContent>
+                      </Dialog>
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
+          </div>
+        );
+      case "Inquiries":
+        return (
+          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              General Inquiries
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {generalInquiries.map((inquiry: any) => (
+                <div
+                  key={inquiry}
+                  className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+                >
+                  <h3 className="font-semibold text-gray-900 mb-2">
+                    Interest #{inquiry.countryOfInterest}
+                  </h3>
+                  <p className="text-sm text-gray-600 mb-3">
+                    Submitted by #{inquiry.fullName}
+                  </p>
+                  <p className="text-sm text-gray-600 mb-3">
+                    Contact NO: {inquiry.mobile}
+                  </p>
+                  <div className="flex justify-between items-center">
+                    <Badge
+                      variant={
+                        inquiry.status === "new"
+                          ? "default"
+                          : inquiry.status === "contacted"
+                            ? "secondary"
+                            : inquiry.status === "in_progress"
+                              ? "outline"
+                              : "destructive"
+                      }
+                    >
+                      {inquiry.status}
+                    </Badge>
+                    <div className="flex gap-2">
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button variant="outline" size="sm">
+                            <Eye className="h-4 w-4 mr-1" />
+                            View
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent className="max-w-2xl">
+                          <DialogHeader>
+                            <DialogTitle>Inquiry Details</DialogTitle>
+                            <DialogDescription>
+                              View and manage this general inquiry
+                            </DialogDescription>
+                          </DialogHeader>
+                          <div className="space-y-4">
+                            <div className="grid grid-cols-2 gap-4">
+                              <div>
+                                <Label className="text-sm font-medium text-gray-700">
+                                  Full Name
+                                </Label>
+                                <p className="text-sm text-gray-900">
+                                  {inquiry.fullName}
+                                </p>
+                              </div>
+                              <div>
+                                <Label className="text-sm font-medium text-gray-700">
+                                  Email
+                                </Label>
+                                <p className="text-sm text-gray-900">
+                                  {inquiry.email}
+                                </p>
+                              </div>
+                              <div>
+                                <Label className="text-sm font-medium text-gray-700">
+                                  Mobile
+                                </Label>
+                                <p className="text-sm text-gray-900">
+                                  {inquiry.mobile}
+                                </p>
+                              </div>
+                              <div>
+                                <Label className="text-sm font-medium text-gray-700">
+                                  Country of Interest
+                                </Label>
+                                <p className="text-sm text-gray-900">
+                                  {inquiry.countryOfInterest}
+                                </p>
+                              </div>
+                            </div>
+
+                            {inquiry.message && (
+                              <div>
+                                <Label className="text-sm font-medium text-gray-700">
+                                  Message
+                                </Label>
+                                <p className="text-sm text-gray-900 bg-gray-50 p-3 rounded-lg">
+                                  {inquiry.message}
+                                </p>
+                              </div>
+                            )}
+
+                            <div className="bg-blue-50 p-4 rounded-lg">
+                              <Label className="text-sm font-medium text-blue-800">
+                                Auto-generated Credentials
+                              </Label>
+                              <div className="mt-2 space-y-2">
+                                <div>
+                                  <span className="text-xs text-blue-600">
+                                    Username:
+                                  </span>
+                                  <p className="font-mono text-sm text-blue-800">
+                                    {inquiry.generatedUsername}
+                                  </p>
+                                </div>
+                                <div>
+                                  <span className="text-xs text-blue-600">
+                                    Password:
+                                  </span>
+                                  <p className="font-mono text-sm text-blue-800">
+                                    {inquiry.generatedPassword}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-4">
+                              <div>
+                                <Label className="text-sm font-medium text-gray-700">
+                                  Current Status
+                                </Label>
+                                <p className="text-sm text-gray-900 capitalize">
+                                  {inquiry.status}
+                                </p>
+                              </div>
+                              <div>
+                                <Label className="text-sm font-medium text-gray-700">
+                                  Submitted
+                                </Label>
+                                <p className="text-sm text-gray-900">
+                                  {format(
+                                    new Date(inquiry.createdAt),
+                                    "MMMM dd, yyyy 'at' h:mm a",
+                                  )}
+                                </p>
+                              </div>
+                            </div>
+
+                            {inquiry.notes && (
+                              <div>
+                                <Label className="text-sm font-medium text-gray-700">
+                                  Internal Notes
+                                </Label>
+                                <p className="text-sm text-gray-900 bg-yellow-50 p-3 rounded-lg">
+                                  {inquiry.notes}
+                                </p>
+                              </div>
+                            )}
+
+                            <div className="flex justify-end gap-2 pt-4 border-t">
+                              <Button
+                                variant="outline"
+                                className="text-blue-600 border-blue-600 hover:bg-blue-50"
+                              >
+                                <Mail className="h-4 w-4 mr-1" />
+                                Contact Student
+                              </Button>
+                              <Select defaultValue={inquiry.status}>
+                                <SelectTrigger className="w-40">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="new">New</SelectItem>
+                                  <SelectItem value="contacted">
+                                    Contacted
+                                  </SelectItem>
+                                  <SelectItem value="in_progress">
+                                    In Progress
+                                  </SelectItem>
+                                  <SelectItem value="completed">
+                                    Completed
+                                  </SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          </div>
+                        </DialogContent>
+                      </Dialog>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              ;
+            </div>
+          </div>
+        );
+      case "Notices":
+        return (
+          <Card>
+            <CardHeader>
+              <CardTitle>Notice Board Management</CardTitle>
+              <CardDescription>
+                Create and manage notices visible to all users
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {/* Create New Notice Form */}
+              <div className="border rounded-lg p-4">
+                <h3 className="text-lg font-medium mb-4">Create New Notice</h3>
+                <div className="space-y-4">
+                  <div>
+                    <Label htmlFor="notice-title">Title</Label>
+                    <Input
+                      id="notice-title"
+                      value={newNotice.title}
+                      onChange={(e) =>
+                        setNewNotice({
+                          ...newNotice,
+                          title: e.target.value,
+                        })
+                      }
+                      placeholder="Enter notice title"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="notice-message">Message</Label>
+                    <Textarea
+                      id="notice-message"
+                      value={newNotice.message}
+                      onChange={(e) =>
+                        setNewNotice({
+                          ...newNotice,
+                          message: e.target.value,
+                        })
+                      }
+                      placeholder="Enter notice message"
+                      rows={4}
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="notice-type">Type</Label>
+                    <Select
+                      value={newNotice.type}
+                      onValueChange={(value) =>
+                        setNewNotice({ ...newNotice, type: value })
+                      }
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select notice type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="info">Info</SelectItem>
+                        <SelectItem value="warning">Warning</SelectItem>
+                        <SelectItem value="success">Success</SelectItem>
+                        <SelectItem value="urgent">Urgent</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <Button
+                    onClick={() => createNoticeMutation.mutate(newNotice)}
+                    disabled={
+                      !newNotice.title ||
+                      !newNotice.message ||
+                      createNoticeMutation.isPending
+                    }
+                    className="w-full"
+                  >
+                    {createNoticeMutation.isPending
+                      ? "Creating..."
+                      : "Create Notice"}
+                  </Button>
+                </div>
+              </div>
+
+              {/* Existing Notices */}
+              <div>
+                <h3 className="text-lg font-medium mb-4">Existing Notices</h3>
+                {notices.length === 0 ? (
+                  <div className="text-center py-8">
+                    <MessageSquare className="mx-auto h-12 w-12 text-gray-400" />
+                    <p className="mt-1 text-sm text-gray-500">
+                      No notices created yet
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {notices.map((notice: any) => (
+                      <Card key={notice.id} className="relative">
+                        <CardContent className="pt-4">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <div className="flex items-center space-x-2 mb-2">
+                                <h4 className="font-semibold">
+                                  {notice.title}
+                                </h4>
+                                <Badge
+                                  variant={
+                                    notice.type === "urgent"
+                                      ? "destructive"
+                                      : notice.type === "warning"
+                                        ? "secondary"
+                                        : notice.type === "success"
+                                          ? "default"
+                                          : "outline"
+                                  }
+                                >
+                                  {notice.type}
+                                </Badge>
+                                {notice.isActive && (
+                                  <Badge
+                                    variant="outline"
+                                    className="text-green-600"
+                                  >
+                                    Active
+                                  </Badge>
+                                )}
+                              </div>
+                              <p className="text-gray-600 mb-2">
+                                {notice.message}
+                              </p>
+                              <p className="text-xs text-gray-500">
+                                Created:{" "}
+                                {new Date(
+                                  notice.createdAt,
+                                ).toLocaleDateString()}
+                              </p>
+                            </div>
+                            <div className="flex space-x-2">
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => setEditingNotice(notice)}
+                              >
+                                Edit
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() =>
+                                  updateNoticeMutation.mutate({
+                                    noticeId: notice.id,
+                                    updates: {
+                                      isActive: !notice.isActive,
+                                    },
+                                  })
+                                }
+                                disabled={updateNoticeMutation.isPending}
+                              >
+                                {notice.isActive ? "Hide" : "Show"}
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="destructive"
+                                onClick={() => {
+                                  if (
+                                    confirm(
+                                      "Are you sure you want to delete this notice?",
+                                    )
+                                  ) {
+                                    deleteNoticeMutation.mutate(notice.id);
+                                  }
+                                }}
+                                disabled={deleteNoticeMutation.isPending}
+                              >
+                                Delete
+                              </Button>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                )}
+                {/* Edit Notice Dialog */}
+                {editingNotice && (
+                  <Dialog
+                    open={!!editingNotice}
+                    onOpenChange={() => setEditingNotice(null)}
+                  >
+                    <DialogContent>
+                      <DialogHeader>
+                        <DialogTitle>Edit Notice</DialogTitle>
+                      </DialogHeader>
+                      <div className="space-y-4">
+                        <div>
+                          <Label htmlFor="edit-title">Title</Label>
+                          <Input
+                            id="edit-title"
+                            value={editingNotice.title}
+                            onChange={(e) =>
+                              setEditingNotice({
+                                ...editingNotice,
+                                title: e.target.value,
+                              })
+                            }
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="edit-message">Message</Label>
+                          <Textarea
+                            id="edit-message"
+                            value={editingNotice.message}
+                            onChange={(e) =>
+                              setEditingNotice({
+                                ...editingNotice,
+                                message: e.target.value,
+                              })
+                            }
+                            rows={4}
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="edit-type">Type</Label>
+                          <Select
+                            value={editingNotice.type}
+                            onValueChange={(value) =>
+                              setEditingNotice({
+                                ...editingNotice,
+                                type: value,
+                              })
+                            }
+                          >
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="info">Info</SelectItem>
+                              <SelectItem value="warning">Warning</SelectItem>
+                              <SelectItem value="success">Success</SelectItem>
+                              <SelectItem value="urgent">Urgent</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div className="flex space-x-2">
+                          <Button
+                            onClick={() =>
+                              updateNoticeMutation.mutate({
+                                noticeId: editingNotice.id,
+                                updates: {
+                                  title: editingNotice.title,
+                                  message: editingNotice.message,
+                                  type: editingNotice.type,
+                                },
+                              })
+                            }
+                            disabled={updateNoticeMutation.isPending}
+                            className="flex-1"
+                          >
+                            {updateNoticeMutation.isPending
+                              ? "Updating..."
+                              : "Update Notice"}
+                          </Button>
+                          <Button
+                            variant="outline"
+                            onClick={() => setEditingNotice(null)}
+                          >
+                            Cancel
+                          </Button>
+                        </div>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        );
+      case "Communication":
+        return (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Conversations List */}
+            <Card className="lg:col-span-1">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <MessageCircle className="h-5 w-5" />
+                  User Conversations
+                </CardTitle>
+                <CardDescription>
+                  Active chat conversations with users
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {/* Search conversations */}
+                <div className="relative mb-4">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                  <Input
+                    placeholder="Search conversations..."
+                    value={chatSearchTerm}
+                    onChange={(e) => setChatSearchTerm(e.target.value)}
+                    className="pl-10"
+                  />
+                </div>
+
+                {conversationsLoading ? (
+                  <div className="text-center py-4">
+                    <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2" />
+                    <p className="text-sm text-gray-500">
+                      Loading conversations...
+                    </p>
+                  </div>
+                ) : chatConversations.length === 0 ? (
+                  <div className="text-center py-8">
+                    <MessageCircle className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                    <p className="text-sm text-gray-500">
+                      No conversations yet
+                    </p>
+                  </div>
+                ) : (
+                  <ScrollArea className="h-[600px]">
+                    <div className="space-y-2">
+                      {Array.isArray(chatConversations) &&
+                        chatConversations
+                          .filter((conv) => {
+                            if (!chatSearchTerm) return true;
+                            const user = allUsers.find(
+                              (u) => u.id === conv.userId,
+                            );
+                            return (
+                              user &&
+                              (user.firstName
+                                ?.toLowerCase()
+                                .includes(chatSearchTerm.toLowerCase()) ||
+                                user.lastName
+                                  ?.toLowerCase()
+                                  .includes(chatSearchTerm.toLowerCase()) ||
+                                user.email
+                                  ?.toLowerCase()
+                                  .includes(chatSearchTerm.toLowerCase()))
+                            );
+                          })
+                          .map((conversation) => {
+                            const user = allUsers.find(
+                              (u) => u.id === conversation.userId,
+                            );
+                            const isSelected =
+                              selectedConversation?.id === conversation.id;
+
+                            return (
+                              <div
+                                key={conversation.id}
+                                onClick={() =>
+                                  setSelectedConversation(conversation)
+                                }
+                                className={`p-4 border rounded-lg cursor-pointer transition-colors ${
+                                  isSelected
+                                    ? "bg-blue-50 border-blue-200"
+                                    : "hover:bg-gray-50 border-gray-200"
+                                }`}
+                              >
+                                <div className="flex items-start gap-3">
+                                  <div className="flex-shrink-0">
+                                    <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                      <User className="h-5 w-5 text-blue-600" />
+                                    </div>
+                                  </div>
+                                  <div className="flex-1 min-w-0">
+                                    <div className="flex items-center gap-2">
+                                      <p className="font-medium text-sm">
+                                        {user
+                                          ? `${user.firstName} ${user.lastName}`
+                                          : `User #${conversation.userId}`}
+                                      </p>
+                                      <Badge
+                                        variant={
+                                          conversation.status === "active"
+                                            ? "default"
+                                            : "secondary"
+                                        }
+                                        className="text-xs"
+                                      >
+                                        {conversation.status}
+                                      </Badge>
+                                    </div>
+                                    <p className="text-sm text-gray-500 truncate">
+                                      {user?.email || "No email"}
+                                    </p>
+                                    <p className="text-xs text-gray-400 mt-1">
+                                      Last message:{" "}
+                                      {format(
+                                        new Date(conversation.lastMessageAt),
+                                        "MMM dd, HH:mm",
+                                      )}
+                                    </p>
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                    </div>
+                  </ScrollArea>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Chat Messages */}
+            <Card className="lg:col-span-2">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <MessageSquare className="h-5 w-5" />
+                  {selectedConversation
+                    ? (() => {
+                        const user = allUsers.find(
+                          (u) => u.id === selectedConversation.userId,
+                        );
+                        return user
+                          ? `Chat with ${user.firstName} ${user.lastName}`
+                          : "Chat";
+                      })()
+                    : "Select a conversation"}
+                </CardTitle>
+                <CardDescription>
+                  {selectedConversation
+                    ? (() => {
+                        const user = allUsers.find(
+                          (u) => u.id === selectedConversation.userId,
+                        );
+                        return user
+                          ? `${user.email} • ID: ${user.id}`
+                          : `User ID: ${selectedConversation.userId}`;
+                      })()
+                    : "Choose a conversation from the list to start chatting"}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {!selectedConversation ? (
+                  <div className="h-[500px] flex items-center justify-center">
+                    <div className="text-center">
+                      <MessageSquare className="h-16 w-16 mx-auto mb-4 text-gray-300" />
+                      <h3 className="text-lg font-medium text-gray-900 mb-2">
+                        No conversation selected
+                      </h3>
+                      <p className="text-gray-500">
+                        Choose a conversation from the list to view messages and
+                        reply
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {/* Messages Display */}
+                    <ScrollArea className="h-[400px] border rounded-lg p-4">
+                      {messagesLoading ? (
+                        <div className="text-center py-4">
+                          <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2" />
+                          <p className="text-sm text-gray-500">
+                            Loading messages...
+                          </p>
+                        </div>
+                      ) : chatMessages.length === 0 ? (
+                        <div className="text-center py-8">
+                          <MessageSquare className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                          <p className="text-sm text-gray-500">
+                            No messages yet. Start the conversation!
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="space-y-4">
+                          {chatMessages.map((message) => {
+                            const isAdmin = message.senderType === "admin";
+                            const sender = allUsers.find(
+                              (u) => u.id === message.senderId,
+                            );
+
+                            return (
+                              <div
+                                key={message.id}
+                                className={`flex ${isAdmin ? "justify-end" : "justify-start"}`}
+                              >
+                                <div
+                                  className={`max-w-[70%] ${isAdmin ? "order-2" : "order-1"}`}
+                                >
+                                  <div
+                                    className={`rounded-lg p-3 ${
+                                      isAdmin
+                                        ? "bg-blue-500 text-white ml-auto"
+                                        : "bg-gray-100 text-gray-900"
+                                    }`}
+                                  >
+                                    <p className="text-sm whitespace-pre-wrap">
+                                      {message.message}
+                                    </p>
+                                  </div>
+                                  <div
+                                    className={`flex items-center gap-2 mt-1 text-xs text-gray-500 ${
+                                      isAdmin ? "justify-end" : "justify-start"
+                                    }`}
+                                  >
+                                    <span>
+                                      {sender
+                                        ? isAdmin
+                                          ? "Admin"
+                                          : `${sender.firstName} ${sender.lastName}`
+                                        : "Unknown"}
+                                    </span>
+                                    <span>•</span>
+                                    <span>
+                                      {format(
+                                        new Date(message.createdAt),
+                                        "MMM dd, HH:mm",
+                                      )}
+                                    </span>
+                                    {!message.read && !isAdmin && (
+                                      <>
+                                        <span>•</span>
+                                        <Badge
+                                          variant="secondary"
+                                          className="text-xs"
+                                        >
+                                          Unread
+                                        </Badge>
+                                      </>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </ScrollArea>
+
+                    {/* Message Input */}
+                    <div className="space-y-3">
+                      <Textarea
+                        placeholder="Type your reply..."
+                        value={newMessage}
+                        onChange={(e) => setNewMessage(e.target.value)}
+                        className="min-h-[80px]"
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" && e.ctrlKey) {
+                            e.preventDefault();
+                            if (newMessage.trim() && selectedConversation) {
+                              sendMessageMutation.mutate({
+                                conversationId: selectedConversation.id,
+                                message: newMessage.trim(),
+                              });
+                            }
+                          }
+                        }}
+                      />
+                      <div className="flex items-center justify-between">
+                        <p className="text-sm text-gray-500">
+                          Press Ctrl + Enter to send quickly
+                        </p>
+                        <Button
+                          onClick={() => {
+                            if (newMessage.trim() && selectedConversation) {
+                              sendMessageMutation.mutate({
+                                conversationId: selectedConversation.id,
+                                message: newMessage.trim(),
+                              });
+                            }
+                          }}
+                          disabled={
+                            !newMessage.trim() || sendMessageMutation.isPending
+                          }
+                          className="bg-blue-600 hover:bg-blue-700"
+                        >
+                          {sendMessageMutation.isPending ? (
+                            <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
+                          ) : (
+                            <Send className="h-4 w-4 mr-2" />
+                          )}
+                          Send Reply
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
           </div>
         );
       case "consultation":
@@ -2234,9 +3457,7 @@ const AdminDashboard = () => {
           })}
 
           <button
-            onClick={() =>
-              alert("Logout functionality would be implemented here")
-            }
+            onClick={handleLogout}
             className="w-full flex items-center px-4 py-3 mt-8 text-left text-red-600 hover:bg-red-50 rounded-xl transition-colors"
           >
             <LogOut className="w-5 h-5 mr-3" />
