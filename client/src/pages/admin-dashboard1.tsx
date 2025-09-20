@@ -133,6 +133,15 @@ export default function AdminDashboard() {
   const [isNotificationDetailsOpen, setIsNotificationDetailsOpen] =
     useState(false);
 
+  // User Notification Creation States
+  const [isCreateNotificationOpen, setIsCreateNotificationOpen] = useState(false);
+  const [notificationFormData, setNotificationFormData] = useState({
+    userId: "",
+    title: "",
+    message: "",
+    type: "general",
+  });
+
   // Fetch all student applications
   const { data: applications = [], isLoading: applicationsLoading } = useQuery<
     StudentApplication[]
@@ -325,6 +334,64 @@ export default function AdminDashboard() {
     onError: (error: Error) => {
       toast({
         title: "Request Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Create user notification mutation
+  const createNotificationMutation = useMutation({
+    mutationFn: async ({
+      userId,
+      title,
+      message,
+      type,
+    }: {
+      userId: number;
+      title: string;
+      message: string;
+      type: string;
+    }) => {
+      const token = localStorage.getItem("token");
+      const response = await fetch("/api/admin/notifications", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          userId,
+          title,
+          message,
+          type,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to send notification");
+      }
+
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Notification Sent",
+        description: "User notification sent successfully.",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/notifications"] });
+      setIsCreateNotificationOpen(false);
+      setNotificationFormData({
+        userId: "",
+        title: "",
+        message: "",
+        type: "general",
+      });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Send Failed",
         description: error.message,
         variant: "destructive",
       });
@@ -3512,6 +3579,28 @@ export default function AdminDashboard() {
               </TabsContent>
 
               <TabsContent value="notifications" className="space-y-6">
+                {/* Send User Notification Card */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Send className="h-5 w-5" />
+                      Send Notification to User
+                    </CardTitle>
+                    <CardDescription>
+                      Send personalized notifications to specific users
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button
+                      onClick={() => setIsCreateNotificationOpen(true)}
+                      className="bg-blue-600 hover:bg-blue-700 text-white"
+                    >
+                      <Send className="h-4 w-4 mr-2" />
+                      Send Notification
+                    </Button>
+                  </CardContent>
+                </Card>
+
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
