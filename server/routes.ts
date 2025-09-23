@@ -4104,8 +4104,7 @@ Generated on: ${new Date().toLocaleString()}
     async (req: AuthRequest, res) => {
       try {
         const conversations = await storage.getAllChatConversations();
-s
-        res.json(conversations);
+        res.json({ success: true, conversations });
         //res.json({ success: true, conversations });
       } catch (error) {
         console.error("Failed to get conversations:", error);
