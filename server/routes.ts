@@ -4027,7 +4027,9 @@ Generated on: ${new Date().toLocaleString()}
     async (req: AuthRequest, res) => {
       try {
         const conversationId = parseInt(req.params.conversationId);
+        console.log("Fetching messages for conversation:", conversationId);
         const messages = await storage.getChatMessages(conversationId);
+        console.log("Fetched messages:", messages);
         res.json({ success: true, messages });
       } catch (error) {
         console.error("Failed to get messages:", error);
@@ -4102,6 +4104,7 @@ Generated on: ${new Date().toLocaleString()}
     async (req: AuthRequest, res) => {
       try {
         const conversations = await storage.getAllChatConversations();
+s
         res.json(conversations);
         //res.json({ success: true, conversations });
       } catch (error) {

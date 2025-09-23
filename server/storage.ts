@@ -267,7 +267,7 @@ export interface IStorage {
   createEnglishBookApplication(
     application: InsertEnglishBookApplication,
   ): Promise<EnglishBookApplication>;
-  
+
   getEnglishBookApplications(): Promise<EnglishBookApplication[]>;
   updateEnglishBookApplicationStatus(
     id: number,
@@ -281,11 +281,15 @@ export interface IStorage {
   getAllDestinationBookings(): Promise<DestinationBooking[]>;
 
   // Chat operations
-  getChatConversationByUserId(userId: number): Promise<ChatConversation | undefined>;
-  createChatConversation(conversation: InsertChatConversation): Promise<ChatConversation>;
+  getChatConversationByUserId(
+    userId: number,
+  ): Promise<ChatConversation | undefined>;
+  createChatConversation(
+    conversation: InsertChatConversation,
+  ): Promise<ChatConversation>;
   getAllChatConversations(): Promise<ChatConversation[]>;
   updateChatConversationLastMessage(conversationId: number): Promise<void>;
-  
+
   getChatMessages(conversationId: number): Promise<ChatMessage[]>;
   createChatMessage(message: InsertChatMessage): Promise<ChatMessage>;
   markChatMessagesAsRead(conversationId: number, userId: number): Promise<void>;
@@ -1684,7 +1688,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Chat operations
-  async getChatConversationByUserId(userId: number): Promise<ChatConversation | undefined> {
+  async getChatConversationByUserId(
+    userId: number,
+  ): Promise<ChatConversation | undefined> {
     const [conversation] = await db
       .select()
       .from(chatConversations)
@@ -1692,7 +1698,19 @@ export class DatabaseStorage implements IStorage {
     return conversation || undefined;
   }
 
-  async createChatConversation(conversation: InsertChatConversation): Promise<ChatConversation> {
+  async getChatConversationByUserIdAndAdmin(
+    userId: number,
+  ): Promise<ChatConversation | undefined> {
+    const [conversation] = await db
+      .select()
+      .from(chatConversations)
+      .where(eq(chatConversations.userId, userId));
+    return conversation || undefined;
+  }
+
+  async createChatConversation(
+    conversation: InsertChatConversation,
+  ): Promise<ChatConversation> {
     const [newConversation] = await db
       .insert(chatConversations)
       .values(conversation)
@@ -1707,12 +1725,14 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(chatConversations.lastMessageAt));
   }
 
-  async updateChatConversationLastMessage(conversationId: number): Promise<void> {
+  async updateChatConversationLastMessage(
+    conversationId: number,
+  ): Promise<void> {
     await db
       .update(chatConversations)
-      .set({ 
+      .set({
         lastMessageAt: new Date(),
-        updatedAt: new Date()
+        updatedAt: new Date(),
       })
       .where(eq(chatConversations.id, conversationId));
   }
@@ -1733,15 +1753,18 @@ export class DatabaseStorage implements IStorage {
     return newMessage;
   }
 
-  async markChatMessagesAsRead(conversationId: number, userId: number): Promise<void> {
+  async markChatMessagesAsRead(
+    conversationId: number,
+    userId: number,
+  ): Promise<void> {
     await db
       .update(chatMessages)
       .set({ read: true })
       .where(
         and(
           eq(chatMessages.conversationId, conversationId),
-          ne(chatMessages.senderId, userId)
-        )
+          ne(chatMessages.senderId, userId),
+        ),
       );
   }
 }

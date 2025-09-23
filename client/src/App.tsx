@@ -220,6 +220,10 @@ function FloatingButton() {
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [location, setLocation] = useLocation();
+  // user-dashboard এ button hide করা
+  const hideButton =
+    location === "/user-dashboard" || location === "/admin-dashboard";
   useEffect(() => {
     // Handle OAuth callback token (only redirect if it's a fresh OAuth callback)
     const urlParams = new URLSearchParams(window.location.search);
@@ -248,8 +252,9 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <FloatingButton />
-        <ZapierChat />
-        <CustomN8NChat /> {/* Custom n8n chatbot with Alex */}
+        {!hideButton && <ZapierChat />}
+        {!hideButton && <CustomN8NChat />}
+        {/* Custom n8n chatbot with Alex */}
         <Router />
       </TooltipProvider>
     </QueryClientProvider>
