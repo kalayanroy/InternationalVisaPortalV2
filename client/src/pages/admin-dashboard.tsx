@@ -35,6 +35,7 @@ import {
   Mail,
   MessageCircle,
   RefreshCw,
+  AlertCircle,
 } from "lucide-react";
 import type {
   StudentApplication,
@@ -178,6 +179,37 @@ const AdminDashboard = () => {
       },
     ],
   });
+
+  const getStatusColor = (status: string) => {
+    switch (status?.toLowerCase()) {
+      case "approved":
+        return "bg-green-100 text-green-800";
+      case "pending":
+        return "bg-yellow-100 text-yellow-800";
+      case "rejected":
+        return "bg-red-100 text-red-800";
+      case "under_review":
+        return "bg-blue-100 text-blue-800";
+      default:
+        return "bg-gray-100 text-gray-800";
+    }
+  };
+
+  const getStatusIcon = (status: string) => {
+    switch (status?.toLowerCase()) {
+      case "approved":
+        return <CheckCircle className="h-4 w-4" />;
+      case "pending":
+        return <Clock className="h-4 w-4" />;
+      case "rejected":
+        return <AlertCircle className="h-4 w-4" />;
+      case "under_review":
+        return <Eye className="h-4 w-4" />;
+      default:
+        return <FileText className="h-4 w-4" />;
+    }
+  };
+
   // Fetch all general inquiries for admin management
   const { data: generalInquiries = [], isLoading: inquiriesLoading } = useQuery<
     any[]
@@ -493,25 +525,6 @@ const AdminDashboard = () => {
 
     const resourceRequests = userResourceRequests[userId] || [];
 
-    const getStatusColor = (status) => {
-      const colors = {
-        Pending: "bg-yellow-100 text-yellow-800",
-        Approved: "bg-blue-100 text-blue-800",
-        Completed: "bg-green-100 text-green-800",
-        Rejected: "bg-red-100 text-red-800",
-      };
-      return colors[status] || "bg-gray-100 text-gray-800";
-    };
-
-    const getPriorityColor = (priority) => {
-      const colors = {
-        High: "bg-red-50 text-red-700 border-red-200",
-        Medium: "bg-orange-50 text-orange-700 border-orange-200",
-        Low: "bg-green-50 text-green-700 border-green-200",
-      };
-      return colors[priority] || "bg-gray-50 text-gray-700 border-gray-200";
-    };
-
     const handleStatusChange = (resourceId, newStatus) => {
       if (newStatus === "Completed") {
         setSelectedResourceId(resourceId);
@@ -551,7 +564,7 @@ const AdminDashboard = () => {
       queryKey: [`/api/student-applications-user/${userId}`],
       enabled: isAuthenticated && isAdmin && !!userId,
     });
-    console.log(studentDataApplication);
+
     const [selectedApplication, setSelectedApplication] =
       useState<StudentApplication | null>(null);
     const [statusUpdateData, setStatusUpdateData] = useState({
@@ -758,7 +771,7 @@ const AdminDashboard = () => {
       enabled: isAuthenticated && isAdmin,
     });
     ///api/admin/consultations/${userId}
-    console.log(documentMessages);
+    //console.log(documentMessages);
 
     const tabs = [
       {
@@ -813,7 +826,7 @@ const AdminDashboard = () => {
                         {app.preferredCourse}
                       </h4>
                       <p className="text-sm text-gray-600 mt-1">
-                        Application ID: #APP{app.id.toString().padStart(3, "0")}
+                        {app.preferredCourse}
                       </p>
                     </div>
                     <div className="text-right">
@@ -2211,24 +2224,29 @@ const AdminDashboard = () => {
   const menuItems = [
     { id: "home", icon: Home, label: "Home", badge: null },
     { id: "users", icon: Users, label: "Users", badge: allUsers.length },
-    { id: "applications", icon: FileText, label: "Applications", badge: "5" },
+    {
+      id: "applications",
+      icon: FileText,
+      label: "Applications",
+      badge: applications?.length,
+    },
     {
       id: "Communication",
       icon: MessageSquare,
       label: "Communication",
-      badge: "3",
+      badge: chatConversations?.length,
     },
     {
       id: "Inquiries",
       icon: Home,
       label: "General Inquiries",
-      badge: "3",
+      badge: generalInquiries?.length,
     },
     {
       id: "Notices",
       icon: Bell,
       label: "Notices",
-      badge: "3",
+      badge: null,
     },
     { id: "profile", icon: User, label: "Profile", badge: null },
   ];
@@ -2381,15 +2399,28 @@ const AdminDashboard = () => {
                   className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
                 >
                   <h3 className="font-semibold text-gray-900 mb-2">
-                    Application #{application.id}
+                    {application.preferredCourse}
                   </h3>
-                  <p className="text-sm text-gray-600 mb-3">
-                    Submitted by {application.fullName}
-                  </p>
+                  <div className="flex items-center text-sm text-gray-600 space-x-4">
+                    <div className="flex items-center space-x-1">
+                      <MapPin className="h-4 w-4" />
+                      <span>{application.preferredCountries}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <Calendar className="h-4 w-4" />
+                      <span>
+                        Applied on{" "}
+                        {new Date(application.createdAt).toLocaleDateString()}
+                      </span>
+                    </div>
+                  </div>
                   <div className="flex justify-between items-center">
-                    <span className="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs">
-                      Pending
-                    </span>
+                    <Badge className={getStatusColor(application.status)}>
+                      {getStatusIcon(application.status)}
+                      <span className="ml-1 capitalize">
+                        {application.status}
+                      </span>
+                    </Badge>
                     <div className="flex items-center gap-2">
                       <Dialog>
                         <DialogTrigger asChild>
@@ -2724,274 +2755,287 @@ const AdminDashboard = () => {
         );
       case "Notices":
         return (
-          <Card>
-            <CardHeader>
-              <CardTitle>Notice Board Management</CardTitle>
-              <CardDescription>
-                Create and manage notices visible to all users
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {/* Create New Notice Form */}
-              <div className="border rounded-lg p-4">
-                <h3 className="text-lg font-medium mb-4">Create New Notice</h3>
-                <div className="space-y-4">
-                  <div>
-                    <Label htmlFor="notice-title">Title</Label>
-                    <Input
-                      id="notice-title"
-                      value={newNotice.title}
-                      onChange={(e) =>
-                        setNewNotice({
-                          ...newNotice,
-                          title: e.target.value,
-                        })
-                      }
-                      placeholder="Enter notice title"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="notice-message">Message</Label>
-                    <Textarea
-                      id="notice-message"
-                      value={newNotice.message}
-                      onChange={(e) =>
-                        setNewNotice({
-                          ...newNotice,
-                          message: e.target.value,
-                        })
-                      }
-                      placeholder="Enter notice message"
-                      rows={4}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="notice-type">Type</Label>
-                    <Select
-                      value={newNotice.type}
-                      onValueChange={(value) =>
-                        setNewNotice({ ...newNotice, type: value })
-                      }
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select notice type" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="info">Info</SelectItem>
-                        <SelectItem value="warning">Warning</SelectItem>
-                        <SelectItem value="success">Success</SelectItem>
-                        <SelectItem value="urgent">Urgent</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <Button
-                    onClick={() => createNoticeMutation.mutate(newNotice)}
-                    disabled={
-                      !newNotice.title ||
-                      !newNotice.message ||
-                      createNoticeMutation.isPending
-                    }
-                    className="w-full"
-                  >
-                    {createNoticeMutation.isPending
-                      ? "Creating..."
-                      : "Create Notice"}
-                  </Button>
-                </div>
-              </div>
-
-              {/* Existing Notices */}
-              <div>
-                <h3 className="text-lg font-medium mb-4">Existing Notices</h3>
-                {notices.length === 0 ? (
-                  <div className="text-center py-8">
-                    <MessageSquare className="mx-auto h-12 w-12 text-gray-400" />
-                    <p className="mt-1 text-sm text-gray-500">
-                      No notices created yet
-                    </p>
-                  </div>
-                ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Notice Board Management</CardTitle>
+                <CardDescription>
+                  Create and manage notices visible to all users
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Create New Notice Form */}
+                <div className="border rounded-lg p-4">
+                  <h3 className="text-lg font-medium mb-4">
+                    Create New Notice
+                  </h3>
                   <div className="space-y-4">
-                    {notices.map((notice: any) => (
-                      <Card key={notice.id} className="relative">
-                        <CardContent className="pt-4">
-                          <div className="flex items-start justify-between">
-                            <div className="flex-1">
-                              <div className="flex items-center space-x-2 mb-2">
-                                <h4 className="font-semibold">
-                                  {notice.title}
-                                </h4>
-                                <Badge
-                                  variant={
-                                    notice.type === "urgent"
-                                      ? "destructive"
-                                      : notice.type === "warning"
-                                        ? "secondary"
-                                        : notice.type === "success"
-                                          ? "default"
-                                          : "outline"
-                                  }
-                                >
-                                  {notice.type}
-                                </Badge>
-                                {notice.isActive && (
-                                  <Badge
-                                    variant="outline"
-                                    className="text-green-600"
-                                  >
-                                    Active
-                                  </Badge>
-                                )}
-                              </div>
-                              <p className="text-gray-600 mb-2">
-                                {notice.message}
-                              </p>
-                              <p className="text-xs text-gray-500">
-                                Created:{" "}
-                                {new Date(
-                                  notice.createdAt,
-                                ).toLocaleDateString()}
-                              </p>
-                            </div>
-                            <div className="flex space-x-2">
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => setEditingNotice(notice)}
-                              >
-                                Edit
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() =>
-                                  updateNoticeMutation.mutate({
-                                    noticeId: notice.id,
-                                    updates: {
-                                      isActive: !notice.isActive,
-                                    },
-                                  })
-                                }
-                                disabled={updateNoticeMutation.isPending}
-                              >
-                                {notice.isActive ? "Hide" : "Show"}
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="destructive"
-                                onClick={() => {
-                                  if (
-                                    confirm(
-                                      "Are you sure you want to delete this notice?",
-                                    )
-                                  ) {
-                                    deleteNoticeMutation.mutate(notice.id);
-                                  }
-                                }}
-                                disabled={deleteNoticeMutation.isPending}
-                              >
-                                Delete
-                              </Button>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
+                    <div>
+                      <Label htmlFor="notice-title">Title</Label>
+                      <Input
+                        id="notice-title"
+                        value={newNotice.title}
+                        onChange={(e) =>
+                          setNewNotice({
+                            ...newNotice,
+                            title: e.target.value,
+                          })
+                        }
+                        placeholder="Enter notice title"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="notice-message">Message</Label>
+                      <Textarea
+                        id="notice-message"
+                        value={newNotice.message}
+                        onChange={(e) =>
+                          setNewNotice({
+                            ...newNotice,
+                            message: e.target.value,
+                          })
+                        }
+                        placeholder="Enter notice message"
+                        rows={4}
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="notice-type">Type</Label>
+                      <Select
+                        value={newNotice.type}
+                        onValueChange={(value) =>
+                          setNewNotice({ ...newNotice, type: value })
+                        }
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select notice type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="info">Info</SelectItem>
+                          <SelectItem value="warning">Warning</SelectItem>
+                          <SelectItem value="success">Success</SelectItem>
+                          <SelectItem value="urgent">Urgent</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <Button
+                      onClick={() => createNoticeMutation.mutate(newNotice)}
+                      disabled={
+                        !newNotice.title ||
+                        !newNotice.message ||
+                        createNoticeMutation.isPending
+                      }
+                      className="w-full"
+                    >
+                      {createNoticeMutation.isPending
+                        ? "Creating..."
+                        : "Create Notice"}
+                    </Button>
                   </div>
-                )}
-                {/* Edit Notice Dialog */}
-                {editingNotice && (
-                  <Dialog
-                    open={!!editingNotice}
-                    onOpenChange={() => setEditingNotice(null)}
-                  >
-                    <DialogContent>
-                      <DialogHeader>
-                        <DialogTitle>Edit Notice</DialogTitle>
-                      </DialogHeader>
-                      <div className="space-y-4">
-                        <div>
-                          <Label htmlFor="edit-title">Title</Label>
-                          <Input
-                            id="edit-title"
-                            value={editingNotice.title}
-                            onChange={(e) =>
-                              setEditingNotice({
-                                ...editingNotice,
-                                title: e.target.value,
-                              })
-                            }
-                          />
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Active Notices</CardTitle>
+                <CardDescription>
+                  List of currently active notices
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {/* Existing Notices */}
+                <div>
+                  <h3 className="text-lg font-medium mb-4">Existing Notices</h3>
+                  {notices.length === 0 ? (
+                    <div className="text-center py-8">
+                      <MessageSquare className="mx-auto h-12 w-12 text-gray-400" />
+                      <p className="mt-1 text-sm text-gray-500">
+                        No notices created yet
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {notices.map((notice: any) => (
+                        <Card key={notice.id} className="relative">
+                          <CardContent className="pt-4">
+                            <div className="flex items-start justify-between">
+                              <div className="flex-1">
+                                <div className="flex items-center space-x-2 mb-2">
+                                  <h4 className="font-semibold">
+                                    {notice.title}
+                                  </h4>
+                                  <Badge
+                                    variant={
+                                      notice.type === "urgent"
+                                        ? "destructive"
+                                        : notice.type === "warning"
+                                          ? "secondary"
+                                          : notice.type === "success"
+                                            ? "default"
+                                            : "outline"
+                                    }
+                                  >
+                                    {notice.type}
+                                  </Badge>
+                                  {notice.isActive && (
+                                    <Badge
+                                      variant="outline"
+                                      className="text-green-600"
+                                    >
+                                      Active
+                                    </Badge>
+                                  )}
+                                </div>
+                                <p className="text-gray-600 mb-2">
+                                  {notice.message}
+                                </p>
+                                <p className="text-xs text-gray-500">
+                                  Created:{" "}
+                                  {new Date(
+                                    notice.createdAt,
+                                  ).toLocaleDateString()}
+                                </p>
+                              </div>
+                              <div className="flex space-x-2">
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => setEditingNotice(notice)}
+                                >
+                                  Edit
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() =>
+                                    updateNoticeMutation.mutate({
+                                      noticeId: notice.id,
+                                      updates: {
+                                        isActive: !notice.isActive,
+                                      },
+                                    })
+                                  }
+                                  disabled={updateNoticeMutation.isPending}
+                                >
+                                  {notice.isActive ? "Hide" : "Show"}
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="destructive"
+                                  onClick={() => {
+                                    if (
+                                      confirm(
+                                        "Are you sure you want to delete this notice?",
+                                      )
+                                    ) {
+                                      deleteNoticeMutation.mutate(notice.id);
+                                    }
+                                  }}
+                                  disabled={deleteNoticeMutation.isPending}
+                                >
+                                  Delete
+                                </Button>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  )}
+                  {/* Edit Notice Dialog */}
+                  {editingNotice && (
+                    <Dialog
+                      open={!!editingNotice}
+                      onOpenChange={() => setEditingNotice(null)}
+                    >
+                      <DialogContent>
+                        <DialogHeader>
+                          <DialogTitle>Edit Notice</DialogTitle>
+                        </DialogHeader>
+                        <div className="space-y-4">
+                          <div>
+                            <Label htmlFor="edit-title">Title</Label>
+                            <Input
+                              id="edit-title"
+                              value={editingNotice.title}
+                              onChange={(e) =>
+                                setEditingNotice({
+                                  ...editingNotice,
+                                  title: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="edit-message">Message</Label>
+                            <Textarea
+                              id="edit-message"
+                              value={editingNotice.message}
+                              onChange={(e) =>
+                                setEditingNotice({
+                                  ...editingNotice,
+                                  message: e.target.value,
+                                })
+                              }
+                              rows={4}
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="edit-type">Type</Label>
+                            <Select
+                              value={editingNotice.type}
+                              onValueChange={(value) =>
+                                setEditingNotice({
+                                  ...editingNotice,
+                                  type: value,
+                                })
+                              }
+                            >
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="info">Info</SelectItem>
+                                <SelectItem value="warning">Warning</SelectItem>
+                                <SelectItem value="success">Success</SelectItem>
+                                <SelectItem value="urgent">Urgent</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          <div className="flex space-x-2">
+                            <Button
+                              onClick={() =>
+                                updateNoticeMutation.mutate({
+                                  noticeId: editingNotice.id,
+                                  updates: {
+                                    title: editingNotice.title,
+                                    message: editingNotice.message,
+                                    type: editingNotice.type,
+                                  },
+                                })
+                              }
+                              disabled={updateNoticeMutation.isPending}
+                              className="flex-1"
+                            >
+                              {updateNoticeMutation.isPending
+                                ? "Updating..."
+                                : "Update Notice"}
+                            </Button>
+                            <Button
+                              variant="outline"
+                              onClick={() => setEditingNotice(null)}
+                            >
+                              Cancel
+                            </Button>
+                          </div>
                         </div>
-                        <div>
-                          <Label htmlFor="edit-message">Message</Label>
-                          <Textarea
-                            id="edit-message"
-                            value={editingNotice.message}
-                            onChange={(e) =>
-                              setEditingNotice({
-                                ...editingNotice,
-                                message: e.target.value,
-                              })
-                            }
-                            rows={4}
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="edit-type">Type</Label>
-                          <Select
-                            value={editingNotice.type}
-                            onValueChange={(value) =>
-                              setEditingNotice({
-                                ...editingNotice,
-                                type: value,
-                              })
-                            }
-                          >
-                            <SelectTrigger>
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="info">Info</SelectItem>
-                              <SelectItem value="warning">Warning</SelectItem>
-                              <SelectItem value="success">Success</SelectItem>
-                              <SelectItem value="urgent">Urgent</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
-                        <div className="flex space-x-2">
-                          <Button
-                            onClick={() =>
-                              updateNoticeMutation.mutate({
-                                noticeId: editingNotice.id,
-                                updates: {
-                                  title: editingNotice.title,
-                                  message: editingNotice.message,
-                                  type: editingNotice.type,
-                                },
-                              })
-                            }
-                            disabled={updateNoticeMutation.isPending}
-                            className="flex-1"
-                          >
-                            {updateNoticeMutation.isPending
-                              ? "Updating..."
-                              : "Update Notice"}
-                          </Button>
-                          <Button
-                            variant="outline"
-                            onClick={() => setEditingNotice(null)}
-                          >
-                            Cancel
-                          </Button>
-                        </div>
-                      </div>
-                    </DialogContent>
-                  </Dialog>
-                )}
-              </div>
-            </CardContent>
-          </Card>
+                      </DialogContent>
+                    </Dialog>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         );
       case "Communication":
         return (

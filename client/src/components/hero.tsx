@@ -129,7 +129,6 @@ export default function Hero() {
       className="relative h-[40vh] md:h-[70vh] overflow-hidden mt-8"
       style={{ contain: "layout style paint" }}
     >
-
       {/* Background Image */}
       <div className="absolute inset-0 w-full h-full z-0">
         <div className="w-full h-full aspect-video">
@@ -147,7 +146,6 @@ export default function Hero() {
           />
         </div>
       </div>
-
 
       {/* Content */}
       <div className="relative z-10 h-full flex items-center">
