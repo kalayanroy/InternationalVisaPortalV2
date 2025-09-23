@@ -359,12 +359,11 @@ const UserDashboard = () => {
     },
   ];
   // Chat state management
-  const [userConversation, setUserConversation] =
-    useState<ChatConversation | null>(null);
-  const { data: conversationData, isLoading: conversationLoading } = useQuery({
+  const { data: conversationData, isLoading: conversationLoading } = useQuery<{ success: boolean; conversation: ChatConversation | null }>({
     queryKey: ["/api/chat/conversation"],
     retry: false,
   });
+  const conversationId = conversationData?.conversation?.id;
 
   // Send message mutation (after conversation query)
   const sendMessageMutation = useMutation({
@@ -374,12 +373,12 @@ const UserDashboard = () => {
     }) => {
       return await apiRequest("POST", "/api/chat/messages", messageData);
     },
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
       setNewMessage("");
       refetchMessages();
       queryClient.invalidateQueries({ queryKey: ["/api/chat/conversation"] });
       queryClient.invalidateQueries({
-        queryKey: ["/api/chat/messages", conversationData?.conversation?.id],
+        queryKey: ["/api/chat/messages", variables.conversationId],
       });
     },
     onError: (error: any) => {
@@ -397,13 +396,12 @@ const UserDashboard = () => {
     isLoading: messagesLoading,
     refetch: refetchMessages,
   } = useQuery<ChatMessage[]>({
-    queryKey: ["/api/chat/messages", conversationData?.conversation?.id],
+    queryKey: ["/api/chat/messages", conversationId],
     queryFn: async () => {
-      if (!conversationData?.conversation?.id) return [];
+      if (!conversationId) return [];
       const token = localStorage.getItem("token");
-      console.log(token);
       const response = await fetch(
-        `/api/chat/messages/${conversationData.conversation.id}`,
+        `/api/chat/messages/${conversationId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -416,7 +414,7 @@ const UserDashboard = () => {
       const data = await response.json();
       return data.success ? data.messages : [];
     },
-    enabled: Boolean(isAuthenticated && conversationData?.conversation?.id),
+    enabled: Boolean(isAuthenticated && conversationId),
     refetchInterval: 3000, // Poll every 3 seconds for basic real-time updates
   });
 
@@ -432,7 +430,7 @@ const UserDashboard = () => {
     }
 
     sendMessageMutation.mutate({
-      conversationId: conversationData?.conversation?.id,
+      conversationId: conversationId,
       message: newMessage.trim(),
     });
   };
