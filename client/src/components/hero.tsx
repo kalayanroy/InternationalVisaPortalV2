@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 
 // Import your background images
@@ -98,6 +98,40 @@ export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
+  const [touchStart, setTouchStart] = useState(0);
+  const [touchEnd, setTouchEnd] = useState(0);
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+    setIsAutoPlaying(false);
+    setTimeout(() => setIsAutoPlaying(true), 10000);
+  };
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+    setIsAutoPlaying(false);
+    setTimeout(() => setIsAutoPlaying(true), 10000);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStart - touchEnd > 50) {
+      // swipe left → next slide
+      nextSlide();
+    }
+
+    if (touchEnd - touchStart > 50) {
+      // swipe right → prev slide
+      prevSlide();
+    }
+  };
 
   // Detect mobile view
   useEffect(() => {
@@ -126,7 +160,10 @@ export default function Hero() {
 
   return (
     <section
-      className="relative h-[40vh] md:h-[70vh] overflow-hidden mt-8"
+      className="relative h-[40vh] md:h-[70vh] overflow-hidden mt-16 md:mt-24"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
       style={{ contain: "layout style paint" }}
     >
       {/* Background Image */}
@@ -134,15 +171,12 @@ export default function Hero() {
         <div className="w-full h-full aspect-video">
           <img
             src={
-              isMobile && currentSlideData.mobileScreenImage
+              isMobile
                 ? currentSlideData.mobileScreenImage
                 : currentSlideData.backgroundImage
             }
             alt={currentSlideData.title}
-            className="w-full h-full object-cover"
-            loading={currentSlide === 0 ? "eager" : "lazy"}
-            {...{ fetchpriority: currentSlide === 0 ? "high" : "low" }}
-            decoding="sync"
+            className="w-full h-full object-cover object-center"
           />
         </div>
       </div>
@@ -191,7 +225,21 @@ export default function Hero() {
           </div>
         </div>
       </div>
+      {/* ⬇️ Navigation Buttons ekhane boshaite hobe */}
+      <button
+        onClick={prevSlide}
+        className="absolute left-2 sm:left-12 top-1/2 -translate-y-1/2 z-20 bg-black/40 hover:bg-black/60 text-white p-2 sm:p-3 rounded-full transition"
+      >
+        <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
+      </button>
 
+      {/* Right Button */}
+      <button
+        onClick={nextSlide}
+        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 bg-black/40 hover:bg-black/60 text-white p-2 sm:p-3 rounded-full transition"
+      >
+        <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
+      </button>
       {/* Dots */}
       {/*<div className="absolute bottom-6 sm:bottom-8 left-1/2 transform -translate-x-1/2 z-20">
         <div className="flex space-x-2 sm:space-x-3">
@@ -210,14 +258,14 @@ export default function Hero() {
       </div>*/}
 
       {/* Progress Bar */}
-      <div className="absolute bottom-0 left-0 w-full h-1 bg-white/20">
+      {/*<div className="absolute bottom-0 left-0 w-full h-1 bg-white/20">
         <div
           className="h-full bg-white transition-all duration-300 ease-linear"
           style={{
             width: `${((currentSlide + 1) / slides.length) * 100}%`,
           }}
         />
-      </div>
+      </div>*/}
     </section>
   );
 }
