@@ -27,7 +27,7 @@ import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import Header from "@/components/header";
 import heroImageDesktop from "@assets/Migration-Services-New-1.jpg";
-import heroImageMobile from "@assets/Web_1.jpg";
+import heroImageMobile from "@assets/Migration_Services_1.jpg";
 
 export default function MigrationService() {
   const [isMobile, setIsMobile] = useState(false);
@@ -386,55 +386,79 @@ export default function MigrationService() {
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section - Mobile & Desktop Optimized */}
         <div
-          className={`relative overflow-hidden text-white mt-0 ${
-            isMobile ? "h-[40vh] py-6 pt-20" : "h-[70vh] py-16 pt-20"
-          }`}
+          className={`relative overflow-hidden text-white ${
+            isMobile ? "h-[40vh] pt-20 mt-[40px]" : "h-[70vh] pt-32 mt-[100px]"
+          } bg-cover bg-center`}
           style={{
             backgroundImage: `linear-gradient(
-              rgba(6, 182, 212, 0.3),
-              rgba(14, 165, 233, 0.3)
-            ), url(${isMobile ? heroImageMobile : heroImageDesktop})`,
+                rgba(6, 182, 212, 0.3),
+                rgba(14, 165, 233, 0.3)
+              ), url(${isMobile ? heroImageMobile : heroImageDesktop})`,
             ...backgroundStyles,
           }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
             <div
-              className={`w-full ${isMobile ? "text-center" : "grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"}`}
+              className={`w-full ${
+                isMobile
+                  ? "flex flex-col items-start" // 👈 mobile e shob left align
+                  : "grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"
+              }`}
             >
-              {/* Content Section - Fully Responsive */}
-              <div
-                className={`${isMobile ? "mx-auto max-w-md" : "text-left"} z-10`}
-              >
+              {/* Content Section */}
+              <div className={`${isMobile ? "max-w-sm" : "text-left"} z-10`}>
                 <h1
                   className={`font-bold leading-tight drop-shadow-lg ${
                     isMobile
-                      ? "text-xl sm:text-2xl mb-3 text-white"
+                      ? "text-lg sm:text-xl mb-2 text-white text-left"
                       : "text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-black mb-6"
                   }`}
                 >
-                  Professional Migration & Legal Services
+                  Professional Migration <br /> & Legal Services
                 </h1>
 
-                <p
-                  className={`leading-relaxed drop-shadow-lg ${
-                    isMobile
-                      ? "text-sm mb-4 text-white/95 max-w-sm mx-auto"
-                      : "text-sm sm:text-base md:text-lg lg:text-xl mb-8 text-black/90 max-w-lg"
-                  }`}
-                >
-                  Expert guidance for your Australian immigration and legal
-                  needs. Navigate complex visa processes with confidence.
-                </p>
-
+                {isMobile && (
+                  <p
+                    className={`leading-relaxed drop-shadow-lg ${
+                      isMobile
+                        ? "text-xs mb-3 text-white/95 text-justify"
+                        : "text-sm sm:text-base md:text-lg lg:text-xl mb-8 text-black/90 max-w-lg"
+                    }`}
+                  >
+                    Expert guidance for your
+                    <br />
+                    Australian immigration <br />
+                    and legal needs. Navigate <br />
+                    complex visa processes with
+                    <br />
+                    confidence.
+                  </p>
+                )}
+                {!isMobile && (
+                  <p
+                    className={`leading-relaxed drop-shadow-lg ${
+                      isMobile
+                        ? "text-xs mb-3 text-white/95 text-left"
+                        : "text-sm sm:text-base md:text-lg lg:text-xl mb-8 text-black/90 max-w-lg"
+                    }`}
+                  >
+                    Expert guidance for your Australian immigration and legal
+                    needs. Navigate complex visa processes with confidence.
+                  </p>
+                )}
                 <div
-                  className={`${isMobile ? "flex justify-center" : "flex flex-col sm:flex-row gap-3 sm:gap-4"}`}
+                  className={`${
+                    isMobile
+                      ? "flex justify-start" // 👈 button o left e
+                      : "flex flex-col sm:flex-row gap-3 sm:gap-4"
+                  }`}
                 >
                   <Button
                     onClick={handleClick}
                     size="lg"
                     className={`font-semibold shadow-lg hover:shadow-xl transition-all ${
                       isMobile
-                        ? "bg-white text-teal-700 hover:bg-white/90 hover:text-teal-800 px-6 py-3 text-sm"
+                        ? "bg-white text-teal-700 hover:bg-white/90 hover:text-teal-800 px-4 py-2 text-xs"
                         : "bg-white text-black hover:bg-white/90 hover:text-teal-600 px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 text-sm sm:text-base md:text-lg w-full sm:w-auto"
                     }`}
                   >
@@ -442,6 +466,7 @@ export default function MigrationService() {
                   </Button>
                 </div>
               </div>
+
               {/* Right Side - Hidden on mobile, visible on desktop */}
               {!isMobile && <div className="hidden lg:block"></div>}
             </div>

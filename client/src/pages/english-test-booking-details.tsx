@@ -288,7 +288,7 @@ export default function EnglishTestBookingDetails() {
                 <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
                   {test.name} Test Booking
                 </h1>
-                <p className="text-lg text-gray-600 max-w-3xl">
+                <p className="hidden sm:block text-base text-gray-600 max-w-3xl">
                   {test.description}
                 </p>
               </div>

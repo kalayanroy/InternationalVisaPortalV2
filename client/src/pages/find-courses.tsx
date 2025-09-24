@@ -19,7 +19,8 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { Link, useLocation, useSearch } from "wouter";
-import heroImage from "@assets/exploreuniversity.jpg";
+import heroImageDesktop from "@assets/exploreuniversity.jpg";
+import heroImageMobile from "@assets/Explore_Universities512.jpg";
 
 interface University {
   id: string;
@@ -3402,9 +3403,41 @@ export default function FindCourses() {
   const [location] = useLocation();
   const search = useSearch(); // 👈 query string part
 
-  // Scroll to top on route change
+  const [isMobile, setIsMobile] = useState(false);
+  const [backgroundStyles, setBackgroundStyles] = useState({});
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Set responsive background styles for optimal viewing
+    const updateBackgroundStyles = () => {
+      const width = window.innerWidth;
+      const mobile = width <= 768;
+      setIsMobile(mobile);
+
+      if (mobile) {
+        // Mobile: Use contain to show full image without cropping
+        setBackgroundStyles({
+          backgroundSize: "cover",
+          backgroundPosition: "center center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "scroll",
+        });
+      } else {
+        // Desktop: Use cover for cinematic effect
+        setBackgroundStyles({
+          backgroundSize: "cover",
+          backgroundPosition: "center 30%",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "scroll",
+        });
+      }
+    };
+
+    updateBackgroundStyles();
+    window.addEventListener("resize", updateBackgroundStyles);
+
+    return () => window.removeEventListener("resize", updateBackgroundStyles);
   }, [location]);
 
   // State for filters
@@ -3415,7 +3448,7 @@ export default function FindCourses() {
   const [selectedIntakeYear, setSelectedIntakeYear] = useState("");
   const [selectedCountry, setSelectedCountry] = useState("");
   const [showFilters, setShowFilters] = useState(false);
-  
+
   // State for pagination
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
@@ -3488,7 +3521,14 @@ export default function FindCourses() {
   // Reset to first page when filters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery, selectedFaculties, selectedStudyLevel, selectedIntakeMonth, selectedIntakeYear, selectedCountry]);
+  }, [
+    searchQuery,
+    selectedFaculties,
+    selectedStudyLevel,
+    selectedIntakeMonth,
+    selectedIntakeYear,
+    selectedCountry,
+  ]);
 
   const filteredUniversities = universities.filter((uni) => {
     // Search query filter
@@ -3536,7 +3576,10 @@ export default function FindCourses() {
   const totalPages = Math.ceil(filteredUniversities.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
-  const currentPageUniversities = filteredUniversities.slice(startIndex, endIndex);
+  const currentPageUniversities = filteredUniversities.slice(
+    startIndex,
+    endIndex,
+  );
 
   // Pagination handlers
   const handlePrevPage = () => {
@@ -3560,13 +3603,15 @@ export default function FindCourses() {
         {/* Hero Section */}
 
         <div
-          className="relative bg-gradient-to-r from-teal-600 via-teal-700 to-green-600 py-16 px-4"
+          className={`relative overflow-hidden text-white ${
+            isMobile ? "h-[40vh] pt-20 mt-[40px]" : "h-[45vh] pt-32 mt-[100px]"
+          } bg-cover bg-center`}
           style={{
-            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-            imageRendering: "auto",
+            backgroundImage: `linear-gradient(
+                  rgba(6, 182, 212, 0.3),
+                  rgba(14, 165, 233, 0.3)
+                ), url(${isMobile ? heroImageMobile : heroImageDesktop})`,
+            ...backgroundStyles,
           }}
         >
           <div className="max-w-7xl mx-auto text-center">
@@ -3859,7 +3904,10 @@ export default function FindCourses() {
                   </h2>
                   {totalPages > 1 && (
                     <div className="text-sm text-gray-500">
-                      Page {currentPage} of {totalPages} (Showing {startIndex + 1}-{Math.min(endIndex, filteredUniversities.length)} of {filteredUniversities.length})
+                      Page {currentPage} of {totalPages} (Showing{" "}
+                      {startIndex + 1}-
+                      {Math.min(endIndex, filteredUniversities.length)} of{" "}
+                      {filteredUniversities.length})
                     </div>
                   )}
                 </div>
@@ -4078,7 +4126,9 @@ export default function FindCourses() {
                     </Button>
                   </div>
                   <div className="text-sm text-gray-500">
-                    Showing {startIndex + 1}-{Math.min(endIndex, filteredUniversities.length)} of {filteredUniversities.length} universities
+                    Showing {startIndex + 1}-
+                    {Math.min(endIndex, filteredUniversities.length)} of{" "}
+                    {filteredUniversities.length} universities
                   </div>
                 </div>
               )}

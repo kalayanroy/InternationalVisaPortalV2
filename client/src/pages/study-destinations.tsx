@@ -40,7 +40,8 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { useQuery } from "@tanstack/react-query";
 //All-Destinations-1.jpg
-import heroImage from "@assets/All-Destinations-1.jpg";
+import heroImageDesktop from "@assets/All-Destinations-1.jpg";
+import heroImageMobile from "@assets/All_Destinations512.jpg";
 // Country data based on the provided images
 const countries = [
   {
@@ -676,9 +677,43 @@ const countryTabs = [
 ];
 
 export default function StudyDestinations() {
+  const [isMobile, setIsMobile] = useState(false);
+  const [backgroundStyles, setBackgroundStyles] = useState({});
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Set responsive background styles for optimal viewing
+    const updateBackgroundStyles = () => {
+      const width = window.innerWidth;
+      const mobile = width <= 768;
+      setIsMobile(mobile);
+
+      if (mobile) {
+        // Mobile: Use contain to show full image without cropping
+        setBackgroundStyles({
+          backgroundSize: "cover",
+          backgroundPosition: "center center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "scroll",
+        });
+      } else {
+        // Desktop: Use cover for cinematic effect
+        setBackgroundStyles({
+          backgroundSize: "cover",
+          backgroundPosition: "center 30%",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "scroll",
+        });
+      }
+    };
+
+    updateBackgroundStyles();
+    window.addEventListener("resize", updateBackgroundStyles);
+
+    return () => window.removeEventListener("resize", updateBackgroundStyles);
   }, []);
+
   const [activeNewsTab, setActiveNewsTab] = useState("all");
   const [selectedCountry, setSelectedCountry] = useState<any>(null);
   const [selectedArticle, setSelectedArticle] = useState<any>(null);
@@ -905,13 +940,15 @@ export default function StudyDestinations() {
 
       {/* Hero Section */}
       <div
-        className="relative h-[70vh] overflow-hidden text-white py-16 pt-20 mt-0 bg-cover bg-center bg-no-repeat"
+        className={`relative overflow-hidden text-white ${
+          isMobile ? "h-[40vh] pt-20 mt-[40px]" : "h-[70vh] pt-32 mt-[100px]"
+        } bg-cover bg-center`}
         style={{
-          backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2)), url(${heroImage})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-          imageRendering: "auto",
+          backgroundImage: `linear-gradient(
+                rgba(6, 182, 212, 0.3),
+                rgba(14, 165, 233, 0.3)
+              ), url(${isMobile ? heroImageMobile : heroImageDesktop})`,
+          ...backgroundStyles,
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">

@@ -27,14 +27,45 @@ import { useState, useEffect } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import heroImage from "@assets/Canada-2.jpg";
-import mobileImage from "@assets/Canada512.jpg";
+import heroImageDesktop from "@assets/Canada-2.jpg";
+import heroImageMobile from "@assets/Canada512.jpg";
 export default function CanadaUniversity() {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
-  }, []);
-
   const [isMobile, setIsMobile] = useState(false);
+  const [backgroundStyles, setBackgroundStyles] = useState({});
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Set responsive background styles for optimal viewing
+    const updateBackgroundStyles = () => {
+      const width = window.innerWidth;
+      const mobile = width <= 768;
+      setIsMobile(mobile);
+
+      if (mobile) {
+        // Mobile: Use contain to show full image without cropping
+        setBackgroundStyles({
+          backgroundSize: "cover",
+          backgroundPosition: "center center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "scroll",
+        });
+      } else {
+        // Desktop: Use cover for cinematic effect
+        setBackgroundStyles({
+          backgroundSize: "cover",
+          backgroundPosition: "center 30%",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "scroll",
+        });
+      }
+    };
+
+    updateBackgroundStyles();
+    window.addEventListener("resize", updateBackgroundStyles);
+
+    return () => window.removeEventListener("resize", updateBackgroundStyles);
+  }, []);
 
   useEffect(() => {
     const checkScreen = () => {
@@ -309,13 +340,15 @@ export default function CanadaUniversity() {
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
         <div
-          className="relative h-[40vh] md:h-[70vh] overflow-hidden text-white py-20 mt-05 bg-cover bg-center bg-no-repeat"
+          className={`relative overflow-hidden text-white ${
+            isMobile ? "h-[40vh] pt-20 mt-[40px]" : "h-[70vh] pt-32 mt-[100px]"
+          } bg-cover bg-center`}
           style={{
-            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${
-              isMobile ? mobileImage : heroImage
-            })`,
-            backgroundSize: "cover",
-            backgroundPosition: "center center",
+            backgroundImage: `linear-gradient(
+                  rgba(6, 182, 212, 0.3),
+                  rgba(14, 165, 233, 0.3)
+                ), url(${isMobile ? heroImageMobile : heroImageDesktop})`,
+            ...backgroundStyles,
           }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

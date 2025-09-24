@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useEffect } from "react";
-import heroImage from "@assets/Our-team-2.jpg";
+import { useState } from "react";
 import {
   Users,
   Award,
@@ -25,10 +25,50 @@ import rafi from "@assets/Rafi.jpg";
 import maruf from "@assets/Maruf_image.jpg";
 import forahd from "@assets/Forhad.jpg";
 import arafat from "@assets/Arafat.jpeg";
+import andrew from "@assets/andrew.jpeg";
+import dulith from "@assets/Dulith.jpeg";
+import shimul from "@assets/shimalDas.jpeg";
+
+import heroImageDesktop from "@assets/Our-team-2.jpg";
+import heroImageMobile from "@assets/Our_Team512.jpg";
 export default function OurTeams() {
+  const [isMobile, setIsMobile] = useState(false);
+  const [backgroundStyles, setBackgroundStyles] = useState({});
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" }); // or "auto" for instant jump
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Set responsive background styles for optimal viewing
+    const updateBackgroundStyles = () => {
+      const width = window.innerWidth;
+      const mobile = width <= 768;
+      setIsMobile(mobile);
+
+      if (mobile) {
+        // Mobile: Use contain to show full image without cropping
+        setBackgroundStyles({
+          backgroundSize: "cover",
+          backgroundPosition: "center center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "scroll",
+        });
+      } else {
+        // Desktop: Use cover for cinematic effect
+        setBackgroundStyles({
+          backgroundSize: "cover",
+          backgroundPosition: "center 30%",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "scroll",
+        });
+      }
+    };
+
+    updateBackgroundStyles();
+    window.addEventListener("resize", updateBackgroundStyles);
+
+    return () => window.removeEventListener("resize", updateBackgroundStyles);
   }, []);
+
   const teamMembers = [
     {
       name: "Forhad Hossain",
@@ -73,6 +113,41 @@ export default function OurTeams() {
       location: "Sydney, Australia",
       achievements: ["MIT Graduate", "Built 15+ Platforms"],
       languages: ["English", "German", "Japanese"],
+      gradientColor: "from-blue-500 to-teal-500",
+    },
+    {
+      name: "Andrew Simons",
+      position: "Manager-Work Visa Services",
+      department: "Work Visa & Migration Services",
+      image: andrew,
+      bio: "Andrew brings over 15 years of experience specializing pathways. He provides expert guidance to professionals and employers navigating in complex immigration requirements, ensuring compliance and efficiency at every stage.",
+      expertise: [
+        "Work Visa Processing",
+        "Migration Advisory",
+        "Compliance & Documentation",
+        "Policy Guidance",
+      ],
+      experience: "15+ Years",
+      email: "andrew.simons@dtrconsultation.com",
+      phone: "+61 28553 0701",
+      location: "Sydney, Australia",
+      achievements: ["MIT Graduate", "Built 15+ Platforms"],
+      languages: ["English"],
+      gradientColor: "from-blue-500 to-teal-500",
+    },
+    {
+      name: "Dulith Sangakkara",
+      position: "Legal Counsel",
+      department: "Migration & Sponsorship",
+      image: dulith,
+      bio: "Dulith provides expert legal counsel, ensuring compliance and navigating the complexities of migration sponsorship. He addresses legal challenges and supports clients with their migration goals.",
+      expertise: ["Immigration Law", "Contract Law"],
+      experience: "10+ Years",
+      email: "dulith.Sangakkara@dtrconsultation.com",
+      phone: "+61 28553 0701",
+      location: "Sydney, Australia",
+      achievements: ["MIT Graduate", "Built 15+ Platforms"],
+      languages: ["English"],
       gradientColor: "from-blue-500 to-teal-500",
     },
 
@@ -148,6 +223,30 @@ export default function OurTeams() {
       languages: ["English", "Bengali"],
       gradientColor: "from-green-500 to-teal-500",
     },
+    {
+      name: "Shimul Das",
+      position: "Social Media Manager",
+      department: "Digital Media & Branding",
+      image: shimul,
+      bio: "Shimul has 6 years of experience driving digital engagement and brand awareness. He manages DTR Consultations online presence across multiple platforms creating impactful campaigns that connect with students, partners and global audiences.",
+      expertise: [
+        "Social Media Strategy",
+        "Content Creation",
+        "Digital Campaigns",
+        "Brand Development",
+      ],
+      experience: "6+ Years",
+      email: "shimul.das @dtrconsultation.com",
+      phone: "+61 28553 0699",
+      location: "Sydney, Australia",
+      achievements: [
+        "98% Visa Success Rate",
+        "Managed 1,000+ Accounts",
+        "Customer Service Excellence Award",
+      ],
+      languages: ["English", "Bengali"],
+      gradientColor: "from-green-500 to-teal-500",
+    },
   ];
 
   const companyStats = [
@@ -163,9 +262,15 @@ export default function OurTeams() {
       <main className="pt-08">
         {/* Hero Section */}
         <div
-          className="relative bg-cover bg-center py-20"
+          className={`relative overflow-hidden text-white ${
+            isMobile ? "h-[40vh] pt-20 mt-[40px]" : "h-[45vh] pt-32 mt-[100px]"
+          } bg-cover bg-center`}
           style={{
-            backgroundImage: `linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%), url(${heroImage})`,
+            backgroundImage: `linear-gradient(
+                  rgba(6, 182, 212, 0.3),
+                  rgba(14, 165, 233, 0.3)
+                ), url(${isMobile ? heroImageMobile : heroImageDesktop})`,
+            ...backgroundStyles,
           }}
         >
           {/* Overlay Gradient */}
@@ -186,7 +291,7 @@ export default function OurTeams() {
         </div>
 
         {/* Company Statistics */}
-        <div className="py-16 bg-white">
+        <div className="py-4 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               {companyStats.map((stat, index) => {
@@ -237,7 +342,7 @@ export default function OurTeams() {
                         <img
                           src={member.image}
                           alt={member.name}
-                          className="w-20 h-20 rounded-full border-4 border-white object-cover shadow-lg group-hover:scale-110 transition-transform duration-300"
+                          className="w-20 h-28 rounded-full border-4 border-white object-cover shadow-lg group-hover:scale-110 transition-transform duration-300"
                         />
                       </div>
                     </div>
