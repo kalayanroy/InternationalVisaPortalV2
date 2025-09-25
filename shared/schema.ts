@@ -622,3 +622,88 @@ export const insertChatMessageSchema = createInsertSchema(chatMessages).omit({
 
 export type InsertChatMessage = z.infer<typeof insertChatMessageSchema>;
 export type ChatMessage = typeof chatMessages.$inferSelect;
+
+// User Roles table - Define custom user roles
+export const userRoles = pgTable("user_roles", {
+  id: serial("id").primaryKey(),
+  name: varchar("name", { length: 50 }).notNull().unique(),
+  description: text("description"),
+  isActive: boolean("is_active").default(true).notNull(),
+  isDefault: boolean("is_default").default(false).notNull(), // Default role for new users
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertUserRoleSchema = createInsertSchema(userRoles).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertUserRole = z.infer<typeof insertUserRoleSchema>;
+export type UserRole = typeof userRoles.$inferSelect;
+
+// Menu Permissions table - Define available menu items and permissions
+export const menuPermissions = pgTable("menu_permissions", {
+  id: serial("id").primaryKey(),
+  name: varchar("name", { length: 100 }).notNull().unique(), // e.g., "user_management", "applications", "conversations"
+  displayName: varchar("display_name", { length: 100 }).notNull(), // e.g., "User Management", "Applications", "Conversations"
+  description: text("description"),
+  category: varchar("category", { length: 50 }).notNull(), // e.g., "admin", "user", "general"
+  icon: varchar("icon", { length: 50 }), // Lucide icon name
+  path: varchar("path", { length: 200 }), // URL path or identifier
+  isActive: boolean("is_active").default(true).notNull(),
+  sortOrder: integer("sort_order").default(0).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertMenuPermissionSchema = createInsertSchema(menuPermissions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertMenuPermission = z.infer<typeof insertMenuPermissionSchema>;
+export type MenuPermission = typeof menuPermissions.$inferSelect;
+
+// Role Permissions table - Links roles to menu permissions
+export const rolePermissions = pgTable("role_permissions", {
+  id: serial("id").primaryKey(),
+  roleId: integer("role_id").references(() => userRoles.id, { onDelete: "cascade" }).notNull(),
+  permissionId: integer("permission_id").references(() => menuPermissions.id, { onDelete: "cascade" }).notNull(),
+  canView: boolean("can_view").default(true).notNull(),
+  canCreate: boolean("can_create").default(false).notNull(),
+  canEdit: boolean("can_edit").default(false).notNull(),
+  canDelete: boolean("can_delete").default(false).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (table) => ({
+  // Unique constraint to prevent duplicate role-permission pairs
+  uniqueRolePermission: unique("unique_role_permission").on(table.roleId, table.permissionId),
+}));
+
+export const insertRolePermissionSchema = createInsertSchema(rolePermissions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertRolePermission = z.infer<typeof insertRolePermissionSchema>;
+export type RolePermission = typeof rolePermissions.$inferSelect;
+
+// User Role Assignments table - Assigns roles to users (many-to-many)
+export const userRoleAssignments = pgTable("user_role_assignments", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  roleId: integer("role_id").references(() => userRoles.id, { onDelete: "cascade" }).notNull(),
+  assignedBy: integer("assigned_by").references(() => users.id, { onDelete: "set null" }),
+  assignedAt: timestamp("assigned_at").defaultNow().notNull(),
+}, (table) => ({
+  // Unique constraint to prevent duplicate user-role assignments
+  uniqueUserRole: unique("unique_user_role").on(table.userId, table.roleId),
+}));
+
+export const insertUserRoleAssignmentSchema = createInsertSchema(userRoleAssignments).omit({
+  id: true,
+  assignedAt: true,
+});
+
+export type InsertUserRoleAssignment = z.infer<typeof insertUserRoleAssignmentSchema>;
+export type UserRoleAssignment = typeof userRoleAssignments.$inferSelect;

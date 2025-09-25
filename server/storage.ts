@@ -67,6 +67,18 @@ import {
   type InsertChatConversation,
   type ChatMessage,
   type InsertChatMessage,
+  userRoles,
+  menuPermissions,
+  rolePermissions,
+  userRoleAssignments,
+  type UserRole,
+  type InsertUserRole,
+  type MenuPermission,
+  type InsertMenuPermission,
+  type RolePermission,
+  type InsertRolePermission,
+  type UserRoleAssignment,
+  type InsertUserRoleAssignment,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, not, sql, and, isNull, ne } from "drizzle-orm";
@@ -293,6 +305,34 @@ export interface IStorage {
   getChatMessages(conversationId: number): Promise<ChatMessage[]>;
   createChatMessage(message: InsertChatMessage): Promise<ChatMessage>;
   markChatMessagesAsRead(conversationId: number, userId: number): Promise<void>;
+
+  // Role Management
+  createUserRole(role: InsertUserRole): Promise<UserRole>;
+  getAllUserRoles(): Promise<UserRole[]>;
+  getUserRole(id: number): Promise<UserRole | undefined>;
+  updateUserRole(id: number, updates: Partial<InsertUserRole>): Promise<UserRole | undefined>;
+  deleteUserRole(id: number): Promise<boolean>;
+  setDefaultRole(id: number): Promise<boolean>;
+
+  // Menu Permissions
+  createMenuPermission(permission: InsertMenuPermission): Promise<MenuPermission>;
+  getAllMenuPermissions(): Promise<MenuPermission[]>;
+  getMenuPermission(id: number): Promise<MenuPermission | undefined>;
+  updateMenuPermission(id: number, updates: Partial<InsertMenuPermission>): Promise<MenuPermission | undefined>;
+  deleteMenuPermission(id: number): Promise<boolean>;
+
+  // Role Permissions
+  createRolePermission(rolePermission: InsertRolePermission): Promise<RolePermission>;
+  getRolePermissions(roleId: number): Promise<RolePermission[]>;
+  updateRolePermission(id: number, updates: Partial<InsertRolePermission>): Promise<RolePermission | undefined>;
+  deleteRolePermission(id: number): Promise<boolean>;
+  deleteAllRolePermissions(roleId: number): Promise<boolean>;
+
+  // User Role Assignments  
+  assignUserRole(assignment: InsertUserRoleAssignment): Promise<UserRoleAssignment>;
+  getUserRoleAssignments(userId: number): Promise<UserRoleAssignment[]>;
+  removeUserRole(userId: number, roleId: number): Promise<boolean>;
+  getUserPermissions(userId: number): Promise<MenuPermission[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1766,6 +1806,176 @@ export class DatabaseStorage implements IStorage {
           ne(chatMessages.senderId, userId),
         ),
       );
+  }
+
+  // Role Management implementations
+  async createUserRole(role: InsertUserRole): Promise<UserRole> {
+    const [newRole] = await db.insert(userRoles).values(role).returning();
+    return newRole;
+  }
+
+  async getAllUserRoles(): Promise<UserRole[]> {
+    return await db.select().from(userRoles).orderBy(userRoles.name);
+  }
+
+  async getUserRole(id: number): Promise<UserRole | undefined> {
+    const [role] = await db.select().from(userRoles).where(eq(userRoles.id, id));
+    return role;
+  }
+
+  async updateUserRole(id: number, updates: Partial<InsertUserRole>): Promise<UserRole | undefined> {
+    const [updatedRole] = await db
+      .update(userRoles)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(userRoles.id, id))
+      .returning();
+    return updatedRole;
+  }
+
+  async deleteUserRole(id: number): Promise<boolean> {
+    const result = await db.delete(userRoles).where(eq(userRoles.id, id));
+    return result.rowCount > 0;
+  }
+
+  async setDefaultRole(id: number): Promise<boolean> {
+    // First remove default from all roles
+    await db.update(userRoles).set({ isDefault: false });
+    // Then set the new default
+    const result = await db
+      .update(userRoles)
+      .set({ isDefault: true })
+      .where(eq(userRoles.id, id));
+    return result.rowCount > 0;
+  }
+
+  // Menu Permissions implementations
+  async createMenuPermission(permission: InsertMenuPermission): Promise<MenuPermission> {
+    const [newPermission] = await db
+      .insert(menuPermissions)
+      .values(permission)
+      .returning();
+    return newPermission;
+  }
+
+  async getAllMenuPermissions(): Promise<MenuPermission[]> {
+    return await db
+      .select()
+      .from(menuPermissions)
+      .orderBy(menuPermissions.category, menuPermissions.sortOrder);
+  }
+
+  async getMenuPermission(id: number): Promise<MenuPermission | undefined> {
+    const [permission] = await db
+      .select()
+      .from(menuPermissions)
+      .where(eq(menuPermissions.id, id));
+    return permission;
+  }
+
+  async updateMenuPermission(id: number, updates: Partial<InsertMenuPermission>): Promise<MenuPermission | undefined> {
+    const [updatedPermission] = await db
+      .update(menuPermissions)
+      .set(updates)
+      .where(eq(menuPermissions.id, id))
+      .returning();
+    return updatedPermission;
+  }
+
+  async deleteMenuPermission(id: number): Promise<boolean> {
+    const result = await db.delete(menuPermissions).where(eq(menuPermissions.id, id));
+    return result.rowCount > 0;
+  }
+
+  // Role Permissions implementations
+  async createRolePermission(rolePermission: InsertRolePermission): Promise<RolePermission> {
+    const [newRolePermission] = await db
+      .insert(rolePermissions)
+      .values(rolePermission)
+      .returning();
+    return newRolePermission;
+  }
+
+  async getRolePermissions(roleId: number): Promise<RolePermission[]> {
+    return await db
+      .select()
+      .from(rolePermissions)
+      .where(eq(rolePermissions.roleId, roleId));
+  }
+
+  async updateRolePermission(id: number, updates: Partial<InsertRolePermission>): Promise<RolePermission | undefined> {
+    const [updatedRolePermission] = await db
+      .update(rolePermissions)
+      .set(updates)
+      .where(eq(rolePermissions.id, id))
+      .returning();
+    return updatedRolePermission;
+  }
+
+  async deleteRolePermission(id: number): Promise<boolean> {
+    const result = await db.delete(rolePermissions).where(eq(rolePermissions.id, id));
+    return result.rowCount > 0;
+  }
+
+  async deleteAllRolePermissions(roleId: number): Promise<boolean> {
+    const result = await db.delete(rolePermissions).where(eq(rolePermissions.roleId, roleId));
+    return result.rowCount >= 0;
+  }
+
+  // User Role Assignments implementations
+  async assignUserRole(assignment: InsertUserRoleAssignment): Promise<UserRoleAssignment> {
+    const [newAssignment] = await db
+      .insert(userRoleAssignments)
+      .values(assignment)
+      .returning();
+    return newAssignment;
+  }
+
+  async getUserRoleAssignments(userId: number): Promise<UserRoleAssignment[]> {
+    return await db
+      .select()
+      .from(userRoleAssignments)
+      .where(eq(userRoleAssignments.userId, userId));
+  }
+
+  async removeUserRole(userId: number, roleId: number): Promise<boolean> {
+    const result = await db
+      .delete(userRoleAssignments)
+      .where(
+        and(
+          eq(userRoleAssignments.userId, userId),
+          eq(userRoleAssignments.roleId, roleId)
+        )
+      );
+    return result.rowCount > 0;
+  }
+
+  async getUserPermissions(userId: number): Promise<MenuPermission[]> {
+    const permissions = await db
+      .select({
+        id: menuPermissions.id,
+        name: menuPermissions.name,
+        displayName: menuPermissions.displayName,
+        description: menuPermissions.description,
+        category: menuPermissions.category,
+        icon: menuPermissions.icon,
+        path: menuPermissions.path,
+        isActive: menuPermissions.isActive,
+        sortOrder: menuPermissions.sortOrder,
+        createdAt: menuPermissions.createdAt,
+      })
+      .from(menuPermissions)
+      .innerJoin(rolePermissions, eq(menuPermissions.id, rolePermissions.permissionId))
+      .innerJoin(userRoleAssignments, eq(rolePermissions.roleId, userRoleAssignments.roleId))
+      .where(
+        and(
+          eq(userRoleAssignments.userId, userId),
+          eq(menuPermissions.isActive, true),
+          eq(rolePermissions.canView, true)
+        )
+      )
+      .orderBy(menuPermissions.category, menuPermissions.sortOrder);
+    
+    return permissions;
   }
 }
 
