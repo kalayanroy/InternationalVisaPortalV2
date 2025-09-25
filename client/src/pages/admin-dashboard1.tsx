@@ -1346,6 +1346,7 @@ export default function AdminDashboard() {
                 <TabsTrigger value="notices">Notice Board</TabsTrigger>
                 <TabsTrigger value="notifications">Notifications</TabsTrigger>
                 <TabsTrigger value="communication">Communication</TabsTrigger>
+                <TabsTrigger value="user-roles">User Roles</TabsTrigger>
               </TabsList>
 
               <TabsContent value="applications" className="space-y-4">
@@ -4455,6 +4456,318 @@ export default function AdminDashboard() {
                     </CardContent>
                   </Card>
                 </div>
+              </TabsContent>
+
+              {/* User Roles Management Tab */}
+              <TabsContent value="user-roles" className="space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* User Roles Management */}
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Users className="h-5 w-5" />
+                        User Roles
+                      </CardTitle>
+                      <CardDescription>
+                        Create and manage user roles with permissions
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <h3 className="text-lg font-semibold">Existing Roles</h3>
+                          <Dialog>
+                            <DialogTrigger asChild>
+                              <Button>Create New Role</Button>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-md">
+                              <DialogHeader>
+                                <DialogTitle>Create New User Role</DialogTitle>
+                                <DialogDescription>
+                                  Create a new role with specific permissions
+                                </DialogDescription>
+                              </DialogHeader>
+                              <div className="space-y-4">
+                                <div>
+                                  <Label htmlFor="roleName">Role Name</Label>
+                                  <Input
+                                    id="roleName"
+                                    placeholder="Enter role name"
+                                  />
+                                </div>
+                                <div>
+                                  <Label htmlFor="roleDescription">Description</Label>
+                                  <Textarea
+                                    id="roleDescription"
+                                    placeholder="Enter role description"
+                                  />
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <input
+                                    type="checkbox"
+                                    id="isDefault"
+                                    className="rounded border-gray-300"
+                                  />
+                                  <Label htmlFor="isDefault">Set as default role</Label>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <input
+                                    type="checkbox"
+                                    id="isActive"
+                                    className="rounded border-gray-300"
+                                    defaultChecked
+                                  />
+                                  <Label htmlFor="isActive">Active role</Label>
+                                </div>
+                                <Button className="w-full">Create Role</Button>
+                              </div>
+                            </DialogContent>
+                          </Dialog>
+                        </div>
+
+                        {/* Roles List */}
+                        <div className="border rounded-lg">
+                          <Table>
+                            <TableHeader>
+                              <TableRow>
+                                <TableHead>Role Name</TableHead>
+                                <TableHead>Description</TableHead>
+                                <TableHead>Status</TableHead>
+                                <TableHead>Actions</TableHead>
+                              </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                              <TableRow>
+                                <TableCell className="font-medium">Admin</TableCell>
+                                <TableCell>Full system access</TableCell>
+                                <TableCell>
+                                  <Badge variant="default">Active</Badge>
+                                </TableCell>
+                                <TableCell>
+                                  <div className="flex items-center gap-2">
+                                    <Button variant="outline" size="sm">
+                                      <Eye className="h-3 w-3" />
+                                    </Button>
+                                    <Button variant="outline" size="sm">
+                                      Edit
+                                    </Button>
+                                  </div>
+                                </TableCell>
+                              </TableRow>
+                              <TableRow>
+                                <TableCell className="font-medium">User</TableCell>
+                                <TableCell>Basic user access</TableCell>
+                                <TableCell>
+                                  <Badge variant="secondary">Default</Badge>
+                                </TableCell>
+                                <TableCell>
+                                  <div className="flex items-center gap-2">
+                                    <Button variant="outline" size="sm">
+                                      <Eye className="h-3 w-3" />
+                                    </Button>
+                                    <Button variant="outline" size="sm">
+                                      Edit
+                                    </Button>
+                                  </div>
+                                </TableCell>
+                              </TableRow>
+                            </TableBody>
+                          </Table>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Menu Permissions Setup */}
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <FolderOpen className="h-5 w-5" />
+                        Menu Permissions
+                      </CardTitle>
+                      <CardDescription>
+                        Configure role-based menu access permissions
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <h3 className="text-lg font-semibold">Role Permissions</h3>
+                          <Select>
+                            <SelectTrigger className="w-48">
+                              <SelectValue placeholder="Select a role" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="admin">Admin</SelectItem>
+                              <SelectItem value="user">User</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        {/* Permission Matrix */}
+                        <div className="border rounded-lg p-4">
+                          <h4 className="font-medium mb-3">Menu Access Permissions</h4>
+                          <div className="space-y-3">
+                            {[
+                              { name: "Student Applications", key: "applications" },
+                              { name: "General Inquiries", key: "inquiries" },
+                              { name: "English Test Books", key: "english-books" },
+                              { name: "Consultations", key: "consultations" },
+                              { name: "Document Management", key: "documents" },
+                              { name: "User Management", key: "users" },
+                              { name: "Notice Board", key: "notices" },
+                              { name: "Notifications", key: "notifications" },
+                              { name: "Communication", key: "communication" },
+                              { name: "User Roles", key: "user-roles" },
+                            ].map((menu) => (
+                              <div key={menu.key} className="flex items-center justify-between p-2 border rounded">
+                                <span className="font-medium">{menu.name}</span>
+                                <div className="flex items-center gap-4">
+                                  <div className="flex items-center space-x-2">
+                                    <input
+                                      type="checkbox"
+                                      id={`${menu.key}-view`}
+                                      className="rounded border-gray-300"
+                                    />
+                                    <Label htmlFor={`${menu.key}-view`} className="text-sm">View</Label>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <input
+                                      type="checkbox"
+                                      id={`${menu.key}-create`}
+                                      className="rounded border-gray-300"
+                                    />
+                                    <Label htmlFor={`${menu.key}-create`} className="text-sm">Create</Label>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <input
+                                      type="checkbox"
+                                      id={`${menu.key}-edit`}
+                                      className="rounded border-gray-300"
+                                    />
+                                    <Label htmlFor={`${menu.key}-edit`} className="text-sm">Edit</Label>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <input
+                                      type="checkbox"
+                                      id={`${menu.key}-delete`}
+                                      className="rounded border-gray-300"
+                                    />
+                                    <Label htmlFor={`${menu.key}-delete`} className="text-sm">Delete</Label>
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                          <Button className="w-full mt-4">Save Permissions</Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* User Role Assignments */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <User className="h-5 w-5" />
+                      User Role Assignments
+                    </CardTitle>
+                    <CardDescription>
+                      Assign roles to users and manage their permissions
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-lg font-semibold">Current Assignments</h3>
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <Button>Assign Role to User</Button>
+                          </DialogTrigger>
+                          <DialogContent className="max-w-md">
+                            <DialogHeader>
+                              <DialogTitle>Assign Role to User</DialogTitle>
+                              <DialogDescription>
+                                Select a user and assign them a role
+                              </DialogDescription>
+                            </DialogHeader>
+                            <div className="space-y-4">
+                              <div>
+                                <Label htmlFor="selectUser">Select User</Label>
+                                <Select>
+                                  <SelectTrigger>
+                                    <SelectValue placeholder="Choose a user" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="user1">John Doe (john@example.com)</SelectItem>
+                                    <SelectItem value="user2">Jane Smith (jane@example.com)</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                              <div>
+                                <Label htmlFor="selectRole">Select Role</Label>
+                                <Select>
+                                  <SelectTrigger>
+                                    <SelectValue placeholder="Choose a role" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="admin">Admin</SelectItem>
+                                    <SelectItem value="user">User</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                              <Button className="w-full">Assign Role</Button>
+                            </div>
+                          </DialogContent>
+                        </Dialog>
+                      </div>
+
+                      {/* User Role Assignments Table */}
+                      <div className="border rounded-lg">
+                        <Table>
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead>User Name</TableHead>
+                              <TableHead>Email</TableHead>
+                              <TableHead>Assigned Roles</TableHead>
+                              <TableHead>Assigned Date</TableHead>
+                              <TableHead>Actions</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            <TableRow>
+                              <TableCell className="font-medium">Admin User</TableCell>
+                              <TableCell>admin@eduvisa.com</TableCell>
+                              <TableCell>
+                                <Badge>Admin</Badge>
+                              </TableCell>
+                              <TableCell>2025-01-01</TableCell>
+                              <TableCell>
+                                <Button variant="outline" size="sm">
+                                  Manage Roles
+                                </Button>
+                              </TableCell>
+                            </TableRow>
+                            <TableRow>
+                              <TableCell className="font-medium">John Doe</TableCell>
+                              <TableCell>john@example.com</TableCell>
+                              <TableCell>
+                                <Badge variant="secondary">User</Badge>
+                              </TableCell>
+                              <TableCell>2025-01-01</TableCell>
+                              <TableCell>
+                                <Button variant="outline" size="sm">
+                                  Manage Roles
+                                </Button>
+                              </TableCell>
+                            </TableRow>
+                          </TableBody>
+                        </Table>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
               </TabsContent>
             </Tabs>
           </div>
