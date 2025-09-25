@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuthState } from "@/hooks/useAuth";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
+import { usePermissions } from "@/hooks/usePermissions";
 import Header from "@/components/header";
 import {
   Card,
@@ -81,6 +82,7 @@ export default function AdminDashboard() {
   const { user, isAuthenticated, isAdmin, isLoading } = useAuthState();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const { hasPermission, isLoading: permissionsLoading } = usePermissions();
   const queryClient = useQueryClient();
 
   const [selectedApplication, setSelectedApplication] =
@@ -1333,22 +1335,43 @@ export default function AdminDashboard() {
 
             <Tabs defaultValue="applications" className="space-y-6">
               <TabsList>
-                <TabsTrigger value="applications">
-                  Student Applications
-                </TabsTrigger>
-                <TabsTrigger value="inquiries">General Inquiries</TabsTrigger>
-                <TabsTrigger value="english-books">
-                  English Test Books
-                </TabsTrigger>
-                <TabsTrigger value="consultations">Consultations</TabsTrigger>
-                <TabsTrigger value="documents">Document Management</TabsTrigger>
-                <TabsTrigger value="users">User Management</TabsTrigger>
-                <TabsTrigger value="notices">Notice Board</TabsTrigger>
-                <TabsTrigger value="notifications">Notifications</TabsTrigger>
-                <TabsTrigger value="communication">Communication</TabsTrigger>
-                <TabsTrigger value="user-roles">User Roles</TabsTrigger>
+                {hasPermission('applications') && (
+                  <TabsTrigger value="applications">
+                    Student Applications
+                  </TabsTrigger>
+                )}
+                {hasPermission('inquiries') && (
+                  <TabsTrigger value="inquiries">General Inquiries</TabsTrigger>
+                )}
+                {hasPermission('english-books') && (
+                  <TabsTrigger value="english-books">
+                    English Test Books
+                  </TabsTrigger>
+                )}
+                {hasPermission('consultations') && (
+                  <TabsTrigger value="consultations">Consultations</TabsTrigger>
+                )}
+                {hasPermission('documents') && (
+                  <TabsTrigger value="documents">Document Management</TabsTrigger>
+                )}
+                {hasPermission('users') && (
+                  <TabsTrigger value="users">User Management</TabsTrigger>
+                )}
+                {hasPermission('notices') && (
+                  <TabsTrigger value="notices">Notice Board</TabsTrigger>
+                )}
+                {hasPermission('notifications') && (
+                  <TabsTrigger value="notifications">Notifications</TabsTrigger>
+                )}
+                {hasPermission('communication') && (
+                  <TabsTrigger value="communication">Communication</TabsTrigger>
+                )}
+                {hasPermission('user-roles') && (
+                  <TabsTrigger value="user-roles">User Roles</TabsTrigger>
+                )}
               </TabsList>
 
+              {hasPermission('applications') && (
               <TabsContent value="applications" className="space-y-4">
                 <Card>
                   <CardHeader>
@@ -1592,7 +1615,9 @@ export default function AdminDashboard() {
                   </CardContent>
                 </Card>
               </TabsContent>
+              )}
 
+              {hasPermission('inquiries') && (
               <TabsContent value="inquiries" className="space-y-4">
                 <Card>
                   <CardHeader>
@@ -1852,7 +1877,9 @@ export default function AdminDashboard() {
                   </CardContent>
                 </Card>
               </TabsContent>
+              )}
 
+              {hasPermission('english-books') && (
               <TabsContent value="english-books" className="space-y-4">
                 <Card>
                   <CardHeader>
@@ -1977,7 +2004,9 @@ export default function AdminDashboard() {
                   </CardContent>
                 </Card>
               </TabsContent>
+              )}
 
+              {hasPermission('consultations') && (
               <TabsContent value="consultations" className="space-y-4">
                 <Card>
                   <CardHeader>
@@ -2223,7 +2252,9 @@ export default function AdminDashboard() {
                   </CardContent>
                 </Card>
               </TabsContent>
+              )}
 
+              {hasPermission('documents') && (
               <TabsContent value="documents" className="space-y-4">
                 <Card>
                   <CardHeader>
@@ -2945,7 +2976,9 @@ export default function AdminDashboard() {
                   </CardContent>
                 </Card>
               </TabsContent>
+              )}
 
+              {hasPermission('users') && (
               <TabsContent value="users" className="space-y-6">
                 <Card>
                   <CardHeader>
@@ -3399,7 +3432,9 @@ export default function AdminDashboard() {
                   </DialogContent>
                 </Dialog>
               </TabsContent>
+              )}
 
+              {hasPermission('notices') && (
               <TabsContent value="notices" className="space-y-4">
                 <Card>
                   <CardHeader>
@@ -3677,7 +3712,9 @@ export default function AdminDashboard() {
                   </Dialog>
                 )}
               </TabsContent>
+              )}
 
+              {hasPermission('notifications') && (
               <TabsContent value="notifications" className="space-y-6">
                 {/* Send User Notification Card */}
                 <Card>
@@ -4136,7 +4173,9 @@ export default function AdminDashboard() {
                   </DialogContent>
                 </Dialog>
               </TabsContent>
+              )}
 
+              {hasPermission('communication') && (
               <TabsContent value="communication" className="space-y-6">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Conversations List */}
@@ -4458,7 +4497,10 @@ export default function AdminDashboard() {
                 </div>
               </TabsContent>
 
+              )}
+
               {/* User Roles Management Tab */}
+              {hasPermission('user-roles') && (
               <TabsContent value="user-roles" className="space-y-6">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {/* User Roles Management */}
@@ -4769,6 +4811,7 @@ export default function AdminDashboard() {
                   </CardContent>
                 </Card>
               </TabsContent>
+              )}
             </Tabs>
           </div>
         </div>
