@@ -1834,7 +1834,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteUserRole(id: number): Promise<boolean> {
     const result = await db.delete(userRoles).where(eq(userRoles.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   async setDefaultRole(id: number): Promise<boolean> {
@@ -1845,7 +1845,7 @@ export class DatabaseStorage implements IStorage {
       .update(userRoles)
       .set({ isDefault: true })
       .where(eq(userRoles.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   // Menu Permissions implementations
@@ -1883,7 +1883,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteMenuPermission(id: number): Promise<boolean> {
     const result = await db.delete(menuPermissions).where(eq(menuPermissions.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   // Role Permissions implementations
@@ -1913,12 +1913,12 @@ export class DatabaseStorage implements IStorage {
 
   async deleteRolePermission(id: number): Promise<boolean> {
     const result = await db.delete(rolePermissions).where(eq(rolePermissions.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   async deleteAllRolePermissions(roleId: number): Promise<boolean> {
     const result = await db.delete(rolePermissions).where(eq(rolePermissions.roleId, roleId));
-    return result.rowCount >= 0;
+    return (result.rowCount ?? 0) >= 0;
   }
 
   // User Role Assignments implementations
@@ -1946,7 +1946,7 @@ export class DatabaseStorage implements IStorage {
           eq(userRoleAssignments.roleId, roleId)
         )
       );
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   async getUserPermissions(userId: number): Promise<MenuPermission[]> {

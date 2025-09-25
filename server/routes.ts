@@ -4133,6 +4133,352 @@ Generated on: ${new Date().toLocaleString()}
     },
   );
 
+  // =======================
+  // ROLE MANAGEMENT ROUTES
+  // =======================
+
+  // User Roles Management
+  app.get(
+    "/api/admin/user-roles",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const roles = await storage.getAllUserRoles();
+        res.json({ success: true, roles });
+      } catch (error) {
+        console.error("Failed to get user roles:", error);
+        res.status(500).json({ success: false, message: "Failed to get user roles" });
+      }
+    }
+  );
+
+  app.post(
+    "/api/admin/user-roles",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const role = await storage.createUserRole(req.body);
+        res.status(201).json({ success: true, role });
+      } catch (error) {
+        console.error("Failed to create user role:", error);
+        res.status(500).json({ success: false, message: "Failed to create user role" });
+      }
+    }
+  );
+
+  app.get(
+    "/api/admin/user-roles/:id",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const role = await storage.getUserRole(parseInt(req.params.id));
+        if (!role) {
+          return res.status(404).json({ success: false, message: "Role not found" });
+        }
+        res.json({ success: true, role });
+      } catch (error) {
+        console.error("Failed to get user role:", error);
+        res.status(500).json({ success: false, message: "Failed to get user role" });
+      }
+    }
+  );
+
+  app.put(
+    "/api/admin/user-roles/:id",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const role = await storage.updateUserRole(parseInt(req.params.id), req.body);
+        if (!role) {
+          return res.status(404).json({ success: false, message: "Role not found" });
+        }
+        res.json({ success: true, role });
+      } catch (error) {
+        console.error("Failed to update user role:", error);
+        res.status(500).json({ success: false, message: "Failed to update user role" });
+      }
+    }
+  );
+
+  app.delete(
+    "/api/admin/user-roles/:id",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const success = await storage.deleteUserRole(parseInt(req.params.id));
+        if (!success) {
+          return res.status(404).json({ success: false, message: "Role not found" });
+        }
+        res.json({ success: true, message: "Role deleted successfully" });
+      } catch (error) {
+        console.error("Failed to delete user role:", error);
+        res.status(500).json({ success: false, message: "Failed to delete user role" });
+      }
+    }
+  );
+
+  app.post(
+    "/api/admin/user-roles/:id/set-default",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const success = await storage.setDefaultRole(parseInt(req.params.id));
+        if (!success) {
+          return res.status(404).json({ success: false, message: "Role not found" });
+        }
+        res.json({ success: true, message: "Default role set successfully" });
+      } catch (error) {
+        console.error("Failed to set default role:", error);
+        res.status(500).json({ success: false, message: "Failed to set default role" });
+      }
+    }
+  );
+
+  // Menu Permissions Management
+  app.get(
+    "/api/admin/menu-permissions",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const permissions = await storage.getAllMenuPermissions();
+        res.json({ success: true, permissions });
+      } catch (error) {
+        console.error("Failed to get menu permissions:", error);
+        res.status(500).json({ success: false, message: "Failed to get menu permissions" });
+      }
+    }
+  );
+
+  app.post(
+    "/api/admin/menu-permissions",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const permission = await storage.createMenuPermission(req.body);
+        res.status(201).json({ success: true, permission });
+      } catch (error) {
+        console.error("Failed to create menu permission:", error);
+        res.status(500).json({ success: false, message: "Failed to create menu permission" });
+      }
+    }
+  );
+
+  app.put(
+    "/api/admin/menu-permissions/:id",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const permission = await storage.updateMenuPermission(parseInt(req.params.id), req.body);
+        if (!permission) {
+          return res.status(404).json({ success: false, message: "Permission not found" });
+        }
+        res.json({ success: true, permission });
+      } catch (error) {
+        console.error("Failed to update menu permission:", error);
+        res.status(500).json({ success: false, message: "Failed to update menu permission" });
+      }
+    }
+  );
+
+  app.delete(
+    "/api/admin/menu-permissions/:id",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const success = await storage.deleteMenuPermission(parseInt(req.params.id));
+        if (!success) {
+          return res.status(404).json({ success: false, message: "Permission not found" });
+        }
+        res.json({ success: true, message: "Permission deleted successfully" });
+      } catch (error) {
+        console.error("Failed to delete menu permission:", error);
+        res.status(500).json({ success: false, message: "Failed to delete menu permission" });
+      }
+    }
+  );
+
+  // Role Permissions Management
+  app.get(
+    "/api/admin/role-permissions/:roleId",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const permissions = await storage.getRolePermissions(parseInt(req.params.roleId));
+        res.json({ success: true, permissions });
+      } catch (error) {
+        console.error("Failed to get role permissions:", error);
+        res.status(500).json({ success: false, message: "Failed to get role permissions" });
+      }
+    }
+  );
+
+  app.post(
+    "/api/admin/role-permissions",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const rolePermission = await storage.createRolePermission(req.body);
+        res.status(201).json({ success: true, rolePermission });
+      } catch (error) {
+        console.error("Failed to create role permission:", error);
+        res.status(500).json({ success: false, message: "Failed to create role permission" });
+      }
+    }
+  );
+
+  app.put(
+    "/api/admin/role-permissions/:id",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const rolePermission = await storage.updateRolePermission(parseInt(req.params.id), req.body);
+        if (!rolePermission) {
+          return res.status(404).json({ success: false, message: "Role permission not found" });
+        }
+        res.json({ success: true, rolePermission });
+      } catch (error) {
+        console.error("Failed to update role permission:", error);
+        res.status(500).json({ success: false, message: "Failed to update role permission" });
+      }
+    }
+  );
+
+  app.delete(
+    "/api/admin/role-permissions/:id",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const success = await storage.deleteRolePermission(parseInt(req.params.id));
+        if (!success) {
+          return res.status(404).json({ success: false, message: "Role permission not found" });
+        }
+        res.json({ success: true, message: "Role permission deleted successfully" });
+      } catch (error) {
+        console.error("Failed to delete role permission:", error);
+        res.status(500).json({ success: false, message: "Failed to delete role permission" });
+      }
+    }
+  );
+
+  // Bulk update role permissions - for setting all permissions for a role at once
+  app.post(
+    "/api/admin/role-permissions/bulk-update/:roleId",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const roleId = parseInt(req.params.roleId);
+        const { permissions } = req.body; // Array of permission objects
+        
+        // First, delete all existing permissions for this role
+        await storage.deleteAllRolePermissions(roleId);
+        
+        // Then create new permissions
+        const newPermissions = [];
+        for (const permission of permissions) {
+          const newRolePermission = await storage.createRolePermission({
+            roleId: roleId,
+            permissionId: permission.permissionId,
+            canView: permission.canView || false,
+            canCreate: permission.canCreate || false,
+            canEdit: permission.canEdit || false,
+            canDelete: permission.canDelete || false,
+          });
+          newPermissions.push(newRolePermission);
+        }
+        
+        res.json({ success: true, permissions: newPermissions });
+      } catch (error) {
+        console.error("Failed to bulk update role permissions:", error);
+        res.status(500).json({ success: false, message: "Failed to bulk update role permissions" });
+      }
+    }
+  );
+
+  // User Role Assignments Management
+  app.get(
+    "/api/admin/user-role-assignments/:userId",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const assignments = await storage.getUserRoleAssignments(parseInt(req.params.userId));
+        res.json({ success: true, assignments });
+      } catch (error) {
+        console.error("Failed to get user role assignments:", error);
+        res.status(500).json({ success: false, message: "Failed to get user role assignments" });
+      }
+    }
+  );
+
+  app.post(
+    "/api/admin/user-role-assignments",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const assignment = await storage.assignUserRole({
+          ...req.body,
+          assignedBy: req.user!.id
+        });
+        res.status(201).json({ success: true, assignment });
+      } catch (error) {
+        console.error("Failed to assign user role:", error);
+        res.status(500).json({ success: false, message: "Failed to assign user role" });
+      }
+    }
+  );
+
+  app.delete(
+    "/api/admin/user-role-assignments/:userId/:roleId",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const success = await storage.removeUserRole(
+          parseInt(req.params.userId),
+          parseInt(req.params.roleId)
+        );
+        if (!success) {
+          return res.status(404).json({ success: false, message: "Assignment not found" });
+        }
+        res.json({ success: true, message: "User role removed successfully" });
+      } catch (error) {
+        console.error("Failed to remove user role:", error);
+        res.status(500).json({ success: false, message: "Failed to remove user role" });
+      }
+    }
+  );
+
+  // Get user permissions - for checking what menus a user can access
+  app.get(
+    "/api/user/permissions",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const permissions = await storage.getUserPermissions(req.user!.id);
+        res.json({ success: true, permissions });
+      } catch (error) {
+        console.error("Failed to get user permissions:", error);
+        res.status(500).json({ success: false, message: "Failed to get user permissions" });
+      }
+    }
+  );
+
   const httpServer = createServer(app);
 
   // TODO: WebSocket server for real-time chat (temporarily disabled due to Vite conflict)
