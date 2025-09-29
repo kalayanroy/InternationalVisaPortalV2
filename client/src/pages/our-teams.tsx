@@ -25,8 +25,8 @@ import rafi from "@assets/Rafi.jpg";
 import maruf from "@assets/Maruf_image.jpg";
 import forahd from "@assets/Forhad.jpg";
 import arafat from "@assets/Arafat.jpeg";
-import andrew from "@assets/andrew.jpeg";
-import dulith from "@assets/Dulith.jpeg";
+import andrew from "@assets/Andrew_Simons.jpeg";
+import dulith from "@assets/Dulith_Sangakkara.jpeg";
 import shimul from "@assets/shimalDas.jpeg";
 
 import heroImageDesktop from "@assets/Our-team-2.jpg";
@@ -93,6 +93,7 @@ export default function OurTeams() {
       ],
       languages: ["English", "Bengali"],
       gradientColor: "from-teal-500 to-green-500",
+      active: true,
     },
     {
       name: "Xavier Lefebvre",
@@ -114,6 +115,7 @@ export default function OurTeams() {
       achievements: ["MIT Graduate", "Built 15+ Platforms"],
       languages: ["English", "German", "Japanese"],
       gradientColor: "from-blue-500 to-teal-500",
+      active: true,
     },
     {
       name: "Andrew Simons",
@@ -134,6 +136,7 @@ export default function OurTeams() {
       achievements: ["MIT Graduate", "Built 15+ Platforms"],
       languages: ["English"],
       gradientColor: "from-blue-500 to-teal-500",
+      active: true,
     },
     {
       name: "Dulith Sangakkara",
@@ -149,6 +152,7 @@ export default function OurTeams() {
       achievements: ["MIT Graduate", "Built 15+ Platforms"],
       languages: ["English"],
       gradientColor: "from-blue-500 to-teal-500",
+      active: true,
     },
 
     {
@@ -174,6 +178,7 @@ export default function OurTeams() {
       ],
       languages: ["English", "Bengali"],
       gradientColor: "from-purple-500 to-teal-500",
+      active: false,
     },
     {
       name: "Mohammed Rafi",
@@ -198,6 +203,7 @@ export default function OurTeams() {
       ],
       languages: ["English", "Bengali"],
       gradientColor: "from-teal-600 to-green-600",
+      active: true,
     },
 
     {
@@ -222,6 +228,7 @@ export default function OurTeams() {
       ],
       languages: ["English", "Bengali"],
       gradientColor: "from-green-500 to-teal-500",
+      active: true,
     },
     {
       name: "Shimul Das",
@@ -246,6 +253,7 @@ export default function OurTeams() {
       ],
       languages: ["English", "Bengali"],
       gradientColor: "from-green-500 to-teal-500",
+      active: true,
     },
   ];
 
@@ -328,88 +336,90 @@ export default function OurTeams() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-              {teamMembers.map((member, index) => (
-                <Card
-                  key={index}
-                  className="bg-white border-0 shadow-lg hover:shadow-xl transition-all duration-300 group overflow-hidden"
-                >
-                  <CardContent className="p-0">
-                    {/* Header with Gradient Background */}
-                    <div
-                      className={`bg-gradient-to-br ${member.gradientColor} h-20 relative`}
-                    >
-                      <div className="absolute -bottom-10 left-1/2 transform -translate-x-1/2">
-                        <img
-                          src={member.image}
-                          alt={member.name}
-                          className="w-20 h-28 rounded-full border-4 border-white object-cover shadow-lg group-hover:scale-110 transition-transform duration-300"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="pt-12 p-6 text-center">
-                      {/* Name & Position */}
-                      <h3 className="text-xl font-bold text-gray-900 mb-1">
-                        {member.name}
-                      </h3>
-                      <p className="text-teal-600 font-semibold mb-2">
-                        {member.position}
-                      </p>
-                      <Badge
-                        variant="secondary"
-                        className="bg-teal-50 text-teal-700 mb-4"
+              {teamMembers.map((member, index) =>
+                // Conditionally render active team members only
+                !member.active ? null : (
+                  <Card
+                    key={index}
+                    className="bg-white border-0 shadow-lg hover:shadow-xl transition-all duration-300 group overflow-hidden"
+                  >
+                    <CardContent className="p-0">
+                      {/* Header with Gradient Background */}
+                      <div
+                        className={`bg-gradient-to-br ${member.gradientColor} h-20 relative`}
                       >
-                        {member.department}
-                      </Badge>
-
-                      {/* Bio */}
-                      <p className="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-4">
-                        {member.bio}
-                      </p>
-
-                      {/* Experience & Location */}
-                      <div className="flex items-center justify-between text-xs text-gray-500 mb-4">
-                        <div className="flex items-center">
-                          <Clock className="w-3 h-3 mr-1" />
-                          {member.experience}
-                        </div>
-                        <div className="flex items-center">
-                          <MapPin className="w-3 h-3 mr-1" />
-                          {member.location}
+                        <div className="absolute -bottom-10 left-1/2 transform -translate-x-1/2">
+                          <img
+                            src={member.image}
+                            alt={member.name}
+                            className="w-20 h-28 rounded-full border-4 border-white object-cover shadow-lg group-hover:scale-110 transition-transform duration-300"
+                          />
                         </div>
                       </div>
 
-                      {/* Expertise Tags */}
-                      <div className="mb-6">
-                        <p className="text-xs font-semibold text-gray-700 mb-2">
-                          Expertise:
+                      {/* Content */}
+                      <div className="pt-12 p-6 text-center">
+                        {/* Name & Position */}
+                        <h3 className="text-xl font-bold text-gray-900 mb-1">
+                          {member.name}
+                        </h3>
+                        <p className="text-teal-600 font-semibold mb-2">
+                          {member.position}
                         </p>
-                        <div className="flex flex-wrap gap-1 justify-center">
-                          {member.expertise
-                            .slice(0, 3)
-                            .map((skill, skillIndex) => (
-                              <Badge
-                                key={skillIndex}
-                                variant="outline"
-                                className="text-xs border-teal-200 text-teal-700"
-                              >
-                                {skill}
-                              </Badge>
-                            ))}
-                          {member.expertise.length > 3 && (
-                            <Badge
-                              variant="outline"
-                              className="text-xs border-gray-200 text-gray-500"
-                            >
-                              +{member.expertise.length - 3} more
-                            </Badge>
-                          )}
-                        </div>
-                      </div>
+                        <Badge
+                          variant="secondary"
+                          className="bg-teal-50 text-teal-700 mb-4"
+                        >
+                          {member.department}
+                        </Badge>
 
-                      {/* Key Achievements */}
-                      {/*<div className="mb-6">
+                        {/* Bio */}
+                        <p className="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-4">
+                          {member.bio}
+                        </p>
+
+                        {/* Experience & Location */}
+                        <div className="flex items-center justify-between text-xs text-gray-500 mb-4">
+                          <div className="flex items-center">
+                            <Clock className="w-3 h-3 mr-1" />
+                            {member.experience}
+                          </div>
+                          <div className="flex items-center">
+                            <MapPin className="w-3 h-3 mr-1" />
+                            {member.location}
+                          </div>
+                        </div>
+
+                        {/* Expertise Tags */}
+                        <div className="mb-6">
+                          <p className="text-xs font-semibold text-gray-700 mb-2">
+                            Expertise:
+                          </p>
+                          <div className="flex flex-wrap gap-1 justify-center">
+                            {member.expertise
+                              .slice(0, 3)
+                              .map((skill, skillIndex) => (
+                                <Badge
+                                  key={skillIndex}
+                                  variant="outline"
+                                  className="text-xs border-teal-200 text-teal-700"
+                                >
+                                  {skill}
+                                </Badge>
+                              ))}
+                            {member.expertise.length > 3 && (
+                              <Badge
+                                variant="outline"
+                                className="text-xs border-gray-200 text-gray-500"
+                              >
+                                +{member.expertise.length - 3} more
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Key Achievements */}
+                        {/*<div className="mb-6">
                         <p className="text-xs font-semibold text-gray-700 mb-2">
                           Key Achievements:
                         </p>
@@ -428,8 +438,8 @@ export default function OurTeams() {
                         </div>
                       </div>*/}
 
-                      {/* Languages */}
-                      {/*<div className="mb-6">
+                        {/* Languages */}
+                        {/*<div className="mb-6">
                         <p className="text-xs font-semibold text-gray-700 mb-2">
                           Languages:
                         </p>
@@ -445,18 +455,18 @@ export default function OurTeams() {
                         </div>
                       </div>*/}
 
-                      {/* Contact Information */}
-                      <div className="border-t pt-4 space-y-2">
-                        <div className="flex items-center justify-center text-xs text-gray-600">
-                          <Mail className="w-3 h-3 mr-2 text-teal-500" />
-                          <a
-                            href={`mailto:${member.email}`}
-                            className="hover:text-teal-600"
-                          >
-                            {member.email}
-                          </a>
-                        </div>
-                        {/*<div className="flex items-center justify-center text-xs text-gray-600">
+                        {/* Contact Information */}
+                        <div className="border-t pt-4 space-y-2">
+                          <div className="flex items-center justify-center text-xs text-gray-600">
+                            <Mail className="w-3 h-3 mr-2 text-teal-500" />
+                            <a
+                              href={`mailto:${member.email}`}
+                              className="hover:text-teal-600"
+                            >
+                              {member.email}
+                            </a>
+                          </div>
+                          {/*<div className="flex items-center justify-center text-xs text-gray-600">
                           <Phone className="w-3 h-3 mr-2 text-teal-500" />
                           <a
                             href={`tel:${member.phone}`}
@@ -465,11 +475,12 @@ export default function OurTeams() {
                             {member.phone}
                           </a>
                         </div>*/}
+                        </div>
                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+                    </CardContent>
+                  </Card>
+                ),
+              )}
             </div>
           </div>
         </div>

@@ -53,7 +53,7 @@ import CountryUniversities from "@/pages/country-universities";
 import NotFound from "@/pages/not-found";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
-import AdminDashboard from "@/pages/admin-dashboard1";
+import AdminDashboard from "@/pages/admin-dashboard";
 import UserDashboard from "@/pages/user-dashboard";
 import StudentPortal from "@/pages/student-portal";
 import StudentPortalView from "@/pages/student-portal-view";

@@ -1,9 +1,9 @@
-import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useEffect, useState } from "react";
 import {
   Select,
   SelectContent,
@@ -29,6 +29,43 @@ import {
 import type { InsertContactInquiry } from "@shared/schema";
 
 export default function Contact() {
+  const [isMobile, setIsMobile] = useState(false);
+  const [backgroundStyles, setBackgroundStyles] = useState({});
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Set responsive background styles for optimal viewing
+    const updateBackgroundStyles = () => {
+      const width = window.innerWidth;
+      const mobile = width <= 768;
+      setIsMobile(mobile);
+
+      if (mobile) {
+        // Mobile: Use contain to show full image without cropping
+        setBackgroundStyles({
+          backgroundSize: "cover",
+          backgroundPosition: "center center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "scroll",
+        });
+      } else {
+        // Desktop: Use cover for cinematic effect
+        setBackgroundStyles({
+          backgroundSize: "cover",
+          backgroundPosition: "center 30%",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "scroll",
+        });
+      }
+    };
+
+    updateBackgroundStyles();
+    window.addEventListener("resize", updateBackgroundStyles);
+
+    return () => window.removeEventListener("resize", updateBackgroundStyles);
+  }, []);
+
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     fullName: "",
@@ -99,7 +136,7 @@ export default function Contact() {
   return (
     <section id="contact" className="bg-gray-50 py-8 px-4">
       <div className="max-w-6xl mx-auto w-full bg-white rounded-2xl shadow-2xl overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[600px]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[600px]  mt-[100px]">
           {/* Left Panel - Teal Contact Information */}
           <div className="bg-teal-500 text-white p-8 lg:p-12 flex flex-col justify-between">
             <div>
