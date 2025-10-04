@@ -28,6 +28,7 @@ import arafat from "@assets/Arafat.jpeg";
 import andrew from "@assets/Andrew_Simons.jpeg";
 import dulith from "@assets/Dulith_Sangakkara.jpeg";
 import shimul from "@assets/shimalDas.jpeg";
+import xavier from "@assets/Xavier.jpeg";
 
 import heroImageDesktop from "@assets/Our-team-2.jpg";
 import heroImageMobile from "@assets/Our_Team512.jpg";
@@ -99,8 +100,7 @@ export default function OurTeams() {
       name: "Xavier Lefebvre",
       position: "Director of Sales & Marketing",
       department: "International Sales & Marketing",
-      image:
-        "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop&crop=face",
+      image: xavier,
       bio: "Xavier brings a wealth of international experience in sales and marketing within the education sector. He develops strategic initiatives that expand DTR Consultation’s reach, build strong institutional partnerships, and connect students with opportunities worldwide.",
       expertise: [
         "Policy Analysis",
