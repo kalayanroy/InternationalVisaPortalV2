@@ -81,6 +81,8 @@ import TermsConditions from "@/pages/terms-conditions";
 import CookiePolicy from "@/pages/cookie-policy";
 import NewCountry from "@/pages/new-country";
 import MissionVision from "@/pages/mission-vision";
+import EmployerNominationScheme from "@/pages/employer-nomination-scheme";
+import SkillsInDemandVisa from "@/pages/skills-in-demand-visa";
 import CustomN8NChat from "@/components/CustomN8NChat";
 import ZapierChat from "@/components/ZapierChat";
 function Router() {
@@ -166,6 +168,9 @@ function Router() {
       />
       <Route path="/demonavigation" component={DemoNavigation} />
       <Route path="/mission-vision" component={MissionVision} />
+      <Route path="/employer-nomination-scheme" component={EmployerNominationScheme} />
+      <Route path="/skills-in-demand-visa" component={SkillsInDemandVisa} />
+      <Route path="/subclass-482" component={SkillsInDemandVisa} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -3,6 +3,10 @@
 ## Overview
 EduVisa Global is a comprehensive full-stack web application designed to assist international students with university applications and the visa process. It provides information on universities worldwide, application guidance, and expert consultation services for student visas. The platform aims to streamline the complex process of studying abroad for international students, offering a clear business vision to simplify international education access and tap into a significant market of aspiring global students.
 
+## Recent Changes
+### October 5, 2025
+- **Skills in Demand Visa (Subclass 482) Page**: Created comprehensive, modern page for Australian Subclass 482 visa with detailed information on all four streams (Core Skills, Specialist Skills, Labour Agreement, Subsequent Entrant), December 2024 updates, eligibility requirements, and interactive tabs/accordions. Includes costs table, salary thresholds, key benefits, and common refusal reasons. Routes: `/skills-in-demand-visa` and `/subclass-482`.
+
 ## User Preferences
 - Preferred communication style: Simple, everyday language
 - Font Requirements: Use "Gotham Narrow A, Gotham Narrow B" font family throughout the website

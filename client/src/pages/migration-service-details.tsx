@@ -1645,7 +1645,14 @@ export default function MigrationServiceDetails() {
         </div>
 
         {/* Header Section */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 py-8 h-[40vh] lg:h-auto">
+        <div
+          className="relative bg-gradient-to-r from-blue-50 to-indigo-50 flex items-center"
+          style={{
+            minHeight: isMobile ? "45vh" : "40vh",
+            paddingTop: isMobile ? "4rem" : "3rem", // navbar height offset
+            ...backgroundStyles,
+          }}
+        >
           <div className="max-w-7xl mx-auto px-6 lg:px-8 h-full flex items-center">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
               {/* Left Content */}
