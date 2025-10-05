@@ -22,8 +22,8 @@ export default function CustomN8NChat() {
       /* Vector Popup Assistant */
       .vector-popup {
         position: fixed;
-        bottom: 120px;
-        right: 20px;
+        bottom: 15px;
+        right: 80px;
         width: 380px;
         background: #ffffff;
         border-radius: 20px;

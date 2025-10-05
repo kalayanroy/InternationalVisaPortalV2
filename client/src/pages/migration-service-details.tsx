@@ -335,11 +335,11 @@ const migrationDetails = {
     additionalCosts: [],
   },
   "subclass-482-visa": {
-    name: "Temporary Skill Shortage Visa (Subclass 482)",
-    category: "Temporary Visa",
+    name: "Skills in Demand Visa (Subclass 482)",
+    category: "SID Visa",
     badges: ["SKILLS SHORTAGE", "EMPLOYER SPONSORED"],
     description:
-      "A temporary visa that allows skilled workers to work in Australia for an approved sponsor for up to 4 years.",
+      "The Subclass 482 Skills in Demand (SID) visa is a temporary work visa that allows Australian employers to sponsor overseas skilled workers when no suitably skilled Australian worker is available. Formerly known as the Temporary Skill Shortage (TSS) visa, it was rebranded and updated on December 7, 2024, under Australia's new Migration Strategy.",
     processingTime: "2-5 months",
     cost: "$1,330-$2,770",
     streams: [

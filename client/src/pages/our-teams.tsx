@@ -178,7 +178,7 @@ export default function OurTeams() {
       ],
       languages: ["English", "Bengali"],
       gradientColor: "from-purple-500 to-teal-500",
-      active: false,
+      active: true,
     },
     {
       name: "Mohammed Rafi",
