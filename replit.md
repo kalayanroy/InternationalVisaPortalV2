@@ -4,6 +4,9 @@
 EduVisa Global is a comprehensive full-stack web application designed to assist international students with university applications and the visa process. It provides information on universities worldwide, application guidance, and expert consultation services for student visas. The platform aims to streamline the complex process of studying abroad for international students, offering a clear business vision to simplify international education access and tap into a significant market of aspiring global students.
 
 ## Recent Changes
+### October 6, 2025
+- **Sponsor (Employer) Obligations Section Added**: Added comprehensive employer eligibility and obligations section to Skills in Demand Visa page covering all 4 stages: (1) Approved Sponsor Status with business requirements and compliance history, (2) Labour Market Testing with LMT requirements and exemptions, (3) Salary/Financial Capacity including SAF levy and market rate protection, (4) Ongoing Obligations including wage protection, notification duties, record keeping, and sanctions. Includes "Partnership Principle" summary with modern tabbed interface and color-coded warnings.
+
 ### October 5, 2025
 - **Skills in Demand Visa (Subclass 482) Page**: Created comprehensive, modern page for Australian Subclass 482 visa with detailed information on all four streams (Core Skills, Specialist Skills, Labour Agreement, Subsequent Entrant), December 2024 updates, eligibility requirements, and interactive tabs/accordions. Includes costs table, salary thresholds, key benefits, and common refusal reasons. Routes: `/skills-in-demand-visa` and `/subclass-482`.
 
