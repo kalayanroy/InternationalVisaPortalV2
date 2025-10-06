@@ -366,10 +366,7 @@ export default function Header() {
                     </button>
                     <button
                       onClick={() =>
-                        handleNavigation(
-                          "/migration-service/subclass-482-visa",
-                          "Visa-482",
-                        )
+                        handleNavigation("/skills-in-demand-visa", "Visa-482")
                       }
                       className="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2] flex items-center justify-between"
                       disabled={loadingNav === "Visa-482"}

@@ -4,14 +4,19 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { 
-  ArrowLeft, 
-  CheckCircle, 
-  Clock, 
-  Users, 
-  FileText, 
-  DollarSign, 
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
+  ArrowLeft,
+  CheckCircle,
+  Clock,
+  Users,
+  FileText,
+  DollarSign,
   Globe,
   TrendingUp,
   Briefcase,
@@ -21,7 +26,7 @@ import {
   Award,
   Zap,
   Heart,
-  Target
+  Target,
 } from "lucide-react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -39,11 +44,17 @@ export default function SkillsInDemandVisa() {
         <div className="bg-white border-b shadow-sm">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex items-center space-x-2 text-sm">
-              <Link href="/migration-service" className="text-teal-600 hover:text-teal-700 transition-colors" data-testid="link-migration-service">
+              <Link
+                href="/migration-service"
+                className="text-teal-600 hover:text-teal-700 transition-colors"
+                data-testid="link-migration-service"
+              >
                 Migration Services
               </Link>
               <span className="text-gray-400">/</span>
-              <span className="text-gray-900 font-medium">Skills in Demand Visa (Subclass 482)</span>
+              <span className="text-gray-900 font-medium">
+                Skills in Demand Visa (Subclass 482)
+              </span>
             </div>
           </div>
         </div>
@@ -54,13 +65,22 @@ export default function SkillsInDemandVisa() {
             <div className="flex items-center justify-between flex-wrap gap-6">
               <div className="flex-1 min-w-[300px]">
                 <div className="flex items-center space-x-3 mb-4 flex-wrap gap-2">
-                  <Badge className="bg-yellow-400 text-yellow-900 hover:bg-yellow-500" data-testid="badge-updated">
+                  <Badge
+                    className="bg-yellow-400 text-yellow-900 hover:bg-yellow-500"
+                    data-testid="badge-updated"
+                  >
                     UPDATED DEC 2024
                   </Badge>
-                  <Badge className="bg-green-400 text-green-900 hover:bg-green-500" data-testid="badge-temporary">
+                  <Badge
+                    className="bg-green-400 text-green-900 hover:bg-green-500"
+                    data-testid="badge-temporary"
+                  >
                     TEMPORARY VISA
                   </Badge>
-                  <Badge className="bg-blue-400 text-blue-900 hover:bg-blue-500" data-testid="badge-pathway">
+                  <Badge
+                    className="bg-blue-400 text-blue-900 hover:bg-blue-500"
+                    data-testid="badge-pathway"
+                  >
                     PR PATHWAY
                   </Badge>
                 </div>
@@ -69,11 +89,19 @@ export default function SkillsInDemandVisa() {
                 </h1>
                 <p className="text-xl mb-2 text-blue-100">(Subclass 482)</p>
                 <p className="text-lg text-blue-50 max-w-3xl leading-relaxed">
-                  A temporary work visa allowing Australian employers to sponsor overseas skilled workers when no suitably skilled Australian worker is available. Formerly known as the Temporary Skill Shortage (TSS) visa, rebranded December 7, 2024.
+                  A temporary work visa allowing Australian employers to sponsor
+                  overseas skilled workers when no suitably skilled Australian
+                  worker is available. Formerly known as the Temporary Skill
+                  Shortage (TSS) visa, rebranded December 7, 2024.
                 </p>
               </div>
               <Link href="/migration-service">
-                <Button variant="outline" size="lg" className="bg-white text-blue-600 hover:bg-blue-50 border-2 border-white" data-testid="button-back">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="bg-white text-blue-600 hover:bg-blue-50 border-2 border-white"
+                  data-testid="button-back"
+                >
                   <ArrowLeft className="h-5 w-5 mr-2" />
                   Back to Services
                 </Button>
@@ -91,8 +119,12 @@ export default function SkillsInDemandVisa() {
                   <Clock className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">Up to 4-5 Years</h3>
-                  <p className="text-sm text-gray-600">Stay duration for all streams</p>
+                  <h3 className="font-semibold text-gray-900">
+                    Up to 4-5 Years
+                  </h3>
+                  <p className="text-sm text-gray-600">
+                    Stay duration for all streams
+                  </p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
@@ -100,8 +132,12 @@ export default function SkillsInDemandVisa() {
                   <TrendingUp className="h-6 w-6 text-green-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">PR After 2 Years</h3>
-                  <p className="text-sm text-gray-600">Faster pathway to permanency</p>
+                  <h3 className="font-semibold text-gray-900">
+                    PR After 2 Years
+                  </h3>
+                  <p className="text-sm text-gray-600">
+                    Faster pathway to permanency
+                  </p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
@@ -109,8 +145,12 @@ export default function SkillsInDemandVisa() {
                   <Users className="h-6 w-6 text-purple-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">Include Family</h3>
-                  <p className="text-sm text-gray-600">Spouse & children eligible</p>
+                  <h3 className="font-semibold text-gray-900">
+                    Include Family
+                  </h3>
+                  <p className="text-sm text-gray-600">
+                    Spouse & children eligible
+                  </p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
@@ -118,8 +158,12 @@ export default function SkillsInDemandVisa() {
                   <Award className="h-6 w-6 text-orange-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">456 Occupations</h3>
-                  <p className="text-sm text-gray-600">Core Skills Occupation List</p>
+                  <h3 className="font-semibold text-gray-900">
+                    456 Occupations
+                  </h3>
+                  <p className="text-sm text-gray-600">
+                    Core Skills Occupation List
+                  </p>
                 </div>
               </div>
             </div>
@@ -129,10 +173,8 @@ export default function SkillsInDemandVisa() {
         {/* Main Content */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            
             {/* Main Content Area */}
             <div className="lg:col-span-2 space-y-8">
-              
               {/* Costs & Details Section */}
               <Card className="border-2 border-blue-200 shadow-lg">
                 <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50">
@@ -146,31 +188,73 @@ export default function SkillsInDemandVisa() {
                     <table className="w-full">
                       <thead>
                         <tr className="border-b-2 border-gray-200">
-                          <th className="text-left py-3 px-4 font-semibold text-gray-700">Visa Stream</th>
-                          <th className="text-left py-3 px-4 font-semibold text-gray-700">Stay Duration</th>
-                          <th className="text-left py-3 px-4 font-semibold text-gray-700">Cost (AUD)</th>
+                          <th className="text-left py-3 px-4 font-semibold text-gray-700">
+                            Visa Stream
+                          </th>
+                          <th className="text-left py-3 px-4 font-semibold text-gray-700">
+                            Stay Duration
+                          </th>
+                          <th className="text-left py-3 px-4 font-semibold text-gray-700">
+                            Cost (AUD)
+                          </th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100">
                         <tr className="hover:bg-blue-50 transition-colors">
-                          <td className="py-3 px-4 font-medium text-gray-900" data-testid="text-core-stream">Core Skills Stream</td>
-                          <td className="py-3 px-4 text-gray-600">Up to 4 years (5 for HK)</td>
-                          <td className="py-3 px-4 text-gray-900 font-semibold">From $3,115</td>
+                          <td
+                            className="py-3 px-4 font-medium text-gray-900"
+                            data-testid="text-core-stream"
+                          >
+                            Core Skills Stream
+                          </td>
+                          <td className="py-3 px-4 text-gray-600">
+                            Up to 4 years (5 for HK)
+                          </td>
+                          <td className="py-3 px-4 text-gray-900 font-semibold">
+                            From $3,115
+                          </td>
                         </tr>
                         <tr className="hover:bg-purple-50 transition-colors">
-                          <td className="py-3 px-4 font-medium text-gray-900" data-testid="text-specialist-stream">Specialist Skills Stream</td>
-                          <td className="py-3 px-4 text-gray-600">Up to 4 years (5 for HK)</td>
-                          <td className="py-3 px-4 text-gray-900 font-semibold">From $3,115</td>
+                          <td
+                            className="py-3 px-4 font-medium text-gray-900"
+                            data-testid="text-specialist-stream"
+                          >
+                            Specialist Skills Stream
+                          </td>
+                          <td className="py-3 px-4 text-gray-600">
+                            Up to 4 years (5 for HK)
+                          </td>
+                          <td className="py-3 px-4 text-gray-900 font-semibold">
+                            From $3,115
+                          </td>
                         </tr>
                         <tr className="hover:bg-green-50 transition-colors">
-                          <td className="py-3 px-4 font-medium text-gray-900" data-testid="text-labour-stream">Labour Agreement Stream</td>
-                          <td className="py-3 px-4 text-gray-600">Up to 4 years (5 for HK)</td>
-                          <td className="py-3 px-4 text-gray-900 font-semibold">From $3,115</td>
+                          <td
+                            className="py-3 px-4 font-medium text-gray-900"
+                            data-testid="text-labour-stream"
+                          >
+                            Labour Agreement Stream
+                          </td>
+                          <td className="py-3 px-4 text-gray-600">
+                            Up to 4 years (5 for HK)
+                          </td>
+                          <td className="py-3 px-4 text-gray-900 font-semibold">
+                            From $3,115
+                          </td>
                         </tr>
                         <tr className="hover:bg-indigo-50 transition-colors">
-                          <td className="py-3 px-4 font-medium text-gray-900" data-testid="text-subsequent-stream">Subsequent Entrant</td>
-                          <td className="py-3 px-4 text-gray-600">Same as primary holder</td>
-                          <td className="py-3 px-4 text-gray-900 font-semibold">From $3,115</td>
+                          <td
+                            className="py-3 px-4 font-medium text-gray-900"
+                            data-testid="text-subsequent-stream"
+                          >
+                            Subsequent Entrant
+                          </td>
+                          <td className="py-3 px-4 text-gray-600">
+                            Same as primary holder
+                          </td>
+                          <td className="py-3 px-4 text-gray-900 font-semibold">
+                            From $3,115
+                          </td>
                         </tr>
                       </tbody>
                     </table>
@@ -181,7 +265,10 @@ export default function SkillsInDemandVisa() {
                       <div className="text-sm text-yellow-800">
                         <p className="font-semibold mb-1">Important Notes:</p>
                         <ul className="list-disc list-inside space-y-1">
-                          <li>Processing times vary - check visa processing time guide for latest info</li>
+                          <li>
+                            Processing times vary - check visa processing time
+                            guide for latest info
+                          </li>
                           <li>Fees are indicative and may fluctuate</li>
                         </ul>
                       </div>
@@ -197,21 +284,43 @@ export default function SkillsInDemandVisa() {
                     <Briefcase className="h-7 w-7 mr-3 text-indigo-600" />
                     Four Visa Streams
                   </CardTitle>
-                  <p className="text-sm text-gray-600 mt-2">Choose the stream that best fits your situation and qualifications</p>
+                  <p className="text-sm text-gray-600 mt-2">
+                    Choose the stream that best fits your situation and
+                    qualifications
+                  </p>
                 </CardHeader>
                 <CardContent className="py-6">
                   <Tabs defaultValue="core" className="w-full">
-                    <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 gap-2 bg-gray-100 p-1" data-testid="tabs-streams">
-                      <TabsTrigger value="core" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white" data-testid="tab-core">
+                    <TabsList
+                      className="grid w-full grid-cols-2 lg:grid-cols-4 gap-2 bg-gray-100 p-1"
+                      data-testid="tabs-streams"
+                    >
+                      <TabsTrigger
+                        value="core"
+                        className="data-[state=active]:bg-blue-600 data-[state=active]:text-white"
+                        data-testid="tab-core"
+                      >
                         Core Skills
                       </TabsTrigger>
-                      <TabsTrigger value="specialist" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white" data-testid="tab-specialist">
+                      <TabsTrigger
+                        value="specialist"
+                        className="data-[state=active]:bg-purple-600 data-[state=active]:text-white"
+                        data-testid="tab-specialist"
+                      >
                         Specialist
                       </TabsTrigger>
-                      <TabsTrigger value="labour" className="data-[state=active]:bg-green-600 data-[state=active]:text-white" data-testid="tab-labour">
+                      <TabsTrigger
+                        value="labour"
+                        className="data-[state=active]:bg-green-600 data-[state=active]:text-white"
+                        data-testid="tab-labour"
+                      >
                         Labour Agreement
                       </TabsTrigger>
-                      <TabsTrigger value="subsequent" className="data-[state=active]:bg-indigo-600 data-[state=active]:text-white" data-testid="tab-subsequent">
+                      <TabsTrigger
+                        value="subsequent"
+                        className="data-[state=active]:bg-indigo-600 data-[state=active]:text-white"
+                        data-testid="tab-subsequent"
+                      >
                         Subsequent Entrant
                       </TabsTrigger>
                     </TabsList>
@@ -219,11 +328,21 @@ export default function SkillsInDemandVisa() {
                     <TabsContent value="core" className="mt-6 space-y-4">
                       <div className="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-r-lg">
                         <div className="flex items-start mb-4">
-                          <Badge className="bg-blue-600 text-white mr-3" data-testid="badge-mainstream">MAINSTREAM</Badge>
-                          <h3 className="text-xl font-bold text-blue-900">Core Skills Stream</h3>
+                          <Badge
+                            className="bg-blue-600 text-white mr-3"
+                            data-testid="badge-mainstream"
+                          >
+                            MAINSTREAM
+                          </Badge>
+                          <h3 className="text-xl font-bold text-blue-900">
+                            Core Skills Stream
+                          </h3>
                         </div>
                         <p className="text-gray-700 mb-4">
-                          The mainstream route for most 482 applicants. Designed for standard skilled roles across healthcare, engineering, IT, education, trades, and services where Australia has identified national labor shortages.
+                          The mainstream route for most 482 applicants. Designed
+                          for standard skilled roles across healthcare,
+                          engineering, IT, education, trades, and services where
+                          Australia has identified national labor shortages.
                         </p>
                       </div>
 
@@ -304,11 +423,21 @@ export default function SkillsInDemandVisa() {
                     <TabsContent value="specialist" className="mt-6 space-y-4">
                       <div className="bg-purple-50 border-l-4 border-purple-600 p-6 rounded-r-lg">
                         <div className="flex items-start mb-4">
-                          <Badge className="bg-purple-600 text-white mr-3" data-testid="badge-high-salary">HIGH SALARY</Badge>
-                          <h3 className="text-xl font-bold text-purple-900">Specialist Skills Stream</h3>
+                          <Badge
+                            className="bg-purple-600 text-white mr-3"
+                            data-testid="badge-high-salary"
+                          >
+                            HIGH SALARY
+                          </Badge>
+                          <h3 className="text-xl font-bold text-purple-900">
+                            Specialist Skills Stream
+                          </h3>
                         </div>
                         <p className="text-gray-700 mb-4">
-                          The premium stream for highly skilled, highly paid professionals. Targets top-tier talent with exceptional expertise and offers the fastest processing times.
+                          The premium stream for highly skilled, highly paid
+                          professionals. Targets top-tier talent with
+                          exceptional expertise and offers the fastest
+                          processing times.
                         </p>
                       </div>
 
@@ -359,9 +488,16 @@ export default function SkillsInDemandVisa() {
                       </div>
 
                       <div className="bg-purple-100 border border-purple-300 p-6 rounded-lg">
-                        <h4 className="font-bold text-purple-900 mb-2">Why Choose This Stream?</h4>
+                        <h4 className="font-bold text-purple-900 mb-2">
+                          Why Choose This Stream?
+                        </h4>
                         <p className="text-gray-700 text-sm">
-                          Perfect for top-tier professionals earning $135k+ who want the fastest pathway to Australia. The high salary threshold (90th percentile of Australian earnings) ensures you're recognized as truly specialist talent. Get approved in just 7 days and bring unique expertise that drives innovation and economic growth.
+                          Perfect for top-tier professionals earning $135k+ who
+                          want the fastest pathway to Australia. The high salary
+                          threshold (90th percentile of Australian earnings)
+                          ensures you're recognized as truly specialist talent.
+                          Get approved in just 7 days and bring unique expertise
+                          that drives innovation and economic growth.
                         </p>
                       </div>
                     </TabsContent>
@@ -369,11 +505,22 @@ export default function SkillsInDemandVisa() {
                     <TabsContent value="labour" className="mt-6 space-y-4">
                       <div className="bg-green-50 border-l-4 border-green-600 p-6 rounded-r-lg">
                         <div className="flex items-start mb-4">
-                          <Badge className="bg-green-600 text-white mr-3" data-testid="badge-flexible">FLEXIBLE</Badge>
-                          <h3 className="text-xl font-bold text-green-900">Labour Agreement Stream</h3>
+                          <Badge
+                            className="bg-green-600 text-white mr-3"
+                            data-testid="badge-flexible"
+                          >
+                            FLEXIBLE
+                          </Badge>
+                          <h3 className="text-xl font-bold text-green-900">
+                            Labour Agreement Stream
+                          </h3>
                         </div>
                         <p className="text-gray-700 mb-4">
-                          The flexible avenue for cases outside standard parameters. Formal agreements between employers/industry bodies and the Australian Government to sponsor workers in situations the standard program doesn't cover.
+                          The flexible avenue for cases outside standard
+                          parameters. Formal agreements between
+                          employers/industry bodies and the Australian
+                          Government to sponsor workers in situations the
+                          standard program doesn't cover.
                         </p>
                       </div>
 
@@ -412,10 +559,14 @@ export default function SkillsInDemandVisa() {
                               Example Use Cases
                             </h4>
                             <ul className="space-y-2 text-sm text-gray-700">
-                              <li>• Meat processing workers in regional abattoirs</li>
+                              <li>
+                                • Meat processing workers in regional abattoirs
+                              </li>
                               <li>• Aged care workers in regional towns</li>
                               <li>• Language-specific roles not on CSOL</li>
-                              <li>• Lower-skilled roles in critical industries</li>
+                              <li>
+                                • Lower-skilled roles in critical industries
+                              </li>
                             </ul>
                           </CardContent>
                         </Card>
@@ -425,8 +576,14 @@ export default function SkillsInDemandVisa() {
                         <div className="flex items-start">
                           <AlertCircle className="h-5 w-5 text-yellow-600 mr-3 mt-0.5" />
                           <div className="text-sm text-yellow-800">
-                            <p className="font-semibold mb-1">Coming Soon: Essential Skills Stream (Tier 3)</p>
-                            <p>Expected mid-2025 for essential low-paid roles, especially in care sectors. Until then, use Labour Agreement stream.</p>
+                            <p className="font-semibold mb-1">
+                              Coming Soon: Essential Skills Stream (Tier 3)
+                            </p>
+                            <p>
+                              Expected mid-2025 for essential low-paid roles,
+                              especially in care sectors. Until then, use Labour
+                              Agreement stream.
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -441,7 +598,10 @@ export default function SkillsInDemandVisa() {
                           </h3>
                         </div>
                         <p className="text-gray-700 mb-4">
-                          For family members of Subclass 482 visa holders. This stream allows you to join your loved ones in Australia and enjoy the same work, study, and lifestyle benefits.
+                          For family members of Subclass 482 visa holders. This
+                          stream allows you to join your loved ones in Australia
+                          and enjoy the same work, study, and lifestyle
+                          benefits.
                         </p>
                       </div>
 
@@ -454,30 +614,43 @@ export default function SkillsInDemandVisa() {
                                   <Calendar className="h-5 w-5 mr-2 text-indigo-600" />
                                   Duration
                                 </h4>
-                                <p className="text-sm text-gray-700">As long as the primary visa holder's visa is valid</p>
+                                <p className="text-sm text-gray-700">
+                                  As long as the primary visa holder's visa is
+                                  valid
+                                </p>
                               </div>
                               <div>
                                 <h4 className="font-semibold text-indigo-900 mb-2 flex items-center">
                                   <Users className="h-5 w-5 mr-2 text-indigo-600" />
                                   Eligibility
                                 </h4>
-                                <p className="text-sm text-gray-700">Family member (spouse, child, etc.) of a Subclass 482 or 457 visa holder</p>
+                                <p className="text-sm text-gray-700">
+                                  Family member (spouse, child, etc.) of a
+                                  Subclass 482 or 457 visa holder
+                                </p>
                               </div>
                               <div>
                                 <h4 className="font-semibold text-indigo-900 mb-2 flex items-center">
                                   <CheckCircle className="h-5 w-5 mr-2 text-indigo-600" />
                                   Benefits
                                 </h4>
-                                <p className="text-sm text-gray-700">Live, work, and study together in Australia</p>
+                                <p className="text-sm text-gray-700">
+                                  Live, work, and study together in Australia
+                                </p>
                               </div>
                             </div>
                           </CardContent>
                         </Card>
 
                         <div className="bg-indigo-100 border border-indigo-300 p-6 rounded-lg">
-                          <h4 className="font-bold text-indigo-900 mb-2">Why Choose This Stream?</h4>
+                          <h4 className="font-bold text-indigo-900 mb-2">
+                            Why Choose This Stream?
+                          </h4>
                           <p className="text-gray-700 text-sm">
-                            This stream is perfect if you're looking to reunite with your family in Australia. It ensures that you can live, work, and study together in a dynamic and supportive environment.
+                            This stream is perfect if you're looking to reunite
+                            with your family in Australia. It ensures that you
+                            can live, work, and study together in a dynamic and
+                            supportive environment.
                           </p>
                         </div>
                       </div>
@@ -497,16 +670,31 @@ export default function SkillsInDemandVisa() {
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="text-center p-6 bg-white rounded-lg shadow-md border-2 border-emerald-200">
-                      <div className="text-4xl font-bold text-emerald-600 mb-2">4 Years</div>
-                      <p className="text-sm text-gray-700">All streams now offer up to 4 years (5 for HK passport holders)</p>
+                      <div className="text-4xl font-bold text-emerald-600 mb-2">
+                        4 Years
+                      </div>
+                      <p className="text-sm text-gray-700">
+                        All streams now offer up to 4 years (5 for HK passport
+                        holders)
+                      </p>
                     </div>
                     <div className="text-center p-6 bg-white rounded-lg shadow-md border-2 border-blue-200">
-                      <div className="text-4xl font-bold text-blue-600 mb-2">1 Year</div>
-                      <p className="text-sm text-gray-700">Minimum work experience reduced from 2 years to just 1 year</p>
+                      <div className="text-4xl font-bold text-blue-600 mb-2">
+                        1 Year
+                      </div>
+                      <p className="text-sm text-gray-700">
+                        Minimum work experience reduced from 2 years to just 1
+                        year
+                      </p>
                     </div>
                     <div className="text-center p-6 bg-white rounded-lg shadow-md border-2 border-purple-200">
-                      <div className="text-4xl font-bold text-purple-600 mb-2">456</div>
-                      <p className="text-sm text-gray-700">New Core Skills Occupation List with 456 in-demand occupations</p>
+                      <div className="text-4xl font-bold text-purple-600 mb-2">
+                        456
+                      </div>
+                      <p className="text-sm text-gray-700">
+                        New Core Skills Occupation List with 456 in-demand
+                        occupations
+                      </p>
                     </div>
                   </div>
 
@@ -518,19 +706,31 @@ export default function SkillsInDemandVisa() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                       <div className="flex items-start">
                         <span className="text-emerald-600 mr-2 mt-1">•</span>
-                        <span className="text-gray-700"><strong>Faster PR pathway:</strong> Apply after just 2 years (down from 3)</span>
+                        <span className="text-gray-700">
+                          <strong>Faster PR pathway:</strong> Apply after just 2
+                          years (down from 3)
+                        </span>
                       </div>
                       <div className="flex items-start">
                         <span className="text-emerald-600 mr-2 mt-1">•</span>
-                        <span className="text-gray-700"><strong>Enhanced job mobility:</strong> 180 days (6 months) to find new sponsor</span>
+                        <span className="text-gray-700">
+                          <strong>Enhanced job mobility:</strong> 180 days (6
+                          months) to find new sponsor
+                        </span>
                       </div>
                       <div className="flex items-start">
                         <span className="text-emerald-600 mr-2 mt-1">•</span>
-                        <span className="text-gray-700"><strong>Casual work counts:</strong> Part-time and casual work count toward experience</span>
+                        <span className="text-gray-700">
+                          <strong>Casual work counts:</strong> Part-time and
+                          casual work count toward experience
+                        </span>
                       </div>
                       <div className="flex items-start">
                         <span className="text-emerald-600 mr-2 mt-1">•</span>
-                        <span className="text-gray-700"><strong>No age limit:</strong> You can be over 45 and still qualify</span>
+                        <span className="text-gray-700">
+                          <strong>No age limit:</strong> You can be over 45 and
+                          still qualify
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -546,96 +746,204 @@ export default function SkillsInDemandVisa() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="py-6">
-                  <Accordion type="single" collapsible className="w-full" data-testid="accordion-eligibility">
+                  <Accordion
+                    type="single"
+                    collapsible
+                    className="w-full"
+                    data-testid="accordion-eligibility"
+                  >
                     <AccordionItem value="item-1">
-                      <AccordionTrigger className="text-left hover:text-blue-600" data-testid="accordion-trigger-nomination">
-                        <span className="font-semibold">1. Employer Nomination</span>
+                      <AccordionTrigger
+                        className="text-left hover:text-blue-600"
+                        data-testid="accordion-trigger-nomination"
+                      >
+                        <span className="font-semibold">
+                          1. Employer Nomination
+                        </span>
                       </AccordionTrigger>
                       <AccordionContent className="text-gray-700 space-y-2">
-                        <p>Must be nominated by an Australian employer who is approved (or has applied to be approved) as a Standard Business Sponsor.</p>
+                        <p>
+                          Must be nominated by an Australian employer who is
+                          approved (or has applied to be approved) as a Standard
+                          Business Sponsor.
+                        </p>
                         <ul className="list-disc list-inside space-y-1 ml-4">
-                          <li>Job offer required - you generally cannot apply independently</li>
-                          <li>Tied to specific position, company, and visa stream</li>
-                          <li>This is an employer-driven visa - you need a sponsor before applying</li>
+                          <li>
+                            Job offer required - you generally cannot apply
+                            independently
+                          </li>
+                          <li>
+                            Tied to specific position, company, and visa stream
+                          </li>
+                          <li>
+                            This is an employer-driven visa - you need a sponsor
+                            before applying
+                          </li>
                         </ul>
                       </AccordionContent>
                     </AccordionItem>
 
                     <AccordionItem value="item-2">
-                      <AccordionTrigger className="text-left hover:text-blue-600" data-testid="accordion-trigger-occupation">
-                        <span className="font-semibold">2. Occupation Match</span>
+                      <AccordionTrigger
+                        className="text-left hover:text-blue-600"
+                        data-testid="accordion-trigger-occupation"
+                      >
+                        <span className="font-semibold">
+                          2. Occupation Match
+                        </span>
                       </AccordionTrigger>
                       <AccordionContent className="text-gray-700 space-y-2">
                         <ul className="list-disc list-inside space-y-1 ml-4">
-                          <li><strong>Core Skills Stream:</strong> Occupation must be on the CSOL (456 eligible roles)</li>
-                          <li><strong>Specialist Skills Stream:</strong> Any skilled occupation (ANZSCO level 1-2) except trades/manual roles</li>
-                          <li><strong>Labour Agreement:</strong> Occupation specified in the agreement</li>
-                          <li>Skills match crucial - your experience must align with the nominated occupation</li>
+                          <li>
+                            <strong>Core Skills Stream:</strong> Occupation must
+                            be on the CSOL (456 eligible roles)
+                          </li>
+                          <li>
+                            <strong>Specialist Skills Stream:</strong> Any
+                            skilled occupation (ANZSCO level 1-2) except
+                            trades/manual roles
+                          </li>
+                          <li>
+                            <strong>Labour Agreement:</strong> Occupation
+                            specified in the agreement
+                          </li>
+                          <li>
+                            Skills match crucial - your experience must align
+                            with the nominated occupation
+                          </li>
                         </ul>
                         <div className="bg-red-50 border-l-4 border-red-500 p-3 mt-3 rounded-r">
-                          <p className="text-sm text-red-800"><strong>Warning:</strong> Mismatched skills/occupation is a common refusal reason</p>
+                          <p className="text-sm text-red-800">
+                            <strong>Warning:</strong> Mismatched
+                            skills/occupation is a common refusal reason
+                          </p>
                         </div>
                       </AccordionContent>
                     </AccordionItem>
 
                     <AccordionItem value="item-3">
-                      <AccordionTrigger className="text-left hover:text-blue-600" data-testid="accordion-trigger-experience">
-                        <span className="font-semibold">3. Work Experience</span>
+                      <AccordionTrigger
+                        className="text-left hover:text-blue-600"
+                        data-testid="accordion-trigger-experience"
+                      >
+                        <span className="font-semibold">
+                          3. Work Experience
+                        </span>
                       </AccordionTrigger>
                       <AccordionContent className="text-gray-700 space-y-2">
                         <ul className="list-disc list-inside space-y-1 ml-4">
-                          <li>Minimum 1 year full-time (or equivalent) work experience in nominated occupation</li>
-                          <li>Within last 5 years - recent and relevant experience</li>
-                          <li>All work counts: Full-time, part-time, and casual work can contribute</li>
-                          <li>Unpaid work: Internships/volunteer work typically don't count</li>
+                          <li>
+                            Minimum 1 year full-time (or equivalent) work
+                            experience in nominated occupation
+                          </li>
+                          <li>
+                            Within last 5 years - recent and relevant experience
+                          </li>
+                          <li>
+                            All work counts: Full-time, part-time, and casual
+                            work can contribute
+                          </li>
+                          <li>
+                            Unpaid work: Internships/volunteer work typically
+                            don't count
+                          </li>
                         </ul>
                         <div className="bg-green-50 border-l-4 border-green-500 p-3 mt-3 rounded-r">
-                          <p className="text-sm text-green-800"><strong>2024 Improvement:</strong> Reduced from 2 years to 1 year minimum</p>
+                          <p className="text-sm text-green-800">
+                            <strong>2024 Improvement:</strong> Reduced from 2
+                            years to 1 year minimum
+                          </p>
                         </div>
                       </AccordionContent>
                     </AccordionItem>
 
                     <AccordionItem value="item-4">
-                      <AccordionTrigger className="text-left hover:text-blue-600" data-testid="accordion-trigger-english">
-                        <span className="font-semibold">4. English Language & Skills Assessment</span>
+                      <AccordionTrigger
+                        className="text-left hover:text-blue-600"
+                        data-testid="accordion-trigger-english"
+                      >
+                        <span className="font-semibold">
+                          4. English Language & Skills Assessment
+                        </span>
                       </AccordionTrigger>
                       <AccordionContent className="text-gray-700 space-y-2">
-                        <p className="font-semibold mb-2">English Requirements:</p>
+                        <p className="font-semibold mb-2">
+                          English Requirements:
+                        </p>
                         <ul className="list-disc list-inside space-y-1 ml-4">
-                          <li>IELTS 5.0 overall (no band below 5.0) or equivalent</li>
-                          <li>Exemptions available for English-speaking country citizens</li>
+                          <li>
+                            IELTS 5.0 overall (no band below 5.0) or equivalent
+                          </li>
+                          <li>
+                            Exemptions available for English-speaking country
+                            citizens
+                          </li>
                         </ul>
-                        <p className="font-semibold mb-2 mt-4">Skills Assessment:</p>
+                        <p className="font-semibold mb-2 mt-4">
+                          Skills Assessment:
+                        </p>
                         <ul className="list-disc list-inside space-y-1 ml-4">
-                          <li>Mandatory for most occupations from recognized assessing authorities</li>
-                          <li>Must demonstrate qualifications match nominated occupation</li>
-                          <li>Some occupations exempt if salary is high enough</li>
+                          <li>
+                            Mandatory for most occupations from recognized
+                            assessing authorities
+                          </li>
+                          <li>
+                            Must demonstrate qualifications match nominated
+                            occupation
+                          </li>
+                          <li>
+                            Some occupations exempt if salary is high enough
+                          </li>
                         </ul>
                       </AccordionContent>
                     </AccordionItem>
 
                     <AccordionItem value="item-5">
-                      <AccordionTrigger className="text-left hover:text-blue-600" data-testid="accordion-trigger-salary">
-                        <span className="font-semibold">5. Salary Thresholds</span>
+                      <AccordionTrigger
+                        className="text-left hover:text-blue-600"
+                        data-testid="accordion-trigger-salary"
+                      >
+                        <span className="font-semibold">
+                          5. Salary Thresholds
+                        </span>
                       </AccordionTrigger>
                       <AccordionContent className="text-gray-700 space-y-2">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div className="bg-blue-50 p-4 rounded-lg">
-                            <h4 className="font-bold text-blue-900 mb-2">Core Skills Stream</h4>
-                            <p className="text-2xl font-bold text-blue-600">$73,150</p>
-                            <p className="text-sm text-gray-600">Minimum annual salary (AUD)</p>
-                            <p className="text-xs text-gray-500 mt-1">*Expected to rise to ~$76k by mid-2025</p>
+                            <h4 className="font-bold text-blue-900 mb-2">
+                              Core Skills Stream
+                            </h4>
+                            <p className="text-2xl font-bold text-blue-600">
+                              $73,150
+                            </p>
+                            <p className="text-sm text-gray-600">
+                              Minimum annual salary (AUD)
+                            </p>
+                            <p className="text-xs text-gray-500 mt-1">
+                              *Expected to rise to ~$76k by mid-2025
+                            </p>
                           </div>
                           <div className="bg-purple-50 p-4 rounded-lg">
-                            <h4 className="font-bold text-purple-900 mb-2">Specialist Skills Stream</h4>
-                            <p className="text-2xl font-bold text-purple-600">$135,000</p>
-                            <p className="text-sm text-gray-600">Minimum annual salary (AUD)</p>
-                            <p className="text-xs text-gray-500 mt-1">*Increasing to ~$141,210 on July 1, 2025</p>
+                            <h4 className="font-bold text-purple-900 mb-2">
+                              Specialist Skills Stream
+                            </h4>
+                            <p className="text-2xl font-bold text-purple-600">
+                              $135,000
+                            </p>
+                            <p className="text-sm text-gray-600">
+                              Minimum annual salary (AUD)
+                            </p>
+                            <p className="text-xs text-gray-500 mt-1">
+                              *Increasing to ~$141,210 on July 1, 2025
+                            </p>
                           </div>
                         </div>
                         <div className="bg-yellow-50 border-l-4 border-yellow-400 p-3 mt-3 rounded-r">
                           <p className="text-sm text-yellow-800">
-                            <strong>Market Rate Protection:</strong> Employers must pay the local market rate for your occupation AND meet minimum thresholds. This prevents underpayment and safeguards market wage standards.
+                            <strong>Market Rate Protection:</strong> Employers
+                            must pay the local market rate for your occupation
+                            AND meet minimum thresholds. This prevents
+                            underpayment and safeguards market wage standards.
                           </p>
                         </div>
                       </AccordionContent>
@@ -645,29 +953,52 @@ export default function SkillsInDemandVisa() {
               </Card>
 
               {/* Sponsor (Employer) Eligibility and Obligations */}
-              <Card className="border-2 border-orange-200 shadow-lg" id="employer-obligations">
+              <Card
+                className="border-2 border-orange-200 shadow-lg"
+                id="employer-obligations"
+              >
                 <CardHeader className="bg-gradient-to-r from-orange-50 to-amber-50">
                   <CardTitle className="text-2xl font-bold text-orange-900 flex items-center">
                     <Briefcase className="h-7 w-7 mr-3 text-orange-600" />
                     Sponsor (Employer) Eligibility and Obligations
                   </CardTitle>
                   <p className="text-sm text-gray-600 mt-2">
-                    A comprehensive 3-stage process ensuring genuine business needs and protecting the Australian labor market
+                    A comprehensive 3-stage process ensuring genuine business
+                    needs and protecting the Australian labor market
                   </p>
                 </CardHeader>
                 <CardContent className="py-6">
                   <Tabs defaultValue="stage1" className="w-full">
-                    <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 gap-2 bg-gray-100 p-1 mb-6" data-testid="tabs-employer-stages">
-                      <TabsTrigger value="stage1" className="data-[state=active]:bg-orange-600 data-[state=active]:text-white" data-testid="tab-stage1">
+                    <TabsList
+                      className="grid w-full grid-cols-2 lg:grid-cols-4 gap-2 bg-gray-100 p-1 mb-6"
+                      data-testid="tabs-employer-stages"
+                    >
+                      <TabsTrigger
+                        value="stage1"
+                        className="data-[state=active]:bg-orange-600 data-[state=active]:text-white"
+                        data-testid="tab-stage1"
+                      >
                         Stage 1
                       </TabsTrigger>
-                      <TabsTrigger value="stage2" className="data-[state=active]:bg-orange-600 data-[state=active]:text-white" data-testid="tab-stage2">
+                      <TabsTrigger
+                        value="stage2"
+                        className="data-[state=active]:bg-orange-600 data-[state=active]:text-white"
+                        data-testid="tab-stage2"
+                      >
                         Stage 2
                       </TabsTrigger>
-                      <TabsTrigger value="stage3" className="data-[state=active]:bg-orange-600 data-[state=active]:text-white" data-testid="tab-stage3">
+                      <TabsTrigger
+                        value="stage3"
+                        className="data-[state=active]:bg-orange-600 data-[state=active]:text-white"
+                        data-testid="tab-stage3"
+                      >
                         Stage 3
                       </TabsTrigger>
-                      <TabsTrigger value="stage4" className="data-[state=active]:bg-orange-600 data-[state=active]:text-white" data-testid="tab-stage4">
+                      <TabsTrigger
+                        value="stage4"
+                        className="data-[state=active]:bg-orange-600 data-[state=active]:text-white"
+                        data-testid="tab-stage4"
+                      >
                         Stage 4
                       </TabsTrigger>
                     </TabsList>
@@ -675,30 +1006,46 @@ export default function SkillsInDemandVisa() {
                     {/* Stage 1: Approved Sponsor Status */}
                     <TabsContent value="stage1" className="space-y-4">
                       <div className="bg-orange-50 border-l-4 border-orange-600 p-6 rounded-r-lg">
-                        <h3 className="text-xl font-bold text-orange-900 mb-2">Stage 1: Approved Sponsor Status</h3>
-                        <p className="text-gray-700">Standard Business Sponsorship (SBS) Requirements</p>
+                        <h3 className="text-xl font-bold text-orange-900 mb-2">
+                          Stage 1: Approved Sponsor Status
+                        </h3>
+                        <p className="text-gray-700">
+                          Standard Business Sponsorship (SBS) Requirements
+                        </p>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                         <Card className="border-orange-200">
                           <CardContent className="pt-6 text-center">
                             <Clock className="h-8 w-8 text-orange-600 mx-auto mb-2" />
-                            <h4 className="font-semibold text-orange-900 mb-1">Duration</h4>
-                            <p className="text-sm text-gray-600">5 years (18 months for start-ups)</p>
+                            <h4 className="font-semibold text-orange-900 mb-1">
+                              Duration
+                            </h4>
+                            <p className="text-sm text-gray-600">
+                              5 years (18 months for start-ups)
+                            </p>
                           </CardContent>
                         </Card>
                         <Card className="border-orange-200">
                           <CardContent className="pt-6 text-center">
                             <DollarSign className="h-8 w-8 text-orange-600 mx-auto mb-2" />
-                            <h4 className="font-semibold text-orange-900 mb-1">Cost</h4>
-                            <p className="text-sm text-gray-600">~AUD $420 one-time fee</p>
+                            <h4 className="font-semibold text-orange-900 mb-1">
+                              Cost
+                            </h4>
+                            <p className="text-sm text-gray-600">
+                              ~AUD $420 one-time fee
+                            </p>
                           </CardContent>
                         </Card>
                         <Card className="border-orange-200">
                           <CardContent className="pt-6 text-center">
                             <Users className="h-8 w-8 text-orange-600 mx-auto mb-2" />
-                            <h4 className="font-semibold text-orange-900 mb-1">Benefit</h4>
-                            <p className="text-sm text-gray-600">Sponsor multiple workers</p>
+                            <h4 className="font-semibold text-orange-900 mb-1">
+                              Benefit
+                            </h4>
+                            <p className="text-sm text-gray-600">
+                              Sponsor multiple workers
+                            </p>
                           </CardContent>
                         </Card>
                       </div>
@@ -713,32 +1060,63 @@ export default function SkillsInDemandVisa() {
                           </AccordionTrigger>
                           <AccordionContent className="space-y-4">
                             <div>
-                              <h5 className="font-semibold text-gray-900 mb-2">Legal Establishment</h5>
+                              <h5 className="font-semibold text-gray-900 mb-2">
+                                Legal Establishment
+                              </h5>
                               <ul className="list-disc list-inside space-y-1 text-sm text-gray-700 ml-4">
                                 <li>Australian Business Number (ABN)</li>
-                                <li>Australian company registration documents</li>
-                                <li>ASIC company extract or partnership agreements</li>
+                                <li>
+                                  Australian company registration documents
+                                </li>
+                                <li>
+                                  ASIC company extract or partnership agreements
+                                </li>
                                 <li>Business structure documentation</li>
                               </ul>
                             </div>
                             <div>
-                              <h5 className="font-semibold text-gray-900 mb-2">Active Trading Evidence</h5>
+                              <h5 className="font-semibold text-gray-900 mb-2">
+                                Active Trading Evidence
+                              </h5>
                               <ul className="list-disc list-inside space-y-1 text-sm text-gray-700 ml-4">
-                                <li>Tax returns and Business Activity Statements (BAS)</li>
-                                <li>Bank statements showing business transactions</li>
-                                <li>Invoices, receipts, and customer contracts</li>
-                                <li>Commercial lease agreements or property ownership</li>
+                                <li>
+                                  Tax returns and Business Activity Statements
+                                  (BAS)
+                                </li>
+                                <li>
+                                  Bank statements showing business transactions
+                                </li>
+                                <li>
+                                  Invoices, receipts, and customer contracts
+                                </li>
+                                <li>
+                                  Commercial lease agreements or property
+                                  ownership
+                                </li>
                                 <li>Employee records and payroll evidence</li>
                               </ul>
                             </div>
                             <div className="bg-blue-50 border border-blue-200 p-4 rounded-lg">
-                              <h5 className="font-semibold text-blue-900 mb-2">New/Small Business Additional Requirements</h5>
+                              <h5 className="font-semibold text-blue-900 mb-2">
+                                New/Small Business Additional Requirements
+                              </h5>
                               <ul className="list-disc list-inside space-y-1 text-sm text-blue-800 ml-4">
-                                <li>Comprehensive business plan with financial projections</li>
-                                <li>Evidence of startup capital and funding sources</li>
-                                <li>Contracts or letters of intent from potential clients</li>
+                                <li>
+                                  Comprehensive business plan with financial
+                                  projections
+                                </li>
+                                <li>
+                                  Evidence of startup capital and funding
+                                  sources
+                                </li>
+                                <li>
+                                  Contracts or letters of intent from potential
+                                  clients
+                                </li>
                                 <li>Market research and feasibility studies</li>
-                                <li>Higher burden of proof for business viability</li>
+                                <li>
+                                  Higher burden of proof for business viability
+                                </li>
                               </ul>
                             </div>
                           </AccordionContent>
@@ -759,10 +1137,20 @@ export default function SkillsInDemandVisa() {
                                   Clean Compliance History
                                 </h5>
                                 <ul className="list-disc list-inside space-y-1 text-sm text-gray-700 ml-4">
-                                  <li>No significant violations of immigration laws</li>
-                                  <li>No breaches of workplace relations laws</li>
-                                  <li>No history of failing sponsorship obligations</li>
-                                  <li>Good record with previous sponsored workers</li>
+                                  <li>
+                                    No significant violations of immigration
+                                    laws
+                                  </li>
+                                  <li>
+                                    No breaches of workplace relations laws
+                                  </li>
+                                  <li>
+                                    No history of failing sponsorship
+                                    obligations
+                                  </li>
+                                  <li>
+                                    Good record with previous sponsored workers
+                                  </li>
                                 </ul>
                               </div>
                               <div>
@@ -771,11 +1159,20 @@ export default function SkillsInDemandVisa() {
                                   Potential Disqualifiers
                                 </h5>
                                 <ul className="list-disc list-inside space-y-1 text-sm text-gray-700 ml-4">
-                                  <li>Previous sponsorship failures or breaches</li>
-                                  <li>Outstanding debts to Commonwealth agencies</li>
-                                  <li>Adverse findings by Fair Work Ombudsman</li>
+                                  <li>
+                                    Previous sponsorship failures or breaches
+                                  </li>
+                                  <li>
+                                    Outstanding debts to Commonwealth agencies
+                                  </li>
+                                  <li>
+                                    Adverse findings by Fair Work Ombudsman
+                                  </li>
                                   <li>Criminal convictions of key personnel</li>
-                                  <li>Bankruptcy or company liquidation proceedings</li>
+                                  <li>
+                                    Bankruptcy or company liquidation
+                                    proceedings
+                                  </li>
                                 </ul>
                               </div>
                             </div>
@@ -787,8 +1184,14 @@ export default function SkillsInDemandVisa() {
                     {/* Stage 2: Labour Market Testing */}
                     <TabsContent value="stage2" className="space-y-4">
                       <div className="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-r-lg">
-                        <h3 className="text-xl font-bold text-blue-900 mb-2">Stage 2: Genuine Job Position & Labour Market Testing</h3>
-                        <p className="text-gray-700">Employers must demonstrate genuine business need and genuine attempts to find suitable Australian workers first</p>
+                        <h3 className="text-xl font-bold text-blue-900 mb-2">
+                          Stage 2: Genuine Job Position & Labour Market Testing
+                        </h3>
+                        <p className="text-gray-700">
+                          Employers must demonstrate genuine business need and
+                          genuine attempts to find suitable Australian workers
+                          first
+                        </p>
                       </div>
 
                       <Card className="border-blue-200">
@@ -801,7 +1204,9 @@ export default function SkillsInDemandVisa() {
                         <CardContent className="pt-6 space-y-4">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                              <h5 className="font-semibold text-blue-900 mb-3">Mandatory Advertising Period</h5>
+                              <h5 className="font-semibold text-blue-900 mb-3">
+                                Mandatory Advertising Period
+                              </h5>
                               <ul className="space-y-2 text-sm text-gray-700">
                                 <li className="flex items-start">
                                   <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
@@ -822,7 +1227,9 @@ export default function SkillsInDemandVisa() {
                               </ul>
                             </div>
                             <div>
-                              <h5 className="font-semibold text-blue-900 mb-3">Required Documentation</h5>
+                              <h5 className="font-semibold text-blue-900 mb-3">
+                                Required Documentation
+                              </h5>
                               <ul className="space-y-2 text-sm text-gray-700">
                                 <li className="flex items-start">
                                   <FileText className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
@@ -849,22 +1256,37 @@ export default function SkillsInDemandVisa() {
                           </div>
 
                           <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg">
-                            <h5 className="font-semibold text-yellow-900 mb-2">LMT Exemptions Available</h5>
+                            <h5 className="font-semibold text-yellow-900 mb-2">
+                              LMT Exemptions Available
+                            </h5>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-yellow-800">
                               <div>
-                                <p className="font-semibold mb-1">Trade Agreement Exemptions:</p>
+                                <p className="font-semibold mb-1">
+                                  Trade Agreement Exemptions:
+                                </p>
                                 <ul className="list-disc list-inside ml-2">
                                   <li>WTO member country nationals</li>
                                   <li>Free Trade Agreement positions</li>
-                                  <li>Executive and senior management transfers</li>
+                                  <li>
+                                    Executive and senior management transfers
+                                  </li>
                                 </ul>
                               </div>
                               <div>
-                                <p className="font-semibold mb-1">Intra-Company Transfers:</p>
+                                <p className="font-semibold mb-1">
+                                  Intra-Company Transfers:
+                                </p>
                                 <ul className="list-disc list-inside ml-2">
-                                  <li>Employee worked overseas for 12+ months</li>
-                                  <li>Transferring to related Australian entity</li>
-                                  <li>Executive, senior manager, or specialist roles</li>
+                                  <li>
+                                    Employee worked overseas for 12+ months
+                                  </li>
+                                  <li>
+                                    Transferring to related Australian entity
+                                  </li>
+                                  <li>
+                                    Executive, senior manager, or specialist
+                                    roles
+                                  </li>
                                 </ul>
                               </div>
                             </div>
@@ -876,11 +1298,24 @@ export default function SkillsInDemandVisa() {
                         <div className="flex items-start">
                           <AlertCircle className="h-5 w-5 text-red-600 mr-3 mt-0.5 flex-shrink-0" />
                           <div className="text-sm text-red-800">
-                            <p className="font-semibold mb-2">Critical Compliance Warning</p>
+                            <p className="font-semibold mb-2">
+                              Critical Compliance Warning
+                            </p>
                             <ul className="list-disc list-inside space-y-1">
-                              <li>LMT Documentation: Failing to properly conduct or document Labour Market Testing is the most common cause of nomination refusal</li>
-                              <li>Genuine Business Need: Positions created solely for visa purposes will be refused</li>
-                              <li>Anti-Discrimination: Evidence of preferential treatment of foreign workers can result in sponsorship cancellation</li>
+                              <li>
+                                LMT Documentation: Failing to properly conduct
+                                or document Labour Market Testing is the most
+                                common cause of nomination refusal
+                              </li>
+                              <li>
+                                Genuine Business Need: Positions created solely
+                                for visa purposes will be refused
+                              </li>
+                              <li>
+                                Anti-Discrimination: Evidence of preferential
+                                treatment of foreign workers can result in
+                                sponsorship cancellation
+                              </li>
                             </ul>
                           </div>
                         </div>
@@ -890,8 +1325,13 @@ export default function SkillsInDemandVisa() {
                     {/* Stage 3: Salary & Financial Capacity */}
                     <TabsContent value="stage3" className="space-y-4">
                       <div className="bg-green-50 border-l-4 border-green-600 p-6 rounded-r-lg">
-                        <h3 className="text-xl font-bold text-green-900 mb-2">Stage 3: Salary, Conditions & Financial Capacity</h3>
-                        <p className="text-gray-700">Market Rate Protection & Financial Viability Requirements</p>
+                        <h3 className="text-xl font-bold text-green-900 mb-2">
+                          Stage 3: Salary, Conditions & Financial Capacity
+                        </h3>
+                        <p className="text-gray-700">
+                          Market Rate Protection & Financial Viability
+                          Requirements
+                        </p>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -904,18 +1344,33 @@ export default function SkillsInDemandVisa() {
                           </CardHeader>
                           <CardContent className="space-y-3">
                             <div className="flex justify-between items-center">
-                              <span className="text-sm font-medium text-gray-700">Core Skills Stream:</span>
-                              <span className="text-lg font-bold text-green-600">≥$73,150</span>
+                              <span className="text-sm font-medium text-gray-700">
+                                Core Skills Stream:
+                              </span>
+                              <span className="text-lg font-bold text-green-600">
+                                ≥$73,150
+                              </span>
                             </div>
                             <div className="flex justify-between items-center">
-                              <span className="text-sm font-medium text-gray-700">Specialist Skills Stream:</span>
-                              <span className="text-lg font-bold text-purple-600">≥$135,000</span>
+                              <span className="text-sm font-medium text-gray-700">
+                                Specialist Skills Stream:
+                              </span>
+                              <span className="text-lg font-bold text-purple-600">
+                                ≥$135,000
+                              </span>
                             </div>
                             <div className="flex justify-between items-center">
-                              <span className="text-sm font-medium text-gray-700">Labour Agreement:</span>
-                              <span className="text-sm text-gray-600">As specified</span>
+                              <span className="text-sm font-medium text-gray-700">
+                                Labour Agreement:
+                              </span>
+                              <span className="text-sm text-gray-600">
+                                As specified
+                              </span>
                             </div>
-                            <p className="text-xs text-gray-500 mt-2">Note: Thresholds increase annually with wage growth</p>
+                            <p className="text-xs text-gray-500 mt-2">
+                              Note: Thresholds increase annually with wage
+                              growth
+                            </p>
                           </CardContent>
                         </Card>
 
@@ -928,24 +1383,41 @@ export default function SkillsInDemandVisa() {
                           </CardHeader>
                           <CardContent className="space-y-3">
                             <div>
-                              <p className="text-sm font-semibold text-gray-700 mb-2">Levy Rates:</p>
+                              <p className="text-sm font-semibold text-gray-700 mb-2">
+                                Levy Rates:
+                              </p>
                               <div className="space-y-2">
                                 <div className="flex justify-between items-center">
-                                  <span className="text-sm text-gray-600">Small Business (&lt;$10M):</span>
-                                  <span className="font-bold text-green-600">$1,200/year</span>
+                                  <span className="text-sm text-gray-600">
+                                    Small Business (&lt;$10M):
+                                  </span>
+                                  <span className="font-bold text-green-600">
+                                    $1,200/year
+                                  </span>
                                 </div>
                                 <div className="flex justify-between items-center">
-                                  <span className="text-sm text-gray-600">Large Business (≥$10M):</span>
-                                  <span className="font-bold text-green-600">$1,800/year</span>
+                                  <span className="text-sm text-gray-600">
+                                    Large Business (≥$10M):
+                                  </span>
+                                  <span className="font-bold text-green-600">
+                                    $1,800/year
+                                  </span>
                                 </div>
                               </div>
                             </div>
                             <div className="bg-red-50 border border-red-200 p-3 rounded-lg">
-                              <p className="text-xs font-semibold text-red-800 mb-1">ILLEGAL:</p>
+                              <p className="text-xs font-semibold text-red-800 mb-1">
+                                ILLEGAL:
+                              </p>
                               <ul className="text-xs text-red-700 space-y-1">
-                                <li>• Cannot pass SAF levy costs to visa holders</li>
+                                <li>
+                                  • Cannot pass SAF levy costs to visa holders
+                                </li>
                                 <li>• No deductions from worker's salary</li>
-                                <li>• Severe sanctions for both employer and worker</li>
+                                <li>
+                                  • Severe sanctions for both employer and
+                                  worker
+                                </li>
                               </ul>
                             </div>
                           </CardContent>
@@ -962,7 +1434,9 @@ export default function SkillsInDemandVisa() {
                         <CardContent className="pt-6 space-y-4">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                              <h5 className="font-semibold text-green-900 mb-2">Required Financial Evidence</h5>
+                              <h5 className="font-semibold text-green-900 mb-2">
+                                Required Financial Evidence
+                              </h5>
                               <ul className="space-y-2 text-sm text-gray-700">
                                 <li className="flex items-start">
                                   <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
@@ -974,7 +1448,8 @@ export default function SkillsInDemandVisa() {
                                 </li>
                                 <li className="flex items-start">
                                   <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                                  Accountant's letter confirming financial capacity
+                                  Accountant's letter confirming financial
+                                  capacity
                                 </li>
                                 <li className="flex items-start">
                                   <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
@@ -983,15 +1458,19 @@ export default function SkillsInDemandVisa() {
                               </ul>
                             </div>
                             <div>
-                              <h5 className="font-semibold text-red-900 mb-2">Potential Refusal Reasons</h5>
+                              <h5 className="font-semibold text-red-900 mb-2">
+                                Potential Refusal Reasons
+                              </h5>
                               <ul className="space-y-2 text-sm text-gray-700">
                                 <li className="flex items-start">
                                   <AlertCircle className="h-4 w-4 text-red-600 mr-2 mt-0.5 flex-shrink-0" />
-                                  Insufficient revenue to support salary commitments
+                                  Insufficient revenue to support salary
+                                  commitments
                                 </li>
                                 <li className="flex items-start">
                                   <AlertCircle className="h-4 w-4 text-red-600 mr-2 mt-0.5 flex-shrink-0" />
-                                  Recent financial losses or declining performance
+                                  Recent financial losses or declining
+                                  performance
                                 </li>
                                 <li className="flex items-start">
                                   <AlertCircle className="h-4 w-4 text-red-600 mr-2 mt-0.5 flex-shrink-0" />
@@ -1011,8 +1490,13 @@ export default function SkillsInDemandVisa() {
                     {/* Stage 4: Ongoing Obligations */}
                     <TabsContent value="stage4" className="space-y-4">
                       <div className="bg-purple-50 border-l-4 border-purple-600 p-6 rounded-r-lg">
-                        <h3 className="text-xl font-bold text-purple-900 mb-2">Stage 4: Ongoing Sponsorship Obligations</h3>
-                        <p className="text-gray-700">Continuous compliance and monitoring throughout the visa period</p>
+                        <h3 className="text-xl font-bold text-purple-900 mb-2">
+                          Stage 4: Ongoing Sponsorship Obligations
+                        </h3>
+                        <p className="text-gray-700">
+                          Continuous compliance and monitoring throughout the
+                          visa period
+                        </p>
                       </div>
 
                       <div className="grid grid-cols-1 gap-4">
@@ -1026,11 +1510,14 @@ export default function SkillsInDemandVisa() {
                           <CardContent className="pt-6">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                               <div>
-                                <h5 className="font-semibold text-purple-900 mb-3">Pay Correct Wages</h5>
+                                <h5 className="font-semibold text-purple-900 mb-3">
+                                  Pay Correct Wages
+                                </h5>
                                 <ul className="space-y-2 text-sm text-gray-700">
                                   <li className="flex items-start">
                                     <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                                    Pay promised salary (at least AMSR and stream threshold)
+                                    Pay promised salary (at least AMSR and
+                                    stream threshold)
                                   </li>
                                   <li className="flex items-start">
                                     <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
@@ -1042,19 +1529,29 @@ export default function SkillsInDemandVisa() {
                                   </li>
                                   <li className="flex items-start">
                                     <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                                    Department can request pay slips for verification
+                                    Department can request pay slips for
+                                    verification
                                   </li>
                                 </ul>
                               </div>
                               <div className="bg-red-50 border-2 border-red-500 p-4 rounded-lg">
-                                <h5 className="font-semibold text-red-900 mb-2">ILLEGAL to recover from worker:</h5>
+                                <h5 className="font-semibold text-red-900 mb-2">
+                                  ILLEGAL to recover from worker:
+                                </h5>
                                 <ul className="space-y-1 text-sm text-red-800">
                                   <li>✗ SAF levy payments</li>
-                                  <li>✗ Migration agent fees paid by company</li>
-                                  <li>✗ Recruitment costs (advertising, interviews)</li>
+                                  <li>
+                                    ✗ Migration agent fees paid by company
+                                  </li>
+                                  <li>
+                                    ✗ Recruitment costs (advertising,
+                                    interviews)
+                                  </li>
                                   <li>✗ Any sponsorship-related expenses</li>
                                 </ul>
-                                <p className="text-xs text-red-700 mt-2 font-semibold">All costs are business responsibility</p>
+                                <p className="text-xs text-red-700 mt-2 font-semibold">
+                                  All costs are business responsibility
+                                </p>
                               </div>
                             </div>
                           </CardContent>
@@ -1070,29 +1567,57 @@ export default function SkillsInDemandVisa() {
                           <CardContent className="pt-6">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                               <div>
-                                <h5 className="font-semibold text-purple-900 mb-3">Employment Changes</h5>
+                                <h5 className="font-semibold text-purple-900 mb-3">
+                                  Employment Changes
+                                </h5>
                                 <ul className="space-y-1 text-sm text-gray-700">
-                                  <li>• Employment ceases (early termination or agreed end)</li>
-                                  <li>• Work location changes (different office/site)</li>
-                                  <li>• Significant duty changes (role modification)</li>
-                                  <li>• Reduction in hours (below full-time)</li>
-                                  <li>• Salary changes (increases or decreases)</li>
+                                  <li>
+                                    • Employment ceases (early termination or
+                                    agreed end)
+                                  </li>
+                                  <li>
+                                    • Work location changes (different
+                                    office/site)
+                                  </li>
+                                  <li>
+                                    • Significant duty changes (role
+                                    modification)
+                                  </li>
+                                  <li>
+                                    • Reduction in hours (below full-time)
+                                  </li>
+                                  <li>
+                                    • Salary changes (increases or decreases)
+                                  </li>
                                 </ul>
                               </div>
                               <div>
-                                <h5 className="font-semibold text-purple-900 mb-3">Business Changes</h5>
+                                <h5 className="font-semibold text-purple-900 mb-3">
+                                  Business Changes
+                                </h5>
                                 <ul className="space-y-1 text-sm text-gray-700">
                                   <li>• Company name change or restructure</li>
                                   <li>• Business sale or acquisition</li>
-                                  <li>• Winding up or liquidation proceedings</li>
-                                  <li>• Change in business ownership or control</li>
-                                  <li>• Business closure or cessation of operations</li>
+                                  <li>
+                                    • Winding up or liquidation proceedings
+                                  </li>
+                                  <li>
+                                    • Change in business ownership or control
+                                  </li>
+                                  <li>
+                                    • Business closure or cessation of
+                                    operations
+                                  </li>
                                 </ul>
                               </div>
                             </div>
                             <div className="bg-orange-50 border-l-4 border-orange-400 p-3 mt-4 rounded-r-lg">
                               <p className="text-sm text-orange-800">
-                                <strong>Critical Timing:</strong> 28 calendar days maximum notification period. Must be in writing to Department of Home Affairs. Worker gets 180 days to find new sponsor if employment ends.
+                                <strong>Critical Timing:</strong> 28 calendar
+                                days maximum notification period. Must be in
+                                writing to Department of Home Affairs. Worker
+                                gets 180 days to find new sponsor if employment
+                                ends.
                               </p>
                             </div>
                           </CardContent>
@@ -1108,19 +1633,44 @@ export default function SkillsInDemandVisa() {
                           <CardContent className="pt-6">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                               <div>
-                                <h5 className="font-semibold text-purple-900 mb-3">Required Records (Keep for 2+ Years)</h5>
+                                <h5 className="font-semibold text-purple-900 mb-3">
+                                  Required Records (Keep for 2+ Years)
+                                </h5>
                                 <ul className="space-y-1 text-sm text-gray-700">
-                                  <li>• Employment contracts and position descriptions</li>
-                                  <li>• Pay records (pay slips, timesheets, salary reviews)</li>
-                                  <li>• Leave records (annual, sick, personal leave)</li>
-                                  <li>• Superannuation contributions and tax records</li>
-                                  <li>• Notification evidence (copies of letters/emails)</li>
-                                  <li>• Labour Market Testing evidence and outcomes</li>
-                                  <li>• Skills assessment and qualification verification</li>
+                                  <li>
+                                    • Employment contracts and position
+                                    descriptions
+                                  </li>
+                                  <li>
+                                    • Pay records (pay slips, timesheets, salary
+                                    reviews)
+                                  </li>
+                                  <li>
+                                    • Leave records (annual, sick, personal
+                                    leave)
+                                  </li>
+                                  <li>
+                                    • Superannuation contributions and tax
+                                    records
+                                  </li>
+                                  <li>
+                                    • Notification evidence (copies of
+                                    letters/emails)
+                                  </li>
+                                  <li>
+                                    • Labour Market Testing evidence and
+                                    outcomes
+                                  </li>
+                                  <li>
+                                    • Skills assessment and qualification
+                                    verification
+                                  </li>
                                 </ul>
                               </div>
                               <div>
-                                <h5 className="font-semibold text-purple-900 mb-3">Inspection & Audit Rights</h5>
+                                <h5 className="font-semibold text-purple-900 mb-3">
+                                  Inspection & Audit Rights
+                                </h5>
                                 <ul className="space-y-2 text-sm text-gray-700">
                                   <li className="flex items-start">
                                     <AlertCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
@@ -1128,7 +1678,8 @@ export default function SkillsInDemandVisa() {
                                   </li>
                                   <li className="flex items-start">
                                     <AlertCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                                    Home Affairs can request any sponsorship-related documents
+                                    Home Affairs can request any
+                                    sponsorship-related documents
                                   </li>
                                   <li className="flex items-start">
                                     <AlertCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
@@ -1136,11 +1687,13 @@ export default function SkillsInDemandVisa() {
                                   </li>
                                   <li className="flex items-start">
                                     <AlertCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                                    Random compliance audits can occur at any time
+                                    Random compliance audits can occur at any
+                                    time
                                   </li>
                                   <li className="flex items-start">
                                     <AlertCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                                    Both announced and unannounced inspections possible
+                                    Both announced and unannounced inspections
+                                    possible
                                   </li>
                                 </ul>
                               </div>
@@ -1156,21 +1709,46 @@ export default function SkillsInDemandVisa() {
                         </h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
-                            <h5 className="font-semibold text-red-900 mb-2">Financial Penalties</h5>
+                            <h5 className="font-semibold text-red-900 mb-2">
+                              Financial Penalties
+                            </h5>
                             <ul className="space-y-1 text-sm text-red-800">
-                              <li>• Civil penalties for wage underpayment and exploitation</li>
-                              <li>• Fines for failing to meet notification obligations</li>
-                              <li>• Court-ordered compensation to affected workers</li>
-                              <li>• Recovery of unpaid wages plus interest and penalties</li>
+                              <li>
+                                • Civil penalties for wage underpayment and
+                                exploitation
+                              </li>
+                              <li>
+                                • Fines for failing to meet notification
+                                obligations
+                              </li>
+                              <li>
+                                • Court-ordered compensation to affected workers
+                              </li>
+                              <li>
+                                • Recovery of unpaid wages plus interest and
+                                penalties
+                              </li>
                             </ul>
                           </div>
                           <div>
-                            <h5 className="font-semibold text-red-900 mb-2">Sponsorship Consequences</h5>
+                            <h5 className="font-semibold text-red-900 mb-2">
+                              Sponsorship Consequences
+                            </h5>
                             <ul className="space-y-1 text-sm text-red-800">
-                              <li>• Sponsorship approval cancellation for serious breaches</li>
-                              <li>• Barred from sponsoring for specified periods</li>
-                              <li>• Criminal charges for serious exploitation</li>
-                              <li>• Public naming on non-compliant sponsor registers</li>
+                              <li>
+                                • Sponsorship approval cancellation for serious
+                                breaches
+                              </li>
+                              <li>
+                                • Barred from sponsoring for specified periods
+                              </li>
+                              <li>
+                                • Criminal charges for serious exploitation
+                              </li>
+                              <li>
+                                • Public naming on non-compliant sponsor
+                                registers
+                              </li>
                             </ul>
                           </div>
                         </div>
@@ -1186,50 +1764,66 @@ export default function SkillsInDemandVisa() {
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <h5 className="font-semibold mb-3">Sponsor Requirements Summary</h5>
+                        <h5 className="font-semibold mb-3">
+                          Sponsor Requirements Summary
+                        </h5>
                         <ul className="space-y-2 text-sm text-blue-50">
                           <li className="flex items-start">
                             <CheckCircle className="h-4 w-4 mr-2 mt-0.5 flex-shrink-0" />
-                            Legitimate business: Law-abiding, financially viable Australian operation
+                            Legitimate business: Law-abiding, financially viable
+                            Australian operation
                           </li>
                           <li className="flex items-start">
                             <CheckCircle className="h-4 w-4 mr-2 mt-0.5 flex-shrink-0" />
-                            Genuine need: Real skill shortage that can't be filled locally
+                            Genuine need: Real skill shortage that can't be
+                            filled locally
                           </li>
                           <li className="flex items-start">
                             <CheckCircle className="h-4 w-4 mr-2 mt-0.5 flex-shrink-0" />
-                            Fair treatment: Market-rate salary, proper working conditions
+                            Fair treatment: Market-rate salary, proper working
+                            conditions
                           </li>
                           <li className="flex items-start">
                             <CheckCircle className="h-4 w-4 mr-2 mt-0.5 flex-shrink-0" />
-                            Compliance commitment: Follow all rules throughout visa period
+                            Compliance commitment: Follow all rules throughout
+                            visa period
                           </li>
                         </ul>
                       </div>
                       <div>
-                        <h5 className="font-semibold mb-3">Critical Success Factors</h5>
+                        <h5 className="font-semibold mb-3">
+                          Critical Success Factors
+                        </h5>
                         <ul className="space-y-2 text-sm text-blue-50">
                           <li className="flex items-start">
                             <AlertCircle className="h-4 w-4 mr-2 mt-0.5 flex-shrink-0" />
-                            Both must qualify: Even brilliant applicants need eligible sponsors
+                            Both must qualify: Even brilliant applicants need
+                            eligible sponsors
                           </li>
                           <li className="flex items-start">
                             <AlertCircle className="h-4 w-4 mr-2 mt-0.5 flex-shrink-0" />
-                            Ongoing partnership: Relationship continues throughout visa validity
+                            Ongoing partnership: Relationship continues
+                            throughout visa validity
                           </li>
                           <li className="flex items-start">
                             <AlertCircle className="h-4 w-4 mr-2 mt-0.5 flex-shrink-0" />
-                            Mutual responsibility: Both parties must maintain compliance
+                            Mutual responsibility: Both parties must maintain
+                            compliance
                           </li>
                           <li className="flex items-start">
                             <AlertCircle className="h-4 w-4 mr-2 mt-0.5 flex-shrink-0" />
-                            Professional guidance: Complex requirements benefit from expert advice
+                            Professional guidance: Complex requirements benefit
+                            from expert advice
                           </li>
                         </ul>
                       </div>
                     </div>
                     <p className="text-sm text-blue-50 mt-4 italic border-t border-white/20 pt-4">
-                      The 482 visa is fundamentally about partnership - a legitimate business with genuine needs working with a qualified professional to address Australia's skill shortages while protecting local workers and maintaining fair employment standards.
+                      The 482 visa is fundamentally about partnership - a
+                      legitimate business with genuine needs working with a
+                      qualified professional to address Australia's skill
+                      shortages while protecting local workers and maintaining
+                      fair employment standards.
                     </p>
                   </div>
                 </CardContent>
@@ -1238,9 +1832,8 @@ export default function SkillsInDemandVisa() {
 
             {/* Sidebar */}
             <div className="space-y-6">
-              
               {/* Quick Contact */}
-              <Card className="border-2 border-teal-200 shadow-lg sticky top-24">
+              <Card className="border-2 border-teal-200 shadow-lg sticky top-24 lg:top-36">
                 <CardHeader className="bg-gradient-to-r from-teal-50 to-cyan-50">
                   <CardTitle className="text-lg text-teal-800 flex items-center">
                     <Shield className="h-5 w-5 mr-2 text-teal-600" />
@@ -1249,10 +1842,14 @@ export default function SkillsInDemandVisa() {
                 </CardHeader>
                 <CardContent className="py-4 space-y-4">
                   <p className="text-sm text-gray-600">
-                    Our migration experts can help you navigate the Skills in Demand visa process and choose the right stream.
+                    Our migration experts can help you navigate the Skills in
+                    Demand visa process and choose the right stream.
                   </p>
                   <Link href="/consultation">
-                    <Button className="w-full bg-teal-600 hover:bg-teal-700 shadow-md" data-testid="button-consultation">
+                    <Button
+                      className="w-full bg-teal-600 hover:bg-teal-700 shadow-md"
+                      data-testid="button-consultation"
+                    >
                       Book Consultation
                     </Button>
                   </Link>
@@ -1270,21 +1867,36 @@ export default function SkillsInDemandVisa() {
                 <CardContent className="py-4">
                   <div className="space-y-4">
                     <div className="border-l-4 border-purple-500 pl-4 py-2">
-                      <h4 className="font-bold text-purple-900 text-sm mb-1">Specialist Skills</h4>
-                      <p className="text-xs text-gray-600">If your job offers ≥$135,000 and isn't a trade/manual role</p>
+                      <h4 className="font-bold text-purple-900 text-sm mb-1">
+                        Specialist Skills
+                      </h4>
+                      <p className="text-xs text-gray-600">
+                        If your job offers ≥$135,000 and isn't a trade/manual
+                        role
+                      </p>
                     </div>
                     <div className="border-l-4 border-blue-500 pl-4 py-2">
-                      <h4 className="font-bold text-blue-900 text-sm mb-1">Core Skills</h4>
-                      <p className="text-xs text-gray-600">If your job is on the CSOL and pays ≥$73,150</p>
+                      <h4 className="font-bold text-blue-900 text-sm mb-1">
+                        Core Skills
+                      </h4>
+                      <p className="text-xs text-gray-600">
+                        If your job is on the CSOL and pays ≥$73,150
+                      </p>
                     </div>
                     <div className="border-l-4 border-green-500 pl-4 py-2">
-                      <h4 className="font-bold text-green-900 text-sm mb-1">Labour Agreement</h4>
-                      <p className="text-xs text-gray-600">If neither fits or you need special concessions</p>
+                      <h4 className="font-bold text-green-900 text-sm mb-1">
+                        Labour Agreement
+                      </h4>
+                      <p className="text-xs text-gray-600">
+                        If neither fits or you need special concessions
+                      </p>
                     </div>
                   </div>
                   <div className="mt-4 bg-orange-50 border border-orange-200 p-3 rounded-lg">
                     <p className="text-xs text-orange-800">
-                      <strong>⚠️ Important:</strong> Choosing the wrong stream is a common cause of visa refusal. Get professional advice if unsure!
+                      <strong>⚠️ Important:</strong> Choosing the wrong stream
+                      is a common cause of visa refusal. Get professional advice
+                      if unsure!
                     </p>
                   </div>
                 </CardContent>
@@ -1302,27 +1914,39 @@ export default function SkillsInDemandVisa() {
                   <ul className="space-y-3 text-sm">
                     <li className="flex items-start">
                       <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Up to 4-5 years duration with multiple entries</span>
+                      <span className="text-gray-700">
+                        Up to 4-5 years duration with multiple entries
+                      </span>
                     </li>
                     <li className="flex items-start">
                       <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Include family members (spouse and children)</span>
+                      <span className="text-gray-700">
+                        Include family members (spouse and children)
+                      </span>
                     </li>
                     <li className="flex items-start">
                       <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Pathway to PR after just 2 years</span>
+                      <span className="text-gray-700">
+                        Pathway to PR after just 2 years
+                      </span>
                     </li>
                     <li className="flex items-start">
                       <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">180 days grace period if you lose your job</span>
+                      <span className="text-gray-700">
+                        180 days grace period if you lose your job
+                      </span>
                     </li>
                     <li className="flex items-start">
                       <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Full work and study rights for dependents</span>
+                      <span className="text-gray-700">
+                        Full work and study rights for dependents
+                      </span>
                     </li>
                     <li className="flex items-start">
                       <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">No age limit (can be over 45)</span>
+                      <span className="text-gray-700">
+                        No age limit (can be over 45)
+                      </span>
                     </li>
                   </ul>
                 </CardContent>
@@ -1372,19 +1996,32 @@ export default function SkillsInDemandVisa() {
         {/* CTA Section */}
         <div className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-bold mb-4">Ready to Start Your Journey to Australia?</h2>
+            <h2 className="text-3xl font-bold mb-4">
+              Ready to Start Your Journey to Australia?
+            </h2>
             <p className="text-xl text-teal-50 mb-8 max-w-3xl mx-auto">
-              The December 2024 reforms have made the Skills in Demand visa more accessible than ever. Let our experts guide you through the process.
+              The December 2024 reforms have made the Skills in Demand visa more
+              accessible than ever. Let our experts guide you through the
+              process.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/consultation">
-                <Button size="lg" className="bg-white text-teal-600 hover:bg-teal-50 shadow-lg" data-testid="button-book-now">
+                <Button
+                  size="lg"
+                  className="bg-white text-teal-600 hover:bg-teal-50 shadow-lg"
+                  data-testid="button-book-now"
+                >
                   Book Consultation Now
                   <ArrowLeft className="h-5 w-5 ml-2 rotate-180" />
                 </Button>
               </Link>
               <Link href="/migration-service">
-                <Button size="lg" variant="outline" className="bg-transparent border-2 border-white text-white hover:bg-white/10" data-testid="button-explore-services">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="bg-transparent border-2 border-white text-white hover:bg-white/10"
+                  data-testid="button-explore-services"
+                >
                   Explore All Migration Services
                 </Button>
               </Link>

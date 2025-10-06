@@ -373,7 +373,10 @@ export default function MigrationService() {
     if (slug) {
       // Show loading for a short duration to provide visual feedback
       await new Promise((resolve) => setTimeout(resolve, 800));
-      setLocation(`/migration-service/${slug}`);
+      slug == "subclass-482-visa"
+        ? setLocation(`/skills-in-demand-visa`)
+        : setLocation(`/migration-service/${slug}`);
+      //setLocation(`/migration-service/${slug}`);
     }
 
     // Reset loading state
