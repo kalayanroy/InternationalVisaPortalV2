@@ -376,6 +376,18 @@ export default function Header() {
                         <Loader2 className="h-4 w-4 animate-spin text-[#0891b2]" />
                       )}
                     </button>
+                    <button
+                      onClick={() =>
+                        handleNavigation("/Training-visa", "Visa-407")
+                      }
+                      className="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2] flex items-center justify-between"
+                      disabled={loadingNav === "Visa-407"}
+                    >
+                      <span> Visa 407</span>
+                      {loadingNav === "Visa-407" && (
+                        <Loader2 className="h-4 w-4 animate-spin text-[#0891b2]" />
+                      )}
+                    </button>
                     {/*<Link
                       href="/migration-service/subclass-190-visa"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2]"
@@ -401,10 +413,7 @@ export default function Header() {
 
                     <button
                       onClick={() =>
-                        handleNavigation(
-                          "/migration-service/subclass-407-visa",
-                          "Training-Visa",
-                        )
+                        handleNavigation("/Training-visa", "Training-Visa")
                       }
                       className="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2] flex items-center justify-between"
                       disabled={loadingNav === "Training-Visa"}

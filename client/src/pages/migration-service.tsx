@@ -376,6 +376,9 @@ export default function MigrationService() {
       slug == "subclass-482-visa"
         ? setLocation(`/skills-in-demand-visa`)
         : setLocation(`/migration-service/${slug}`);
+      slug == "subclass-407-visa"
+        ? setLocation(`/Training-visa`)
+        : setLocation(`/migration-service/${slug}`);
       //setLocation(`/migration-service/${slug}`);
     }
 

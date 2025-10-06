@@ -157,10 +157,10 @@ export default function OurTeams() {
 
     {
       name: "Arafat Hossain",
-      position: "Accounts Manager",
-      department: "Student Accounts & Application Management",
+      position: "Sales and marketing coordinator",
+      department: "Student Sales & Marketing",
       image: arafat,
-      bio: " Arafat oversees student accounts, ensuring a smooth and professional application process from start to finish, while maintaining strong communication with both students and institutions.",
+      bio: "Arafat Hossain is a dedicated Sales and Marketing Coordinator with over three years of experience driving business growth through strategic marketing and client relationship management. He excels in developing targeted campaigns, optimizing sales processes, and fostering brand visibility to strengthen DTR Consultation’s market presence and deliver measurable results.",
       expertise: [
         "Financial Planning",
         "Immigration Law",
@@ -168,7 +168,7 @@ export default function OurTeams() {
         "Tax Optimization",
       ],
       experience: "6+ Years",
-      email: "arafat.hossain@dtrconsultation.com",
+      email: "arafat.hossain@dtrconsultation.com ",
       phone: "+61 28553 0700",
       location: "Brisbane, Australia",
       achievements: [

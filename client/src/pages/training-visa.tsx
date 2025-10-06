@@ -1,17 +1,18 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { 
-  GraduationCap, 
-  Clock, 
-  Building2, 
-  Globe, 
-  Home, 
-  Briefcase, 
-  Users, 
-  Plane, 
-  TrendingUp, 
-  Shield, 
+import { useEffect } from "react";
+import {
+  GraduationCap,
+  Clock,
+  Building2,
+  Globe,
+  Home,
+  Briefcase,
+  Users,
+  Plane,
+  TrendingUp,
+  Shield,
   Heart,
   CheckCircle,
   AlertCircle,
@@ -22,895 +23,1255 @@ import {
   Target,
   Award,
   Stethoscope,
-  Handshake
+  Handshake,
+  ArrowLeft,
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
 export default function TrainingVisaPage() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-teal-600 via-cyan-600 to-blue-600 text-white py-16 px-4">
-        <div className="container mx-auto max-w-6xl">
-          <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <GraduationCap className="h-12 w-12" />
-                <h1 className="text-4xl md:text-5xl font-bold" data-testid="heading-main">
-                  Training Visa (Subclass 407)
-                </h1>
-              </div>
-              <p className="text-xl text-teal-50 max-w-3xl">
-                Undertake occupational training or professional development in Australia through structured workplace-based programs
-              </p>
-            </div>
-            <Link href="/consultation">
-              <Button size="lg" className="bg-white text-teal-600 hover:bg-teal-50 shadow-lg" data-testid="button-apply-now">
-                Apply Now
-              </Button>
-            </Link>
-          </div>
-
-          {/* Quick Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-8">
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
-              <div className="flex items-center mb-2">
-                <Target className="h-5 w-5 mr-2" />
-                <h3 className="font-semibold text-sm">Purpose</h3>
-              </div>
-              <p className="text-sm text-teal-50">Structured workplace-based training for professional development</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
-              <div className="flex items-center mb-2">
-                <Clock className="h-5 w-5 mr-2" />
-                <h3 className="font-semibold text-sm">Duration</h3>
-              </div>
-              <p className="text-sm text-teal-50">Up to 2 years (based on training program length)</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
-              <div className="flex items-center mb-2">
-                <Building2 className="h-5 w-5 mr-2" />
-                <h3 className="font-semibold text-sm">Sponsorship</h3>
-              </div>
-              <p className="text-sm text-teal-50">Employer-sponsored by approved Australian organization</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
-              <div className="flex items-center mb-2">
-                <Globe className="h-5 w-5 mr-2" />
-                <h3 className="font-semibold text-sm">Eligibility</h3>
-              </div>
-              <p className="text-sm text-teal-50">Open to applicants worldwide, including Bangladesh</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <div className="container mx-auto max-w-7xl px-4 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Main Column */}
-          <div className="lg:col-span-2 space-y-8">
-            
-            {/* What is 407 Visa */}
-            <Card className="border-2 border-teal-200 shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-teal-50 to-cyan-50">
-                <CardTitle className="text-2xl font-bold text-teal-900 flex items-center">
-                  <BookOpen className="h-7 w-7 mr-3 text-teal-600" />
-                  What is the 407 Visa?
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="py-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-3">
-                    <div className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Temporary visa for occupational training in Australia</span>
-                    </div>
-                    <div className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Allows structured workplace-based training programs</span>
-                    </div>
-                    <div className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Can apply from inside or outside Australia</span>
-                    </div>
-                    <div className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Includes family members as secondary visa holders</span>
-                    </div>
-                    <div className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Multiple entry visa with travel flexibility</span>
-                    </div>
-                  </div>
-                  <div className="space-y-3">
-                    <h4 className="font-semibold text-gray-900 mb-2">Training Categories:</h4>
-                    <div className="flex items-start">
-                      <Target className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Professional development training</span>
-                    </div>
-                    <div className="flex items-start">
-                      <Target className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Capacity building in home country</span>
-                    </div>
-                    <div className="flex items-start">
-                      <Target className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Training for registration requirements</span>
-                    </div>
-                    <div className="flex items-start">
-                      <Target className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Structured workplace training programs</span>
-                    </div>
-                    <div className="flex items-start">
-                      <Target className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Skills enhancement in specialized fields</span>
-                    </div>
-                  </div>
+    <>
+      <Header />
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white pt-16">
+        {/* Hero Section */}
+        <section className="bg-gradient-to-r from-teal-600 via-cyan-600 to-blue-600 text-white py-16 px-4">
+          <div className="container mx-auto max-w-6xl">
+            <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <GraduationCap className="h-12 w-12" />
+                  <h1
+                    className="text-4xl md:text-5xl font-bold"
+                    data-testid="heading-main"
+                  >
+                    Training Visa (Subclass 407)
+                  </h1>
                 </div>
-
-                <div className="mt-6 bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg">
-                  <div className="flex items-start">
-                    <AlertCircle className="h-5 w-5 text-amber-600 mr-3 mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="font-semibold text-amber-900 mb-1">Important Note</p>
-                      <p className="text-sm text-amber-800">
-                        This visa is not intended as a general work visa to fill labor shortages. All work must be part of the approved training program. The training must add value and not be used to replace Australian workers.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Training Categories */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Card className="border-2 border-blue-200 shadow-lg hover:shadow-xl transition-shadow">
-                <CardHeader className="bg-gradient-to-br from-blue-50 to-blue-100">
-                  <div className="flex items-center justify-center mb-3">
-                    <div className="bg-blue-600 rounded-full p-3">
-                      <Award className="h-8 w-8 text-white" />
-                    </div>
-                  </div>
-                  <CardTitle className="text-lg text-center text-blue-900">
-                    #1. Occupational Training for Registration
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="pt-6">
-                  <p className="text-sm text-gray-700 text-center">
-                    Designed for individuals who need specific registration, membership, or a licence to work in their field. This hands-on training helps you meet registration requirements in Australia or your home country.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-2 border-purple-200 shadow-lg hover:shadow-xl transition-shadow">
-                <CardHeader className="bg-gradient-to-br from-purple-50 to-purple-100">
-                  <div className="flex items-center justify-center mb-3">
-                    <div className="bg-purple-600 rounded-full p-3">
-                      <TrendingUp className="h-8 w-8 text-white" />
-                    </div>
-                  </div>
-                  <CardTitle className="text-lg text-center text-purple-900">
-                    #2. Skills Improvement
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="pt-6">
-                  <p className="text-sm text-gray-700 text-center">
-                    Join structured workplace training programs to enhance your abilities in occupations listed on the skilled occupation list. Gain practical experience while boosting your employability.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-2 border-green-200 shadow-lg hover:shadow-xl transition-shadow">
-                <CardHeader className="bg-gradient-to-br from-green-50 to-green-100">
-                  <div className="flex items-center justify-center mb-3">
-                    <div className="bg-green-600 rounded-full p-3">
-                      <Globe className="h-8 w-8 text-white" />
-                    </div>
-                  </div>
-                  <CardTitle className="text-lg text-center text-green-900">
-                    #3. Capacity Building Overseas
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="pt-6">
-                  <p className="text-sm text-gray-700 text-center">
-                    For those needing training as part of overseas studies or professionals supported by government organizations. Perfect for managers and professionals wanting to develop skills further.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Key Benefits */}
-            <Card className="border-2 border-indigo-200 shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-indigo-50 to-blue-50">
-                <CardTitle className="text-2xl font-bold text-indigo-900 flex items-center">
-                  <Heart className="h-7 w-7 mr-3 text-indigo-600" />
-                  Key Benefits
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="py-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  <div className="text-center">
-                    <div className="bg-indigo-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
-                      <Home className="h-8 w-8 text-indigo-600" />
-                    </div>
-                    <h4 className="font-bold text-indigo-900 mb-2">Live in Australia</h4>
-                    <p className="text-sm text-gray-700">Reside in Australia for up to 2 years during your training program</p>
-                  </div>
-
-                  <div className="text-center">
-                    <div className="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
-                      <Briefcase className="h-8 w-8 text-purple-600" />
-                    </div>
-                    <h4 className="font-bold text-purple-900 mb-2">Workplace Training</h4>
-                    <p className="text-sm text-gray-700">Gain hands-on experience through structured training programs</p>
-                  </div>
-
-                  <div className="text-center">
-                    <div className="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
-                      <Users className="h-8 w-8 text-green-600" />
-                    </div>
-                    <h4 className="font-bold text-green-900 mb-2">Include Family</h4>
-                    <p className="text-sm text-gray-700">Bring spouse and children as secondary visa holders</p>
-                  </div>
-
-                  <div className="text-center">
-                    <div className="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
-                      <Plane className="h-8 w-8 text-blue-600" />
-                    </div>
-                    <h4 className="font-bold text-blue-900 mb-2">Multiple Entry Travel</h4>
-                    <p className="text-sm text-gray-700">Free travel in and out of Australia during visa validity</p>
-                  </div>
-
-                  <div className="text-center">
-                    <div className="bg-teal-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
-                      <Globe className="h-8 w-8 text-teal-600" />
-                    </div>
-                    <h4 className="font-bold text-teal-900 mb-2">Global Opportunity</h4>
-                    <p className="text-sm text-gray-700">Open to professionals worldwide for international experience</p>
-                  </div>
-
-                  <div className="text-center">
-                    <div className="bg-orange-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
-                      <TrendingUp className="h-8 w-8 text-orange-600" />
-                    </div>
-                    <h4 className="font-bold text-orange-900 mb-2">Career Boost</h4>
-                    <p className="text-sm text-gray-700">Significant enhancement to your professional development</p>
-                  </div>
-                </div>
-
-                {/* Work Rights and Family Benefits */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-                  <div className="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-lg">
-                    <h4 className="font-bold text-blue-900 mb-3 flex items-center">
-                      <Briefcase className="h-5 w-5 mr-2" />
-                      Work Rights for Primary Visa Holders
-                    </h4>
-                    <ul className="space-y-2 text-sm text-gray-700">
-                      <li className="flex items-start">
-                        <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                        Work only as part of approved training program
-                      </li>
-                      <li className="flex items-start">
-                        <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                        Cannot work outside the training arrangement
-                      </li>
-                      <li className="flex items-start">
-                        <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                        Training must be supervised and structured
-                      </li>
-                      <li className="flex items-start">
-                        <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                        Must comply with sponsor's training plan
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div className="bg-purple-50 border-l-4 border-purple-600 p-4 rounded-r-lg">
-                    <h4 className="font-bold text-purple-900 mb-3 flex items-center">
-                      <Users className="h-5 w-5 mr-2" />
-                      Family Member Benefits
-                    </h4>
-                    <ul className="space-y-2 text-sm text-gray-700">
-                      <li className="flex items-start">
-                        <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                        Can work up to 20 hours per week
-                      </li>
-                      <li className="flex items-start">
-                        <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                        Access to Australian healthcare (conditions apply)
-                      </li>
-                      <li className="flex items-start">
-                        <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                        Children can attend Australian schools
-                      </li>
-                      <li className="flex items-start">
-                        <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                        Same travel rights as primary visa holder
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Eligibility Criteria */}
-            <Card className="border-2 border-gray-200 shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-gray-50 to-slate-50">
-                <CardTitle className="text-2xl font-bold text-gray-900 flex items-center">
-                  <Shield className="h-7 w-7 mr-3 text-gray-600" />
-                  Eligibility Criteria
-                </CardTitle>
-                <p className="text-sm text-gray-600 mt-2">
-                  To qualify for the Training Visa (Subclass 407), you'll need to meet several important criteria
+                <p className="text-xl text-teal-50 max-w-3xl">
+                  Undertake occupational training or professional development in
+                  Australia through structured workplace-based programs
                 </p>
-              </CardHeader>
-              <CardContent className="py-6">
-                <Accordion type="single" collapsible className="w-full" data-testid="accordion-eligibility">
-                  <AccordionItem value="item-1">
-                    <AccordionTrigger className="text-left hover:text-teal-600" data-testid="accordion-trigger-sponsor">
-                      <span className="font-semibold">1. Have an Approved Sponsor</span>
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-700">
-                      <p>You must be sponsored by an organisation that is approved as a temporary activities sponsor in Australia. This sponsor will play a crucial role in supporting your training.</p>
-                    </AccordionContent>
-                  </AccordionItem>
+              </div>
+              <Link href="/migration-service">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="bg-white text-blue-600 hover:bg-blue-50 border-2 border-white"
+                  data-testid="button-back"
+                >
+                  <ArrowLeft className="h-5 w-5 mr-2" />
+                  Back to Services
+                </Button>
+              </Link>
+            </div>
 
-                  <AccordionItem value="item-2">
-                    <AccordionTrigger className="text-left hover:text-teal-600" data-testid="accordion-trigger-nomination">
-                      <span className="font-semibold">2. Be Nominated</span>
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-700">
-                      <p>Your sponsor needs to nominate you for the visa. The nomination must be for a specific type of occupational training.</p>
-                    </AccordionContent>
-                  </AccordionItem>
+            {/* Quick Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-8">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                <div className="flex items-center mb-2">
+                  <Target className="h-5 w-5 mr-2" />
+                  <h3 className="font-semibold text-sm">Purpose</h3>
+                </div>
+                <p className="text-sm text-teal-50">
+                  Structured workplace-based training for professional
+                  development
+                </p>
+              </div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                <div className="flex items-center mb-2">
+                  <Clock className="h-5 w-5 mr-2" />
+                  <h3 className="font-semibold text-sm">Duration</h3>
+                </div>
+                <p className="text-sm text-teal-50">
+                  Up to 2 years (based on training program length)
+                </p>
+              </div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                <div className="flex items-center mb-2">
+                  <Building2 className="h-5 w-5 mr-2" />
+                  <h3 className="font-semibold text-sm">Sponsorship</h3>
+                </div>
+                <p className="text-sm text-teal-50">
+                  Employer-sponsored by approved Australian organization
+                </p>
+              </div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                <div className="flex items-center mb-2">
+                  <Globe className="h-5 w-5 mr-2" />
+                  <h3 className="font-semibold text-sm">Eligibility</h3>
+                </div>
+                <p className="text-sm text-teal-50">
+                  Open to applicants worldwide, including Bangladesh
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-                  <AccordionItem value="item-3">
-                    <AccordionTrigger className="text-left hover:text-teal-600" data-testid="accordion-trigger-age">
-                      <span className="font-semibold">3. Age Requirement</span>
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-700">
-                      <p>Generally, you should be at least 18 years old at the time your visa application is decided. This helps ensure you are prepared for the responsibilities of the visa.</p>
-                    </AccordionContent>
-                  </AccordionItem>
+        {/* Main Content */}
+        <div className="container mx-auto max-w-7xl px-4 py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Main Column */}
+            <div className="lg:col-span-2 space-y-8">
+              {/* What is 407 Visa */}
+              <Card className="border-2 border-teal-200 shadow-lg">
+                <CardHeader className="bg-gradient-to-r from-teal-50 to-cyan-50">
+                  <CardTitle className="text-2xl font-bold text-teal-900 flex items-center">
+                    <BookOpen className="h-7 w-7 mr-3 text-teal-600" />
+                    What is the 407 Visa?
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="py-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-3">
+                      <div className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">
+                          Temporary visa for occupational training in Australia
+                        </span>
+                      </div>
+                      <div className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">
+                          Allows structured workplace-based training programs
+                        </span>
+                      </div>
+                      <div className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">
+                          Can apply from inside or outside Australia
+                        </span>
+                      </div>
+                      <div className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">
+                          Includes family members as secondary visa holders
+                        </span>
+                      </div>
+                      <div className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">
+                          Multiple entry visa with travel flexibility
+                        </span>
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <h4 className="font-semibold text-gray-900 mb-2">
+                        Training Categories:
+                      </h4>
+                      <div className="flex items-start">
+                        <Target className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">
+                          Professional development training
+                        </span>
+                      </div>
+                      <div className="flex items-start">
+                        <Target className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">
+                          Capacity building in home country
+                        </span>
+                      </div>
+                      <div className="flex items-start">
+                        <Target className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">
+                          Training for registration requirements
+                        </span>
+                      </div>
+                      <div className="flex items-start">
+                        <Target className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">
+                          Structured workplace training programs
+                        </span>
+                      </div>
+                      <div className="flex items-start">
+                        <Target className="h-5 w-5 text-teal-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">
+                          Skills enhancement in specialized fields
+                        </span>
+                      </div>
+                    </div>
+                  </div>
 
-                  <AccordionItem value="item-4">
-                    <AccordionTrigger className="text-left hover:text-teal-600" data-testid="accordion-trigger-valid-visa">
-                      <span className="font-semibold">4. Hold a Valid Visa</span>
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-700">
-                      <p>If applying from within Australia, you must currently hold a valid temporary substantive visa. Certain visas like Subclass 403 or 771 are not eligible.</p>
-                    </AccordionContent>
-                  </AccordionItem>
+                  <div className="mt-6 bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg">
+                    <div className="flex items-start">
+                      <AlertCircle className="h-5 w-5 text-amber-600 mr-3 mt-0.5 flex-shrink-0" />
+                      <div>
+                        <p className="font-semibold text-amber-900 mb-1">
+                          Important Note
+                        </p>
+                        <p className="text-sm text-amber-800">
+                          This visa is not intended as a general work visa to
+                          fill labor shortages. All work must be part of the
+                          approved training program. The training must add value
+                          and not be used to replace Australian workers.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
 
-                  <AccordionItem value="item-5">
-                    <AccordionTrigger className="text-left hover:text-teal-600" data-testid="accordion-trigger-health">
-                      <span className="font-semibold">5. Meet Health Requirements</span>
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-700">
-                      <p>You and any family members applying with you must meet the health requirements set by the Australian government. This may involve a health examination.</p>
-                    </AccordionContent>
-                  </AccordionItem>
+              {/* Training Categories */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <Card className="border-2 border-blue-200 shadow-lg hover:shadow-xl transition-shadow">
+                  <CardHeader className="bg-gradient-to-br from-blue-50 to-blue-100">
+                    <div className="flex items-center justify-center mb-3">
+                      <div className="bg-blue-600 rounded-full p-3">
+                        <Award className="h-8 w-8 text-white" />
+                      </div>
+                    </div>
+                    <CardTitle className="text-lg text-center text-blue-900">
+                      #1. Occupational Training for Registration
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-6">
+                    <p className="text-sm text-gray-700 text-center">
+                      Designed for individuals who need specific registration,
+                      membership, or a licence to work in their field. This
+                      hands-on training helps you meet registration requirements
+                      in Australia or your home country.
+                    </p>
+                  </CardContent>
+                </Card>
 
-                  <AccordionItem value="item-6">
-                    <AccordionTrigger className="text-left hover:text-teal-600" data-testid="accordion-trigger-character">
-                      <span className="font-semibold">6. Meet Character Requirements</span>
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-700">
-                      <p>All applicants aged 16 years and over must meet character criteria. This usually involves providing a police clearance or similar documentation.</p>
-                    </AccordionContent>
-                  </AccordionItem>
+                <Card className="border-2 border-purple-200 shadow-lg hover:shadow-xl transition-shadow">
+                  <CardHeader className="bg-gradient-to-br from-purple-50 to-purple-100">
+                    <div className="flex items-center justify-center mb-3">
+                      <div className="bg-purple-600 rounded-full p-3">
+                        <TrendingUp className="h-8 w-8 text-white" />
+                      </div>
+                    </div>
+                    <CardTitle className="text-lg text-center text-purple-900">
+                      #2. Skills Improvement
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-6">
+                    <p className="text-sm text-gray-700 text-center">
+                      Join structured workplace training programs to enhance
+                      your abilities in occupations listed on the skilled
+                      occupation list. Gain practical experience while boosting
+                      your employability.
+                    </p>
+                  </CardContent>
+                </Card>
 
-                  <AccordionItem value="item-7">
-                    <AccordionTrigger className="text-left hover:text-teal-600" data-testid="accordion-trigger-insurance">
-                      <span className="font-semibold">7. Adequate Health Insurance</span>
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-700">
-                      <p>You must maintain adequate health insurance for the entire duration of your stay. This ensures you are covered for any medical treatment you may require while in Australia.</p>
-                    </AccordionContent>
-                  </AccordionItem>
+                <Card className="border-2 border-green-200 shadow-lg hover:shadow-xl transition-shadow">
+                  <CardHeader className="bg-gradient-to-br from-green-50 to-green-100">
+                    <div className="flex items-center justify-center mb-3">
+                      <div className="bg-green-600 rounded-full p-3">
+                        <Globe className="h-8 w-8 text-white" />
+                      </div>
+                    </div>
+                    <CardTitle className="text-lg text-center text-green-900">
+                      #3. Capacity Building Overseas
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-6">
+                    <p className="text-sm text-gray-700 text-center">
+                      For those needing training as part of overseas studies or
+                      professionals supported by government organizations.
+                      Perfect for managers and professionals wanting to develop
+                      skills further.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
 
-                  <AccordionItem value="item-8">
-                    <AccordionTrigger className="text-left hover:text-teal-600" data-testid="accordion-trigger-gte">
-                      <span className="font-semibold">8. Genuine Temporary Entrant</span>
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-700">
-                      <p>You must intend to stay in Australia temporarily and comply with the conditions of the visa. It's crucial to demonstrate that you plan to return to your home country after your training.</p>
-                    </AccordionContent>
-                  </AccordionItem>
+              {/* Key Benefits */}
+              <Card className="border-2 border-indigo-200 shadow-lg">
+                <CardHeader className="bg-gradient-to-r from-indigo-50 to-blue-50">
+                  <CardTitle className="text-2xl font-bold text-indigo-900 flex items-center">
+                    <Heart className="h-7 w-7 mr-3 text-indigo-600" />
+                    Key Benefits
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="py-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="text-center">
+                      <div className="bg-indigo-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
+                        <Home className="h-8 w-8 text-indigo-600" />
+                      </div>
+                      <h4 className="font-bold text-indigo-900 mb-2">
+                        Live in Australia
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Reside in Australia for up to 2 years during your
+                        training program
+                      </p>
+                    </div>
 
-                  <AccordionItem value="item-9">
-                    <AccordionTrigger className="text-left hover:text-teal-600" data-testid="accordion-trigger-english">
-                      <span className="font-semibold">9. Functional English</span>
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-700">
-                      <p>A good level of English is required to ensure you can engage effectively in your training program. This is essential for meeting the safety and training standards.</p>
-                    </AccordionContent>
-                  </AccordionItem>
+                    <div className="text-center">
+                      <div className="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
+                        <Briefcase className="h-8 w-8 text-purple-600" />
+                      </div>
+                      <h4 className="font-bold text-purple-900 mb-2">
+                        Workplace Training
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Gain hands-on experience through structured training
+                        programs
+                      </p>
+                    </div>
 
-                  <AccordionItem value="item-10">
-                    <AccordionTrigger className="text-left hover:text-teal-600" data-testid="accordion-trigger-values">
-                      <span className="font-semibold">10. Sign Australian Values Statement</span>
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-700">
-                      <p>If you're over 18, you'll need to read the Life in Australia booklet and sign an Australian Values Statement. This shows your commitment to respecting Australian laws and values.</p>
-                    </AccordionContent>
-                  </AccordionItem>
+                    <div className="text-center">
+                      <div className="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
+                        <Users className="h-8 w-8 text-green-600" />
+                      </div>
+                      <h4 className="font-bold text-green-900 mb-2">
+                        Include Family
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Bring spouse and children as secondary visa holders
+                      </p>
+                    </div>
 
-                  <AccordionItem value="item-11">
-                    <AccordionTrigger className="text-left hover:text-teal-600" data-testid="accordion-trigger-visa-history">
-                      <span className="font-semibold">11. No Previous Visa Issues</span>
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-700">
-                      <p>If you've had a visa cancelled or an application refused in the past, it may affect your eligibility for this visa. Your immigration history is taken into consideration.</p>
-                    </AccordionContent>
-                  </AccordionItem>
-                </Accordion>
+                    <div className="text-center">
+                      <div className="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
+                        <Plane className="h-8 w-8 text-blue-600" />
+                      </div>
+                      <h4 className="font-bold text-blue-900 mb-2">
+                        Multiple Entry Travel
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Free travel in and out of Australia during visa validity
+                      </p>
+                    </div>
 
-                <div className="mt-6 bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg">
-                  <div className="flex items-start">
-                    <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="font-semibold text-green-900 mb-1">Don't Worry - You Don't Need to Be Perfect!</p>
-                      <p className="text-sm text-green-800">
-                        Don't worry if you're not a superstar in your field yet! This visa is all about helping you improve your skills and gain valuable experience in Australia. If you meet the requirements, you could be well on your way to enhancing your career!
+                    <div className="text-center">
+                      <div className="bg-teal-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
+                        <Globe className="h-8 w-8 text-teal-600" />
+                      </div>
+                      <h4 className="font-bold text-teal-900 mb-2">
+                        Global Opportunity
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Open to professionals worldwide for international
+                        experience
+                      </p>
+                    </div>
+
+                    <div className="text-center">
+                      <div className="bg-orange-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
+                        <TrendingUp className="h-8 w-8 text-orange-600" />
+                      </div>
+                      <h4 className="font-bold text-orange-900 mb-2">
+                        Career Boost
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Significant enhancement to your professional development
                       </p>
                     </div>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
 
-            {/* Detailed Requirements */}
-            <Card className="border-2 border-orange-200 shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-orange-50 to-amber-50">
-                <CardTitle className="text-2xl font-bold text-orange-900 flex items-center">
-                  <FileText className="h-7 w-7 mr-3 text-orange-600" />
-                  Detailed Requirements
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="py-6">
-                <Tabs defaultValue="english" className="w-full">
-                  <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 gap-2 bg-gray-100 p-1 mb-6" data-testid="tabs-requirements">
-                    <TabsTrigger value="english" className="data-[state=active]:bg-orange-600 data-[state=active]:text-white" data-testid="tab-english">
-                      English
-                    </TabsTrigger>
-                    <TabsTrigger value="financial" className="data-[state=active]:bg-orange-600 data-[state=active]:text-white" data-testid="tab-financial">
-                      Financial
-                    </TabsTrigger>
-                    <TabsTrigger value="health" className="data-[state=active]:bg-orange-600 data-[state=active]:text-white" data-testid="tab-health">
-                      Health
-                    </TabsTrigger>
-                    <TabsTrigger value="character" className="data-[state=active]:bg-orange-600 data-[state=active]:text-white" data-testid="tab-character">
-                      Character
-                    </TabsTrigger>
-                    <TabsTrigger value="qualification" className="data-[state=active]:bg-orange-600 data-[state=active]:text-white" data-testid="tab-qualification">
-                      Qualification
-                    </TabsTrigger>
-                  </TabsList>
-
-                  <TabsContent value="english" className="space-y-4">
-                    <h3 className="text-xl font-bold text-orange-900 mb-4">English Language Requirements</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <Card className="border-orange-200">
-                        <CardHeader className="bg-orange-50">
-                          <CardTitle className="text-sm font-semibold text-orange-900">IELTS General Training</CardTitle>
-                        </CardHeader>
-                        <CardContent className="pt-4">
-                          <p className="text-sm text-gray-700">Average band score of <strong>4.5</strong> with no band less than <strong>4.0</strong></p>
-                        </CardContent>
-                      </Card>
-
-                      <Card className="border-orange-200">
-                        <CardHeader className="bg-orange-50">
-                          <CardTitle className="text-sm font-semibold text-orange-900">TOEFL iBT</CardTitle>
-                        </CardHeader>
-                        <CardContent className="pt-4">
-                          <p className="text-sm text-gray-700">Total score of <strong>32</strong> with minimum scores in each section</p>
-                        </CardContent>
-                      </Card>
-
-                      <Card className="border-orange-200">
-                        <CardHeader className="bg-orange-50">
-                          <CardTitle className="text-sm font-semibold text-orange-900">PTE Academic</CardTitle>
-                        </CardHeader>
-                        <CardContent className="pt-4">
-                          <p className="text-sm text-gray-700">Overall score of <strong>30</strong> with no communicative skill less than <strong>30</strong></p>
-                        </CardContent>
-                      </Card>
-
-                      <Card className="border-orange-200">
-                        <CardHeader className="bg-orange-50">
-                          <CardTitle className="text-sm font-semibold text-orange-900">Exemptions</CardTitle>
-                        </CardHeader>
-                        <CardContent className="pt-4">
-                          <p className="text-sm text-gray-700">Citizens of UK, Ireland, USA, Canada, New Zealand</p>
-                        </CardContent>
-                      </Card>
-                    </div>
-                  </TabsContent>
-
-                  <TabsContent value="financial" className="space-y-4">
-                    <h3 className="text-xl font-bold text-orange-900 mb-4">Financial Requirements</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div>
-                        <h4 className="font-semibold text-gray-900 mb-3">Required Funds</h4>
-                        <div className="space-y-3">
-                          <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
-                            <span className="text-sm font-medium text-gray-700">Primary Applicant (12 months):</span>
-                            <span className="text-lg font-bold text-orange-600">AUD $21,041</span>
-                          </div>
-                          <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
-                            <span className="text-sm font-medium text-gray-700">Partner/Spouse (12 months):</span>
-                            <span className="text-lg font-bold text-orange-600">AUD $7,362</span>
-                          </div>
-                          <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
-                            <span className="text-sm font-medium text-gray-700">Each Child (12 months):</span>
-                            <span className="text-lg font-bold text-orange-600">AUD $3,152</span>
-                          </div>
-                        </div>
-                        <p className="text-xs text-gray-500 mt-2">*Proportionate amount for shorter durations</p>
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-gray-900 mb-3">Evidence Required</h4>
-                        <ul className="space-y-2 text-sm text-gray-700">
-                          <li className="flex items-start">
-                            <CheckCircle className="h-4 w-4 text-orange-600 mr-2 mt-0.5 flex-shrink-0" />
-                            Bank statements
-                          </li>
-                          <li className="flex items-start">
-                            <CheckCircle className="h-4 w-4 text-orange-600 mr-2 mt-0.5 flex-shrink-0" />
-                            Employment letters
-                          </li>
-                          <li className="flex items-start">
-                            <CheckCircle className="h-4 w-4 text-orange-600 mr-2 mt-0.5 flex-shrink-0" />
-                            Sponsor support documentation
-                          </li>
-                          <li className="flex items-start">
-                            <CheckCircle className="h-4 w-4 text-orange-600 mr-2 mt-0.5 flex-shrink-0" />
-                            Proof of funds availability
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </TabsContent>
-
-                  <TabsContent value="health" className="space-y-4">
-                    <h3 className="text-xl font-bold text-orange-900 mb-4">Health Requirements</h3>
-                    <div className="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-r-lg">
-                      <div className="flex items-start mb-4">
-                        <Stethoscope className="h-6 w-6 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
-                        <div>
-                          <h4 className="font-semibold text-blue-900 mb-2">Required Medical Examinations</h4>
-                          <ul className="space-y-2 text-sm text-blue-800">
-                            <li className="flex items-start">
-                              <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                              Medical examination by panel doctor
-                            </li>
-                            <li className="flex items-start">
-                              <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                              Chest X-ray (if required)
-                            </li>
-                            <li className="flex items-start">
-                              <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                              HIV test (if required)
-                            </li>
-                            <li className="flex items-start">
-                              <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                              Health insurance recommended
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </TabsContent>
-
-                  <TabsContent value="character" className="space-y-4">
-                    <h3 className="text-xl font-bold text-orange-900 mb-4">Character Requirements</h3>
-                    <div className="bg-purple-50 border-l-4 border-purple-600 p-6 rounded-r-lg">
-                      <div className="flex items-start mb-4">
-                        <Shield className="h-6 w-6 text-purple-600 mr-3 mt-0.5 flex-shrink-0" />
-                        <div>
-                          <h4 className="font-semibold text-purple-900 mb-2">Police Clearance Requirements</h4>
-                          <ul className="space-y-2 text-sm text-purple-800">
-                            <li className="flex items-start">
-                              <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                              Police clearance certificates from all countries lived in 12+ months
-                            </li>
-                            <li className="flex items-start">
-                              <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                              Must be issued within 12 months of application
-                            </li>
-                            <li className="flex items-start">
-                              <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                              No serious criminal history
-                            </li>
-                            <li className="flex items-start">
-                              <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                              All applicants 16+ years must meet character criteria
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </TabsContent>
-
-                  <TabsContent value="qualification" className="space-y-4">
-                    <h3 className="text-xl font-bold text-orange-900 mb-4">Qualification Requirements</h3>
-                    <div className="bg-green-50 border-l-4 border-green-600 p-6 rounded-r-lg">
-                      <div className="flex items-start">
-                        <Award className="h-6 w-6 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
-                        <div>
-                          <h4 className="font-semibold text-green-900 mb-3">Educational and Professional Requirements</h4>
-                          <ul className="space-y-2 text-sm text-green-800">
-                            <li className="flex items-start">
-                              <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                              Relevant educational background
-                            </li>
-                            <li className="flex items-start">
-                              <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                              Work experience in related field
-                            </li>
-                            <li className="flex items-start">
-                              <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                              Skills assessment (if required)
-                            </li>
-                            <li className="flex items-start">
-                              <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                              Professional registration (if applicable)
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </TabsContent>
-                </Tabs>
-              </CardContent>
-            </Card>
-
-            {/* Application Process */}
-            <Card className="border-2 border-blue-200 shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50">
-                <CardTitle className="text-2xl font-bold text-blue-900 flex items-center">
-                  <Handshake className="h-7 w-7 mr-3 text-blue-600" />
-                  Application Process
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="py-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                  <div className="text-center">
-                    <div className="bg-blue-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 text-xl font-bold">
-                      1
-                    </div>
-                    <h4 className="font-bold text-blue-900 mb-2">Find Sponsor</h4>
-                    <p className="text-sm text-gray-700">Secure an approved Australian sponsor and training program</p>
-                  </div>
-
-                  <div className="text-center">
-                    <div className="bg-purple-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 text-xl font-bold">
-                      2
-                    </div>
-                    <h4 className="font-bold text-purple-900 mb-2">Sponsor Nomination</h4>
-                    <p className="text-sm text-gray-700">Sponsor submits nomination application to Department of Home Affairs</p>
-                  </div>
-
-                  <div className="text-center">
-                    <div className="bg-green-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 text-xl font-bold">
-                      3
-                    </div>
-                    <h4 className="font-bold text-green-900 mb-2">Prepare Documents</h4>
-                    <p className="text-sm text-gray-700">Gather all required documents including qualifications and English test</p>
-                  </div>
-
-                  <div className="text-center">
-                    <div className="bg-orange-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 text-xl font-bold">
-                      4
-                    </div>
-                    <h4 className="font-bold text-orange-900 mb-2">Submit Application</h4>
-                    <p className="text-sm text-gray-700">Lodge visa application online with all supporting documents</p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-                  <Card className="border-blue-200">
-                    <CardHeader className="bg-blue-50">
-                      <CardTitle className="text-lg text-blue-900 flex items-center">
-                        <FileText className="h-5 w-5 mr-2 text-blue-600" />
-                        Required Documents
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="pt-4">
+                  {/* Work Rights and Family Benefits */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                    <div className="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-lg">
+                      <h4 className="font-bold text-blue-900 mb-3 flex items-center">
+                        <Briefcase className="h-5 w-5 mr-2" />
+                        Work Rights for Primary Visa Holders
+                      </h4>
                       <ul className="space-y-2 text-sm text-gray-700">
                         <li className="flex items-start">
                           <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                          Valid passport
+                          Work only as part of approved training program
                         </li>
                         <li className="flex items-start">
                           <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                          Completed visa application form
+                          Cannot work outside the training arrangement
                         </li>
                         <li className="flex items-start">
                           <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                          English language test results
+                          Training must be supervised and structured
                         </li>
                         <li className="flex items-start">
                           <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                          Educational qualifications
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                          Work experience evidence
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                          Police clearance certificates
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                          Medical examination results
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                          Financial evidence
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                          Sponsor nomination approval
+                          Must comply with sponsor's training plan
                         </li>
                       </ul>
-                    </CardContent>
-                  </Card>
+                    </div>
 
-                  <Card className="border-green-200">
-                    <CardHeader className="bg-green-50">
-                      <CardTitle className="text-lg text-green-900 flex items-center">
-                        <Clock className="h-5 w-5 mr-2 text-green-600" />
-                        Processing Times & Costs
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="pt-4 space-y-4">
+                    <div className="bg-purple-50 border-l-4 border-purple-600 p-4 rounded-r-lg">
+                      <h4 className="font-bold text-purple-900 mb-3 flex items-center">
+                        <Users className="h-5 w-5 mr-2" />
+                        Family Member Benefits
+                      </h4>
+                      <ul className="space-y-2 text-sm text-gray-700">
+                        <li className="flex items-start">
+                          <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                          Can work up to 20 hours per week
+                        </li>
+                        <li className="flex items-start">
+                          <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                          Access to Australian healthcare (conditions apply)
+                        </li>
+                        <li className="flex items-start">
+                          <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                          Children can attend Australian schools
+                        </li>
+                        <li className="flex items-start">
+                          <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                          Same travel rights as primary visa holder
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Eligibility Criteria */}
+              <Card className="border-2 border-gray-200 shadow-lg">
+                <CardHeader className="bg-gradient-to-r from-gray-50 to-slate-50">
+                  <CardTitle className="text-2xl font-bold text-gray-900 flex items-center">
+                    <Shield className="h-7 w-7 mr-3 text-gray-600" />
+                    Eligibility Criteria
+                  </CardTitle>
+                  <p className="text-sm text-gray-600 mt-2">
+                    To qualify for the Training Visa (Subclass 407), you'll need
+                    to meet several important criteria
+                  </p>
+                </CardHeader>
+                <CardContent className="py-6">
+                  <Accordion
+                    type="single"
+                    collapsible
+                    className="w-full"
+                    data-testid="accordion-eligibility"
+                  >
+                    <AccordionItem value="item-1">
+                      <AccordionTrigger
+                        className="text-left hover:text-teal-600"
+                        data-testid="accordion-trigger-sponsor"
+                      >
+                        <span className="font-semibold">
+                          1. Have an Approved Sponsor
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-700">
+                        <p>
+                          You must be sponsored by an organisation that is
+                          approved as a temporary activities sponsor in
+                          Australia. This sponsor will play a crucial role in
+                          supporting your training.
+                        </p>
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="item-2">
+                      <AccordionTrigger
+                        className="text-left hover:text-teal-600"
+                        data-testid="accordion-trigger-nomination"
+                      >
+                        <span className="font-semibold">2. Be Nominated</span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-700">
+                        <p>
+                          Your sponsor needs to nominate you for the visa. The
+                          nomination must be for a specific type of occupational
+                          training.
+                        </p>
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="item-3">
+                      <AccordionTrigger
+                        className="text-left hover:text-teal-600"
+                        data-testid="accordion-trigger-age"
+                      >
+                        <span className="font-semibold">
+                          3. Age Requirement
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-700">
+                        <p>
+                          Generally, you should be at least 18 years old at the
+                          time your visa application is decided. This helps
+                          ensure you are prepared for the responsibilities of
+                          the visa.
+                        </p>
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="item-4">
+                      <AccordionTrigger
+                        className="text-left hover:text-teal-600"
+                        data-testid="accordion-trigger-valid-visa"
+                      >
+                        <span className="font-semibold">
+                          4. Hold a Valid Visa
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-700">
+                        <p>
+                          If applying from within Australia, you must currently
+                          hold a valid temporary substantive visa. Certain visas
+                          like Subclass 403 or 771 are not eligible.
+                        </p>
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="item-5">
+                      <AccordionTrigger
+                        className="text-left hover:text-teal-600"
+                        data-testid="accordion-trigger-health"
+                      >
+                        <span className="font-semibold">
+                          5. Meet Health Requirements
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-700">
+                        <p>
+                          You and any family members applying with you must meet
+                          the health requirements set by the Australian
+                          government. This may involve a health examination.
+                        </p>
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="item-6">
+                      <AccordionTrigger
+                        className="text-left hover:text-teal-600"
+                        data-testid="accordion-trigger-character"
+                      >
+                        <span className="font-semibold">
+                          6. Meet Character Requirements
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-700">
+                        <p>
+                          All applicants aged 16 years and over must meet
+                          character criteria. This usually involves providing a
+                          police clearance or similar documentation.
+                        </p>
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="item-7">
+                      <AccordionTrigger
+                        className="text-left hover:text-teal-600"
+                        data-testid="accordion-trigger-insurance"
+                      >
+                        <span className="font-semibold">
+                          7. Adequate Health Insurance
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-700">
+                        <p>
+                          You must maintain adequate health insurance for the
+                          entire duration of your stay. This ensures you are
+                          covered for any medical treatment you may require
+                          while in Australia.
+                        </p>
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="item-8">
+                      <AccordionTrigger
+                        className="text-left hover:text-teal-600"
+                        data-testid="accordion-trigger-gte"
+                      >
+                        <span className="font-semibold">
+                          8. Genuine Temporary Entrant
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-700">
+                        <p>
+                          You must intend to stay in Australia temporarily and
+                          comply with the conditions of the visa. It's crucial
+                          to demonstrate that you plan to return to your home
+                          country after your training.
+                        </p>
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="item-9">
+                      <AccordionTrigger
+                        className="text-left hover:text-teal-600"
+                        data-testid="accordion-trigger-english"
+                      >
+                        <span className="font-semibold">
+                          9. Functional English
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-700">
+                        <p>
+                          A good level of English is required to ensure you can
+                          engage effectively in your training program. This is
+                          essential for meeting the safety and training
+                          standards.
+                        </p>
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="item-10">
+                      <AccordionTrigger
+                        className="text-left hover:text-teal-600"
+                        data-testid="accordion-trigger-values"
+                      >
+                        <span className="font-semibold">
+                          10. Sign Australian Values Statement
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-700">
+                        <p>
+                          If you're over 18, you'll need to read the Life in
+                          Australia booklet and sign an Australian Values
+                          Statement. This shows your commitment to respecting
+                          Australian laws and values.
+                        </p>
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="item-11">
+                      <AccordionTrigger
+                        className="text-left hover:text-teal-600"
+                        data-testid="accordion-trigger-visa-history"
+                      >
+                        <span className="font-semibold">
+                          11. No Previous Visa Issues
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-700">
+                        <p>
+                          If you've had a visa cancelled or an application
+                          refused in the past, it may affect your eligibility
+                          for this visa. Your immigration history is taken into
+                          consideration.
+                        </p>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
+
+                  <div className="mt-6 bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg">
+                    <div className="flex items-start">
+                      <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
                       <div>
-                        <h5 className="font-semibold text-gray-900 mb-2">Processing Time</h5>
-                        <p className="text-sm text-gray-700">Average processing: <strong>2-4 months</strong></p>
-                        <p className="text-xs text-gray-500 mt-1">Some applications may take longer</p>
+                        <p className="font-semibold text-green-900 mb-1">
+                          Don't Worry - You Don't Need to Be Perfect!
+                        </p>
+                        <p className="text-sm text-green-800">
+                          Don't worry if you're not a superstar in your field
+                          yet! This visa is all about helping you improve your
+                          skills and gain valuable experience in Australia. If
+                          you meet the requirements, you could be well on your
+                          way to enhancing your career!
+                        </p>
                       </div>
-                      <div>
-                        <h5 className="font-semibold text-gray-900 mb-2">Visa Application Charge</h5>
-                        <div className="space-y-1 text-sm text-gray-700">
-                          <div className="flex justify-between">
-                            <span>Primary applicant:</span>
-                            <span className="font-bold text-green-600">AUD $415</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Detailed Requirements */}
+              <Card className="border-2 border-orange-200 shadow-lg">
+                <CardHeader className="bg-gradient-to-r from-orange-50 to-amber-50">
+                  <CardTitle className="text-2xl font-bold text-orange-900 flex items-center">
+                    <FileText className="h-7 w-7 mr-3 text-orange-600" />
+                    Detailed Requirements
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="py-6">
+                  <Tabs defaultValue="english" className="w-full">
+                    <TabsList
+                      className="grid w-full grid-cols-2 lg:grid-cols-5 gap-2 bg-gray-100 p-1 mb-6"
+                      data-testid="tabs-requirements"
+                    >
+                      <TabsTrigger
+                        value="english"
+                        className="data-[state=active]:bg-orange-600 data-[state=active]:text-white"
+                        data-testid="tab-english"
+                      >
+                        English
+                      </TabsTrigger>
+                      <TabsTrigger
+                        value="financial"
+                        className="data-[state=active]:bg-orange-600 data-[state=active]:text-white"
+                        data-testid="tab-financial"
+                      >
+                        Financial
+                      </TabsTrigger>
+                      <TabsTrigger
+                        value="health"
+                        className="data-[state=active]:bg-orange-600 data-[state=active]:text-white"
+                        data-testid="tab-health"
+                      >
+                        Health
+                      </TabsTrigger>
+                      <TabsTrigger
+                        value="character"
+                        className="data-[state=active]:bg-orange-600 data-[state=active]:text-white"
+                        data-testid="tab-character"
+                      >
+                        Character
+                      </TabsTrigger>
+                      <TabsTrigger
+                        value="qualification"
+                        className="data-[state=active]:bg-orange-600 data-[state=active]:text-white"
+                        data-testid="tab-qualification"
+                      >
+                        Qualification
+                      </TabsTrigger>
+                    </TabsList>
+
+                    <TabsContent value="english" className="space-y-4">
+                      <h3 className="text-xl font-bold text-orange-900 mb-4">
+                        English Language Requirements
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <Card className="border-orange-200">
+                          <CardHeader className="bg-orange-50">
+                            <CardTitle className="text-sm font-semibold text-orange-900">
+                              IELTS General Training
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="pt-4">
+                            <p className="text-sm text-gray-700">
+                              Average band score of <strong>4.5</strong> with no
+                              band less than <strong>4.0</strong>
+                            </p>
+                          </CardContent>
+                        </Card>
+
+                        <Card className="border-orange-200">
+                          <CardHeader className="bg-orange-50">
+                            <CardTitle className="text-sm font-semibold text-orange-900">
+                              TOEFL iBT
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="pt-4">
+                            <p className="text-sm text-gray-700">
+                              Total score of <strong>32</strong> with minimum
+                              scores in each section
+                            </p>
+                          </CardContent>
+                        </Card>
+
+                        <Card className="border-orange-200">
+                          <CardHeader className="bg-orange-50">
+                            <CardTitle className="text-sm font-semibold text-orange-900">
+                              PTE Academic
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="pt-4">
+                            <p className="text-sm text-gray-700">
+                              Overall score of <strong>30</strong> with no
+                              communicative skill less than <strong>30</strong>
+                            </p>
+                          </CardContent>
+                        </Card>
+
+                        <Card className="border-orange-200">
+                          <CardHeader className="bg-orange-50">
+                            <CardTitle className="text-sm font-semibold text-orange-900">
+                              Exemptions
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="pt-4">
+                            <p className="text-sm text-gray-700">
+                              Citizens of UK, Ireland, USA, Canada, New Zealand
+                            </p>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="financial" className="space-y-4">
+                      <h3 className="text-xl font-bold text-orange-900 mb-4">
+                        Financial Requirements
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <h4 className="font-semibold text-gray-900 mb-3">
+                            Required Funds
+                          </h4>
+                          <div className="space-y-3">
+                            <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                              <span className="text-sm font-medium text-gray-700">
+                                Primary Applicant (12 months):
+                              </span>
+                              <span className="text-lg font-bold text-orange-600">
+                                AUD $21,041
+                              </span>
+                            </div>
+                            <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                              <span className="text-sm font-medium text-gray-700">
+                                Partner/Spouse (12 months):
+                              </span>
+                              <span className="text-lg font-bold text-orange-600">
+                                AUD $7,362
+                              </span>
+                            </div>
+                            <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                              <span className="text-sm font-medium text-gray-700">
+                                Each Child (12 months):
+                              </span>
+                              <span className="text-lg font-bold text-orange-600">
+                                AUD $3,152
+                              </span>
+                            </div>
                           </div>
-                          <div className="flex justify-between">
-                            <span>Additional applicant 18+:</span>
-                            <span className="font-bold text-green-600">AUD $165</span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span>Additional applicant under 18:</span>
-                            <span className="font-bold text-green-600">AUD $80</span>
+                          <p className="text-xs text-gray-500 mt-2">
+                            *Proportionate amount for shorter durations
+                          </p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-gray-900 mb-3">
+                            Evidence Required
+                          </h4>
+                          <ul className="space-y-2 text-sm text-gray-700">
+                            <li className="flex items-start">
+                              <CheckCircle className="h-4 w-4 text-orange-600 mr-2 mt-0.5 flex-shrink-0" />
+                              Bank statements
+                            </li>
+                            <li className="flex items-start">
+                              <CheckCircle className="h-4 w-4 text-orange-600 mr-2 mt-0.5 flex-shrink-0" />
+                              Employment letters
+                            </li>
+                            <li className="flex items-start">
+                              <CheckCircle className="h-4 w-4 text-orange-600 mr-2 mt-0.5 flex-shrink-0" />
+                              Sponsor support documentation
+                            </li>
+                            <li className="flex items-start">
+                              <CheckCircle className="h-4 w-4 text-orange-600 mr-2 mt-0.5 flex-shrink-0" />
+                              Proof of funds availability
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="health" className="space-y-4">
+                      <h3 className="text-xl font-bold text-orange-900 mb-4">
+                        Health Requirements
+                      </h3>
+                      <div className="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-r-lg">
+                        <div className="flex items-start mb-4">
+                          <Stethoscope className="h-6 w-6 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                          <div>
+                            <h4 className="font-semibold text-blue-900 mb-2">
+                              Required Medical Examinations
+                            </h4>
+                            <ul className="space-y-2 text-sm text-blue-800">
+                              <li className="flex items-start">
+                                <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                                Medical examination by panel doctor
+                              </li>
+                              <li className="flex items-start">
+                                <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                                Chest X-ray (if required)
+                              </li>
+                              <li className="flex items-start">
+                                <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                                HIV test (if required)
+                              </li>
+                              <li className="flex items-start">
+                                <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                                Health insurance recommended
+                              </li>
+                            </ul>
                           </div>
                         </div>
                       </div>
-                      <div>
-                        <h5 className="font-semibold text-gray-900 mb-2">Additional Costs</h5>
-                        <p className="text-sm text-gray-700">English test, medical exams, police checks, document translations</p>
+                    </TabsContent>
+
+                    <TabsContent value="character" className="space-y-4">
+                      <h3 className="text-xl font-bold text-orange-900 mb-4">
+                        Character Requirements
+                      </h3>
+                      <div className="bg-purple-50 border-l-4 border-purple-600 p-6 rounded-r-lg">
+                        <div className="flex items-start mb-4">
+                          <Shield className="h-6 w-6 text-purple-600 mr-3 mt-0.5 flex-shrink-0" />
+                          <div>
+                            <h4 className="font-semibold text-purple-900 mb-2">
+                              Police Clearance Requirements
+                            </h4>
+                            <ul className="space-y-2 text-sm text-purple-800">
+                              <li className="flex items-start">
+                                <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                                Police clearance certificates from all countries
+                                lived in 12+ months
+                              </li>
+                              <li className="flex items-start">
+                                <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                                Must be issued within 12 months of application
+                              </li>
+                              <li className="flex items-start">
+                                <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                                No serious criminal history
+                              </li>
+                              <li className="flex items-start">
+                                <CheckCircle className="h-4 w-4 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                                All applicants 16+ years must meet character
+                                criteria
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
                       </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              </CardContent>
-            </Card>
+                    </TabsContent>
 
-          </div>
+                    <TabsContent value="qualification" className="space-y-4">
+                      <h3 className="text-xl font-bold text-orange-900 mb-4">
+                        Qualification Requirements
+                      </h3>
+                      <div className="bg-green-50 border-l-4 border-green-600 p-6 rounded-r-lg">
+                        <div className="flex items-start">
+                          <Award className="h-6 w-6 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                          <div>
+                            <h4 className="font-semibold text-green-900 mb-3">
+                              Educational and Professional Requirements
+                            </h4>
+                            <ul className="space-y-2 text-sm text-green-800">
+                              <li className="flex items-start">
+                                <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                                Relevant educational background
+                              </li>
+                              <li className="flex items-start">
+                                <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                                Work experience in related field
+                              </li>
+                              <li className="flex items-start">
+                                <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                                Skills assessment (if required)
+                              </li>
+                              <li className="flex items-start">
+                                <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                                Professional registration (if applicable)
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </TabsContent>
+                  </Tabs>
+                </CardContent>
+              </Card>
 
-          {/* Sidebar */}
-          <div className="space-y-6">
-            
-            {/* Quick Contact */}
-            <Card className="border-2 border-teal-200 shadow-lg sticky top-24">
-              <CardHeader className="bg-gradient-to-r from-teal-50 to-cyan-50">
-                <CardTitle className="text-lg text-teal-800 flex items-center">
-                  <Shield className="h-5 w-5 mr-2 text-teal-600" />
-                  Ready to Start Your Journey?
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="py-4 space-y-4">
-                <p className="text-sm text-gray-600">
-                  Take the first step towards your Australian training experience. Contact us for personalized guidance and support.
-                </p>
-                <Link href="/consultation">
-                  <Button className="w-full bg-teal-600 hover:bg-teal-700 shadow-md" data-testid="button-consultation">
-                    Get Expert Consultation
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
+              {/* Application Process */}
+              <Card className="border-2 border-blue-200 shadow-lg">
+                <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50">
+                  <CardTitle className="text-2xl font-bold text-blue-900 flex items-center">
+                    <Handshake className="h-7 w-7 mr-3 text-blue-600" />
+                    Application Process
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="py-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="text-center">
+                      <div className="bg-blue-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 text-xl font-bold">
+                        1
+                      </div>
+                      <h4 className="font-bold text-blue-900 mb-2">
+                        Find Sponsor
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Secure an approved Australian sponsor and training
+                        program
+                      </p>
+                    </div>
 
-            {/* Why Choose Professional Help */}
-            <Card className="border-2 border-blue-200 shadow-lg">
-              <CardHeader className="bg-blue-50">
-                <CardTitle className="text-lg text-blue-800 flex items-center">
-                  <Target className="h-5 w-5 mr-2 text-blue-600" />
-                  Why Choose Professional Help?
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="py-4">
-                <p className="text-sm text-gray-700 mb-4">
-                  The 407 visa process involves complex sponsor arrangements and detailed documentation. Professional guidance significantly increases your success rate and reduces processing delays.
-                </p>
-                <div className="space-y-3">
-                  <div className="flex items-start">
-                    <CheckCircle className="h-5 w-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-700"><strong>Professional consultation</strong> visa</span>
-                  </div>
-                  <div className="flex items-start">
-                    <CheckCircle className="h-5 w-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-700"><strong>Application assistance</strong></span>
-                  </div>
-                  <div className="flex items-start">
-                    <CheckCircle className="h-5 w-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-700"><strong>Sponsor matching</strong> services</span>
-                  </div>
-                  <div className="flex items-start">
-                    <CheckCircle className="h-5 w-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-700"><strong>Document preparation</strong> support</span>
-                  </div>
-                  <div className="flex items-start">
-                    <CheckCircle className="h-5 w-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-700"><strong>Success rate</strong> tracking</span>
-                  </div>
-                  <div className="flex items-start">
-                    <CheckCircle className="h-5 w-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-700"><strong>Fast-track processing</strong> guidance</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                    <div className="text-center">
+                      <div className="bg-purple-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 text-xl font-bold">
+                        2
+                      </div>
+                      <h4 className="font-bold text-purple-900 mb-2">
+                        Sponsor Nomination
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Sponsor submits nomination application to Department of
+                        Home Affairs
+                      </p>
+                    </div>
 
-            {/* Key Features */}
-            <Card className="border-2 border-green-200 shadow-lg">
-              <CardHeader className="bg-green-50">
-                <CardTitle className="text-lg text-green-800 flex items-center">
-                  <CheckCircle className="h-5 w-5 mr-2 text-green-600" />
-                  Key Features
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="py-4">
-                <ul className="space-y-3 text-sm">
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Up to 2 years training duration</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Include family members on visa</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Multiple entry travel rights</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Work as part of training program</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Family can work 20 hours/week</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Access to Australian healthcare</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Children can attend schools</span>
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
+                    <div className="text-center">
+                      <div className="bg-green-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 text-xl font-bold">
+                        3
+                      </div>
+                      <h4 className="font-bold text-green-900 mb-2">
+                        Prepare Documents
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Gather all required documents including qualifications
+                        and English test
+                      </p>
+                    </div>
+
+                    <div className="text-center">
+                      <div className="bg-orange-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 text-xl font-bold">
+                        4
+                      </div>
+                      <h4 className="font-bold text-orange-900 mb-2">
+                        Submit Application
+                      </h4>
+                      <p className="text-sm text-gray-700">
+                        Lodge visa application online with all supporting
+                        documents
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                    <Card className="border-blue-200">
+                      <CardHeader className="bg-blue-50">
+                        <CardTitle className="text-lg text-blue-900 flex items-center">
+                          <FileText className="h-5 w-5 mr-2 text-blue-600" />
+                          Required Documents
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="pt-4">
+                        <ul className="space-y-2 text-sm text-gray-700">
+                          <li className="flex items-start">
+                            <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                            Valid passport
+                          </li>
+                          <li className="flex items-start">
+                            <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                            Completed visa application form
+                          </li>
+                          <li className="flex items-start">
+                            <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                            English language test results
+                          </li>
+                          <li className="flex items-start">
+                            <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                            Educational qualifications
+                          </li>
+                          <li className="flex items-start">
+                            <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                            Work experience evidence
+                          </li>
+                          <li className="flex items-start">
+                            <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                            Police clearance certificates
+                          </li>
+                          <li className="flex items-start">
+                            <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                            Medical examination results
+                          </li>
+                          <li className="flex items-start">
+                            <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                            Financial evidence
+                          </li>
+                          <li className="flex items-start">
+                            <CheckCircle className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                            Sponsor nomination approval
+                          </li>
+                        </ul>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-green-200">
+                      <CardHeader className="bg-green-50">
+                        <CardTitle className="text-lg text-green-900 flex items-center">
+                          <Clock className="h-5 w-5 mr-2 text-green-600" />
+                          Processing Times & Costs
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="pt-4 space-y-4">
+                        <div>
+                          <h5 className="font-semibold text-gray-900 mb-2">
+                            Processing Time
+                          </h5>
+                          <p className="text-sm text-gray-700">
+                            Average processing: <strong>2-4 months</strong>
+                          </p>
+                          <p className="text-xs text-gray-500 mt-1">
+                            Some applications may take longer
+                          </p>
+                        </div>
+                        <div>
+                          <h5 className="font-semibold text-gray-900 mb-2">
+                            Visa Application Charge
+                          </h5>
+                          <div className="space-y-1 text-sm text-gray-700">
+                            <div className="flex justify-between">
+                              <span>Primary applicant:</span>
+                              <span className="font-bold text-green-600">
+                                AUD $415
+                              </span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Additional applicant 18+:</span>
+                              <span className="font-bold text-green-600">
+                                AUD $165
+                              </span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Additional applicant under 18:</span>
+                              <span className="font-bold text-green-600">
+                                AUD $80
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-semibold text-gray-900 mb-2">
+                            Additional Costs
+                          </h5>
+                          <p className="text-sm text-gray-700">
+                            English test, medical exams, police checks, document
+                            translations
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Sidebar */}
+            <div className="space-y-6">
+              {/* Quick Contact */}
+              <Card className="border-2 border-teal-200 shadow-lg sticky top-24 lg:top-36">
+                <CardHeader className="bg-gradient-to-r from-teal-50 to-cyan-50">
+                  <CardTitle className="text-lg text-teal-800 flex items-center">
+                    <Shield className="h-5 w-5 mr-2 text-teal-600" />
+                    Ready to Start Your Journey?
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="py-4 space-y-4">
+                  <p className="text-sm text-gray-600">
+                    Take the first step towards your Australian training
+                    experience. Contact us for personalized guidance and
+                    support.
+                  </p>
+                  <Link href="/consultation">
+                    <Button
+                      className="w-full bg-teal-600 hover:bg-teal-700 shadow-md"
+                      data-testid="button-consultation"
+                    >
+                      Get Expert Consultation
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+
+              {/* Why Choose Professional Help */}
+              <Card className="border-2 border-blue-200 shadow-lg">
+                <CardHeader className="bg-blue-50">
+                  <CardTitle className="text-lg text-blue-800 flex items-center">
+                    <Target className="h-5 w-5 mr-2 text-blue-600" />
+                    Why Choose Professional Help?
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="py-4">
+                  <p className="text-sm text-gray-700 mb-4">
+                    The 407 visa process involves complex sponsor arrangements
+                    and detailed documentation. Professional guidance
+                    significantly increases your success rate and reduces
+                    processing delays.
+                  </p>
+                  <div className="space-y-3">
+                    <div className="flex items-start">
+                      <CheckCircle className="h-5 w-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm text-gray-700">
+                        <strong>Professional consultation</strong> visa
+                      </span>
+                    </div>
+                    <div className="flex items-start">
+                      <CheckCircle className="h-5 w-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm text-gray-700">
+                        <strong>Application assistance</strong>
+                      </span>
+                    </div>
+                    <div className="flex items-start">
+                      <CheckCircle className="h-5 w-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm text-gray-700">
+                        <strong>Sponsor matching</strong> services
+                      </span>
+                    </div>
+                    <div className="flex items-start">
+                      <CheckCircle className="h-5 w-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm text-gray-700">
+                        <strong>Document preparation</strong> support
+                      </span>
+                    </div>
+                    <div className="flex items-start">
+                      <CheckCircle className="h-5 w-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm text-gray-700">
+                        <strong>Success rate</strong> tracking
+                      </span>
+                    </div>
+                    <div className="flex items-start">
+                      <CheckCircle className="h-5 w-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm text-gray-700">
+                        <strong>Fast-track processing</strong> guidance
+                      </span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Key Features */}
+              <Card className="border-2 border-green-200 shadow-lg">
+                <CardHeader className="bg-green-50">
+                  <CardTitle className="text-lg text-green-800 flex items-center">
+                    <CheckCircle className="h-5 w-5 mr-2 text-green-600" />
+                    Key Features
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="py-4">
+                  <ul className="space-y-3 text-sm">
+                    <li className="flex items-start">
+                      <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">
+                        Up to 2 years training duration
+                      </span>
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">
+                        Include family members on visa
+                      </span>
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">
+                        Multiple entry travel rights
+                      </span>
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">
+                        Work as part of training program
+                      </span>
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">
+                        Family can work 20 hours/week
+                      </span>
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">
+                        Access to Australian healthcare
+                      </span>
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="h-4 w-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">
+                        Children can attend schools
+                      </span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }
