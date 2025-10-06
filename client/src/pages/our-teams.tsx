@@ -23,7 +23,7 @@ import {
 
 import rafi from "@assets/Rafi.jpg";
 import maruf from "@assets/Maruf_image.jpg";
-import forahd from "@assets/Forhad.jpg";
+import forahd from "@assets/forhad.jpeg";
 import arafat from "@assets/Arafat.jpeg";
 import andrew from "@assets/Andrew_Simons.jpeg";
 import dulith from "@assets/Dulith_Sangakkara.jpeg";
