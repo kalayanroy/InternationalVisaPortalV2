@@ -79,6 +79,21 @@ import {
   type InsertRolePermission,
   type UserRoleAssignment,
   type InsertUserRoleAssignment,
+  visa482Applications,
+  visa482EmploymentHistory,
+  visa482Qualifications,
+  visa482Dependents,
+  visa482Documents,
+  type Visa482Application,
+  type InsertVisa482Application,
+  type Visa482EmploymentHistory,
+  type InsertVisa482EmploymentHistory,
+  type Visa482Qualification,
+  type InsertVisa482Qualification,
+  type Visa482Dependent,
+  type InsertVisa482Dependent,
+  type Visa482Document,
+  type InsertVisa482Document,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, not, sql, and, isNull, ne } from "drizzle-orm";
@@ -333,6 +348,34 @@ export interface IStorage {
   getUserRoleAssignments(userId: number): Promise<UserRoleAssignment[]>;
   removeUserRole(userId: number, roleId: number): Promise<boolean>;
   getUserPermissions(userId: number): Promise<MenuPermission[]>;
+
+  // 482 Visa Applications
+  createVisa482Application(application: InsertVisa482Application): Promise<Visa482Application>;
+  getVisa482Application(id: number): Promise<Visa482Application | undefined>;
+  getVisa482ApplicationsByUserId(userId: number): Promise<Visa482Application[]>;
+  getAllVisa482Applications(): Promise<Visa482Application[]>;
+  updateVisa482Application(id: number, updates: Partial<Visa482Application>): Promise<Visa482Application | undefined>;
+  deleteVisa482Application(id: number): Promise<boolean>;
+  
+  // 482 Visa Employment History
+  createVisa482EmploymentHistory(employment: InsertVisa482EmploymentHistory): Promise<Visa482EmploymentHistory>;
+  getVisa482EmploymentHistoryByApplicationId(applicationId: number): Promise<Visa482EmploymentHistory[]>;
+  deleteVisa482EmploymentHistory(id: number): Promise<boolean>;
+  
+  // 482 Visa Qualifications
+  createVisa482Qualification(qualification: InsertVisa482Qualification): Promise<Visa482Qualification>;
+  getVisa482QualificationsByApplicationId(applicationId: number): Promise<Visa482Qualification[]>;
+  deleteVisa482Qualification(id: number): Promise<boolean>;
+  
+  // 482 Visa Dependents
+  createVisa482Dependent(dependent: InsertVisa482Dependent): Promise<Visa482Dependent>;
+  getVisa482DependentsByApplicationId(applicationId: number): Promise<Visa482Dependent[]>;
+  deleteVisa482Dependent(id: number): Promise<boolean>;
+  
+  // 482 Visa Documents
+  createVisa482Document(document: InsertVisa482Document): Promise<Visa482Document>;
+  getVisa482DocumentsByApplicationId(applicationId: number): Promise<Visa482Document[]>;
+  deleteVisa482Document(id: number): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1976,6 +2019,149 @@ export class DatabaseStorage implements IStorage {
       .orderBy(menuPermissions.category, menuPermissions.sortOrder);
     
     return permissions;
+  }
+
+  // 482 Visa Applications implementations
+  async createVisa482Application(application: InsertVisa482Application): Promise<Visa482Application> {
+    const [newApplication] = await db
+      .insert(visa482Applications)
+      .values(application)
+      .returning();
+    return newApplication;
+  }
+
+  async getVisa482Application(id: number): Promise<Visa482Application | undefined> {
+    const [application] = await db
+      .select()
+      .from(visa482Applications)
+      .where(eq(visa482Applications.id, id));
+    return application;
+  }
+
+  async getVisa482ApplicationsByUserId(userId: number): Promise<Visa482Application[]> {
+    return await db
+      .select()
+      .from(visa482Applications)
+      .where(eq(visa482Applications.userId, userId))
+      .orderBy(desc(visa482Applications.createdAt));
+  }
+
+  async getAllVisa482Applications(): Promise<Visa482Application[]> {
+    return await db
+      .select()
+      .from(visa482Applications)
+      .orderBy(desc(visa482Applications.createdAt));
+  }
+
+  async updateVisa482Application(id: number, updates: Partial<Visa482Application>): Promise<Visa482Application | undefined> {
+    const [updatedApplication] = await db
+      .update(visa482Applications)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(visa482Applications.id, id))
+      .returning();
+    return updatedApplication;
+  }
+
+  async deleteVisa482Application(id: number): Promise<boolean> {
+    const result = await db
+      .delete(visa482Applications)
+      .where(eq(visa482Applications.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  // 482 Visa Employment History implementations
+  async createVisa482EmploymentHistory(employment: InsertVisa482EmploymentHistory): Promise<Visa482EmploymentHistory> {
+    const [newEmployment] = await db
+      .insert(visa482EmploymentHistory)
+      .values(employment)
+      .returning();
+    return newEmployment;
+  }
+
+  async getVisa482EmploymentHistoryByApplicationId(applicationId: number): Promise<Visa482EmploymentHistory[]> {
+    return await db
+      .select()
+      .from(visa482EmploymentHistory)
+      .where(eq(visa482EmploymentHistory.applicationId, applicationId))
+      .orderBy(desc(visa482EmploymentHistory.startDate));
+  }
+
+  async deleteVisa482EmploymentHistory(id: number): Promise<boolean> {
+    const result = await db
+      .delete(visa482EmploymentHistory)
+      .where(eq(visa482EmploymentHistory.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  // 482 Visa Qualifications implementations
+  async createVisa482Qualification(qualification: InsertVisa482Qualification): Promise<Visa482Qualification> {
+    const [newQualification] = await db
+      .insert(visa482Qualifications)
+      .values(qualification)
+      .returning();
+    return newQualification;
+  }
+
+  async getVisa482QualificationsByApplicationId(applicationId: number): Promise<Visa482Qualification[]> {
+    return await db
+      .select()
+      .from(visa482Qualifications)
+      .where(eq(visa482Qualifications.applicationId, applicationId))
+      .orderBy(desc(visa482Qualifications.completionYear));
+  }
+
+  async deleteVisa482Qualification(id: number): Promise<boolean> {
+    const result = await db
+      .delete(visa482Qualifications)
+      .where(eq(visa482Qualifications.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  // 482 Visa Dependents implementations
+  async createVisa482Dependent(dependent: InsertVisa482Dependent): Promise<Visa482Dependent> {
+    const [newDependent] = await db
+      .insert(visa482Dependents)
+      .values(dependent)
+      .returning();
+    return newDependent;
+  }
+
+  async getVisa482DependentsByApplicationId(applicationId: number): Promise<Visa482Dependent[]> {
+    return await db
+      .select()
+      .from(visa482Dependents)
+      .where(eq(visa482Dependents.applicationId, applicationId));
+  }
+
+  async deleteVisa482Dependent(id: number): Promise<boolean> {
+    const result = await db
+      .delete(visa482Dependents)
+      .where(eq(visa482Dependents.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  // 482 Visa Documents implementations
+  async createVisa482Document(document: InsertVisa482Document): Promise<Visa482Document> {
+    const [newDocument] = await db
+      .insert(visa482Documents)
+      .values(document)
+      .returning();
+    return newDocument;
+  }
+
+  async getVisa482DocumentsByApplicationId(applicationId: number): Promise<Visa482Document[]> {
+    return await db
+      .select()
+      .from(visa482Documents)
+      .where(eq(visa482Documents.applicationId, applicationId))
+      .orderBy(desc(visa482Documents.uploadedAt));
+  }
+
+  async deleteVisa482Document(id: number): Promise<boolean> {
+    const result = await db
+      .delete(visa482Documents)
+      .where(eq(visa482Documents.id, id));
+    return (result.rowCount ?? 0) > 0;
   }
 }
 

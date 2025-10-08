@@ -212,6 +212,30 @@ export default function Header() {
                     >
                       English Test Book
                     </Link>
+                    <button
+                      onClick={() =>
+                        handleNavigation("/skills-in-demand-visa", "Visa-482")
+                      }
+                      className="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2] flex items-center justify-between"
+                      disabled={loadingNav === "Visa-482"}
+                    >
+                      <span> Visa 482</span>
+                      {loadingNav === "Visa-482" && (
+                        <Loader2 className="h-4 w-4 animate-spin text-[#0891b2]" />
+                      )}
+                    </button>
+                    <button
+                      onClick={() =>
+                        handleNavigation("/Training-visa", "Visa-407")
+                      }
+                      className="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0891b2] flex items-center justify-between"
+                      disabled={loadingNav === "Visa-407"}
+                    >
+                      <span> Visa 407</span>
+                      {loadingNav === "Visa-407" && (
+                        <Loader2 className="h-4 w-4 animate-spin text-[#0891b2]" />
+                      )}
+                    </button>
                   </div>
                 </div>
               </div>
@@ -427,14 +451,6 @@ export default function Header() {
                 </div>
               </div>
 
-              {/* Apply Now */}
-              <Link
-                href="/student-application"
-                className="text-gray-700 hover:text-[#0891b2] px-3 py-2 text-sm font-medium transition-colors"
-              >
-                Apply Now
-              </Link>
-
               {/* About Us */}
               <div className="relative group">
                 <button className="flex items-center space-x-1 text-gray-700 hover:text-[#0891b2] px-3 py-2 text-sm font-medium transition-colors">
@@ -496,6 +512,13 @@ export default function Header() {
                   </div>
                 </div>
               </div>
+              {/* Apply Now */}
+              <Link
+                href="/student-application"
+                className="bg-[#0891b2] text-white px-4 py-2 rounded-lg shadow-md hover:bg-[#067a91] transition-colors duration-300 font-medium"
+              >
+                Apply Now
+              </Link>
             </div>
 
             {/* Mobile Menu Button */}

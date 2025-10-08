@@ -4479,6 +4479,229 @@ Generated on: ${new Date().toLocaleString()}
     }
   );
 
+  // 482 Visa Applications Routes
+  // Create new 482 visa application
+  app.post(
+    "/api/visa482/applications",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const applicationData = {
+          ...req.body,
+          userId: req.user!.id
+        };
+        const application = await storage.createVisa482Application(applicationData);
+        res.status(201).json({ success: true, application });
+      } catch (error) {
+        console.error("Failed to create 482 visa application:", error);
+        res.status(500).json({ success: false, message: "Failed to create application" });
+      }
+    }
+  );
+
+  // Get user's 482 visa applications
+  app.get(
+    "/api/visa482/applications",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const applications = await storage.getVisa482ApplicationsByUserId(req.user!.id);
+        res.json({ success: true, applications });
+      } catch (error) {
+        console.error("Failed to get 482 visa applications:", error);
+        res.status(500).json({ success: false, message: "Failed to get applications" });
+      }
+    }
+  );
+
+  // Get all 482 visa applications (admin only)
+  app.get(
+    "/api/admin/visa482/applications",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const applications = await storage.getAllVisa482Applications();
+        res.json({ success: true, applications });
+      } catch (error) {
+        console.error("Failed to get all 482 visa applications:", error);
+        res.status(500).json({ success: false, message: "Failed to get applications" });
+      }
+    }
+  );
+
+  // Get specific 482 visa application
+  app.get(
+    "/api/visa482/applications/:id",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const application = await storage.getVisa482Application(parseInt(req.params.id));
+        if (!application) {
+          return res.status(404).json({ success: false, message: "Application not found" });
+        }
+        // Check if user owns this application or is admin
+        if (application.userId !== req.user!.id && req.user!.role !== "admin") {
+          return res.status(403).json({ success: false, message: "Access denied" });
+        }
+        res.json({ success: true, application });
+      } catch (error) {
+        console.error("Failed to get 482 visa application:", error);
+        res.status(500).json({ success: false, message: "Failed to get application" });
+      }
+    }
+  );
+
+  // Update 482 visa application
+  app.patch(
+    "/api/visa482/applications/:id",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const application = await storage.getVisa482Application(parseInt(req.params.id));
+        if (!application) {
+          return res.status(404).json({ success: false, message: "Application not found" });
+        }
+        // Check if user owns this application
+        if (application.userId !== req.user!.id && req.user!.role !== "admin") {
+          return res.status(403).json({ success: false, message: "Access denied" });
+        }
+        const updatedApplication = await storage.updateVisa482Application(
+          parseInt(req.params.id),
+          req.body
+        );
+        res.json({ success: true, application: updatedApplication });
+      } catch (error) {
+        console.error("Failed to update 482 visa application:", error);
+        res.status(500).json({ success: false, message: "Failed to update application" });
+      }
+    }
+  );
+
+  // 482 Visa Employment History Routes
+  app.post(
+    "/api/visa482/employment-history",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const employment = await storage.createVisa482EmploymentHistory(req.body);
+        res.status(201).json({ success: true, employment });
+      } catch (error) {
+        console.error("Failed to create employment history:", error);
+        res.status(500).json({ success: false, message: "Failed to create employment history" });
+      }
+    }
+  );
+
+  app.get(
+    "/api/visa482/applications/:applicationId/employment-history",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const employments = await storage.getVisa482EmploymentHistoryByApplicationId(
+          parseInt(req.params.applicationId)
+        );
+        res.json({ success: true, employments });
+      } catch (error) {
+        console.error("Failed to get employment history:", error);
+        res.status(500).json({ success: false, message: "Failed to get employment history" });
+      }
+    }
+  );
+
+  // 482 Visa Qualifications Routes
+  app.post(
+    "/api/visa482/qualifications",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const qualification = await storage.createVisa482Qualification(req.body);
+        res.status(201).json({ success: true, qualification });
+      } catch (error) {
+        console.error("Failed to create qualification:", error);
+        res.status(500).json({ success: false, message: "Failed to create qualification" });
+      }
+    }
+  );
+
+  app.get(
+    "/api/visa482/applications/:applicationId/qualifications",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const qualifications = await storage.getVisa482QualificationsByApplicationId(
+          parseInt(req.params.applicationId)
+        );
+        res.json({ success: true, qualifications });
+      } catch (error) {
+        console.error("Failed to get qualifications:", error);
+        res.status(500).json({ success: false, message: "Failed to get qualifications" });
+      }
+    }
+  );
+
+  // 482 Visa Dependents Routes
+  app.post(
+    "/api/visa482/dependents",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const dependent = await storage.createVisa482Dependent(req.body);
+        res.status(201).json({ success: true, dependent });
+      } catch (error) {
+        console.error("Failed to create dependent:", error);
+        res.status(500).json({ success: false, message: "Failed to create dependent" });
+      }
+    }
+  );
+
+  app.get(
+    "/api/visa482/applications/:applicationId/dependents",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const dependents = await storage.getVisa482DependentsByApplicationId(
+          parseInt(req.params.applicationId)
+        );
+        res.json({ success: true, dependents });
+      } catch (error) {
+        console.error("Failed to get dependents:", error);
+        res.status(500).json({ success: false, message: "Failed to get dependents" });
+      }
+    }
+  );
+
+  // 482 Visa Documents Routes
+  app.post(
+    "/api/visa482/documents",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const document = await storage.createVisa482Document(req.body);
+        res.status(201).json({ success: true, document });
+      } catch (error) {
+        console.error("Failed to create document:", error);
+        res.status(500).json({ success: false, message: "Failed to create document" });
+      }
+    }
+  );
+
+  app.get(
+    "/api/visa482/applications/:applicationId/documents",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const documents = await storage.getVisa482DocumentsByApplicationId(
+          parseInt(req.params.applicationId)
+        );
+        res.json({ success: true, documents });
+      } catch (error) {
+        console.error("Failed to get documents:", error);
+        res.status(500).json({ success: false, message: "Failed to get documents" });
+      }
+    }
+  );
+
   const httpServer = createServer(app);
 
   // TODO: WebSocket server for real-time chat (temporarily disabled due to Vite conflict)

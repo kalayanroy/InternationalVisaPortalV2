@@ -707,3 +707,152 @@ export const insertUserRoleAssignmentSchema = createInsertSchema(userRoleAssignm
 
 export type InsertUserRoleAssignment = z.infer<typeof insertUserRoleAssignmentSchema>;
 export type UserRoleAssignment = typeof userRoleAssignments.$inferSelect;
+
+// 482 Visa Applications (Skills in Demand Visa) - Main Application Table
+export const visa482Applications = pgTable("visa_482_applications", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").references(() => users.id, { onDelete: "cascade" }),
+  
+  // Personal Information
+  firstName: varchar("first_name", { length: 100 }).notNull(),
+  lastName: varchar("last_name", { length: 100 }).notNull(),
+  email: varchar("email", { length: 100 }).notNull(),
+  phone: varchar("phone", { length: 20 }).notNull(),
+  dateOfBirth: date("date_of_birth").notNull(),
+  nationality: varchar("nationality", { length: 100 }).notNull(),
+  passportNumber: varchar("passport_number", { length: 50 }).notNull(),
+  passportExpiry: date("passport_expiry").notNull(),
+  currentAddress: text("current_address").notNull(),
+  
+  // Employment Information
+  visaStream: varchar("visa_stream", { length: 50 }).notNull(), // 'core_skills', 'specialist_skills', 'labour_agreement', 'subsequent_entrant'
+  employerName: varchar("employer_name", { length: 200 }).notNull(),
+  employerABN: varchar("employer_abn", { length: 20 }),
+  jobTitle: varchar("job_title", { length: 200 }).notNull(),
+  occupationCode: varchar("occupation_code", { length: 10 }), // ANZSCO code
+  annualSalary: integer("annual_salary").notNull(),
+  employmentStartDate: date("employment_start_date"),
+  jobLocation: varchar("job_location", { length: 200 }),
+  
+  // English Language Test
+  hasEnglishTest: boolean("has_english_test").default(false),
+  testType: varchar("test_type", { length: 50 }), // 'IELTS', 'PTE', 'TOEFL', etc.
+  testDate: date("test_date"),
+  overallScore: varchar("overall_score", { length: 20 }),
+  listeningScore: varchar("listening_score", { length: 20 }),
+  readingScore: varchar("reading_score", { length: 20 }),
+  writingScore: varchar("writing_score", { length: 20 }),
+  speakingScore: varchar("speaking_score", { length: 20 }),
+  
+  // Additional Information
+  hasDependents: boolean("has_dependents").default(false),
+  additionalInfo: text("additional_info"),
+  
+  // Status and Admin Fields
+  status: varchar("status", { length: 30 }).default("draft").notNull(), // 'draft', 'submitted', 'under_review', 'approved', 'rejected'
+  submittedAt: timestamp("submitted_at"),
+  reviewedBy: integer("reviewed_by").references(() => users.id),
+  reviewedAt: timestamp("reviewed_at"),
+  adminNotes: text("admin_notes"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertVisa482ApplicationSchema = createInsertSchema(visa482Applications).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  status: true,
+  submittedAt: true,
+  reviewedBy: true,
+  reviewedAt: true,
+  adminNotes: true,
+});
+
+export type InsertVisa482Application = z.infer<typeof insertVisa482ApplicationSchema>;
+export type Visa482Application = typeof visa482Applications.$inferSelect;
+
+// 482 Visa Employment History
+export const visa482EmploymentHistory = pgTable("visa_482_employment_history", {
+  id: serial("id").primaryKey(),
+  applicationId: integer("application_id").references(() => visa482Applications.id, { onDelete: "cascade" }).notNull(),
+  employer: varchar("employer", { length: 200 }).notNull(),
+  jobTitle: varchar("job_title", { length: 200 }).notNull(),
+  startDate: date("start_date").notNull(),
+  endDate: date("end_date"),
+  isCurrent: boolean("is_current").default(false),
+  responsibilities: text("responsibilities"),
+  country: varchar("country", { length: 100 }),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertVisa482EmploymentHistorySchema = createInsertSchema(visa482EmploymentHistory).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertVisa482EmploymentHistory = z.infer<typeof insertVisa482EmploymentHistorySchema>;
+export type Visa482EmploymentHistory = typeof visa482EmploymentHistory.$inferSelect;
+
+// 482 Visa Qualifications
+export const visa482Qualifications = pgTable("visa_482_qualifications", {
+  id: serial("id").primaryKey(),
+  applicationId: integer("application_id").references(() => visa482Applications.id, { onDelete: "cascade" }).notNull(),
+  qualificationType: varchar("qualification_type", { length: 100 }).notNull(), // 'bachelor', 'master', 'diploma', 'certificate', etc.
+  institutionName: varchar("institution_name", { length: 200 }).notNull(),
+  fieldOfStudy: varchar("field_of_study", { length: 200 }),
+  completionYear: integer("completion_year"),
+  country: varchar("country", { length: 100 }),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertVisa482QualificationSchema = createInsertSchema(visa482Qualifications).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertVisa482Qualification = z.infer<typeof insertVisa482QualificationSchema>;
+export type Visa482Qualification = typeof visa482Qualifications.$inferSelect;
+
+// 482 Visa Dependents/Family Members
+export const visa482Dependents = pgTable("visa_482_dependents", {
+  id: serial("id").primaryKey(),
+  applicationId: integer("application_id").references(() => visa482Applications.id, { onDelete: "cascade" }).notNull(),
+  relationship: varchar("relationship", { length: 50 }).notNull(), // 'spouse', 'partner', 'child'
+  firstName: varchar("first_name", { length: 100 }).notNull(),
+  lastName: varchar("last_name", { length: 100 }).notNull(),
+  dateOfBirth: date("date_of_birth").notNull(),
+  nationality: varchar("nationality", { length: 100 }),
+  passportNumber: varchar("passport_number", { length: 50 }),
+  includeInApplication: boolean("include_in_application").default(true),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertVisa482DependentSchema = createInsertSchema(visa482Dependents).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertVisa482Dependent = z.infer<typeof insertVisa482DependentSchema>;
+export type Visa482Dependent = typeof visa482Dependents.$inferSelect;
+
+// 482 Visa Documents
+export const visa482Documents = pgTable("visa_482_documents", {
+  id: serial("id").primaryKey(),
+  applicationId: integer("application_id").references(() => visa482Applications.id, { onDelete: "cascade" }).notNull(),
+  documentType: varchar("document_type", { length: 100 }).notNull(), // 'passport', 'cv', 'qualification', 'english_test', 'employment_reference', etc.
+  fileName: varchar("file_name", { length: 255 }).notNull(),
+  filePath: text("file_path").notNull(),
+  fileSize: integer("file_size"),
+  mimeType: varchar("mime_type", { length: 100 }),
+  uploadedAt: timestamp("uploaded_at").defaultNow().notNull(),
+});
+
+export const insertVisa482DocumentSchema = createInsertSchema(visa482Documents).omit({
+  id: true,
+  uploadedAt: true,
+});
+
+export type InsertVisa482Document = z.infer<typeof insertVisa482DocumentSchema>;
+export type Visa482Document = typeof visa482Documents.$inferSelect;
