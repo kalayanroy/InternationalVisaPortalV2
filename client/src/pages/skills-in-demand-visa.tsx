@@ -47,7 +47,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuthState } from "@/hooks/useAuth";
 
 export default function SkillsInDemandVisa() {
   useEffect(() => {
@@ -55,7 +55,7 @@ export default function SkillsInDemandVisa() {
   }, []);
 
   const { toast } = useToast();
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated } = useAuthState();
   const [currentStep, setCurrentStep] = useState(1);
   const [showApplicationForm, setShowApplicationForm] = useState(false);
   const [formData, setFormData] = useState({
