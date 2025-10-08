@@ -4,6 +4,15 @@
 EduVisa Global is a comprehensive full-stack web application designed to assist international students with university applications and the visa process. It provides information on universities worldwide, application guidance, and expert consultation services for student visas. The platform aims to streamline the complex process of studying abroad for international students, offering a clear business vision to simplify international education access and tap into a significant market of aspiring global students.
 
 ## Recent Changes
+### October 8, 2025
+- **482 Visa Application System**: Implemented comprehensive visa application system for Skills in Demand (Subclass 482) visa with:
+  - Normalized database schema with 5 tables: visa_482_applications (main), visa_482_employment_history, visa_482_qualifications, visa_482_dependents, visa_482_documents
+  - Complete storage layer with CRUD operations for all application entities
+  - Secure API endpoints (POST/GET/PATCH) with JWT authentication middleware at /api/visa482/applications
+  - Multi-step application form UI (4 steps): Personal Information, Employment Details, English Language Proficiency, Additional Information
+  - Authentication-gated form access - requires login before submission
+  - Successfully tested end-to-end with Playwright confirming database persistence and user flow
+
 ### October 6, 2025
 - **Sponsor (Employer) Obligations Section Added**: Added comprehensive employer eligibility and obligations section to Skills in Demand Visa page covering all 4 stages: (1) Approved Sponsor Status with business requirements and compliance history, (2) Labour Market Testing with LMT requirements and exemptions, (3) Salary/Financial Capacity including SAF levy and market rate protection, (4) Ongoing Obligations including wage protection, notification duties, record keeping, and sanctions. Includes "Partnership Principle" summary with modern tabbed interface and color-coded warnings.
 
