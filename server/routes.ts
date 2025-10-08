@@ -4486,11 +4486,16 @@ Generated on: ${new Date().toLocaleString()}
     authenticateToken,
     async (req: AuthRequest, res) => {
       try {
-        const applicationData = {
+        // Convert empty strings to null for date fields
+        const sanitizedData = {
           ...req.body,
-          userId: req.user!.id
+          userId: req.user!.id,
+          dateOfBirth: req.body.dateOfBirth || null,
+          passportExpiry: req.body.passportExpiry || null,
+          employmentStartDate: req.body.employmentStartDate || null,
+          testDate: req.body.testDate || null,
         };
-        const application = await storage.createVisa482Application(applicationData);
+        const application = await storage.createVisa482Application(sanitizedData);
         res.status(201).json({ success: true, application });
       } catch (error) {
         console.error("Failed to create 482 visa application:", error);
