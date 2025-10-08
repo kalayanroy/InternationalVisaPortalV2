@@ -265,6 +265,13 @@ const UserDashboard = () => {
     });
   //console.log("Student Applications:", studentDataApplication);
 
+  // Fetch 482 visa applications for the user
+  const { data: visa482Applications = [], isLoading: visa482Loading } =
+    useQuery<any[]>({
+      queryKey: ["/api/visa482/applications"],
+      enabled: !!user?.id,
+    });
+
   //id
 
   // Fetch chat conversations for admin management
@@ -290,6 +297,12 @@ const UserDashboard = () => {
       icon: FileText,
       label: "Applications",
       badge: studentDataApplication?.length,
+    },
+    {
+      id: "visa482",
+      icon: FileText,
+      label: "482 Visa Applications",
+      badge: visa482Applications?.length,
     },
     {
       id: "Communication",
@@ -919,6 +932,212 @@ const UserDashboard = () => {
                 ),
               )}
             </div>
+          </div>
+        );
+      case "visa482":
+        return (
+          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              482 Visa Applications (Skills in Demand)
+            </h2>
+            {visa482Loading ? (
+              <div className="text-center py-8">Loading applications...</div>
+            ) : visa482Applications.length === 0 ? (
+              <div className="text-center py-8 text-gray-500">
+                <FileText className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+                <p className="text-lg">No 482 visa applications yet</p>
+                <p className="text-sm mt-2">
+                  Visit the Skills in Demand Visa page to start your application
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {visa482Applications.map((application: any) => (
+                  <div
+                    key={application.id}
+                    className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+                  >
+                    <h3 className="font-semibold text-gray-900 mb-2">
+                      {application.firstName} {application.lastName}
+                    </h3>
+                    <div className="space-y-2 mb-3">
+                      <div className="flex items-center text-sm text-gray-600">
+                        <FileText className="h-4 w-4 mr-2" />
+                        <span>{application.visaStream || 'Not specified'}</span>
+                      </div>
+                      <div className="flex items-center text-sm text-gray-600">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        <span>
+                          Applied on{" "}
+                          {new Date(application.createdAt).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <Badge className={getStatusColor(application.status)}>
+                        {getStatusIcon(application.status)}
+                        <span className="ml-1 capitalize">
+                          {application.status}
+                        </span>
+                      </Badge>
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button variant="outline" size="sm" data-testid={`button-view-482-${application.id}`}>
+                            <Eye className="h-4 w-4 mr-1" />
+                            View
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+                          <DialogHeader>
+                            <DialogTitle>
+                              482 Visa Application - {application.firstName} {application.lastName}
+                            </DialogTitle>
+                            <DialogDescription>
+                              Complete application information
+                            </DialogDescription>
+                          </DialogHeader>
+                          <div className="space-y-6 mt-4">
+                            {/* Personal Information */}
+                            <div>
+                              <h3 className="text-lg font-semibold mb-3">Personal Information</h3>
+                              <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                  <Label className="text-gray-600">Full Name</Label>
+                                  <p className="font-medium">{application.firstName} {application.lastName}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Email</Label>
+                                  <p className="font-medium">{application.email}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Phone</Label>
+                                  <p className="font-medium">{application.phone}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Date of Birth</Label>
+                                  <p className="font-medium">{application.dateOfBirth ? new Date(application.dateOfBirth).toLocaleDateString() : 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Nationality</Label>
+                                  <p className="font-medium">{application.nationality}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Passport Number</Label>
+                                  <p className="font-medium">{application.passportNumber}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Passport Expiry</Label>
+                                  <p className="font-medium">{application.passportExpiry ? new Date(application.passportExpiry).toLocaleDateString() : 'N/A'}</p>
+                                </div>
+                                <div className="col-span-2">
+                                  <Label className="text-gray-600">Current Address</Label>
+                                  <p className="font-medium">{application.currentAddress}</p>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Employment Information */}
+                            <div>
+                              <h3 className="text-lg font-semibold mb-3">Employment Information</h3>
+                              <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                  <Label className="text-gray-600">Visa Stream</Label>
+                                  <p className="font-medium">{application.visaStream || 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Employer Name</Label>
+                                  <p className="font-medium">{application.employerName || 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Employer ABN</Label>
+                                  <p className="font-medium">{application.employerAbn || 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Job Title</Label>
+                                  <p className="font-medium">{application.jobTitle || 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Occupation Code</Label>
+                                  <p className="font-medium">{application.occupationCode || 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Annual Salary</Label>
+                                  <p className="font-medium">{application.annualSalary ? `$${application.annualSalary}` : 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Employment Start Date</Label>
+                                  <p className="font-medium">{application.employmentStartDate ? new Date(application.employmentStartDate).toLocaleDateString() : 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Job Location</Label>
+                                  <p className="font-medium">{application.jobLocation || 'N/A'}</p>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* English Language Test */}
+                            {application.hasEnglishTest && (
+                              <div>
+                                <h3 className="text-lg font-semibold mb-3">English Language Test</h3>
+                                <div className="grid grid-cols-2 gap-4">
+                                  <div>
+                                    <Label className="text-gray-600">Test Type</Label>
+                                    <p className="font-medium">{application.testType || 'N/A'}</p>
+                                  </div>
+                                  <div>
+                                    <Label className="text-gray-600">Test Date</Label>
+                                    <p className="font-medium">{application.testDate ? new Date(application.testDate).toLocaleDateString() : 'N/A'}</p>
+                                  </div>
+                                  <div>
+                                    <Label className="text-gray-600">Overall Score</Label>
+                                    <p className="font-medium">{application.overallScore || 'N/A'}</p>
+                                  </div>
+                                  <div>
+                                    <Label className="text-gray-600">Listening</Label>
+                                    <p className="font-medium">{application.listeningScore || 'N/A'}</p>
+                                  </div>
+                                  <div>
+                                    <Label className="text-gray-600">Reading</Label>
+                                    <p className="font-medium">{application.readingScore || 'N/A'}</p>
+                                  </div>
+                                  <div>
+                                    <Label className="text-gray-600">Writing</Label>
+                                    <p className="font-medium">{application.writingScore || 'N/A'}</p>
+                                  </div>
+                                  <div>
+                                    <Label className="text-gray-600">Speaking</Label>
+                                    <p className="font-medium">{application.speakingScore || 'N/A'}</p>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Additional Information */}
+                            {application.additionalInfo && (
+                              <div>
+                                <h3 className="text-lg font-semibold mb-3">Additional Information</h3>
+                                <div className="bg-gray-50 p-4 rounded-lg">
+                                  <p className="text-gray-700">{application.additionalInfo}</p>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Application Status */}
+                            <div>
+                              <h3 className="text-lg font-semibold mb-3">Application Status</h3>
+                              <Badge className={getStatusColor(application.status)} size="lg">
+                                {getStatusIcon(application.status)}
+                                <span className="ml-1 capitalize">{application.status}</span>
+                              </Badge>
+                            </div>
+                          </div>
+                        </DialogContent>
+                      </Dialog>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         );
       case "Inquiries":
