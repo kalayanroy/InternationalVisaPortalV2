@@ -4148,9 +4148,11 @@ Generated on: ${new Date().toLocaleString()}
         res.json({ success: true, roles });
       } catch (error) {
         console.error("Failed to get user roles:", error);
-        res.status(500).json({ success: false, message: "Failed to get user roles" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get user roles" });
       }
-    }
+    },
   );
 
   app.post(
@@ -4163,9 +4165,11 @@ Generated on: ${new Date().toLocaleString()}
         res.status(201).json({ success: true, role });
       } catch (error) {
         console.error("Failed to create user role:", error);
-        res.status(500).json({ success: false, message: "Failed to create user role" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to create user role" });
       }
-    }
+    },
   );
 
   app.get(
@@ -4176,14 +4180,18 @@ Generated on: ${new Date().toLocaleString()}
       try {
         const role = await storage.getUserRole(parseInt(req.params.id));
         if (!role) {
-          return res.status(404).json({ success: false, message: "Role not found" });
+          return res
+            .status(404)
+            .json({ success: false, message: "Role not found" });
         }
         res.json({ success: true, role });
       } catch (error) {
         console.error("Failed to get user role:", error);
-        res.status(500).json({ success: false, message: "Failed to get user role" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get user role" });
       }
-    }
+    },
   );
 
   app.put(
@@ -4192,16 +4200,23 @@ Generated on: ${new Date().toLocaleString()}
     requireAdmin,
     async (req: AuthRequest, res) => {
       try {
-        const role = await storage.updateUserRole(parseInt(req.params.id), req.body);
+        const role = await storage.updateUserRole(
+          parseInt(req.params.id),
+          req.body,
+        );
         if (!role) {
-          return res.status(404).json({ success: false, message: "Role not found" });
+          return res
+            .status(404)
+            .json({ success: false, message: "Role not found" });
         }
         res.json({ success: true, role });
       } catch (error) {
         console.error("Failed to update user role:", error);
-        res.status(500).json({ success: false, message: "Failed to update user role" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to update user role" });
       }
-    }
+    },
   );
 
   app.delete(
@@ -4212,14 +4227,18 @@ Generated on: ${new Date().toLocaleString()}
       try {
         const success = await storage.deleteUserRole(parseInt(req.params.id));
         if (!success) {
-          return res.status(404).json({ success: false, message: "Role not found" });
+          return res
+            .status(404)
+            .json({ success: false, message: "Role not found" });
         }
         res.json({ success: true, message: "Role deleted successfully" });
       } catch (error) {
         console.error("Failed to delete user role:", error);
-        res.status(500).json({ success: false, message: "Failed to delete user role" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to delete user role" });
       }
-    }
+    },
   );
 
   app.post(
@@ -4230,14 +4249,18 @@ Generated on: ${new Date().toLocaleString()}
       try {
         const success = await storage.setDefaultRole(parseInt(req.params.id));
         if (!success) {
-          return res.status(404).json({ success: false, message: "Role not found" });
+          return res
+            .status(404)
+            .json({ success: false, message: "Role not found" });
         }
         res.json({ success: true, message: "Default role set successfully" });
       } catch (error) {
         console.error("Failed to set default role:", error);
-        res.status(500).json({ success: false, message: "Failed to set default role" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to set default role" });
       }
-    }
+    },
   );
 
   // Menu Permissions Management
@@ -4251,9 +4274,11 @@ Generated on: ${new Date().toLocaleString()}
         res.json({ success: true, permissions });
       } catch (error) {
         console.error("Failed to get menu permissions:", error);
-        res.status(500).json({ success: false, message: "Failed to get menu permissions" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get menu permissions" });
       }
-    }
+    },
   );
 
   app.post(
@@ -4266,9 +4291,14 @@ Generated on: ${new Date().toLocaleString()}
         res.status(201).json({ success: true, permission });
       } catch (error) {
         console.error("Failed to create menu permission:", error);
-        res.status(500).json({ success: false, message: "Failed to create menu permission" });
+        res
+          .status(500)
+          .json({
+            success: false,
+            message: "Failed to create menu permission",
+          });
       }
-    }
+    },
   );
 
   app.put(
@@ -4277,16 +4307,26 @@ Generated on: ${new Date().toLocaleString()}
     requireAdmin,
     async (req: AuthRequest, res) => {
       try {
-        const permission = await storage.updateMenuPermission(parseInt(req.params.id), req.body);
+        const permission = await storage.updateMenuPermission(
+          parseInt(req.params.id),
+          req.body,
+        );
         if (!permission) {
-          return res.status(404).json({ success: false, message: "Permission not found" });
+          return res
+            .status(404)
+            .json({ success: false, message: "Permission not found" });
         }
         res.json({ success: true, permission });
       } catch (error) {
         console.error("Failed to update menu permission:", error);
-        res.status(500).json({ success: false, message: "Failed to update menu permission" });
+        res
+          .status(500)
+          .json({
+            success: false,
+            message: "Failed to update menu permission",
+          });
       }
-    }
+    },
   );
 
   app.delete(
@@ -4295,16 +4335,25 @@ Generated on: ${new Date().toLocaleString()}
     requireAdmin,
     async (req: AuthRequest, res) => {
       try {
-        const success = await storage.deleteMenuPermission(parseInt(req.params.id));
+        const success = await storage.deleteMenuPermission(
+          parseInt(req.params.id),
+        );
         if (!success) {
-          return res.status(404).json({ success: false, message: "Permission not found" });
+          return res
+            .status(404)
+            .json({ success: false, message: "Permission not found" });
         }
         res.json({ success: true, message: "Permission deleted successfully" });
       } catch (error) {
         console.error("Failed to delete menu permission:", error);
-        res.status(500).json({ success: false, message: "Failed to delete menu permission" });
+        res
+          .status(500)
+          .json({
+            success: false,
+            message: "Failed to delete menu permission",
+          });
       }
-    }
+    },
   );
 
   // Role Permissions Management
@@ -4314,13 +4363,17 @@ Generated on: ${new Date().toLocaleString()}
     requireAdmin,
     async (req: AuthRequest, res) => {
       try {
-        const permissions = await storage.getRolePermissions(parseInt(req.params.roleId));
+        const permissions = await storage.getRolePermissions(
+          parseInt(req.params.roleId),
+        );
         res.json({ success: true, permissions });
       } catch (error) {
         console.error("Failed to get role permissions:", error);
-        res.status(500).json({ success: false, message: "Failed to get role permissions" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get role permissions" });
       }
-    }
+    },
   );
 
   app.post(
@@ -4333,9 +4386,14 @@ Generated on: ${new Date().toLocaleString()}
         res.status(201).json({ success: true, rolePermission });
       } catch (error) {
         console.error("Failed to create role permission:", error);
-        res.status(500).json({ success: false, message: "Failed to create role permission" });
+        res
+          .status(500)
+          .json({
+            success: false,
+            message: "Failed to create role permission",
+          });
       }
-    }
+    },
   );
 
   app.put(
@@ -4344,16 +4402,26 @@ Generated on: ${new Date().toLocaleString()}
     requireAdmin,
     async (req: AuthRequest, res) => {
       try {
-        const rolePermission = await storage.updateRolePermission(parseInt(req.params.id), req.body);
+        const rolePermission = await storage.updateRolePermission(
+          parseInt(req.params.id),
+          req.body,
+        );
         if (!rolePermission) {
-          return res.status(404).json({ success: false, message: "Role permission not found" });
+          return res
+            .status(404)
+            .json({ success: false, message: "Role permission not found" });
         }
         res.json({ success: true, rolePermission });
       } catch (error) {
         console.error("Failed to update role permission:", error);
-        res.status(500).json({ success: false, message: "Failed to update role permission" });
+        res
+          .status(500)
+          .json({
+            success: false,
+            message: "Failed to update role permission",
+          });
       }
-    }
+    },
   );
 
   app.delete(
@@ -4362,16 +4430,28 @@ Generated on: ${new Date().toLocaleString()}
     requireAdmin,
     async (req: AuthRequest, res) => {
       try {
-        const success = await storage.deleteRolePermission(parseInt(req.params.id));
+        const success = await storage.deleteRolePermission(
+          parseInt(req.params.id),
+        );
         if (!success) {
-          return res.status(404).json({ success: false, message: "Role permission not found" });
+          return res
+            .status(404)
+            .json({ success: false, message: "Role permission not found" });
         }
-        res.json({ success: true, message: "Role permission deleted successfully" });
+        res.json({
+          success: true,
+          message: "Role permission deleted successfully",
+        });
       } catch (error) {
         console.error("Failed to delete role permission:", error);
-        res.status(500).json({ success: false, message: "Failed to delete role permission" });
+        res
+          .status(500)
+          .json({
+            success: false,
+            message: "Failed to delete role permission",
+          });
       }
-    }
+    },
   );
 
   // Bulk update role permissions - for setting all permissions for a role at once
@@ -4383,10 +4463,10 @@ Generated on: ${new Date().toLocaleString()}
       try {
         const roleId = parseInt(req.params.roleId);
         const { permissions } = req.body; // Array of permission objects
-        
+
         // First, delete all existing permissions for this role
         await storage.deleteAllRolePermissions(roleId);
-        
+
         // Then create new permissions
         const newPermissions = [];
         for (const permission of permissions) {
@@ -4400,13 +4480,18 @@ Generated on: ${new Date().toLocaleString()}
           });
           newPermissions.push(newRolePermission);
         }
-        
+
         res.json({ success: true, permissions: newPermissions });
       } catch (error) {
         console.error("Failed to bulk update role permissions:", error);
-        res.status(500).json({ success: false, message: "Failed to bulk update role permissions" });
+        res
+          .status(500)
+          .json({
+            success: false,
+            message: "Failed to bulk update role permissions",
+          });
       }
-    }
+    },
   );
 
   // User Role Assignments Management
@@ -4416,13 +4501,20 @@ Generated on: ${new Date().toLocaleString()}
     requireAdmin,
     async (req: AuthRequest, res) => {
       try {
-        const assignments = await storage.getUserRoleAssignments(parseInt(req.params.userId));
+        const assignments = await storage.getUserRoleAssignments(
+          parseInt(req.params.userId),
+        );
         res.json({ success: true, assignments });
       } catch (error) {
         console.error("Failed to get user role assignments:", error);
-        res.status(500).json({ success: false, message: "Failed to get user role assignments" });
+        res
+          .status(500)
+          .json({
+            success: false,
+            message: "Failed to get user role assignments",
+          });
       }
-    }
+    },
   );
 
   app.post(
@@ -4433,14 +4525,16 @@ Generated on: ${new Date().toLocaleString()}
       try {
         const assignment = await storage.assignUserRole({
           ...req.body,
-          assignedBy: req.user!.id
+          assignedBy: req.user!.id,
         });
         res.status(201).json({ success: true, assignment });
       } catch (error) {
         console.error("Failed to assign user role:", error);
-        res.status(500).json({ success: false, message: "Failed to assign user role" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to assign user role" });
       }
-    }
+    },
   );
 
   app.delete(
@@ -4451,17 +4545,21 @@ Generated on: ${new Date().toLocaleString()}
       try {
         const success = await storage.removeUserRole(
           parseInt(req.params.userId),
-          parseInt(req.params.roleId)
+          parseInt(req.params.roleId),
         );
         if (!success) {
-          return res.status(404).json({ success: false, message: "Assignment not found" });
+          return res
+            .status(404)
+            .json({ success: false, message: "Assignment not found" });
         }
         res.json({ success: true, message: "User role removed successfully" });
       } catch (error) {
         console.error("Failed to remove user role:", error);
-        res.status(500).json({ success: false, message: "Failed to remove user role" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to remove user role" });
       }
-    }
+    },
   );
 
   // Get user permissions - for checking what menus a user can access
@@ -4474,9 +4572,11 @@ Generated on: ${new Date().toLocaleString()}
         res.json({ success: true, permissions });
       } catch (error) {
         console.error("Failed to get user permissions:", error);
-        res.status(500).json({ success: false, message: "Failed to get user permissions" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get user permissions" });
       }
-    }
+    },
   );
 
   // 482 Visa Applications Routes
@@ -4495,13 +4595,16 @@ Generated on: ${new Date().toLocaleString()}
           employmentStartDate: req.body.employmentStartDate || null,
           testDate: req.body.testDate || null,
         };
-        const application = await storage.createVisa482Application(sanitizedData);
+        const application =
+          await storage.createVisa482Application(sanitizedData);
         res.status(201).json({ success: true, application });
       } catch (error) {
         console.error("Failed to create 482 visa application:", error);
-        res.status(500).json({ success: false, message: "Failed to create application" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to create application" });
       }
-    }
+    },
   );
 
   // Get user's 482 visa applications
@@ -4510,13 +4613,18 @@ Generated on: ${new Date().toLocaleString()}
     authenticateToken,
     async (req: AuthRequest, res) => {
       try {
-        const applications = await storage.getVisa482ApplicationsByUserId(req.user!.id);
+        const applications = await storage.getVisa482ApplicationsByUserId(
+          req.user!.id,
+        );
+        console.log(applications);
         res.json({ success: true, applications });
       } catch (error) {
         console.error("Failed to get 482 visa applications:", error);
-        res.status(500).json({ success: false, message: "Failed to get applications" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get applications" });
       }
-    }
+    },
   );
 
   // Get all 482 visa applications (admin only)
@@ -4530,9 +4638,11 @@ Generated on: ${new Date().toLocaleString()}
         res.json({ success: true, applications });
       } catch (error) {
         console.error("Failed to get all 482 visa applications:", error);
-        res.status(500).json({ success: false, message: "Failed to get applications" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get applications" });
       }
-    }
+    },
   );
 
   // Get specific 482 visa application
@@ -4541,20 +4651,28 @@ Generated on: ${new Date().toLocaleString()}
     authenticateToken,
     async (req: AuthRequest, res) => {
       try {
-        const application = await storage.getVisa482Application(parseInt(req.params.id));
+        const application = await storage.getVisa482Application(
+          parseInt(req.params.id),
+        );
         if (!application) {
-          return res.status(404).json({ success: false, message: "Application not found" });
+          return res
+            .status(404)
+            .json({ success: false, message: "Application not found" });
         }
         // Check if user owns this application or is admin
         if (application.userId !== req.user!.id && req.user!.role !== "admin") {
-          return res.status(403).json({ success: false, message: "Access denied" });
+          return res
+            .status(403)
+            .json({ success: false, message: "Access denied" });
         }
         res.json({ success: true, application });
       } catch (error) {
         console.error("Failed to get 482 visa application:", error);
-        res.status(500).json({ success: false, message: "Failed to get application" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get application" });
       }
-    }
+    },
   );
 
   // Update 482 visa application
@@ -4563,24 +4681,32 @@ Generated on: ${new Date().toLocaleString()}
     authenticateToken,
     async (req: AuthRequest, res) => {
       try {
-        const application = await storage.getVisa482Application(parseInt(req.params.id));
+        const application = await storage.getVisa482Application(
+          parseInt(req.params.id),
+        );
         if (!application) {
-          return res.status(404).json({ success: false, message: "Application not found" });
+          return res
+            .status(404)
+            .json({ success: false, message: "Application not found" });
         }
         // Check if user owns this application
         if (application.userId !== req.user!.id && req.user!.role !== "admin") {
-          return res.status(403).json({ success: false, message: "Access denied" });
+          return res
+            .status(403)
+            .json({ success: false, message: "Access denied" });
         }
         const updatedApplication = await storage.updateVisa482Application(
           parseInt(req.params.id),
-          req.body
+          req.body,
         );
         res.json({ success: true, application: updatedApplication });
       } catch (error) {
         console.error("Failed to update 482 visa application:", error);
-        res.status(500).json({ success: false, message: "Failed to update application" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to update application" });
       }
-    }
+    },
   );
 
   // 482 Visa Employment History Routes
@@ -4589,13 +4715,20 @@ Generated on: ${new Date().toLocaleString()}
     authenticateToken,
     async (req: AuthRequest, res) => {
       try {
-        const employment = await storage.createVisa482EmploymentHistory(req.body);
+        const employment = await storage.createVisa482EmploymentHistory(
+          req.body,
+        );
         res.status(201).json({ success: true, employment });
       } catch (error) {
         console.error("Failed to create employment history:", error);
-        res.status(500).json({ success: false, message: "Failed to create employment history" });
+        res
+          .status(500)
+          .json({
+            success: false,
+            message: "Failed to create employment history",
+          });
       }
-    }
+    },
   );
 
   app.get(
@@ -4603,15 +4736,21 @@ Generated on: ${new Date().toLocaleString()}
     authenticateToken,
     async (req: AuthRequest, res) => {
       try {
-        const employments = await storage.getVisa482EmploymentHistoryByApplicationId(
-          parseInt(req.params.applicationId)
-        );
+        const employments =
+          await storage.getVisa482EmploymentHistoryByApplicationId(
+            parseInt(req.params.applicationId),
+          );
         res.json({ success: true, employments });
       } catch (error) {
         console.error("Failed to get employment history:", error);
-        res.status(500).json({ success: false, message: "Failed to get employment history" });
+        res
+          .status(500)
+          .json({
+            success: false,
+            message: "Failed to get employment history",
+          });
       }
-    }
+    },
   );
 
   // 482 Visa Qualifications Routes
@@ -4620,13 +4759,17 @@ Generated on: ${new Date().toLocaleString()}
     authenticateToken,
     async (req: AuthRequest, res) => {
       try {
-        const qualification = await storage.createVisa482Qualification(req.body);
+        const qualification = await storage.createVisa482Qualification(
+          req.body,
+        );
         res.status(201).json({ success: true, qualification });
       } catch (error) {
         console.error("Failed to create qualification:", error);
-        res.status(500).json({ success: false, message: "Failed to create qualification" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to create qualification" });
       }
-    }
+    },
   );
 
   app.get(
@@ -4634,15 +4777,18 @@ Generated on: ${new Date().toLocaleString()}
     authenticateToken,
     async (req: AuthRequest, res) => {
       try {
-        const qualifications = await storage.getVisa482QualificationsByApplicationId(
-          parseInt(req.params.applicationId)
-        );
+        const qualifications =
+          await storage.getVisa482QualificationsByApplicationId(
+            parseInt(req.params.applicationId),
+          );
         res.json({ success: true, qualifications });
       } catch (error) {
         console.error("Failed to get qualifications:", error);
-        res.status(500).json({ success: false, message: "Failed to get qualifications" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get qualifications" });
       }
-    }
+    },
   );
 
   // 482 Visa Dependents Routes
@@ -4655,9 +4801,11 @@ Generated on: ${new Date().toLocaleString()}
         res.status(201).json({ success: true, dependent });
       } catch (error) {
         console.error("Failed to create dependent:", error);
-        res.status(500).json({ success: false, message: "Failed to create dependent" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to create dependent" });
       }
-    }
+    },
   );
 
   app.get(
@@ -4666,14 +4814,16 @@ Generated on: ${new Date().toLocaleString()}
     async (req: AuthRequest, res) => {
       try {
         const dependents = await storage.getVisa482DependentsByApplicationId(
-          parseInt(req.params.applicationId)
+          parseInt(req.params.applicationId),
         );
         res.json({ success: true, dependents });
       } catch (error) {
         console.error("Failed to get dependents:", error);
-        res.status(500).json({ success: false, message: "Failed to get dependents" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get dependents" });
       }
-    }
+    },
   );
 
   // 482 Visa Documents Routes
@@ -4686,9 +4836,11 @@ Generated on: ${new Date().toLocaleString()}
         res.status(201).json({ success: true, document });
       } catch (error) {
         console.error("Failed to create document:", error);
-        res.status(500).json({ success: false, message: "Failed to create document" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to create document" });
       }
-    }
+    },
   );
 
   app.get(
@@ -4697,14 +4849,16 @@ Generated on: ${new Date().toLocaleString()}
     async (req: AuthRequest, res) => {
       try {
         const documents = await storage.getVisa482DocumentsByApplicationId(
-          parseInt(req.params.applicationId)
+          parseInt(req.params.applicationId),
         );
         res.json({ success: true, documents });
       } catch (error) {
         console.error("Failed to get documents:", error);
-        res.status(500).json({ success: false, message: "Failed to get documents" });
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get documents" });
       }
-    }
+    },
   );
 
   const httpServer = createServer(app);

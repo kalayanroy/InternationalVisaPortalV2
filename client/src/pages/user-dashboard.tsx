@@ -266,11 +266,13 @@ const UserDashboard = () => {
   //console.log("Student Applications:", studentDataApplication);
 
   // Fetch 482 visa applications for the user
-  const { data: visa482Applications = [], isLoading: visa482Loading } =
-    useQuery<any[]>({
+  const { data: visa482Response, isLoading: visa482Loading } =
+    useQuery<{ success: boolean; applications: any[] }>({
       queryKey: ["/api/visa482/applications"],
       enabled: !!user?.id,
     });
+  
+  const visa482Applications = visa482Response?.applications || [];
 
   //id
 
@@ -1125,7 +1127,7 @@ const UserDashboard = () => {
                             {/* Application Status */}
                             <div>
                               <h3 className="text-lg font-semibold mb-3">Application Status</h3>
-                              <Badge className={getStatusColor(application.status)} size="lg">
+                              <Badge className={getStatusColor(application.status)}>
                                 {getStatusIcon(application.status)}
                                 <span className="ml-1 capitalize">{application.status}</span>
                               </Badge>
