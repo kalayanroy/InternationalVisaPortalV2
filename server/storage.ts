@@ -325,56 +325,92 @@ export interface IStorage {
   createUserRole(role: InsertUserRole): Promise<UserRole>;
   getAllUserRoles(): Promise<UserRole[]>;
   getUserRole(id: number): Promise<UserRole | undefined>;
-  updateUserRole(id: number, updates: Partial<InsertUserRole>): Promise<UserRole | undefined>;
+  updateUserRole(
+    id: number,
+    updates: Partial<InsertUserRole>,
+  ): Promise<UserRole | undefined>;
   deleteUserRole(id: number): Promise<boolean>;
   setDefaultRole(id: number): Promise<boolean>;
 
   // Menu Permissions
-  createMenuPermission(permission: InsertMenuPermission): Promise<MenuPermission>;
+  createMenuPermission(
+    permission: InsertMenuPermission,
+  ): Promise<MenuPermission>;
   getAllMenuPermissions(): Promise<MenuPermission[]>;
   getMenuPermission(id: number): Promise<MenuPermission | undefined>;
-  updateMenuPermission(id: number, updates: Partial<InsertMenuPermission>): Promise<MenuPermission | undefined>;
+  updateMenuPermission(
+    id: number,
+    updates: Partial<InsertMenuPermission>,
+  ): Promise<MenuPermission | undefined>;
   deleteMenuPermission(id: number): Promise<boolean>;
 
   // Role Permissions
-  createRolePermission(rolePermission: InsertRolePermission): Promise<RolePermission>;
+  createRolePermission(
+    rolePermission: InsertRolePermission,
+  ): Promise<RolePermission>;
   getRolePermissions(roleId: number): Promise<RolePermission[]>;
-  updateRolePermission(id: number, updates: Partial<InsertRolePermission>): Promise<RolePermission | undefined>;
+  updateRolePermission(
+    id: number,
+    updates: Partial<InsertRolePermission>,
+  ): Promise<RolePermission | undefined>;
   deleteRolePermission(id: number): Promise<boolean>;
   deleteAllRolePermissions(roleId: number): Promise<boolean>;
 
-  // User Role Assignments  
-  assignUserRole(assignment: InsertUserRoleAssignment): Promise<UserRoleAssignment>;
+  // User Role Assignments
+  assignUserRole(
+    assignment: InsertUserRoleAssignment,
+  ): Promise<UserRoleAssignment>;
   getUserRoleAssignments(userId: number): Promise<UserRoleAssignment[]>;
   removeUserRole(userId: number, roleId: number): Promise<boolean>;
   getUserPermissions(userId: number): Promise<MenuPermission[]>;
 
   // 482 Visa Applications
-  createVisa482Application(application: InsertVisa482Application): Promise<Visa482Application>;
+  createVisa482Application(
+    application: InsertVisa482Application,
+  ): Promise<Visa482Application>;
   getVisa482Application(id: number): Promise<Visa482Application | undefined>;
   getVisa482ApplicationsByUserId(userId: number): Promise<Visa482Application[]>;
   getAllVisa482Applications(): Promise<Visa482Application[]>;
-  updateVisa482Application(id: number, updates: Partial<Visa482Application>): Promise<Visa482Application | undefined>;
+  updateVisa482Application(
+    id: number,
+    updates: Partial<Visa482Application>,
+  ): Promise<Visa482Application | undefined>;
   deleteVisa482Application(id: number): Promise<boolean>;
-  
+
   // 482 Visa Employment History
-  createVisa482EmploymentHistory(employment: InsertVisa482EmploymentHistory): Promise<Visa482EmploymentHistory>;
-  getVisa482EmploymentHistoryByApplicationId(applicationId: number): Promise<Visa482EmploymentHistory[]>;
+  createVisa482EmploymentHistory(
+    employment: InsertVisa482EmploymentHistory,
+  ): Promise<Visa482EmploymentHistory>;
+  getVisa482EmploymentHistoryByApplicationId(
+    applicationId: number,
+  ): Promise<Visa482EmploymentHistory[]>;
   deleteVisa482EmploymentHistory(id: number): Promise<boolean>;
-  
+
   // 482 Visa Qualifications
-  createVisa482Qualification(qualification: InsertVisa482Qualification): Promise<Visa482Qualification>;
-  getVisa482QualificationsByApplicationId(applicationId: number): Promise<Visa482Qualification[]>;
+  createVisa482Qualification(
+    qualification: InsertVisa482Qualification,
+  ): Promise<Visa482Qualification>;
+  getVisa482QualificationsByApplicationId(
+    applicationId: number,
+  ): Promise<Visa482Qualification[]>;
   deleteVisa482Qualification(id: number): Promise<boolean>;
-  
+
   // 482 Visa Dependents
-  createVisa482Dependent(dependent: InsertVisa482Dependent): Promise<Visa482Dependent>;
-  getVisa482DependentsByApplicationId(applicationId: number): Promise<Visa482Dependent[]>;
+  createVisa482Dependent(
+    dependent: InsertVisa482Dependent,
+  ): Promise<Visa482Dependent>;
+  getVisa482DependentsByApplicationId(
+    applicationId: number,
+  ): Promise<Visa482Dependent[]>;
   deleteVisa482Dependent(id: number): Promise<boolean>;
-  
+
   // 482 Visa Documents
-  createVisa482Document(document: InsertVisa482Document): Promise<Visa482Document>;
-  getVisa482DocumentsByApplicationId(applicationId: number): Promise<Visa482Document[]>;
+  createVisa482Document(
+    document: InsertVisa482Document,
+  ): Promise<Visa482Document>;
+  getVisa482DocumentsByApplicationId(
+    applicationId: number,
+  ): Promise<Visa482Document[]>;
   deleteVisa482Document(id: number): Promise<boolean>;
 }
 
@@ -1862,11 +1898,17 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getUserRole(id: number): Promise<UserRole | undefined> {
-    const [role] = await db.select().from(userRoles).where(eq(userRoles.id, id));
+    const [role] = await db
+      .select()
+      .from(userRoles)
+      .where(eq(userRoles.id, id));
     return role;
   }
 
-  async updateUserRole(id: number, updates: Partial<InsertUserRole>): Promise<UserRole | undefined> {
+  async updateUserRole(
+    id: number,
+    updates: Partial<InsertUserRole>,
+  ): Promise<UserRole | undefined> {
     const [updatedRole] = await db
       .update(userRoles)
       .set({ ...updates, updatedAt: new Date() })
@@ -1892,7 +1934,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Menu Permissions implementations
-  async createMenuPermission(permission: InsertMenuPermission): Promise<MenuPermission> {
+  async createMenuPermission(
+    permission: InsertMenuPermission,
+  ): Promise<MenuPermission> {
     const [newPermission] = await db
       .insert(menuPermissions)
       .values(permission)
@@ -1915,7 +1959,10 @@ export class DatabaseStorage implements IStorage {
     return permission;
   }
 
-  async updateMenuPermission(id: number, updates: Partial<InsertMenuPermission>): Promise<MenuPermission | undefined> {
+  async updateMenuPermission(
+    id: number,
+    updates: Partial<InsertMenuPermission>,
+  ): Promise<MenuPermission | undefined> {
     const [updatedPermission] = await db
       .update(menuPermissions)
       .set(updates)
@@ -1925,12 +1972,16 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteMenuPermission(id: number): Promise<boolean> {
-    const result = await db.delete(menuPermissions).where(eq(menuPermissions.id, id));
+    const result = await db
+      .delete(menuPermissions)
+      .where(eq(menuPermissions.id, id));
     return (result.rowCount ?? 0) > 0;
   }
 
   // Role Permissions implementations
-  async createRolePermission(rolePermission: InsertRolePermission): Promise<RolePermission> {
+  async createRolePermission(
+    rolePermission: InsertRolePermission,
+  ): Promise<RolePermission> {
     const [newRolePermission] = await db
       .insert(rolePermissions)
       .values(rolePermission)
@@ -1945,7 +1996,10 @@ export class DatabaseStorage implements IStorage {
       .where(eq(rolePermissions.roleId, roleId));
   }
 
-  async updateRolePermission(id: number, updates: Partial<InsertRolePermission>): Promise<RolePermission | undefined> {
+  async updateRolePermission(
+    id: number,
+    updates: Partial<InsertRolePermission>,
+  ): Promise<RolePermission | undefined> {
     const [updatedRolePermission] = await db
       .update(rolePermissions)
       .set(updates)
@@ -1955,17 +2009,23 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteRolePermission(id: number): Promise<boolean> {
-    const result = await db.delete(rolePermissions).where(eq(rolePermissions.id, id));
+    const result = await db
+      .delete(rolePermissions)
+      .where(eq(rolePermissions.id, id));
     return (result.rowCount ?? 0) > 0;
   }
 
   async deleteAllRolePermissions(roleId: number): Promise<boolean> {
-    const result = await db.delete(rolePermissions).where(eq(rolePermissions.roleId, roleId));
+    const result = await db
+      .delete(rolePermissions)
+      .where(eq(rolePermissions.roleId, roleId));
     return (result.rowCount ?? 0) >= 0;
   }
 
   // User Role Assignments implementations
-  async assignUserRole(assignment: InsertUserRoleAssignment): Promise<UserRoleAssignment> {
+  async assignUserRole(
+    assignment: InsertUserRoleAssignment,
+  ): Promise<UserRoleAssignment> {
     const [newAssignment] = await db
       .insert(userRoleAssignments)
       .values(assignment)
@@ -1986,8 +2046,8 @@ export class DatabaseStorage implements IStorage {
       .where(
         and(
           eq(userRoleAssignments.userId, userId),
-          eq(userRoleAssignments.roleId, roleId)
-        )
+          eq(userRoleAssignments.roleId, roleId),
+        ),
       );
     return (result.rowCount ?? 0) > 0;
   }
@@ -2007,22 +2067,30 @@ export class DatabaseStorage implements IStorage {
         createdAt: menuPermissions.createdAt,
       })
       .from(menuPermissions)
-      .innerJoin(rolePermissions, eq(menuPermissions.id, rolePermissions.permissionId))
-      .innerJoin(userRoleAssignments, eq(rolePermissions.roleId, userRoleAssignments.roleId))
+      .innerJoin(
+        rolePermissions,
+        eq(menuPermissions.id, rolePermissions.permissionId),
+      )
+      .innerJoin(
+        userRoleAssignments,
+        eq(rolePermissions.roleId, userRoleAssignments.roleId),
+      )
       .where(
         and(
           eq(userRoleAssignments.userId, userId),
           eq(menuPermissions.isActive, true),
-          eq(rolePermissions.canView, true)
-        )
+          eq(rolePermissions.canView, true),
+        ),
       )
       .orderBy(menuPermissions.category, menuPermissions.sortOrder);
-    
+
     return permissions;
   }
 
   // 482 Visa Applications implementations
-  async createVisa482Application(application: InsertVisa482Application): Promise<Visa482Application> {
+  async createVisa482Application(
+    application: InsertVisa482Application,
+  ): Promise<Visa482Application> {
     const [newApplication] = await db
       .insert(visa482Applications)
       .values(application)
@@ -2030,7 +2098,9 @@ export class DatabaseStorage implements IStorage {
     return newApplication;
   }
 
-  async getVisa482Application(id: number): Promise<Visa482Application | undefined> {
+  async getVisa482Application(
+    id: number,
+  ): Promise<Visa482Application | undefined> {
     const [application] = await db
       .select()
       .from(visa482Applications)
@@ -2038,7 +2108,9 @@ export class DatabaseStorage implements IStorage {
     return application;
   }
 
-  async getVisa482ApplicationsByUserId(userId: number): Promise<Visa482Application[]> {
+  async getVisa482ApplicationsByUserId(
+    userId: number,
+  ): Promise<Visa482Application[]> {
     return await db
       .select()
       .from(visa482Applications)
@@ -2052,8 +2124,20 @@ export class DatabaseStorage implements IStorage {
       .from(visa482Applications)
       .orderBy(desc(visa482Applications.createdAt));
   }
+  async getVisa482ApplicationsByUser(
+    userId: string,
+  ): Promise<Visa482Application[]> {
+    return await db
+      .select()
+      .from(visa482Applications)
+      .where(eq(visa482Applications.userId, userId))
+      .orderBy(desc(visa482Applications.createdAt));
+  }
 
-  async updateVisa482Application(id: number, updates: Partial<Visa482Application>): Promise<Visa482Application | undefined> {
+  async updateVisa482Application(
+    id: number,
+    updates: Partial<Visa482Application>,
+  ): Promise<Visa482Application | undefined> {
     const [updatedApplication] = await db
       .update(visa482Applications)
       .set({ ...updates, updatedAt: new Date() })
@@ -2070,7 +2154,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   // 482 Visa Employment History implementations
-  async createVisa482EmploymentHistory(employment: InsertVisa482EmploymentHistory): Promise<Visa482EmploymentHistory> {
+  async createVisa482EmploymentHistory(
+    employment: InsertVisa482EmploymentHistory,
+  ): Promise<Visa482EmploymentHistory> {
     const [newEmployment] = await db
       .insert(visa482EmploymentHistory)
       .values(employment)
@@ -2078,7 +2164,9 @@ export class DatabaseStorage implements IStorage {
     return newEmployment;
   }
 
-  async getVisa482EmploymentHistoryByApplicationId(applicationId: number): Promise<Visa482EmploymentHistory[]> {
+  async getVisa482EmploymentHistoryByApplicationId(
+    applicationId: number,
+  ): Promise<Visa482EmploymentHistory[]> {
     return await db
       .select()
       .from(visa482EmploymentHistory)
@@ -2094,7 +2182,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   // 482 Visa Qualifications implementations
-  async createVisa482Qualification(qualification: InsertVisa482Qualification): Promise<Visa482Qualification> {
+  async createVisa482Qualification(
+    qualification: InsertVisa482Qualification,
+  ): Promise<Visa482Qualification> {
     const [newQualification] = await db
       .insert(visa482Qualifications)
       .values(qualification)
@@ -2102,7 +2192,9 @@ export class DatabaseStorage implements IStorage {
     return newQualification;
   }
 
-  async getVisa482QualificationsByApplicationId(applicationId: number): Promise<Visa482Qualification[]> {
+  async getVisa482QualificationsByApplicationId(
+    applicationId: number,
+  ): Promise<Visa482Qualification[]> {
     return await db
       .select()
       .from(visa482Qualifications)
@@ -2118,7 +2210,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   // 482 Visa Dependents implementations
-  async createVisa482Dependent(dependent: InsertVisa482Dependent): Promise<Visa482Dependent> {
+  async createVisa482Dependent(
+    dependent: InsertVisa482Dependent,
+  ): Promise<Visa482Dependent> {
     const [newDependent] = await db
       .insert(visa482Dependents)
       .values(dependent)
@@ -2126,7 +2220,9 @@ export class DatabaseStorage implements IStorage {
     return newDependent;
   }
 
-  async getVisa482DependentsByApplicationId(applicationId: number): Promise<Visa482Dependent[]> {
+  async getVisa482DependentsByApplicationId(
+    applicationId: number,
+  ): Promise<Visa482Dependent[]> {
     return await db
       .select()
       .from(visa482Dependents)
@@ -2141,7 +2237,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   // 482 Visa Documents implementations
-  async createVisa482Document(document: InsertVisa482Document): Promise<Visa482Document> {
+  async createVisa482Document(
+    document: InsertVisa482Document,
+  ): Promise<Visa482Document> {
     const [newDocument] = await db
       .insert(visa482Documents)
       .values(document)
@@ -2149,7 +2247,9 @@ export class DatabaseStorage implements IStorage {
     return newDocument;
   }
 
-  async getVisa482DocumentsByApplicationId(applicationId: number): Promise<Visa482Document[]> {
+  async getVisa482DocumentsByApplicationId(
+    applicationId: number,
+  ): Promise<Visa482Document[]> {
     return await db
       .select()
       .from(visa482Documents)

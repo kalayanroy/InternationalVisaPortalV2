@@ -4291,12 +4291,10 @@ Generated on: ${new Date().toLocaleString()}
         res.status(201).json({ success: true, permission });
       } catch (error) {
         console.error("Failed to create menu permission:", error);
-        res
-          .status(500)
-          .json({
-            success: false,
-            message: "Failed to create menu permission",
-          });
+        res.status(500).json({
+          success: false,
+          message: "Failed to create menu permission",
+        });
       }
     },
   );
@@ -4319,12 +4317,10 @@ Generated on: ${new Date().toLocaleString()}
         res.json({ success: true, permission });
       } catch (error) {
         console.error("Failed to update menu permission:", error);
-        res
-          .status(500)
-          .json({
-            success: false,
-            message: "Failed to update menu permission",
-          });
+        res.status(500).json({
+          success: false,
+          message: "Failed to update menu permission",
+        });
       }
     },
   );
@@ -4346,12 +4342,10 @@ Generated on: ${new Date().toLocaleString()}
         res.json({ success: true, message: "Permission deleted successfully" });
       } catch (error) {
         console.error("Failed to delete menu permission:", error);
-        res
-          .status(500)
-          .json({
-            success: false,
-            message: "Failed to delete menu permission",
-          });
+        res.status(500).json({
+          success: false,
+          message: "Failed to delete menu permission",
+        });
       }
     },
   );
@@ -4386,12 +4380,10 @@ Generated on: ${new Date().toLocaleString()}
         res.status(201).json({ success: true, rolePermission });
       } catch (error) {
         console.error("Failed to create role permission:", error);
-        res
-          .status(500)
-          .json({
-            success: false,
-            message: "Failed to create role permission",
-          });
+        res.status(500).json({
+          success: false,
+          message: "Failed to create role permission",
+        });
       }
     },
   );
@@ -4414,12 +4406,10 @@ Generated on: ${new Date().toLocaleString()}
         res.json({ success: true, rolePermission });
       } catch (error) {
         console.error("Failed to update role permission:", error);
-        res
-          .status(500)
-          .json({
-            success: false,
-            message: "Failed to update role permission",
-          });
+        res.status(500).json({
+          success: false,
+          message: "Failed to update role permission",
+        });
       }
     },
   );
@@ -4444,12 +4434,10 @@ Generated on: ${new Date().toLocaleString()}
         });
       } catch (error) {
         console.error("Failed to delete role permission:", error);
-        res
-          .status(500)
-          .json({
-            success: false,
-            message: "Failed to delete role permission",
-          });
+        res.status(500).json({
+          success: false,
+          message: "Failed to delete role permission",
+        });
       }
     },
   );
@@ -4484,12 +4472,10 @@ Generated on: ${new Date().toLocaleString()}
         res.json({ success: true, permissions: newPermissions });
       } catch (error) {
         console.error("Failed to bulk update role permissions:", error);
-        res
-          .status(500)
-          .json({
-            success: false,
-            message: "Failed to bulk update role permissions",
-          });
+        res.status(500).json({
+          success: false,
+          message: "Failed to bulk update role permissions",
+        });
       }
     },
   );
@@ -4507,12 +4493,10 @@ Generated on: ${new Date().toLocaleString()}
         res.json({ success: true, assignments });
       } catch (error) {
         console.error("Failed to get user role assignments:", error);
-        res
-          .status(500)
-          .json({
-            success: false,
-            message: "Failed to get user role assignments",
-          });
+        res.status(500).json({
+          success: false,
+          message: "Failed to get user role assignments",
+        });
       }
     },
   );
@@ -4644,6 +4628,25 @@ Generated on: ${new Date().toLocaleString()}
       }
     },
   );
+  // Get 482 visa applications by specific user
+  app.get(
+    "/api/admin/visa482/applications/:userId",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      const { userId } = req.params;
+      console.log("Fetching applications for user:", userId);
+      try {
+        const applications = await storage.getVisa482ApplicationsByUser(userId);
+        console.log(applications);
+        res.json({ success: true, applications });
+      } catch (error) {
+        console.error(`Failed to get applications for user ${userId}:`, error);
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get user applications" });
+      }
+    },
+  );
 
   // Get specific 482 visa application
   app.get(
@@ -4721,12 +4724,10 @@ Generated on: ${new Date().toLocaleString()}
         res.status(201).json({ success: true, employment });
       } catch (error) {
         console.error("Failed to create employment history:", error);
-        res
-          .status(500)
-          .json({
-            success: false,
-            message: "Failed to create employment history",
-          });
+        res.status(500).json({
+          success: false,
+          message: "Failed to create employment history",
+        });
       }
     },
   );
@@ -4743,12 +4744,10 @@ Generated on: ${new Date().toLocaleString()}
         res.json({ success: true, employments });
       } catch (error) {
         console.error("Failed to get employment history:", error);
-        res
-          .status(500)
-          .json({
-            success: false,
-            message: "Failed to get employment history",
-          });
+        res.status(500).json({
+          success: false,
+          message: "Failed to get employment history",
+        });
       }
     },
   );
