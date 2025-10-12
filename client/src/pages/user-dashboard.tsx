@@ -269,10 +269,19 @@ const UserDashboard = () => {
   const { data: visa482Response, isLoading: visa482Loading } =
     useQuery<{ success: boolean; applications: any[] }>({
       queryKey: ["/api/visa482/applications"],
-      enabled: !!user?.id,
+      enabled: !!user?.id && !isAdmin,
     });
   
-  const visa482Applications = visa482Response?.applications || [];
+  // Fetch all 482 visa applications for admin
+  const { data: adminVisa482Response, isLoading: adminVisa482Loading } =
+    useQuery<{ success: boolean; applications: any[] }>({
+      queryKey: ["/api/admin/visa482/applications"],
+      enabled: isAuthenticated && isAdmin,
+    });
+  
+  const visa482Applications = isAdmin 
+    ? (adminVisa482Response?.applications || [])
+    : (visa482Response?.applications || []);
 
   //id
 
@@ -784,6 +793,27 @@ const UserDashboard = () => {
     },
   });
 
+  // Update 482 visa application status (admin only)
+  const updateVisa482StatusMutation = useMutation({
+    mutationFn: async ({ id, status }: { id: number; status: string }) => {
+      return await apiRequest("PATCH", `/api/visa482/applications/${id}`, { status });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Status Updated",
+        description: "Application status has been updated successfully",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/visa482/applications"] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Update Failed",
+        description: error.message || "Failed to update application status",
+        variant: "destructive",
+      });
+    },
+  });
+
   const renderContent = () => {
     if (selectedUserId && activeMenu === "users") {
     }
@@ -940,9 +970,9 @@ const UserDashboard = () => {
         return (
           <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-6">
-              482 Visa Applications (Skills in Demand)
+              {isAdmin ? "All 482 Visa Applications (Admin View)" : "482 Visa Applications (Skills in Demand)"}
             </h2>
-            {visa482Loading ? (
+            {(visa482Loading || adminVisa482Loading) ? (
               <div className="text-center py-8">Loading applications...</div>
             ) : visa482Applications.length === 0 ? (
               <div className="text-center py-8 text-gray-500">
@@ -1127,10 +1157,32 @@ const UserDashboard = () => {
                             {/* Application Status */}
                             <div>
                               <h3 className="text-lg font-semibold mb-3">Application Status</h3>
-                              <Badge className={getStatusColor(application.status)}>
-                                {getStatusIcon(application.status)}
-                                <span className="ml-1 capitalize">{application.status}</span>
-                              </Badge>
+                              <div className="flex items-center gap-4">
+                                <Badge className={getStatusColor(application.status)}>
+                                  {getStatusIcon(application.status)}
+                                  <span className="ml-1 capitalize">{application.status}</span>
+                                </Badge>
+                                {isAdmin && (
+                                  <div className="flex items-center gap-2">
+                                    <Select
+                                      value={application.status}
+                                      onValueChange={(value) => {
+                                        updateVisa482StatusMutation.mutate({ id: application.id, status: value });
+                                      }}
+                                    >
+                                      <SelectTrigger className="w-[180px]" data-testid={`select-status-${application.id}`}>
+                                        <SelectValue placeholder="Update status" />
+                                      </SelectTrigger>
+                                      <SelectContent>
+                                        <SelectItem value="pending">Pending</SelectItem>
+                                        <SelectItem value="under_review">Under Review</SelectItem>
+                                        <SelectItem value="approved">Approved</SelectItem>
+                                        <SelectItem value="rejected">Rejected</SelectItem>
+                                      </SelectContent>
+                                    </Select>
+                                  </div>
+                                )}
+                              </div>
                             </div>
                           </div>
                         </DialogContent>
