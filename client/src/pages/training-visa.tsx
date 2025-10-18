@@ -1268,6 +1268,18 @@ export default function TrainingVisaPage() {
                 </CardContent>
               </Card>
             </div>
+            {/* Application Form Section */}
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+              <div className="text-center mb-12">
+                <h2 className="text-4xl font-bold text-gray-900 mb-4">
+                  Apply for 482 Visa
+                </h2>
+                <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                  Start your Skills in Demand visa application process. Complete
+                  the form below to submit your application.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
