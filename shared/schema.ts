@@ -856,3 +856,78 @@ export const insertVisa482DocumentSchema = createInsertSchema(visa482Documents).
 
 export type InsertVisa482Document = z.infer<typeof insertVisa482DocumentSchema>;
 export type Visa482Document = typeof visa482Documents.$inferSelect;
+
+// 407 Visa Applications (Training Visa) - Main Application Table
+export const visa407Applications = pgTable("visa_407_applications", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").references(() => users.id, { onDelete: "cascade" }),
+  
+  // Personal Information
+  firstName: varchar("first_name", { length: 100 }).notNull(),
+  lastName: varchar("last_name", { length: 100 }).notNull(),
+  email: varchar("email", { length: 100 }).notNull(),
+  phone: varchar("phone", { length: 20 }).notNull(),
+  dateOfBirth: date("date_of_birth").notNull(),
+  nationality: varchar("nationality", { length: 100 }).notNull(),
+  passportNumber: varchar("passport_number", { length: 50 }).notNull(),
+  passportExpiry: date("passport_expiry").notNull(),
+  currentAddress: text("current_address").notNull(),
+  
+  // Training Program Information
+  trainingProgramName: varchar("training_program_name", { length: 200 }).notNull(),
+  trainingField: varchar("training_field", { length: 200 }).notNull(),
+  trainingDuration: integer("training_duration").notNull(), // in months
+  trainingStartDate: date("training_start_date"),
+  trainingEndDate: date("training_end_date"),
+  programObjectives: text("program_objectives"),
+  
+  // Sponsor/Host Organization Information
+  sponsorName: varchar("sponsor_name", { length: 200 }).notNull(),
+  sponsorABN: varchar("sponsor_abn", { length: 20 }),
+  sponsorAddress: text("sponsor_address"),
+  sponsorContactPerson: varchar("sponsor_contact_person", { length: 100 }),
+  sponsorContactEmail: varchar("sponsor_contact_email", { length: 100 }),
+  sponsorContactPhone: varchar("sponsor_contact_phone", { length: 20 }),
+  
+  // Current Occupation/Study Information
+  currentOccupation: varchar("current_occupation", { length: 200 }),
+  currentEmployer: varchar("current_employer", { length: 200 }),
+  highestQualification: varchar("highest_qualification", { length: 200 }),
+  
+  // English Language Test
+  hasEnglishTest: boolean("has_english_test").default(false),
+  testType: varchar("test_type", { length: 50 }), // 'IELTS', 'PTE', 'TOEFL', etc.
+  testDate: date("test_date"),
+  overallScore: varchar("overall_score", { length: 20 }),
+  listeningScore: varchar("listening_score", { length: 20 }),
+  readingScore: varchar("reading_score", { length: 20 }),
+  writingScore: varchar("writing_score", { length: 20 }),
+  speakingScore: varchar("speaking_score", { length: 20 }),
+  
+  // Additional Information
+  hasDependents: boolean("has_dependents").default(false),
+  additionalInfo: text("additional_info"),
+  
+  // Status and Admin Fields
+  status: varchar("status", { length: 30 }).default("pending").notNull(), // 'pending', 'under_review', 'approved', 'rejected'
+  submittedAt: timestamp("submitted_at").defaultNow(),
+  reviewedBy: integer("reviewed_by").references(() => users.id),
+  reviewedAt: timestamp("reviewed_at"),
+  adminNotes: text("admin_notes"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertVisa407ApplicationSchema = createInsertSchema(visa407Applications).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  submittedAt: true,
+  reviewedBy: true,
+  reviewedAt: true,
+  adminNotes: true,
+});
+
+export type InsertVisa407Application = z.infer<typeof insertVisa407ApplicationSchema>;
+export type Visa407Application = typeof visa407Applications.$inferSelect;

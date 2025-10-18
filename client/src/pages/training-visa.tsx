@@ -1,7 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Link } from "wouter";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   GraduationCap,
   Clock,
@@ -25,6 +29,9 @@ import {
   Stethoscope,
   Handshake,
   ArrowLeft,
+  Send,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -35,7 +42,143 @@ import {
 } from "@/components/ui/accordion";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import { useAuthState } from "@/hooks/useAuth";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+
 export default function TrainingVisaPage() {
+  const { isAuthenticated } = useAuthState();
+  const { toast } = useToast();
+  const [currentStep, setCurrentStep] = useState(1);
+  const [showApplicationForm, setShowApplicationForm] = useState(false);
+  const [formData, setFormData] = useState({
+    // Personal Information
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    dateOfBirth: "",
+    nationality: "",
+    passportNumber: "",
+    passportExpiry: "",
+    currentAddress: "",
+    
+    // Training Program Information
+    trainingProgramName: "",
+    trainingField: "",
+    trainingDuration: "",
+    trainingStartDate: "",
+    trainingEndDate: "",
+    programObjectives: "",
+    
+    // Sponsor/Host Organization Information
+    sponsorName: "",
+    sponsorABN: "",
+    sponsorAddress: "",
+    sponsorContactPerson: "",
+    sponsorContactEmail: "",
+    sponsorContactPhone: "",
+    
+    // Current Occupation/Study Information
+    currentOccupation: "",
+    currentEmployer: "",
+    highestQualification: "",
+    
+    // English Language Test
+    hasEnglishTest: "false",
+    testType: "",
+    testDate: "",
+    overallScore: "",
+    listeningScore: "",
+    readingScore: "",
+    writingScore: "",
+    speakingScore: "",
+    
+    // Additional Information
+    hasDependents: "false",
+    additionalInfo: "",
+  });
+
+  const submitApplicationMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      // Convert string boolean values to actual booleans
+      const sanitizedData = {
+        ...data,
+        hasEnglishTest: data.hasEnglishTest === "true",
+        hasDependents: data.hasDependents === "true",
+      };
+      return await apiRequest("POST", "/api/visa407/applications", sanitizedData);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success!",
+        description: "Your 407 visa application has been submitted successfully.",
+      });
+      setShowApplicationForm(false);
+      setCurrentStep(1);
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        dateOfBirth: "",
+        nationality: "",
+        passportNumber: "",
+        passportExpiry: "",
+        currentAddress: "",
+        trainingProgramName: "",
+        trainingField: "",
+        trainingDuration: "",
+        trainingStartDate: "",
+        trainingEndDate: "",
+        programObjectives: "",
+        sponsorName: "",
+        sponsorABN: "",
+        sponsorAddress: "",
+        sponsorContactPerson: "",
+        sponsorContactEmail: "",
+        sponsorContactPhone: "",
+        currentOccupation: "",
+        currentEmployer: "",
+        highestQualification: "",
+        hasEnglishTest: "false",
+        testType: "",
+        testDate: "",
+        overallScore: "",
+        listeningScore: "",
+        readingScore: "",
+        writingScore: "",
+        speakingScore: "",
+        hasDependents: "false",
+        additionalInfo: "",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to submit application. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleInputChange = (field: string, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleNext = () => {
+    setCurrentStep(prev => Math.min(prev + 1, 4));
+  };
+
+  const handlePrevious = () => {
+    setCurrentStep(prev => Math.max(prev - 1, 1));
+  };
+
+  const handleSubmit = () => {
+    submitApplicationMutation.mutate(formData);
+  };
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
@@ -1272,13 +1415,527 @@ export default function TrainingVisaPage() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
               <div className="text-center mb-12">
                 <h2 className="text-4xl font-bold text-gray-900 mb-4">
-                  Apply for 482 Visa
+                  Apply for 407 Training Visa
                 </h2>
                 <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                  Start your Skills in Demand visa application process. Complete
-                  the form below to submit your application.
+                  Start your Training visa application process. Complete the form below to submit your application.
                 </p>
               </div>
+
+              {!showApplicationForm ? (
+                <div className="text-center space-y-4">
+                  {!isAuthenticated ? (
+                    <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 max-w-2xl mx-auto">
+                      <AlertCircle className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                      <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                        Login Required
+                      </h3>
+                      <p className="text-gray-600 mb-4">
+                        You need to be logged in to submit a 407 visa application. Please login or register to continue.
+                      </p>
+                      <div className="flex gap-3 justify-center">
+                        <Link href="/login">
+                          <Button variant="default" size="lg" data-testid="button-login">
+                            Login
+                          </Button>
+                        </Link>
+                        <Link href="/register">
+                          <Button variant="outline" size="lg" data-testid="button-register">
+                            Register
+                          </Button>
+                        </Link>
+                      </div>
+                    </div>
+                  ) : (
+                    <Button
+                      size="lg"
+                      onClick={() => setShowApplicationForm(true)}
+                      className="bg-teal-600 hover:bg-teal-700 text-white px-8 py-6 text-lg"
+                      data-testid="button-start-application"
+                    >
+                      <FileText className="h-6 w-6 mr-2" />
+                      Start Application Now
+                    </Button>
+                  )}
+                </div>
+              ) : (
+                <Card className="max-w-4xl mx-auto shadow-xl">
+                  <CardHeader className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white">
+                    <CardTitle className="text-2xl">
+                      407 Training Visa Application Form
+                    </CardTitle>
+                    <div className="mt-4 flex items-center justify-between">
+                      <div className="flex space-x-2">
+                        {[1, 2, 3, 4].map((step) => (
+                          <div
+                            key={step}
+                            className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold ${
+                              currentStep === step
+                                ? "bg-white text-teal-600"
+                                : currentStep > step
+                                ? "bg-teal-500 text-white"
+                                : "bg-teal-700 text-teal-200"
+                            }`}
+                          >
+                            {step}
+                          </div>
+                        ))}
+                      </div>
+                      <div className="text-sm text-teal-100">
+                        Step {currentStep} of 4
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="p-6">
+                    {/* Step 1: Personal Information */}
+                    {currentStep === 1 && (
+                      <div className="space-y-6">
+                        <h3 className="text-xl font-semibold text-gray-900 mb-4">Personal Information</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div>
+                            <Label htmlFor="firstName">First Name *</Label>
+                            <Input
+                              id="firstName"
+                              value={formData.firstName}
+                              onChange={(e) => handleInputChange("firstName", e.target.value)}
+                              placeholder="Enter your first name"
+                              data-testid="input-firstname"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="lastName">Last Name *</Label>
+                            <Input
+                              id="lastName"
+                              value={formData.lastName}
+                              onChange={(e) => handleInputChange("lastName", e.target.value)}
+                              placeholder="Enter your last name"
+                              data-testid="input-lastname"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="email">Email *</Label>
+                            <Input
+                              id="email"
+                              type="email"
+                              value={formData.email}
+                              onChange={(e) => handleInputChange("email", e.target.value)}
+                              placeholder="your.email@example.com"
+                              data-testid="input-email"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="phone">Phone *</Label>
+                            <Input
+                              id="phone"
+                              value={formData.phone}
+                              onChange={(e) => handleInputChange("phone", e.target.value)}
+                              placeholder="+61 XXX XXX XXX"
+                              data-testid="input-phone"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="dateOfBirth">Date of Birth *</Label>
+                            <Input
+                              id="dateOfBirth"
+                              type="date"
+                              value={formData.dateOfBirth}
+                              onChange={(e) => handleInputChange("dateOfBirth", e.target.value)}
+                              data-testid="input-dob"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="nationality">Nationality *</Label>
+                            <Input
+                              id="nationality"
+                              value={formData.nationality}
+                              onChange={(e) => handleInputChange("nationality", e.target.value)}
+                              placeholder="e.g., Bangladeshi"
+                              data-testid="input-nationality"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="passportNumber">Passport Number *</Label>
+                            <Input
+                              id="passportNumber"
+                              value={formData.passportNumber}
+                              onChange={(e) => handleInputChange("passportNumber", e.target.value)}
+                              placeholder="Passport number"
+                              data-testid="input-passport"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="passportExpiry">Passport Expiry Date *</Label>
+                            <Input
+                              id="passportExpiry"
+                              type="date"
+                              value={formData.passportExpiry}
+                              onChange={(e) => handleInputChange("passportExpiry", e.target.value)}
+                              data-testid="input-passport-expiry"
+                            />
+                          </div>
+                          <div className="md:col-span-2">
+                            <Label htmlFor="currentAddress">Current Address *</Label>
+                            <Textarea
+                              id="currentAddress"
+                              value={formData.currentAddress}
+                              onChange={(e) => handleInputChange("currentAddress", e.target.value)}
+                              placeholder="Your full address"
+                              rows={3}
+                              data-testid="textarea-address"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Step 2: Training Program Information */}
+                    {currentStep === 2 && (
+                      <div className="space-y-6">
+                        <h3 className="text-xl font-semibold text-gray-900 mb-4">Training Program Information</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div className="md:col-span-2">
+                            <Label htmlFor="trainingProgramName">Training Program Name *</Label>
+                            <Input
+                              id="trainingProgramName"
+                              value={formData.trainingProgramName}
+                              onChange={(e) => handleInputChange("trainingProgramName", e.target.value)}
+                              placeholder="e.g., Advanced Clinical Training Program"
+                              data-testid="input-program-name"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="trainingField">Training Field *</Label>
+                            <Input
+                              id="trainingField"
+                              value={formData.trainingField}
+                              onChange={(e) => handleInputChange("trainingField", e.target.value)}
+                              placeholder="e.g., Healthcare, IT, Engineering"
+                              data-testid="input-training-field"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="trainingDuration">Training Duration (months) *</Label>
+                            <Input
+                              id="trainingDuration"
+                              type="number"
+                              value={formData.trainingDuration}
+                              onChange={(e) => handleInputChange("trainingDuration", e.target.value)}
+                              placeholder="e.g., 12"
+                              data-testid="input-duration"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="trainingStartDate">Training Start Date</Label>
+                            <Input
+                              id="trainingStartDate"
+                              type="date"
+                              value={formData.trainingStartDate}
+                              onChange={(e) => handleInputChange("trainingStartDate", e.target.value)}
+                              data-testid="input-start-date"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="trainingEndDate">Training End Date</Label>
+                            <Input
+                              id="trainingEndDate"
+                              type="date"
+                              value={formData.trainingEndDate}
+                              onChange={(e) => handleInputChange("trainingEndDate", e.target.value)}
+                              data-testid="input-end-date"
+                            />
+                          </div>
+                          <div className="md:col-span-2">
+                            <Label htmlFor="programObjectives">Program Objectives</Label>
+                            <Textarea
+                              id="programObjectives"
+                              value={formData.programObjectives}
+                              onChange={(e) => handleInputChange("programObjectives", e.target.value)}
+                              placeholder="Describe the objectives and expected outcomes of the training program"
+                              rows={4}
+                              data-testid="textarea-objectives"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Step 3: Sponsor/Host Organization & Current Background */}
+                    {currentStep === 3 && (
+                      <div className="space-y-6">
+                        <h3 className="text-xl font-semibold text-gray-900 mb-4">Sponsor & Background Information</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div className="md:col-span-2 bg-teal-50 p-4 rounded-lg">
+                            <h4 className="font-semibold text-teal-900 mb-2">Host Organization Details</h4>
+                          </div>
+                          <div>
+                            <Label htmlFor="sponsorName">Sponsor/Organization Name *</Label>
+                            <Input
+                              id="sponsorName"
+                              value={formData.sponsorName}
+                              onChange={(e) => handleInputChange("sponsorName", e.target.value)}
+                              placeholder="Organization name"
+                              data-testid="input-sponsor-name"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="sponsorABN">Sponsor ABN</Label>
+                            <Input
+                              id="sponsorABN"
+                              value={formData.sponsorABN}
+                              onChange={(e) => handleInputChange("sponsorABN", e.target.value)}
+                              placeholder="ABN number"
+                              data-testid="input-sponsor-abn"
+                            />
+                          </div>
+                          <div className="md:col-span-2">
+                            <Label htmlFor="sponsorAddress">Sponsor Address</Label>
+                            <Textarea
+                              id="sponsorAddress"
+                              value={formData.sponsorAddress}
+                              onChange={(e) => handleInputChange("sponsorAddress", e.target.value)}
+                              placeholder="Organization address"
+                              rows={2}
+                              data-testid="textarea-sponsor-address"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="sponsorContactPerson">Contact Person</Label>
+                            <Input
+                              id="sponsorContactPerson"
+                              value={formData.sponsorContactPerson}
+                              onChange={(e) => handleInputChange("sponsorContactPerson", e.target.value)}
+                              placeholder="Contact person name"
+                              data-testid="input-contact-person"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="sponsorContactEmail">Contact Email</Label>
+                            <Input
+                              id="sponsorContactEmail"
+                              type="email"
+                              value={formData.sponsorContactEmail}
+                              onChange={(e) => handleInputChange("sponsorContactEmail", e.target.value)}
+                              placeholder="contact@organization.com"
+                              data-testid="input-contact-email"
+                            />
+                          </div>
+                          <div className="md:col-span-2">
+                            <Label htmlFor="sponsorContactPhone">Contact Phone</Label>
+                            <Input
+                              id="sponsorContactPhone"
+                              value={formData.sponsorContactPhone}
+                              onChange={(e) => handleInputChange("sponsorContactPhone", e.target.value)}
+                              placeholder="+61 XXX XXX XXX"
+                              data-testid="input-contact-phone"
+                            />
+                          </div>
+                          
+                          <div className="md:col-span-2 bg-gray-50 p-4 rounded-lg mt-4">
+                            <h4 className="font-semibold text-gray-900 mb-2">Your Current Background</h4>
+                          </div>
+                          <div>
+                            <Label htmlFor="currentOccupation">Current Occupation</Label>
+                            <Input
+                              id="currentOccupation"
+                              value={formData.currentOccupation}
+                              onChange={(e) => handleInputChange("currentOccupation", e.target.value)}
+                              placeholder="Your current job title"
+                              data-testid="input-occupation"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="currentEmployer">Current Employer</Label>
+                            <Input
+                              id="currentEmployer"
+                              value={formData.currentEmployer}
+                              onChange={(e) => handleInputChange("currentEmployer", e.target.value)}
+                              placeholder="Your current employer"
+                              data-testid="input-employer"
+                            />
+                          </div>
+                          <div className="md:col-span-2">
+                            <Label htmlFor="highestQualification">Highest Qualification</Label>
+                            <Input
+                              id="highestQualification"
+                              value={formData.highestQualification}
+                              onChange={(e) => handleInputChange("highestQualification", e.target.value)}
+                              placeholder="e.g., Bachelor of Medicine, Master of Engineering"
+                              data-testid="input-qualification"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Step 4: English Test & Additional Information */}
+                    {currentStep === 4 && (
+                      <div className="space-y-6">
+                        <h3 className="text-xl font-semibold text-gray-900 mb-4">English Language & Additional Information</h3>
+                        <div className="space-y-6">
+                          <div>
+                            <Label htmlFor="hasEnglishTest">Have you taken an English language test?</Label>
+                            <Select
+                              value={formData.hasEnglishTest}
+                              onValueChange={(value) => handleInputChange("hasEnglishTest", value)}
+                            >
+                              <SelectTrigger data-testid="select-english-test">
+                                <SelectValue placeholder="Select" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="true">Yes</SelectItem>
+                                <SelectItem value="false">No</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+
+                          {formData.hasEnglishTest === "true" && (
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                              <div>
+                                <Label htmlFor="testType">Test Type</Label>
+                                <Select
+                                  value={formData.testType}
+                                  onValueChange={(value) => handleInputChange("testType", value)}
+                                >
+                                  <SelectTrigger data-testid="select-test-type">
+                                    <SelectValue placeholder="Select test type" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="IELTS">IELTS</SelectItem>
+                                    <SelectItem value="PTE">PTE Academic</SelectItem>
+                                    <SelectItem value="TOEFL">TOEFL iBT</SelectItem>
+                                    <SelectItem value="OET">OET</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                              <div>
+                                <Label htmlFor="testDate">Test Date</Label>
+                                <Input
+                                  id="testDate"
+                                  type="date"
+                                  value={formData.testDate}
+                                  onChange={(e) => handleInputChange("testDate", e.target.value)}
+                                  data-testid="input-test-date"
+                                />
+                              </div>
+                              <div>
+                                <Label htmlFor="overallScore">Overall Score</Label>
+                                <Input
+                                  id="overallScore"
+                                  value={formData.overallScore}
+                                  onChange={(e) => handleInputChange("overallScore", e.target.value)}
+                                  placeholder="e.g., 7.0"
+                                  data-testid="input-overall-score"
+                                />
+                              </div>
+                              <div>
+                                <Label htmlFor="listeningScore">Listening Score</Label>
+                                <Input
+                                  id="listeningScore"
+                                  value={formData.listeningScore}
+                                  onChange={(e) => handleInputChange("listeningScore", e.target.value)}
+                                  placeholder="e.g., 7.5"
+                                  data-testid="input-listening"
+                                />
+                              </div>
+                              <div>
+                                <Label htmlFor="readingScore">Reading Score</Label>
+                                <Input
+                                  id="readingScore"
+                                  value={formData.readingScore}
+                                  onChange={(e) => handleInputChange("readingScore", e.target.value)}
+                                  placeholder="e.g., 7.0"
+                                  data-testid="input-reading"
+                                />
+                              </div>
+                              <div>
+                                <Label htmlFor="writingScore">Writing Score</Label>
+                                <Input
+                                  id="writingScore"
+                                  value={formData.writingScore}
+                                  onChange={(e) => handleInputChange("writingScore", e.target.value)}
+                                  placeholder="e.g., 6.5"
+                                  data-testid="input-writing"
+                                />
+                              </div>
+                              <div>
+                                <Label htmlFor="speakingScore">Speaking Score</Label>
+                                <Input
+                                  id="speakingScore"
+                                  value={formData.speakingScore}
+                                  onChange={(e) => handleInputChange("speakingScore", e.target.value)}
+                                  placeholder="e.g., 7.0"
+                                  data-testid="input-speaking"
+                                />
+                              </div>
+                            </div>
+                          )}
+
+                          <div>
+                            <Label htmlFor="hasDependents">Will you include dependents in your application?</Label>
+                            <Select
+                              value={formData.hasDependents}
+                              onValueChange={(value) => handleInputChange("hasDependents", value)}
+                            >
+                              <SelectTrigger data-testid="select-dependents">
+                                <SelectValue placeholder="Select" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="true">Yes</SelectItem>
+                                <SelectItem value="false">No</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+
+                          <div>
+                            <Label htmlFor="additionalInfo">Additional Information</Label>
+                            <Textarea
+                              id="additionalInfo"
+                              value={formData.additionalInfo}
+                              onChange={(e) => handleInputChange("additionalInfo", e.target.value)}
+                              placeholder="Any additional information you would like to provide..."
+                              rows={5}
+                              data-testid="textarea-additional-info"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Form Navigation */}
+                    <div className="flex justify-between mt-8 pt-6 border-t">
+                      <Button
+                        variant="outline"
+                        onClick={handlePrevious}
+                        disabled={currentStep === 1}
+                        data-testid="button-previous"
+                      >
+                        <ChevronLeft className="h-4 w-4 mr-2" />
+                        Previous
+                      </Button>
+                      {currentStep < 4 ? (
+                        <Button
+                          onClick={handleNext}
+                          className="bg-teal-600 hover:bg-teal-700"
+                          data-testid="button-next"
+                        >
+                          Next
+                          <ChevronRight className="h-4 w-4 ml-2" />
+                        </Button>
+                      ) : (
+                        <Button
+                          onClick={handleSubmit}
+                          disabled={submitApplicationMutation.isPending}
+                          className="bg-teal-600 hover:bg-teal-700"
+                          data-testid="button-submit"
+                        >
+                          <Send className="h-4 w-4 mr-2" />
+                          {submitApplicationMutation.isPending ? "Submitting..." : "Submit Application"}
+                        </Button>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
             </div>
           </div>
         </div>

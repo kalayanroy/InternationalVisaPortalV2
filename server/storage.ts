@@ -94,6 +94,9 @@ import {
   type InsertVisa482Dependent,
   type Visa482Document,
   type InsertVisa482Document,
+  visa407Applications,
+  type Visa407Application,
+  type InsertVisa407Application,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, not, sql, and, isNull, ne } from "drizzle-orm";
@@ -412,6 +415,19 @@ export interface IStorage {
     applicationId: number,
   ): Promise<Visa482Document[]>;
   deleteVisa482Document(id: number): Promise<boolean>;
+
+  // 407 Visa Applications
+  createVisa407Application(
+    application: InsertVisa407Application,
+  ): Promise<Visa407Application>;
+  getVisa407Application(id: number): Promise<Visa407Application | undefined>;
+  getVisa407ApplicationsByUserId(userId: number): Promise<Visa407Application[]>;
+  getAllVisa407Applications(): Promise<Visa407Application[]>;
+  updateVisa407Application(
+    id: number,
+    updates: Partial<Visa407Application>,
+  ): Promise<Visa407Application | undefined>;
+  deleteVisa407Application(id: number): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -2261,6 +2277,63 @@ export class DatabaseStorage implements IStorage {
     const result = await db
       .delete(visa482Documents)
       .where(eq(visa482Documents.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  // 407 Visa Applications implementations
+  async createVisa407Application(
+    application: InsertVisa407Application,
+  ): Promise<Visa407Application> {
+    const [newApplication] = await db
+      .insert(visa407Applications)
+      .values(application)
+      .returning();
+    return newApplication;
+  }
+
+  async getVisa407Application(
+    id: number,
+  ): Promise<Visa407Application | undefined> {
+    const [application] = await db
+      .select()
+      .from(visa407Applications)
+      .where(eq(visa407Applications.id, id));
+    return application || undefined;
+  }
+
+  async getVisa407ApplicationsByUserId(
+    userId: number,
+  ): Promise<Visa407Application[]> {
+    return await db
+      .select()
+      .from(visa407Applications)
+      .where(eq(visa407Applications.userId, userId))
+      .orderBy(desc(visa407Applications.createdAt));
+  }
+
+  async getAllVisa407Applications(): Promise<Visa407Application[]> {
+    return await db
+      .select()
+      .from(visa407Applications)
+      .orderBy(desc(visa407Applications.createdAt));
+  }
+
+  async updateVisa407Application(
+    id: number,
+    updates: Partial<Visa407Application>,
+  ): Promise<Visa407Application | undefined> {
+    const [updatedApplication] = await db
+      .update(visa407Applications)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(visa407Applications.id, id))
+      .returning();
+    return updatedApplication || undefined;
+  }
+
+  async deleteVisa407Application(id: number): Promise<boolean> {
+    const result = await db
+      .delete(visa407Applications)
+      .where(eq(visa407Applications.id, id));
     return (result.rowCount ?? 0) > 0;
   }
 }

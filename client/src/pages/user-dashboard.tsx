@@ -283,6 +283,24 @@ const UserDashboard = () => {
     ? (adminVisa482Response?.applications || [])
     : (visa482Response?.applications || []);
 
+  // Fetch 407 visa applications for the user
+  const { data: visa407Response, isLoading: visa407Loading } =
+    useQuery<{ success: boolean; applications: any[] }>({
+      queryKey: ["/api/visa407/applications"],
+      enabled: !!user?.id && !isAdmin,
+    });
+  
+  // Fetch all 407 visa applications for admin
+  const { data: adminVisa407Response, isLoading: adminVisa407Loading } =
+    useQuery<{ success: boolean; applications: any[] }>({
+      queryKey: ["/api/admin/visa407/applications"],
+      enabled: isAuthenticated && isAdmin,
+    });
+  
+  const visa407Applications = isAdmin 
+    ? (adminVisa407Response?.applications || [])
+    : (visa407Response?.applications || []);
+
   //id
 
   // Fetch chat conversations for admin management
@@ -314,6 +332,12 @@ const UserDashboard = () => {
       icon: FileText,
       label: "482 Visa Applications",
       badge: visa482Applications?.length,
+    },
+    {
+      id: "visa407",
+      icon: FileText,
+      label: "407 Visa Applications",
+      badge: visa407Applications?.length,
     },
     {
       id: "Communication",
@@ -814,6 +838,28 @@ const UserDashboard = () => {
     },
   });
 
+  // Update 407 visa application status (admin only)
+  const updateVisa407StatusMutation = useMutation({
+    mutationFn: async ({ id, status }: { id: number; status: string }) => {
+      return await apiRequest("PATCH", `/api/visa407/applications/${id}`, { status });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Status Updated",
+        description: "Application status has been updated successfully",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/visa407/applications"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/visa407/applications"] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Update Failed",
+        description: error.message || "Failed to update application status",
+        variant: "destructive",
+      });
+    },
+  });
+
   const renderContent = () => {
     if (selectedUserId && activeMenu === "users") {
     }
@@ -1171,6 +1217,278 @@ const UserDashboard = () => {
                                       }}
                                     >
                                       <SelectTrigger className="w-[180px]" data-testid={`select-status-${application.id}`}>
+                                        <SelectValue placeholder="Update status" />
+                                      </SelectTrigger>
+                                      <SelectContent>
+                                        <SelectItem value="pending">Pending</SelectItem>
+                                        <SelectItem value="under_review">Under Review</SelectItem>
+                                        <SelectItem value="approved">Approved</SelectItem>
+                                        <SelectItem value="rejected">Rejected</SelectItem>
+                                      </SelectContent>
+                                    </Select>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </DialogContent>
+                      </Dialog>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      case "visa407":
+        return (
+          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              {isAdmin ? "All 407 Visa Applications (Admin View)" : "407 Visa Applications (Training Visa)"}
+            </h2>
+            {(visa407Loading || adminVisa407Loading) ? (
+              <div className="text-center py-8">Loading applications...</div>
+            ) : visa407Applications.length === 0 ? (
+              <div className="text-center py-8 text-gray-500">
+                <FileText className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+                <p className="text-lg">No 407 visa applications yet</p>
+                <p className="text-sm mt-2">
+                  Visit the Training Visa page to start your application
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {visa407Applications.map((application: any) => (
+                  <div
+                    key={application.id}
+                    className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+                  >
+                    <h3 className="font-semibold text-gray-900 mb-2">
+                      {application.firstName} {application.lastName}
+                    </h3>
+                    <div className="space-y-2 mb-3">
+                      <div className="flex items-center text-sm text-gray-600">
+                        <FileText className="h-4 w-4 mr-2" />
+                        <span>{application.trainingProgramName || 'Not specified'}</span>
+                      </div>
+                      <div className="flex items-center text-sm text-gray-600">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        <span>
+                          Applied on{" "}
+                          {new Date(application.createdAt).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <Badge className={getStatusColor(application.status)}>
+                        {getStatusIcon(application.status)}
+                        <span className="ml-1 capitalize">
+                          {application.status}
+                        </span>
+                      </Badge>
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button variant="outline" size="sm" data-testid={`button-view-407-${application.id}`}>
+                            <Eye className="h-4 w-4 mr-1" />
+                            View
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+                          <DialogHeader>
+                            <DialogTitle>
+                              407 Training Visa Application - {application.firstName} {application.lastName}
+                            </DialogTitle>
+                            <DialogDescription>
+                              Complete application information
+                            </DialogDescription>
+                          </DialogHeader>
+                          <div className="space-y-6 mt-4">
+                            {/* Personal Information */}
+                            <div>
+                              <h3 className="text-lg font-semibold mb-3">Personal Information</h3>
+                              <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                  <Label className="text-gray-600">Full Name</Label>
+                                  <p className="font-medium">{application.firstName} {application.lastName}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Email</Label>
+                                  <p className="font-medium">{application.email}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Phone</Label>
+                                  <p className="font-medium">{application.phone}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Date of Birth</Label>
+                                  <p className="font-medium">{application.dateOfBirth ? new Date(application.dateOfBirth).toLocaleDateString() : 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Nationality</Label>
+                                  <p className="font-medium">{application.nationality}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Passport Number</Label>
+                                  <p className="font-medium">{application.passportNumber}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Passport Expiry</Label>
+                                  <p className="font-medium">{application.passportExpiry ? new Date(application.passportExpiry).toLocaleDateString() : 'N/A'}</p>
+                                </div>
+                                <div className="col-span-2">
+                                  <Label className="text-gray-600">Current Address</Label>
+                                  <p className="font-medium">{application.currentAddress}</p>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Training Program Information */}
+                            <div>
+                              <h3 className="text-lg font-semibold mb-3">Training Program Information</h3>
+                              <div className="grid grid-cols-2 gap-4">
+                                <div className="col-span-2">
+                                  <Label className="text-gray-600">Training Program Name</Label>
+                                  <p className="font-medium">{application.trainingProgramName || 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Training Field</Label>
+                                  <p className="font-medium">{application.trainingField || 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Duration (months)</Label>
+                                  <p className="font-medium">{application.trainingDuration || 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Start Date</Label>
+                                  <p className="font-medium">{application.trainingStartDate ? new Date(application.trainingStartDate).toLocaleDateString() : 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">End Date</Label>
+                                  <p className="font-medium">{application.trainingEndDate ? new Date(application.trainingEndDate).toLocaleDateString() : 'N/A'}</p>
+                                </div>
+                                {application.programObjectives && (
+                                  <div className="col-span-2">
+                                    <Label className="text-gray-600">Program Objectives</Label>
+                                    <p className="font-medium">{application.programObjectives}</p>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+
+                            {/* Sponsor Information */}
+                            <div>
+                              <h3 className="text-lg font-semibold mb-3">Sponsor/Host Organization Information</h3>
+                              <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                  <Label className="text-gray-600">Sponsor Name</Label>
+                                  <p className="font-medium">{application.sponsorName || 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Sponsor ABN</Label>
+                                  <p className="font-medium">{application.sponsorABN || 'N/A'}</p>
+                                </div>
+                                <div className="col-span-2">
+                                  <Label className="text-gray-600">Sponsor Address</Label>
+                                  <p className="font-medium">{application.sponsorAddress || 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Contact Person</Label>
+                                  <p className="font-medium">{application.sponsorContactPerson || 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Contact Email</Label>
+                                  <p className="font-medium">{application.sponsorContactEmail || 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Contact Phone</Label>
+                                  <p className="font-medium">{application.sponsorContactPhone || 'N/A'}</p>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Current Background */}
+                            <div>
+                              <h3 className="text-lg font-semibold mb-3">Current Background</h3>
+                              <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                  <Label className="text-gray-600">Current Occupation</Label>
+                                  <p className="font-medium">{application.currentOccupation || 'N/A'}</p>
+                                </div>
+                                <div>
+                                  <Label className="text-gray-600">Current Employer</Label>
+                                  <p className="font-medium">{application.currentEmployer || 'N/A'}</p>
+                                </div>
+                                <div className="col-span-2">
+                                  <Label className="text-gray-600">Highest Qualification</Label>
+                                  <p className="font-medium">{application.highestQualification || 'N/A'}</p>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* English Language Test */}
+                            {application.hasEnglishTest && (
+                              <div>
+                                <h3 className="text-lg font-semibold mb-3">English Language Test</h3>
+                                <div className="grid grid-cols-2 gap-4">
+                                  <div>
+                                    <Label className="text-gray-600">Test Type</Label>
+                                    <p className="font-medium">{application.testType || 'N/A'}</p>
+                                  </div>
+                                  <div>
+                                    <Label className="text-gray-600">Test Date</Label>
+                                    <p className="font-medium">{application.testDate ? new Date(application.testDate).toLocaleDateString() : 'N/A'}</p>
+                                  </div>
+                                  <div>
+                                    <Label className="text-gray-600">Overall Score</Label>
+                                    <p className="font-medium">{application.overallScore || 'N/A'}</p>
+                                  </div>
+                                  <div>
+                                    <Label className="text-gray-600">Listening</Label>
+                                    <p className="font-medium">{application.listeningScore || 'N/A'}</p>
+                                  </div>
+                                  <div>
+                                    <Label className="text-gray-600">Reading</Label>
+                                    <p className="font-medium">{application.readingScore || 'N/A'}</p>
+                                  </div>
+                                  <div>
+                                    <Label className="text-gray-600">Writing</Label>
+                                    <p className="font-medium">{application.writingScore || 'N/A'}</p>
+                                  </div>
+                                  <div>
+                                    <Label className="text-gray-600">Speaking</Label>
+                                    <p className="font-medium">{application.speakingScore || 'N/A'}</p>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Additional Information */}
+                            {application.additionalInfo && (
+                              <div>
+                                <h3 className="text-lg font-semibold mb-3">Additional Information</h3>
+                                <div className="bg-gray-50 p-4 rounded-lg">
+                                  <p className="text-gray-700">{application.additionalInfo}</p>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Application Status */}
+                            <div>
+                              <h3 className="text-lg font-semibold mb-3">Application Status</h3>
+                              <div className="flex items-center gap-4">
+                                <Badge className={getStatusColor(application.status)}>
+                                  {getStatusIcon(application.status)}
+                                  <span className="ml-1 capitalize">{application.status}</span>
+                                </Badge>
+                                {isAdmin && (
+                                  <div className="flex items-center gap-2">
+                                    <Select
+                                      value={application.status}
+                                      onValueChange={(value) => {
+                                        updateVisa407StatusMutation.mutate({ id: application.id, status: value });
+                                      }}
+                                    >
+                                      <SelectTrigger className="w-[180px]" data-testid={`select-status-407-${application.id}`}>
                                         <SelectValue placeholder="Update status" />
                                       </SelectTrigger>
                                       <SelectContent>

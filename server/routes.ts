@@ -4860,6 +4860,136 @@ Generated on: ${new Date().toLocaleString()}
     },
   );
 
+  // ==================== 407 Visa (Training Visa) Routes ====================
+
+  // Create new 407 visa application
+  app.post(
+    "/api/visa407/applications",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        // Convert empty strings to null for date fields
+        const sanitizedData = {
+          ...req.body,
+          userId: req.user!.id,
+          dateOfBirth: req.body.dateOfBirth || null,
+          passportExpiry: req.body.passportExpiry || null,
+          trainingStartDate: req.body.trainingStartDate || null,
+          trainingEndDate: req.body.trainingEndDate || null,
+          testDate: req.body.testDate || null,
+        };
+        const application = await storage.createVisa407Application(sanitizedData);
+        res.status(201).json({ success: true, application });
+      } catch (error) {
+        console.error("Failed to create 407 visa application:", error);
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to create application" });
+      }
+    },
+  );
+
+  // Get user's 407 visa applications
+  app.get(
+    "/api/visa407/applications",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const applications = await storage.getVisa407ApplicationsByUserId(
+          req.user!.id,
+        );
+        res.json({ success: true, applications });
+      } catch (error) {
+        console.error("Failed to get 407 visa applications:", error);
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get applications" });
+      }
+    },
+  );
+
+  // Get all 407 visa applications (admin only)
+  app.get(
+    "/api/admin/visa407/applications",
+    authenticateToken,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const applications = await storage.getAllVisa407Applications();
+        res.json({ success: true, applications });
+      } catch (error) {
+        console.error("Failed to get all 407 visa applications:", error);
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get applications" });
+      }
+    },
+  );
+
+  // Get specific 407 visa application by ID
+  app.get(
+    "/api/visa407/applications/:id",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const application = await storage.getVisa407Application(
+          parseInt(req.params.id),
+        );
+        if (!application) {
+          return res
+            .status(404)
+            .json({ success: false, message: "Application not found" });
+        }
+        // Check if user owns this application or is admin
+        if (application.userId !== req.user!.id && req.user!.role !== "admin") {
+          return res
+            .status(403)
+            .json({ success: false, message: "Access denied" });
+        }
+        res.json({ success: true, application });
+      } catch (error) {
+        console.error("Failed to get 407 visa application:", error);
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to get application" });
+      }
+    },
+  );
+
+  // Update 407 visa application
+  app.patch(
+    "/api/visa407/applications/:id",
+    authenticateToken,
+    async (req: AuthRequest, res) => {
+      try {
+        const application = await storage.getVisa407Application(
+          parseInt(req.params.id),
+        );
+        if (!application) {
+          return res
+            .status(404)
+            .json({ success: false, message: "Application not found" });
+        }
+        // Check if user owns this application or is admin
+        if (application.userId !== req.user!.id && req.user!.role !== "admin") {
+          return res
+            .status(403)
+            .json({ success: false, message: "Access denied" });
+        }
+        const updatedApplication = await storage.updateVisa407Application(
+          parseInt(req.params.id),
+          req.body,
+        );
+        res.json({ success: true, application: updatedApplication });
+      } catch (error) {
+        console.error("Failed to update 407 visa application:", error);
+        res
+          .status(500)
+          .json({ success: false, message: "Failed to update application" });
+      }
+    },
+  );
+
   const httpServer = createServer(app);
 
   // TODO: WebSocket server for real-time chat (temporarily disabled due to Vite conflict)
