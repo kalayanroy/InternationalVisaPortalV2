@@ -3,7 +3,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useLocation } from "wouter";
 import { Link } from "wouter";
 import { useEffect, useState } from "react";
 import {
@@ -46,12 +53,25 @@ import { useAuthState } from "@/hooks/useAuth";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import heroImageDesktop from "@assets/Training_Visa_2.jpg";
+import heroImageMobile from "@assets/Training_Visa_2.jpg";
 
 export default function TrainingVisaPage() {
+  const [isMobile, setIsMobile] = useState(false);
+  const [backgroundStyles, setBackgroundStyles] = useState({});
+  // Loading state variables
+  const [loadingService, setLoadingService] = useState<string | null>(null);
+  const [, setLocation] = useLocation();
+
   const { isAuthenticated } = useAuthState();
   const { toast } = useToast();
   const [currentStep, setCurrentStep] = useState(1);
   const [showApplicationForm, setShowApplicationForm] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
   const [formData, setFormData] = useState({
     // Personal Information
     firstName: "",
@@ -63,7 +83,7 @@ export default function TrainingVisaPage() {
     passportNumber: "",
     passportExpiry: "",
     currentAddress: "",
-    
+
     // Training Program Information
     trainingProgramName: "",
     trainingField: "",
@@ -71,7 +91,7 @@ export default function TrainingVisaPage() {
     trainingStartDate: "",
     trainingEndDate: "",
     programObjectives: "",
-    
+
     // Sponsor/Host Organization Information
     sponsorName: "",
     sponsorABN: "",
@@ -79,12 +99,12 @@ export default function TrainingVisaPage() {
     sponsorContactPerson: "",
     sponsorContactEmail: "",
     sponsorContactPhone: "",
-    
+
     // Current Occupation/Study Information
     currentOccupation: "",
     currentEmployer: "",
     highestQualification: "",
-    
+
     // English Language Test
     hasEnglishTest: "false",
     testType: "",
@@ -94,7 +114,7 @@ export default function TrainingVisaPage() {
     readingScore: "",
     writingScore: "",
     speakingScore: "",
-    
+
     // Additional Information
     hasDependents: "false",
     additionalInfo: "",
@@ -108,12 +128,17 @@ export default function TrainingVisaPage() {
         hasEnglishTest: data.hasEnglishTest === "true",
         hasDependents: data.hasDependents === "true",
       };
-      return await apiRequest("POST", "/api/visa407/applications", sanitizedData);
+      return await apiRequest(
+        "POST",
+        "/api/visa407/applications",
+        sanitizedData,
+      );
     },
     onSuccess: () => {
       toast({
         title: "Success!",
-        description: "Your 407 visa application has been submitted successfully.",
+        description:
+          "Your 407 visa application has been submitted successfully.",
       });
       setShowApplicationForm(false);
       setCurrentStep(1);
@@ -157,22 +182,23 @@ export default function TrainingVisaPage() {
     onError: (error: any) => {
       toast({
         title: "Error",
-        description: error.message || "Failed to submit application. Please try again.",
+        description:
+          error.message || "Failed to submit application. Please try again.",
         variant: "destructive",
       });
     },
   });
 
   const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleNext = () => {
-    setCurrentStep(prev => Math.min(prev + 1, 4));
+    setCurrentStep((prev) => Math.min(prev + 1, 4));
   };
 
   const handlePrevious = () => {
-    setCurrentStep(prev => Math.max(prev - 1, 1));
+    setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
 
   const handleSubmit = () => {
@@ -185,81 +211,131 @@ export default function TrainingVisaPage() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white pt-16">
-        {/* Hero Section */}
-        <section className="bg-gradient-to-r from-teal-600 via-cyan-600 to-blue-600 text-white py-16 px-4">
-          <div className="container mx-auto max-w-6xl">
-            <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <GraduationCap className="h-12 w-12" />
-                  <h1
-                    className="text-4xl md:text-5xl font-bold"
-                    data-testid="heading-main"
-                  >
-                    Training Visa (Subclass 407)
-                  </h1>
-                </div>
-                <p className="text-xl text-teal-50 max-w-3xl">
-                  Undertake occupational training or professional development in
-                  Australia through structured workplace-based programs
-                </p>
-              </div>
-              <Link href="/migration-service">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="bg-white text-blue-600 hover:bg-blue-50 border-2 border-white"
-                  data-testid="button-back"
+      <div className="min-h-screen bg-gray-50">
+        {/* Hero Section - Mobile & Desktop Optimized */}
+        <div
+          className={`relative overflow-hidden text-white ${
+            isMobile ? "h-[40vh] pt-20 mt-[40px]" : "h-[70vh] pt-32 mt-[100px]"
+          } bg-cover bg-center`}
+          style={{
+            backgroundImage: `linear-gradient(
+                rgba(6, 182, 212, 0.3),
+                rgba(14, 165, 233, 0.3)
+              ), url(${isMobile ? heroImageMobile : heroImageDesktop})`,
+            ...backgroundStyles,
+          }}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-between">
+            {/* Top Content */}
+            <div
+              className={`w-full ${
+                isMobile
+                  ? "flex flex-col items-start"
+                  : "grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"
+              }`}
+            >
+              {/* Content Section */}
+              <div className={`${isMobile ? "max-w-sm" : "text-left"} z-10`}>
+                <h1
+                  className={`font-bold leading-tight drop-shadow-lg ${
+                    isMobile
+                      ? "text-lg sm:text-xl mb-2 text-white text-left"
+                      : "text-2xl sm:text-4xl md:text-3xl lg:text-4xl text-white mb-6"
+                  }`}
                 >
-                  <ArrowLeft className="h-5 w-5 mr-2" />
-                  Back to Services
-                </Button>
-              </Link>
+                  Training Visa (Subclass 407)
+                </h1>
+
+                {isMobile && (
+                  <p className="text-xs mb-3 text-white/95 text-justify leading-relaxed drop-shadow-lg">
+                    Undertake occupational <br />
+                    training or professional development
+                    <br />
+                    in Australia through structured
+                    <br />
+                    workplace-based programs
+                  </p>
+                )}
+                {!isMobile && (
+                  <p className="text-lg mb-8 text-white/95 max-w-lg leading-relaxed drop-shadow-lg">
+                    Undertake occupational training or professional development
+                    in Australia through structured workplace-based programs
+                  </p>
+                )}
+              </div>
             </div>
 
-            {/* Quick Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-8">
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
-                <div className="flex items-center mb-2">
-                  <Target className="h-5 w-5 mr-2" />
-                  <h3 className="font-semibold text-sm">Purpose</h3>
+            {/* 👇 Quick Status Inside Hero (Bottom Overlay) */}
+            <div className="absolute bottom-0 left-0 right-0 pb-6">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
+                  {/* ✅ 2x2 on mobile, 4x1 on md+ */}
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                    {/* Purpose */}
+                    <div className="bg-white/10 rounded-lg p-3 sm:p-4 border border-white/20">
+                      <div className="flex items-center mb-1 sm:mb-2">
+                        <Target className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2 text-cyan-300" />
+                        <h3 className="font-semibold text-xs sm:text-sm text-white">
+                          Purpose
+                        </h3>
+                      </div>
+                      <p className="text-xs sm:text-sm text-teal-50">
+                        {isMobile
+                          ? "Workplace training"
+                          : "Structured workplace-based training for professional development"}
+                      </p>
+                    </div>
+
+                    {/* Duration */}
+                    <div className="bg-white/10 rounded-lg p-3 sm:p-4 border border-white/20">
+                      <div className="flex items-center mb-1 sm:mb-2">
+                        <Clock className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2 text-cyan-300" />
+                        <h3 className="font-semibold text-xs sm:text-sm text-white">
+                          Duration
+                        </h3>
+                      </div>
+                      <p className="text-xs sm:text-sm text-teal-50">
+                        {isMobile
+                          ? "Up to 2 yrs"
+                          : "Up to 2 years (based on training program length)"}
+                      </p>
+                    </div>
+
+                    {/* Sponsorship */}
+                    <div className="bg-white/10 rounded-lg p-3 sm:p-4 border border-white/20">
+                      <div className="flex items-center mb-1 sm:mb-2">
+                        <Building2 className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2 text-cyan-300" />
+                        <h3 className="font-semibold text-xs sm:text-sm text-white">
+                          Sponsorship
+                        </h3>
+                      </div>
+                      <p className="text-xs sm:text-sm text-teal-50">
+                        {isMobile
+                          ? "Employer-backed"
+                          : "Employer-sponsored by approved Australian organization"}
+                      </p>
+                    </div>
+
+                    {/* Eligibility */}
+                    <div className="bg-white/10 rounded-lg p-3 sm:p-4 border border-white/20">
+                      <div className="flex items-center mb-1 sm:mb-2">
+                        <Globe className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2 text-cyan-300" />
+                        <h3 className="font-semibold text-xs sm:text-sm text-white">
+                          Eligibility
+                        </h3>
+                      </div>
+                      <p className="text-xs sm:text-sm text-teal-50">
+                        {isMobile
+                          ? "Open globally"
+                          : "Open to applicants worldwide, including Bangladesh"}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <p className="text-sm text-teal-50">
-                  Structured workplace-based training for professional
-                  development
-                </p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
-                <div className="flex items-center mb-2">
-                  <Clock className="h-5 w-5 mr-2" />
-                  <h3 className="font-semibold text-sm">Duration</h3>
-                </div>
-                <p className="text-sm text-teal-50">
-                  Up to 2 years (based on training program length)
-                </p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
-                <div className="flex items-center mb-2">
-                  <Building2 className="h-5 w-5 mr-2" />
-                  <h3 className="font-semibold text-sm">Sponsorship</h3>
-                </div>
-                <p className="text-sm text-teal-50">
-                  Employer-sponsored by approved Australian organization
-                </p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
-                <div className="flex items-center mb-2">
-                  <Globe className="h-5 w-5 mr-2" />
-                  <h3 className="font-semibold text-sm">Eligibility</h3>
-                </div>
-                <p className="text-sm text-teal-50">
-                  Open to applicants worldwide, including Bangladesh
-                </p>
               </div>
             </div>
           </div>
-        </section>
+        </div>
 
         {/* Main Content */}
         <div className="container mx-auto max-w-7xl px-4 py-12">
@@ -1412,13 +1488,14 @@ export default function TrainingVisaPage() {
               </Card>
             </div>
             {/* Application Form Section */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div className="lg:col-span-2 space-y-8 mx-auto px-4 sm:px-6 lg:px-8 py-16">
               <div className="text-center mb-12">
                 <h2 className="text-4xl font-bold text-gray-900 mb-4">
                   Apply for 407 Training Visa
                 </h2>
                 <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                  Start your Training visa application process. Complete the form below to submit your application.
+                  Start your Training visa application process. Complete the
+                  form below to submit your application.
                 </p>
               </div>
 
@@ -1431,16 +1508,25 @@ export default function TrainingVisaPage() {
                         Login Required
                       </h3>
                       <p className="text-gray-600 mb-4">
-                        You need to be logged in to submit a 407 visa application. Please login or register to continue.
+                        You need to be logged in to submit a 407 visa
+                        application. Please login or register to continue.
                       </p>
                       <div className="flex gap-3 justify-center">
                         <Link href="/login">
-                          <Button variant="default" size="lg" data-testid="button-login">
+                          <Button
+                            variant="default"
+                            size="lg"
+                            data-testid="button-login"
+                          >
                             Login
                           </Button>
                         </Link>
                         <Link href="/register">
-                          <Button variant="outline" size="lg" data-testid="button-register">
+                          <Button
+                            variant="outline"
+                            size="lg"
+                            data-testid="button-register"
+                          >
                             Register
                           </Button>
                         </Link>
@@ -1473,8 +1559,8 @@ export default function TrainingVisaPage() {
                               currentStep === step
                                 ? "bg-white text-teal-600"
                                 : currentStep > step
-                                ? "bg-teal-500 text-white"
-                                : "bg-teal-700 text-teal-200"
+                                  ? "bg-teal-500 text-white"
+                                  : "bg-teal-700 text-teal-200"
                             }`}
                           >
                             {step}
@@ -1490,14 +1576,18 @@ export default function TrainingVisaPage() {
                     {/* Step 1: Personal Information */}
                     {currentStep === 1 && (
                       <div className="space-y-6">
-                        <h3 className="text-xl font-semibold text-gray-900 mb-4">Personal Information</h3>
+                        <h3 className="text-xl font-semibold text-gray-900 mb-4">
+                          Personal Information
+                        </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
                             <Label htmlFor="firstName">First Name *</Label>
                             <Input
                               id="firstName"
                               value={formData.firstName}
-                              onChange={(e) => handleInputChange("firstName", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange("firstName", e.target.value)
+                              }
                               placeholder="Enter your first name"
                               data-testid="input-firstname"
                             />
@@ -1507,7 +1597,9 @@ export default function TrainingVisaPage() {
                             <Input
                               id="lastName"
                               value={formData.lastName}
-                              onChange={(e) => handleInputChange("lastName", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange("lastName", e.target.value)
+                              }
                               placeholder="Enter your last name"
                               data-testid="input-lastname"
                             />
@@ -1518,7 +1610,9 @@ export default function TrainingVisaPage() {
                               id="email"
                               type="email"
                               value={formData.email}
-                              onChange={(e) => handleInputChange("email", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange("email", e.target.value)
+                              }
                               placeholder="your.email@example.com"
                               data-testid="input-email"
                             />
@@ -1528,7 +1622,9 @@ export default function TrainingVisaPage() {
                             <Input
                               id="phone"
                               value={formData.phone}
-                              onChange={(e) => handleInputChange("phone", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange("phone", e.target.value)
+                              }
                               placeholder="+61 XXX XXX XXX"
                               data-testid="input-phone"
                             />
@@ -1539,7 +1635,9 @@ export default function TrainingVisaPage() {
                               id="dateOfBirth"
                               type="date"
                               value={formData.dateOfBirth}
-                              onChange={(e) => handleInputChange("dateOfBirth", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange("dateOfBirth", e.target.value)
+                              }
                               data-testid="input-dob"
                             />
                           </div>
@@ -1548,37 +1646,60 @@ export default function TrainingVisaPage() {
                             <Input
                               id="nationality"
                               value={formData.nationality}
-                              onChange={(e) => handleInputChange("nationality", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange("nationality", e.target.value)
+                              }
                               placeholder="e.g., Bangladeshi"
                               data-testid="input-nationality"
                             />
                           </div>
                           <div>
-                            <Label htmlFor="passportNumber">Passport Number *</Label>
+                            <Label htmlFor="passportNumber">
+                              Passport Number *
+                            </Label>
                             <Input
                               id="passportNumber"
                               value={formData.passportNumber}
-                              onChange={(e) => handleInputChange("passportNumber", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "passportNumber",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="Passport number"
                               data-testid="input-passport"
                             />
                           </div>
                           <div>
-                            <Label htmlFor="passportExpiry">Passport Expiry Date *</Label>
+                            <Label htmlFor="passportExpiry">
+                              Passport Expiry Date *
+                            </Label>
                             <Input
                               id="passportExpiry"
                               type="date"
                               value={formData.passportExpiry}
-                              onChange={(e) => handleInputChange("passportExpiry", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "passportExpiry",
+                                  e.target.value,
+                                )
+                              }
                               data-testid="input-passport-expiry"
                             />
                           </div>
                           <div className="md:col-span-2">
-                            <Label htmlFor="currentAddress">Current Address *</Label>
+                            <Label htmlFor="currentAddress">
+                              Current Address *
+                            </Label>
                             <Textarea
                               id="currentAddress"
                               value={formData.currentAddress}
-                              onChange={(e) => handleInputChange("currentAddress", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "currentAddress",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="Your full address"
                               rows={3}
                               data-testid="textarea-address"
@@ -1591,65 +1712,109 @@ export default function TrainingVisaPage() {
                     {/* Step 2: Training Program Information */}
                     {currentStep === 2 && (
                       <div className="space-y-6">
-                        <h3 className="text-xl font-semibold text-gray-900 mb-4">Training Program Information</h3>
+                        <h3 className="text-xl font-semibold text-gray-900 mb-4">
+                          Training Program Information
+                        </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="md:col-span-2">
-                            <Label htmlFor="trainingProgramName">Training Program Name *</Label>
+                            <Label htmlFor="trainingProgramName">
+                              Training Program Name *
+                            </Label>
                             <Input
                               id="trainingProgramName"
                               value={formData.trainingProgramName}
-                              onChange={(e) => handleInputChange("trainingProgramName", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "trainingProgramName",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="e.g., Advanced Clinical Training Program"
                               data-testid="input-program-name"
                             />
                           </div>
                           <div>
-                            <Label htmlFor="trainingField">Training Field *</Label>
+                            <Label htmlFor="trainingField">
+                              Training Field *
+                            </Label>
                             <Input
                               id="trainingField"
                               value={formData.trainingField}
-                              onChange={(e) => handleInputChange("trainingField", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "trainingField",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="e.g., Healthcare, IT, Engineering"
                               data-testid="input-training-field"
                             />
                           </div>
                           <div>
-                            <Label htmlFor="trainingDuration">Training Duration (months) *</Label>
+                            <Label htmlFor="trainingDuration">
+                              Training Duration (months) *
+                            </Label>
                             <Input
                               id="trainingDuration"
                               type="number"
                               value={formData.trainingDuration}
-                              onChange={(e) => handleInputChange("trainingDuration", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "trainingDuration",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="e.g., 12"
                               data-testid="input-duration"
                             />
                           </div>
                           <div>
-                            <Label htmlFor="trainingStartDate">Training Start Date</Label>
+                            <Label htmlFor="trainingStartDate">
+                              Training Start Date
+                            </Label>
                             <Input
                               id="trainingStartDate"
                               type="date"
                               value={formData.trainingStartDate}
-                              onChange={(e) => handleInputChange("trainingStartDate", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "trainingStartDate",
+                                  e.target.value,
+                                )
+                              }
                               data-testid="input-start-date"
                             />
                           </div>
                           <div>
-                            <Label htmlFor="trainingEndDate">Training End Date</Label>
+                            <Label htmlFor="trainingEndDate">
+                              Training End Date
+                            </Label>
                             <Input
                               id="trainingEndDate"
                               type="date"
                               value={formData.trainingEndDate}
-                              onChange={(e) => handleInputChange("trainingEndDate", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "trainingEndDate",
+                                  e.target.value,
+                                )
+                              }
                               data-testid="input-end-date"
                             />
                           </div>
                           <div className="md:col-span-2">
-                            <Label htmlFor="programObjectives">Program Objectives</Label>
+                            <Label htmlFor="programObjectives">
+                              Program Objectives
+                            </Label>
                             <Textarea
                               id="programObjectives"
                               value={formData.programObjectives}
-                              onChange={(e) => handleInputChange("programObjectives", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "programObjectives",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="Describe the objectives and expected outcomes of the training program"
                               rows={4}
                               data-testid="textarea-objectives"
@@ -1662,17 +1827,25 @@ export default function TrainingVisaPage() {
                     {/* Step 3: Sponsor/Host Organization & Current Background */}
                     {currentStep === 3 && (
                       <div className="space-y-6">
-                        <h3 className="text-xl font-semibold text-gray-900 mb-4">Sponsor & Background Information</h3>
+                        <h3 className="text-xl font-semibold text-gray-900 mb-4">
+                          Sponsor & Background Information
+                        </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="md:col-span-2 bg-teal-50 p-4 rounded-lg">
-                            <h4 className="font-semibold text-teal-900 mb-2">Host Organization Details</h4>
+                            <h4 className="font-semibold text-teal-900 mb-2">
+                              Host Organization Details
+                            </h4>
                           </div>
                           <div>
-                            <Label htmlFor="sponsorName">Sponsor/Organization Name *</Label>
+                            <Label htmlFor="sponsorName">
+                              Sponsor/Organization Name *
+                            </Label>
                             <Input
                               id="sponsorName"
                               value={formData.sponsorName}
-                              onChange={(e) => handleInputChange("sponsorName", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange("sponsorName", e.target.value)
+                              }
                               placeholder="Organization name"
                               data-testid="input-sponsor-name"
                             />
@@ -1682,83 +1855,136 @@ export default function TrainingVisaPage() {
                             <Input
                               id="sponsorABN"
                               value={formData.sponsorABN}
-                              onChange={(e) => handleInputChange("sponsorABN", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange("sponsorABN", e.target.value)
+                              }
                               placeholder="ABN number"
                               data-testid="input-sponsor-abn"
                             />
                           </div>
                           <div className="md:col-span-2">
-                            <Label htmlFor="sponsorAddress">Sponsor Address</Label>
+                            <Label htmlFor="sponsorAddress">
+                              Sponsor Address
+                            </Label>
                             <Textarea
                               id="sponsorAddress"
                               value={formData.sponsorAddress}
-                              onChange={(e) => handleInputChange("sponsorAddress", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "sponsorAddress",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="Organization address"
                               rows={2}
                               data-testid="textarea-sponsor-address"
                             />
                           </div>
                           <div>
-                            <Label htmlFor="sponsorContactPerson">Contact Person</Label>
+                            <Label htmlFor="sponsorContactPerson">
+                              Contact Person
+                            </Label>
                             <Input
                               id="sponsorContactPerson"
                               value={formData.sponsorContactPerson}
-                              onChange={(e) => handleInputChange("sponsorContactPerson", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "sponsorContactPerson",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="Contact person name"
                               data-testid="input-contact-person"
                             />
                           </div>
                           <div>
-                            <Label htmlFor="sponsorContactEmail">Contact Email</Label>
+                            <Label htmlFor="sponsorContactEmail">
+                              Contact Email
+                            </Label>
                             <Input
                               id="sponsorContactEmail"
                               type="email"
                               value={formData.sponsorContactEmail}
-                              onChange={(e) => handleInputChange("sponsorContactEmail", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "sponsorContactEmail",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="contact@organization.com"
                               data-testid="input-contact-email"
                             />
                           </div>
                           <div className="md:col-span-2">
-                            <Label htmlFor="sponsorContactPhone">Contact Phone</Label>
+                            <Label htmlFor="sponsorContactPhone">
+                              Contact Phone
+                            </Label>
                             <Input
                               id="sponsorContactPhone"
                               value={formData.sponsorContactPhone}
-                              onChange={(e) => handleInputChange("sponsorContactPhone", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "sponsorContactPhone",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="+61 XXX XXX XXX"
                               data-testid="input-contact-phone"
                             />
                           </div>
-                          
+
                           <div className="md:col-span-2 bg-gray-50 p-4 rounded-lg mt-4">
-                            <h4 className="font-semibold text-gray-900 mb-2">Your Current Background</h4>
+                            <h4 className="font-semibold text-gray-900 mb-2">
+                              Your Current Background
+                            </h4>
                           </div>
                           <div>
-                            <Label htmlFor="currentOccupation">Current Occupation</Label>
+                            <Label htmlFor="currentOccupation">
+                              Current Occupation
+                            </Label>
                             <Input
                               id="currentOccupation"
                               value={formData.currentOccupation}
-                              onChange={(e) => handleInputChange("currentOccupation", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "currentOccupation",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="Your current job title"
                               data-testid="input-occupation"
                             />
                           </div>
                           <div>
-                            <Label htmlFor="currentEmployer">Current Employer</Label>
+                            <Label htmlFor="currentEmployer">
+                              Current Employer
+                            </Label>
                             <Input
                               id="currentEmployer"
                               value={formData.currentEmployer}
-                              onChange={(e) => handleInputChange("currentEmployer", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "currentEmployer",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="Your current employer"
                               data-testid="input-employer"
                             />
                           </div>
                           <div className="md:col-span-2">
-                            <Label htmlFor="highestQualification">Highest Qualification</Label>
+                            <Label htmlFor="highestQualification">
+                              Highest Qualification
+                            </Label>
                             <Input
                               id="highestQualification"
                               value={formData.highestQualification}
-                              onChange={(e) => handleInputChange("highestQualification", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "highestQualification",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="e.g., Bachelor of Medicine, Master of Engineering"
                               data-testid="input-qualification"
                             />
@@ -1770,13 +1996,19 @@ export default function TrainingVisaPage() {
                     {/* Step 4: English Test & Additional Information */}
                     {currentStep === 4 && (
                       <div className="space-y-6">
-                        <h3 className="text-xl font-semibold text-gray-900 mb-4">English Language & Additional Information</h3>
+                        <h3 className="text-xl font-semibold text-gray-900 mb-4">
+                          English Language & Additional Information
+                        </h3>
                         <div className="space-y-6">
                           <div>
-                            <Label htmlFor="hasEnglishTest">Have you taken an English language test?</Label>
+                            <Label htmlFor="hasEnglishTest">
+                              Have you taken an English language test?
+                            </Label>
                             <Select
                               value={formData.hasEnglishTest}
-                              onValueChange={(value) => handleInputChange("hasEnglishTest", value)}
+                              onValueChange={(value) =>
+                                handleInputChange("hasEnglishTest", value)
+                              }
                             >
                               <SelectTrigger data-testid="select-english-test">
                                 <SelectValue placeholder="Select" />
@@ -1794,15 +2026,21 @@ export default function TrainingVisaPage() {
                                 <Label htmlFor="testType">Test Type</Label>
                                 <Select
                                   value={formData.testType}
-                                  onValueChange={(value) => handleInputChange("testType", value)}
+                                  onValueChange={(value) =>
+                                    handleInputChange("testType", value)
+                                  }
                                 >
                                   <SelectTrigger data-testid="select-test-type">
                                     <SelectValue placeholder="Select test type" />
                                   </SelectTrigger>
                                   <SelectContent>
                                     <SelectItem value="IELTS">IELTS</SelectItem>
-                                    <SelectItem value="PTE">PTE Academic</SelectItem>
-                                    <SelectItem value="TOEFL">TOEFL iBT</SelectItem>
+                                    <SelectItem value="PTE">
+                                      PTE Academic
+                                    </SelectItem>
+                                    <SelectItem value="TOEFL">
+                                      TOEFL iBT
+                                    </SelectItem>
                                     <SelectItem value="OET">OET</SelectItem>
                                   </SelectContent>
                                 </Select>
@@ -1813,56 +2051,96 @@ export default function TrainingVisaPage() {
                                   id="testDate"
                                   type="date"
                                   value={formData.testDate}
-                                  onChange={(e) => handleInputChange("testDate", e.target.value)}
+                                  onChange={(e) =>
+                                    handleInputChange(
+                                      "testDate",
+                                      e.target.value,
+                                    )
+                                  }
                                   data-testid="input-test-date"
                                 />
                               </div>
                               <div>
-                                <Label htmlFor="overallScore">Overall Score</Label>
+                                <Label htmlFor="overallScore">
+                                  Overall Score
+                                </Label>
                                 <Input
                                   id="overallScore"
                                   value={formData.overallScore}
-                                  onChange={(e) => handleInputChange("overallScore", e.target.value)}
+                                  onChange={(e) =>
+                                    handleInputChange(
+                                      "overallScore",
+                                      e.target.value,
+                                    )
+                                  }
                                   placeholder="e.g., 7.0"
                                   data-testid="input-overall-score"
                                 />
                               </div>
                               <div>
-                                <Label htmlFor="listeningScore">Listening Score</Label>
+                                <Label htmlFor="listeningScore">
+                                  Listening Score
+                                </Label>
                                 <Input
                                   id="listeningScore"
                                   value={formData.listeningScore}
-                                  onChange={(e) => handleInputChange("listeningScore", e.target.value)}
+                                  onChange={(e) =>
+                                    handleInputChange(
+                                      "listeningScore",
+                                      e.target.value,
+                                    )
+                                  }
                                   placeholder="e.g., 7.5"
                                   data-testid="input-listening"
                                 />
                               </div>
                               <div>
-                                <Label htmlFor="readingScore">Reading Score</Label>
+                                <Label htmlFor="readingScore">
+                                  Reading Score
+                                </Label>
                                 <Input
                                   id="readingScore"
                                   value={formData.readingScore}
-                                  onChange={(e) => handleInputChange("readingScore", e.target.value)}
+                                  onChange={(e) =>
+                                    handleInputChange(
+                                      "readingScore",
+                                      e.target.value,
+                                    )
+                                  }
                                   placeholder="e.g., 7.0"
                                   data-testid="input-reading"
                                 />
                               </div>
                               <div>
-                                <Label htmlFor="writingScore">Writing Score</Label>
+                                <Label htmlFor="writingScore">
+                                  Writing Score
+                                </Label>
                                 <Input
                                   id="writingScore"
                                   value={formData.writingScore}
-                                  onChange={(e) => handleInputChange("writingScore", e.target.value)}
+                                  onChange={(e) =>
+                                    handleInputChange(
+                                      "writingScore",
+                                      e.target.value,
+                                    )
+                                  }
                                   placeholder="e.g., 6.5"
                                   data-testid="input-writing"
                                 />
                               </div>
                               <div>
-                                <Label htmlFor="speakingScore">Speaking Score</Label>
+                                <Label htmlFor="speakingScore">
+                                  Speaking Score
+                                </Label>
                                 <Input
                                   id="speakingScore"
                                   value={formData.speakingScore}
-                                  onChange={(e) => handleInputChange("speakingScore", e.target.value)}
+                                  onChange={(e) =>
+                                    handleInputChange(
+                                      "speakingScore",
+                                      e.target.value,
+                                    )
+                                  }
                                   placeholder="e.g., 7.0"
                                   data-testid="input-speaking"
                                 />
@@ -1871,10 +2149,14 @@ export default function TrainingVisaPage() {
                           )}
 
                           <div>
-                            <Label htmlFor="hasDependents">Will you include dependents in your application?</Label>
+                            <Label htmlFor="hasDependents">
+                              Will you include dependents in your application?
+                            </Label>
                             <Select
                               value={formData.hasDependents}
-                              onValueChange={(value) => handleInputChange("hasDependents", value)}
+                              onValueChange={(value) =>
+                                handleInputChange("hasDependents", value)
+                              }
                             >
                               <SelectTrigger data-testid="select-dependents">
                                 <SelectValue placeholder="Select" />
@@ -1887,11 +2169,18 @@ export default function TrainingVisaPage() {
                           </div>
 
                           <div>
-                            <Label htmlFor="additionalInfo">Additional Information</Label>
+                            <Label htmlFor="additionalInfo">
+                              Additional Information
+                            </Label>
                             <Textarea
                               id="additionalInfo"
                               value={formData.additionalInfo}
-                              onChange={(e) => handleInputChange("additionalInfo", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "additionalInfo",
+                                  e.target.value,
+                                )
+                              }
                               placeholder="Any additional information you would like to provide..."
                               rows={5}
                               data-testid="textarea-additional-info"
@@ -1929,7 +2218,9 @@ export default function TrainingVisaPage() {
                           data-testid="button-submit"
                         >
                           <Send className="h-4 w-4 mr-2" />
-                          {submitApplicationMutation.isPending ? "Submitting..." : "Submit Application"}
+                          {submitApplicationMutation.isPending
+                            ? "Submitting..."
+                            : "Submit Application"}
                         </Button>
                       )}
                     </div>
