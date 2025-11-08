@@ -205,9 +205,6 @@ export default function TrainingVisaPage() {
     submitApplicationMutation.mutate(formData);
   };
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
   return (
     <>
       <Header />
